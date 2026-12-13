@@ -140,19 +140,21 @@ dependencies {
     implementation("androidx.browser:browser:1.8.0")
 }
 
-// CI diagnosis v3: record every task start/done; a JVM shutdown hook
-// prints the tail as an error annotation (buildFinished does not fire,
-// Actions logs are not readable through our tooling). Remove once green.
-val diagState = java.util.Collections.synchronizedList(mutableListOf<String>())
+// CI diagnosis v4: track post-compile release tasks via annotations
+// (notice bucket = START, warning bucket = DONE; caps are 10/step).
+// Compile + resources already proven DONE. Remove once green.
+val diagTasks = setOf(
+    "checkReleaseDuplicateClasses", "desugarReleaseFileDependencies",
+    "mergeExtDexRelease", "mergeLibDexRelease", "dexBuilderRelease",
+    "mergeProjectDexRelease", "validateSigningRelease",
+    "packageRelease", "assembleRelease"
+)
 tasks.configureEach {
-    doFirst { diagState.add("START $path") }
-    doLast { diagState.add("DONE $path") }
+    if (name in diagTasks) {
+        doFirst { println("::notice::DIAG START $path") }
+        doLast { println("::warning::DIAG DONE $path") }
+    }
 }
-Runtime.getRuntime().addShutdownHook(Thread {
-    val tail = diagState.takeLast(14).joinToString(" | ")
-    println("::error::DIAG-TAIL total=${diagState.size} $tail")
-    System.out.flush()
-})
 gradle.buildFinished {
     val f = failure
     if (f != null) {
