@@ -139,3 +139,13 @@ dependencies {
     // AndroidX Browser for Custom Tabs and social links
     implementation("androidx.browser:browser:1.8.0")
 }
+
+// CI diagnosis: surface the real build failure as GitHub annotations
+// (Actions logs are not readable through our tooling). Remove once green.
+gradle.buildFinished {
+    var cause: Throwable? = failure
+    while (cause != null) {
+        println("::error::BUILDFAIL: ${cause.javaClass.name}: ${cause.message}")
+        cause = cause.cause
+    }
+}
