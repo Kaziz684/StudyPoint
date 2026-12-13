@@ -1,12 +1,14 @@
 package com.example.studypoint
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.studypoint.practicetest.QuizActivity
@@ -14,6 +16,74 @@ import com.google.android.material.button.MaterialButton
 import java.util.Locale
 
 class NotesActivity : AppCompatActivity() {
+
+    companion object {
+        private const val KEY_NOTES_MEDIUM = "notes_medium"
+        private const val MEDIUM_ENGLISH = "English"
+        private const val MEDIUM_URDU = "Urdu"
+    }
+
+    // Notes medium chosen by the user ("English" default, "Urdu" shows
+    // everything). Read once in onCreate from the app-wide "app_settings"
+    // prefs file (same file AppSettings uses), so the choice survives
+    // rotation and restarts.
+    private var notesMedium: String = MEDIUM_ENGLISH
+
+    private fun loadNotesMedium(): String {
+        return getSharedPreferences("app_settings", MODE_PRIVATE)
+            .getString(KEY_NOTES_MEDIUM, MEDIUM_ENGLISH) ?: MEDIUM_ENGLISH
+    }
+
+    private fun saveNotesMedium(medium: String) {
+        getSharedPreferences("app_settings", MODE_PRIVATE)
+            .edit().putString(KEY_NOTES_MEDIUM, medium).apply()
+    }
+
+    // An entry is Urdu-medium when its title carries the "(Urdu Medium)"
+    // or "(Urdu)" label (case-insensitive). Bare "Urdu" elsewhere in a
+    // title (e.g. "Translation (Urdu to English)", "Urdu (Handwritten)")
+    // does NOT count.
+    private fun isUrduMediumEntry(title: String): Boolean {
+        val t = title.lowercase(Locale.ROOT)
+        return t.contains("(urdu medium)") || t.contains("(urdu)")
+    }
+
+    private fun styleMediumButton(button: MaterialButton, selected: Boolean) {
+        if (selected) {
+            button.backgroundTintList = ColorStateList.valueOf(
+                ContextCompat.getColor(this, R.color.edu_navy)
+            )
+            button.setTextColor(ContextCompat.getColor(this, R.color.white))
+        } else {
+            button.backgroundTintList = ColorStateList.valueOf(
+                ContextCompat.getColor(this, R.color.white)
+            )
+            button.setTextColor(ContextCompat.getColor(this, R.color.edu_text_primary))
+        }
+    }
+
+    // Shows the English/Urdu toggle row and wires it. A tap persists the
+    // choice and recreates the activity, which rebuilds the list already
+    // filtered — no separate re-render path to drift out of sync.
+    private fun setupMediumToggle() {
+        findViewById<View>(R.id.mediumToggleRow).visibility = View.VISIBLE
+        val btnEnglish = findViewById<MaterialButton>(R.id.btnMediumEnglish)
+        val btnUrdu = findViewById<MaterialButton>(R.id.btnMediumUrdu)
+        styleMediumButton(btnEnglish, notesMedium == MEDIUM_ENGLISH)
+        styleMediumButton(btnUrdu, notesMedium == MEDIUM_URDU)
+        btnEnglish.setOnClickListener {
+            if (notesMedium != MEDIUM_ENGLISH) {
+                saveNotesMedium(MEDIUM_ENGLISH)
+                recreate()
+            }
+        }
+        btnUrdu.setOnClickListener {
+            if (notesMedium != MEDIUM_URDU) {
+                saveNotesMedium(MEDIUM_URDU)
+                recreate()
+            }
+        }
+    }
 
     private fun isPlaceholderUrl(url: String): Boolean {
         return url.isBlank() ||
@@ -92,6 +162,8 @@ class NotesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notes)
+
+        notesMedium = loadNotesMedium()
 
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
 
@@ -549,7 +621,8 @@ class NotesActivity : AppCompatActivity() {
                     "Book" to "https://drive.google.com/uc?export=download&id=137liQcICrTidgolg0HrVAvmNzadI7n4y",
                     "Notes" to mapOf(
                         "Solved Exercise (Urdu Medium) - Wisdom" to "https://drive.google.com/uc?export=download&id=1FAANlgd_w4zveyKCT02cthGq_AThjzBe",
-                        "Solved Exercise - Al Haseeb" to "https://drive.google.com/uc?export=download&id=1ITSA0EosqCKHJ4VqR8UNagYy6v-9Mfll"
+                        "Solved Exercise (Urdu Medium) - Al Haseeb" to "https://drive.google.com/uc?export=download&id=1ITSA0EosqCKHJ4VqR8UNagYy6v-9Mfll",
+                        "Chapter 10: Thermal Physics — Solved Exercise (English Medium)" to "https://drive.google.com/uc?export=download&id=1IkO8GmH5i2-dYM2fty7AWyyV_eKOnxSr"
                     ),
                     "Past Papers" to mapOf(
                         "2022" to "https://drive.google.com/uc?export=download&id=10_PHY_PP_2022",
@@ -1239,7 +1312,12 @@ class NotesActivity : AppCompatActivity() {
             val directUrl: String? = when (notesAny) {
                 is Map<*, *> -> {
                     @Suppress("UNCHECKED_CAST")
-                    val nMap = notesAny as Map<String, String>
+                    val allNotes = notesAny as Map<String, String>
+                    // In English mode a chapter tap must never open an
+                    // Urdu-medium file: Physics-10, for example, has no
+                    // English chapter entries except Ch10.
+                    val nMap = if (notesMedium == MEDIUM_URDU) allNotes
+                        else allNotes.filterKeys { !isUrduMediumEntry(it) }
                     val chapterRegex = Regex("""(?:Chapter|Ch\.?|Unit)\s*(\d+)""", RegexOption.IGNORE_CASE)
                     val direct = nMap.entries.firstOrNull { e ->
                         val keyNum = chapterRegex.find(e.key)?.groupValues?.get(1)?.toIntOrNull()
@@ -1337,10 +1415,19 @@ class NotesActivity : AppCompatActivity() {
             else -> displaySubject
         }
 
+        // Medium toggle: only the three list branches below show it (the
+        // material menu, direct chapter open, MCQs and single-file opens
+        // all return before this point).
+        val showsList = material.equals("Past Papers", ignoreCase = true) ||
+            (material.equals("Notes", ignoreCase = true) && resolvedSubjectData["Notes"] is Map<*, *>) ||
+            (material.equals("Guess Papers", ignoreCase = true) && resolvedSubjectData["Guess Papers"] is Map<*, *>)
+        if (showsList) setupMediumToggle()
+
         if (material.equals("Past Papers", ignoreCase = true)) {
             @Suppress("UNCHECKED_CAST")
             val pastPapersMap = resolvedSubjectData["Past Papers"] as? Map<String, String> ?: emptyMap()
             val years = listOf("2022", "2023", "2024", "2025", "2026")
+                .filter { notesMedium == MEDIUM_URDU || !isUrduMediumEntry(it) }
 
             ids.zip(years).forEach { (id, year) ->
                 val btn = findViewById<MaterialButton>(id)
@@ -1356,6 +1443,10 @@ class NotesActivity : AppCompatActivity() {
         ) {
             @Suppress("UNCHECKED_CAST")
             val notesMap = resolvedSubjectData["Notes"] as Map<String, String>
+            // English mode hides "(Urdu Medium)" / "(Urdu)" entries; Urdu
+            // mode shows everything.
+            val visibleNotes = if (notesMedium == MEDIUM_URDU) notesMap
+                else notesMap.filterKeys { !isUrduMediumEntry(it) }
 
             // Chapter cards (approved design): one white card row per chapter
             // with a teal number badge — same destination as the old buttons,
@@ -1364,12 +1455,12 @@ class NotesActivity : AppCompatActivity() {
                 visibility = View.VISIBLE
                 layoutManager = LinearLayoutManager(this@NotesActivity)
                 adapter = GenericGridAdapter(
-                    notesMap.entries.map { entry ->
+                    visibleNotes.entries.map { entry ->
                         GridItem(entry.key, entry.key, 0, "")
                     },
                     useListRow = true
                 ) { item ->
-                    val url = notesMap[item.id] ?: ""
+                    val url = visibleNotes[item.id] ?: ""
                     open(url, "$displaySubject ${item.title}", gradeKey, displaySubject)
                 }
             }
@@ -1379,6 +1470,7 @@ class NotesActivity : AppCompatActivity() {
             @Suppress("UNCHECKED_CAST")
             val guessPapersMap = resolvedSubjectData["Guess Papers"] as Map<String, String>
             val years = guessPapersMap.keys.sortedDescending()
+                .filter { notesMedium == MEDIUM_URDU || !isUrduMediumEntry(it) }
 
             ids.zip(years).forEach { (id, year) ->
                 val btn = findViewById<MaterialButton>(id)

@@ -4,11 +4,11 @@ package com.example.studypoint.practicetest
  * Topic-wise question map for the Paper Generator and MCQ Practice.
  *
  * Milestone 6 final bundle (v160): ALL FOUR CLASSES — Class 9 (103
- * chapters, 546 topics), Class 10 (126 files, 715 topics), Class 11
- * (138 files, 820 topics), Class 12 (73 files, 492 topics). 440 map
- * files in total; the app wires 437 of them (2,551 topics, 38,503
- * questions: MCQ 19,094 / Short 13,350 / Long 6,059, incl. 653
- * ambiguous chapter-level items: 277 MCQ, 217 Shorts, 159 Longs).
+ * chapters, 546 topics), Class 10 (127 files, 719 topics), Class 11
+ * (138 files, 820 topics), Class 12 (73 files, 492 topics). 441 map
+ * files in total; the app wires 438 of them (2,555 topics, 39,451
+ * questions: MCQ 19,683 / Short 13,515 / Long 6,253, incl. 663
+ * ambiguous chapter-level items: 282 MCQ, 220 Shorts, 161 Longs).
  * Three maps are website-only (blank chapter_number in the sheet —
  * eng12_mrchips, eng12_bank_essays, urdu12_letters — 108 questions);
  * they stay visible in the app's flat view. One chapter is merged
@@ -758,7 +758,7 @@ object TopicQuestions {
             number = "1.1",
             title = "What is Chemistry?",
             mcqIds = ids("1782,1783,1790,3517,3518,4767,4770,4772,4776,4778,4785,4788,4797,4804,4812,4813,4815,4818,4819,4826,4828,4840"),
-            shortIds = ids("3757,3758,3759,3760,11414,11416,13457,13464"),
+            shortIds = ids("3757,3758,3759,3760,11414,11416,13457,13464,13715"),
             longIds = ids("2428,2433,2434,2435,5400,6243,6245"),
             subtopics = listOf(
                 SubtopicDef("Physical Chemistry", ids("1790,4804"), ids(""), ids("")),
@@ -807,7 +807,7 @@ object TopicQuestions {
             number = "1.5",
             title = "Differences between Elements, Compounds and Mixtures",
             mcqIds = ids("4833"),
-            shortIds = ids("3784"),
+            shortIds = ids("3784,13716,13717"),
             longIds = ids(""),
         ),
         TopicDef(
@@ -856,16 +856,16 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Structure of Atom",
-            mcqIds = ids("1791,1792,1798,1799,4844,4845,4848,4850,4853,4855,4856,4857,4859,4861,4862,4864,4866,4867,4868,4869,4870,4872,4874,4875,4876,4878,4883,4886,4888,4889,4895,4898,4901,4903,4906,4910,4913,4918,4919,4920,4922,4923,4924,4926,4928,4932,4936,4938,4939,4943,4947,4950,4952,4955,4959,4960,4961,4962,4968,4969,4970,4971,4972,4975,4976"),
-            shortIds = ids("3786,3787,3788,3789,3790,3791,3792,3793,3794,3795,3796,3797,3798,3799,3800,3805,3806,3807,3808,3809,3812,11379"),
-            longIds = ids("2442,2445,2446,2449,5390"),
+            mcqIds = ids("1791,1792,1798,1799,4844,4845,4848,4850,4853,4855,4856,4857,4859,4861,4862,4864,4866,4867,4868,4869,4870,4872,4874,4875,4876,4878,4883,4886,4888,4889,4895,4898,4901,4903,4906,4910,4913,4918,4919,4920,4922,4923,4924,4926,4928,4932,4936,4938,4939,4943,4947,4950,4952,4955,4959,4960,4961,4962,4968,4969,4970,4971,4972,4975,4976,5760"),
+            shortIds = ids("3786,3787,3788,3789,3790,3791,3792,3793,3794,3795,3796,3797,3798,3799,3800,3805,3806,3807,3808,3809,3812,11379,13735,13736,13737"),
+            longIds = ids("2442,2445,2446,2449,5390,6364,6365,6366"),
             subtopics = listOf(
-                SubtopicDef("Discovery of Electrons", ids("1792,4850,4870,4875,4901,4943,4955,4959"), ids("3790,3794"), ids("")),
-                SubtopicDef("Discovery of Proton", ids("4868,4869,4898"), ids("3796,11379"), ids("")),
+                SubtopicDef("Discovery of Electrons", ids("1792,4850,4870,4875,4901,4943,4955,4959"), ids("3790,3794"), ids("6365")),
+                SubtopicDef("Discovery of Proton", ids("4868,4869,4898"), ids("3796,11379,13735"), ids("")),
                 SubtopicDef("Discovery of Neutron", ids("4903"), ids("3795,11379"), ids("")),
-                SubtopicDef("Discovery of Nucleus", ids("4859,4867,4975"), ids("3805,3806"), ids("2445")),
-                SubtopicDef("Bohr's Atomic Model", ids("4857,4872,4919,4920,4939,4960"), ids("3799,3809"), ids("5390")),
-                SubtopicDef("Shells and Sub-shells", ids("1791,4844,4845,4855,4856,4862,4888,4895,4926,4928,4932,4936,4947,4968,4969"), ids("3797,3798,3812"), ids("2442")),
+                SubtopicDef("Discovery of Nucleus", ids("4859,4867,4975"), ids("3805,3806,13736"), ids("2445")),
+                SubtopicDef("Bohr's Atomic Model", ids("4857,4872,4919,4920,4939,4960,5760"), ids("3799,3809"), ids("5390")),
+                SubtopicDef("Shells and Sub-shells", ids("1791,4844,4845,4855,4856,4862,4888,4895,4926,4928,4932,4936,4947,4968,4969"), ids("3797,3798,3812"), ids("2442,6364")),
                 SubtopicDef("Electron Cloud and Modern Theory", ids("4876,4913,4923,4962,4970"), ids(""), ids("")),
             )
         ),
@@ -879,7 +879,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.3",
             title = "Isotopes and their Masses",
-            mcqIds = ids("1793,1794,1795,1797,4846,4847,4849,4851,4858,4860,4863,4871,4873,4880,4882,4885,4887,4894,4896,4899,4902,4904,4905,4909,4911,4912,4917,4921,4927,4929,4931,4935,4942,4944,4945,4948,4954,4956,4957,4958,4963,4965,4966,4967,4974"),
+            mcqIds = ids("1793,1794,1795,1797,4846,4847,4849,4851,4858,4860,4863,4871,4873,4880,4882,4885,4887,4894,4896,4899,4902,4904,4905,4909,4911,4912,4917,4921,4927,4929,4931,4935,4942,4944,4945,4948,4954,4956,4957,4958,4963,4965,4966,4967,4974,5759"),
             shortIds = ids("3801,3802,3803,3804,3813,3814,3815"),
             longIds = ids("2448"),
             subtopics = listOf(
@@ -893,9 +893,9 @@ object TopicQuestions {
             title = "Relative Atomic Mass",
             mcqIds = ids("1796,1800,4852,4854,4879,4881,4884,4890,4891,4892,4914,4915,4934,4941,4951,4973"),
             shortIds = ids("3810"),
-            longIds = ids(""),
+            longIds = ids("6367"),
             subtopics = listOf(
-                SubtopicDef("Calculation of Relative Atomic Mass from Isotopic Abundance", ids("1796,1800,4854,4879,4884,4890,4892,4915,4973"), ids(""), ids("")),
+                SubtopicDef("Calculation of Relative Atomic Mass from Isotopic Abundance", ids("1796,1800,4854,4879,4884,4890,4892,4915,4973"), ids(""), ids("6367")),
             )
         ),
     )
@@ -915,27 +915,27 @@ object TopicQuestions {
             number = "3.1",
             title = "Why do atoms form chemical bonds?",
             mcqIds = ids("4985,5004,5019,5026,5029,5031,5044"),
-            shortIds = ids("3816,3817"),
+            shortIds = ids("3816,3817,13738"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.2",
             title = "Chemical Bond",
-            mcqIds = ids("1802,1804,1809,1810,3521,3522,4979,4983,4991,4992,4994,4997,5001,5006,5010,5012,5013,5015,5016,5017,5021,5023,5024,5028,5030,5035,5040,5041,5045,5049"),
-            shortIds = ids("3818,3820,3821,3822,3823,3839,3840,3841,11381,11382,11419"),
-            longIds = ids("2459,5402"),
+            mcqIds = ids("1802,1804,1809,1810,3521,3522,4979,4983,4991,4992,4994,4997,5001,5006,5010,5012,5013,5015,5016,5017,5021,5023,5024,5028,5030,5035,5040,5041,5045,5049,5762,5763,5767"),
+            shortIds = ids("3818,3820,3821,3822,3823,3839,3840,3841,11381,11382,11419,13739,13740,13741,13742,13743,13744,13746,13747"),
+            longIds = ids("2459,5402,6371"),
             subtopics = listOf(
-                SubtopicDef("Ionic Bond", ids("4997,5001,5013,5016,5024,5028,5041,5045,5049"), ids("3821"), ids("5402")),
-                SubtopicDef("Covalent Bond", ids("1804,1810,3521,3522,4983,4992,5010,5012,5017,5021,5030,5040"), ids("3822,3839,3840,3841,11381,11382,11419"), ids("")),
-                SubtopicDef("Coordinate Covalent Bond", ids("4979"), ids("3823"), ids("2459")),
+                SubtopicDef("Ionic Bond", ids("4997,5001,5013,5016,5024,5028,5041,5045,5049"), ids("3821,13739,13740"), ids("5402")),
+                SubtopicDef("Covalent Bond", ids("1804,1810,3521,3522,4983,4992,5010,5012,5017,5021,5030,5040,5763,5767"), ids("3822,3839,3840,3841,11381,11382,11419,13741,13746"), ids("6371")),
+                SubtopicDef("Coordinate Covalent Bond", ids("4979"), ids("3823,13743,13744,13747"), ids("2459")),
             )
         ),
         TopicDef(
             number = "3.3",
             title = "Metallic Bond",
-            mcqIds = ids("1801,1807,4993,4995,4996,5005,5011,5020,5032,5036,5039,5046"),
+            mcqIds = ids("1801,1807,4993,4995,4996,5005,5011,5020,5032,5036,5039,5046,5761,5765"),
             shortIds = ids("3824,3825,3827,3828,3842"),
-            longIds = ids("2458"),
+            longIds = ids("2458,6370"),
         ),
         TopicDef(
             number = "3.4",
@@ -956,23 +956,23 @@ object TopicQuestions {
             title = "Compare the properties of ionic and covalent compounds.",
             mcqIds = ids("4981,4986,5000,5003,5014,5034,5038"),
             shortIds = ids("3832,3833,3834,3844"),
-            longIds = ids("2456"),
+            longIds = ids("2456,6369"),
         ),
         TopicDef(
             number = "3.7",
             title = "Intermolecular Forces of Attraction",
-            mcqIds = ids("1803,1806,4978,4987,4988,4989,4998,5009,5018,5025,5027,5033,5043,5047"),
+            mcqIds = ids("1803,1806,4978,4987,4988,4989,4998,5009,5018,5025,5027,5033,5043,5047,5764"),
             shortIds = ids("3819,3835,3836,3837,11420"),
-            longIds = ids("5391,5401"),
+            longIds = ids("5391,5401,6368"),
             subtopics = listOf(
                 SubtopicDef("Dipole-Dipole Forces of Attraction", ids("4988"), ids("3836,11420"), ids("5391")),
-                SubtopicDef("Hydrogen Bonding", ids("1803,4978,4989,4998,5018,5047"), ids("3837"), ids("5401")),
+                SubtopicDef("Hydrogen Bonding", ids("1803,4978,4989,4998,5018,5047"), ids("3837"), ids("5401,6368")),
             )
         ),
         TopicDef(
             number = "3.8",
             title = "Nature of Bonding and Properties",
-            mcqIds = ids("1805,1808,4977,4980,4982,4984,4990,5007,5037,5042,5048"),
+            mcqIds = ids("1805,1808,4977,4980,4982,4984,4990,5007,5037,5042,5048,5766"),
             shortIds = ids("3830,3831,3838"),
             longIds = ids("2454,2457"),
         ),
@@ -985,7 +985,7 @@ object TopicQuestions {
     private fun chem9Ch3ChapterLongIds(): Set<Int> = ids("2455")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem9Ch3ChapterShortIds(): Set<Int> = ids("3829,3843")
+    private fun chem9Ch3ChapterShortIds(): Set<Int> = ids("3829,3843,13745")
 
     /** chemistry Class 9 Chapter 4 topics, in book order. */
     private fun chem9Ch4Topics(): List<TopicDef> = listOf(
@@ -994,21 +994,21 @@ object TopicQuestions {
             title = "Chemical formula",
             mcqIds = ids("5113,5115,5127,5130,5134"),
             shortIds = ids("3849"),
-            longIds = ids(""),
+            longIds = ids("6373,6375"),
         ),
         TopicDef(
             number = "4.2",
             title = "Empirical Formula",
             mcqIds = ids("5068,5071,5084,5089,5092,5118,5125,5126,5129"),
             shortIds = ids("3851,3858"),
-            longIds = ids(""),
+            longIds = ids("6372,6376,6377,6378,6379,6388,6394"),
         ),
         TopicDef(
             number = "4.3",
             title = "Chemical Formulas of Binary Ionic Compounds",
             mcqIds = ids("1812,5057,5059,5064,5087,5091,5097,5103,5105,5119"),
-            shortIds = ids("3854,11383,11418"),
-            longIds = ids("2460"),
+            shortIds = ids("3854,11383,11418,13748"),
+            longIds = ids("2460,6384,6385,6386,6387"),
         ),
         TopicDef(
             number = "4.4",
@@ -1022,27 +1022,27 @@ object TopicQuestions {
             title = "Deduce the molecular formula from the structural formula",
             mcqIds = ids("1814,5072"),
             shortIds = ids("3855"),
-            longIds = ids(""),
+            longIds = ids("6380,6381,6382,6389,6395,6396"),
         ),
         TopicDef(
             number = "4.6",
             title = "Avogadro's Number (NA)",
             mcqIds = ids("1813,5058,5100,5131,5136"),
             shortIds = ids("3856"),
-            longIds = ids(""),
+            longIds = ids("6374"),
         ),
         TopicDef(
             number = "4.7",
             title = "The Mole and Molar Mass",
             mcqIds = ids("1811,1815,1816,3520,5054,5062,5065,5067,5069,5070,5074,5078,5083,5088,5090,5095,5096,5102,5106,5114,5116,5120,5133,5135"),
-            shortIds = ids("3853,11384,11385,11417"),
-            longIds = ids("2462"),
+            shortIds = ids("3853,11384,11385,11417,13749"),
+            longIds = ids("2462,6383,6397"),
         ),
         TopicDef(
             number = "4.8",
             title = "Chemical Equations and Chemical Reactions",
             mcqIds = ids("5051,5056,5060,5076,5081,5086,5094,5099,5101,5104,5107,5108,5111,5112,5122,5124"),
-            shortIds = ids("3845,3846,3847,3848,3857,3859"),
+            shortIds = ids("3845,3846,3847,3848,3857,3859,13751"),
             longIds = ids("2464"),
             subtopics = listOf(
                 SubtopicDef("Reversible Reactions", ids("5051,5081,5104,5107,5122"), ids("3859"), ids("")),
@@ -1054,7 +1054,7 @@ object TopicQuestions {
             title = "Calculations Based on Chemical Equation",
             mcqIds = ids("1819,1820,5052,5053,5055,5061,5063,5066,5075,5077,5080,5082,5085,5093,5098,5109,5117,5123,5128,5132"),
             shortIds = ids(""),
-            longIds = ids(""),
+            longIds = ids("6390,6391,6392,6393"),
         ),
     )
 
@@ -1065,7 +1065,7 @@ object TopicQuestions {
     private fun chem9Ch4ChapterLongIds(): Set<Int> = ids("2463")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem9Ch4ChapterShortIds(): Set<Int> = ids("3850,3860")
+    private fun chem9Ch4ChapterShortIds(): Set<Int> = ids("3850,3860,13750")
 
     /** chemistry Class 9 Chapter 5 topics, in book order. */
     private fun chem9Ch5Topics(): List<TopicDef> = listOf(
@@ -1081,24 +1081,24 @@ object TopicQuestions {
             title = "Enthalpy",
             mcqIds = ids("5142,5146,5178,5187,5189"),
             shortIds = ids("3872,3874,3875,3876,3877,9375,13460"),
-            longIds = ids("2465"),
+            longIds = ids("2465,6399,6400,6401"),
         ),
         TopicDef(
             number = "5.3",
             title = "Exothermic and Endothermic Reactions",
             mcqIds = ids("1823,1825,1900,1901,1902,2333,2334,5137,5139,5140,5147,5150,5151,5153,5159,5161,5164,5165,5168,5170,5171,5173,5174,5175,5176,5177,5180,5182,5184"),
             shortIds = ids("3862,3863,3864,3865,3866,3869,3871,3873,9374,9378,11387,13461"),
-            longIds = ids("2466,4303"),
+            longIds = ids("2466,4303,6398"),
         ),
         TopicDef(
             number = "5.4",
             title = "How does a Reaction take place?",
-            mcqIds = ids("1821,1822,1903,5138,5143,5149,5154,5155,5156,5157,5160,5169,5172,5179,5181"),
-            shortIds = ids("3878,3879,3880,9377,9379,11386,11392,13462"),
-            longIds = ids("6244"),
+            mcqIds = ids("1821,1822,1903,5138,5143,5149,5154,5155,5156,5157,5160,5169,5172,5179,5181,5768"),
+            shortIds = ids("3878,3879,3880,9377,9379,11386,11392,13462,13752"),
+            longIds = ids("6244,6402"),
             subtopics = listOf(
                 SubtopicDef("Activation Energy", ids("1822,1903,5138,5143,5154,5157,5160,5181"), ids("3879,9377"), ids("6244")),
-                SubtopicDef("Transition State", ids("5169"), ids("9379,11386,13462"), ids("")),
+                SubtopicDef("Transition State", ids("5169"), ids("9379,11386,13462,13752"), ids("")),
                 SubtopicDef("Catalyst", ids("5138,5157,5160,5179"), ids("3880"), ids("")),
             )
         ),
@@ -1130,28 +1130,28 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "Reversible and Irreversible Changes",
-            mcqIds = ids("3524,5195,5196,5203,5204,5212,5214,5218,5221,5222,5237,5239,5242,5246,5250"),
+            mcqIds = ids("3524,5195,5196,5203,5204,5212,5214,5218,5221,5222,5237,5239,5242,5246,5250,5771"),
             shortIds = ids("3885,3886,3887,3888,3890,3893,3894,3895,3901,11388,11422"),
-            longIds = ids(""),
+            longIds = ids("6405,6406,6407,6409,6410"),
         ),
         TopicDef(
             number = "6.2",
             title = "Dynamic Equilibrium",
-            mcqIds = ids("1826,1828,1830,5202,5206,5207,5208,5210,5211,5213,5216,5217,5224,5230,5240,5241,5243,5244,5252,5253"),
+            mcqIds = ids("1826,1828,1830,5202,5206,5207,5208,5210,5211,5213,5216,5217,5224,5230,5240,5241,5243,5244,5252,5253,5769,5772"),
             shortIds = ids("3898,3899,11421"),
-            longIds = ids("2468"),
+            longIds = ids("2468,6403,6404,6408"),
         ),
         TopicDef(
             number = "6.3",
             title = "Changing the Physical Conditions of a Chemical Reaction",
-            mcqIds = ids("1827,1829,1831,1832,5194,5197,5198,5199,5200,5201,5205,5209,5215,5219,5220,5223,5225,5226,5227,5228,5229,5231,5232,5233,5234,5235,5236,5238,5245,5247,5248,5249,5251"),
-            shortIds = ids("3889,3891,3892,3896,3897,3900,3902,3903,3904"),
+            mcqIds = ids("1827,1829,1831,1832,5194,5197,5198,5199,5200,5201,5205,5209,5215,5219,5220,5223,5225,5226,5227,5228,5229,5231,5232,5233,5234,5235,5236,5238,5245,5247,5248,5249,5251,5770"),
+            shortIds = ids("3889,3891,3892,3896,3897,3900,3902,3903,3904,13753"),
             longIds = ids("2469,2471,2472"),
             subtopics = listOf(
                 SubtopicDef("Changing the Concentration", ids("5200,5215,5220,5225,5247,5248"), ids("3897"), ids("")),
                 SubtopicDef("Effect of Changing the Temperature", ids("5198,5199,5226,5235,5249"), ids("3889,3903"), ids("2469")),
-                SubtopicDef("Effect of Change of Pressure", ids("1831,1832,5194,5205,5219,5227,5228,5229,5232"), ids("3904"), ids("2472")),
-                SubtopicDef("Effect of the Presence of a Catalyst", ids("5197,5209,5233,5251"), ids("3891,3892"), ids("2471")),
+                SubtopicDef("Effect of Change of Pressure", ids("1831,1832,5194,5205,5219,5227,5228,5229,5232,5770"), ids("3904"), ids("2472")),
+                SubtopicDef("Effect of the Presence of a Catalyst", ids("5197,5209,5233,5251"), ids("3891,3892,13753"), ids("2471")),
             )
         ),
     )
@@ -1291,17 +1291,17 @@ object TopicQuestions {
             number = "9.1",
             title = "Properties of Group 1 Elements",
             mcqIds = ids("1857,1858,1861,5351,5356,5361,5378,5380,5384,5394,5399,5401,5405,5415,5419,5422,5429,5431,5443,5450,5458,5459,5461"),
-            shortIds = ids("3959,3960,3961,3962,3974,11389"),
-            longIds = ids("2488,2489"),
+            shortIds = ids("3959,3960,3961,3962,3974,11389,13754,13755"),
+            longIds = ids("2488,2489,6412"),
         ),
         TopicDef(
             number = "9.2",
             title = "Properties of Group 17 Elements",
             mcqIds = ids("1853,1856,1859,5358,5362,5367,5375,5381,5391,5392,5397,5403,5407,5409,5410,5411,5420,5423,5425,5426,5428,5437,5438,5449,5455,5456,5460,5462,5467"),
-            shortIds = ids("3963,3975,3976,11390"),
+            shortIds = ids("3963,3975,3976,11390,13756,13757"),
             longIds = ids("2490,2491"),
             subtopics = listOf(
-                SubtopicDef("Displacement Reactions of Halogens", ids("1859,5437,5449"), ids(""), ids("2490")),
+                SubtopicDef("Displacement Reactions of Halogens", ids("1859,5437,5449"), ids("13756"), ids("2490")),
                 SubtopicDef("Hydrogen Halides", ids("1856,5410,5462,5467"), ids(""), ids("")),
             )
         ),
@@ -1310,7 +1310,7 @@ object TopicQuestions {
             title = "Group Properties of Transition elements",
             mcqIds = ids("1854,5342,5417,5418,5421,5432,5433,5434,5440,5441,5442,5444,5451,5454,5468"),
             shortIds = ids("3964,3965,3971,3972,3978"),
-            longIds = ids("2492"),
+            longIds = ids("2492,6413"),
             subtopics = listOf(
                 SubtopicDef("Transition Elements as Catalysts", ids("5418,5421,5432,5433,5434,5440,5442"), ids("3971,3972"), ids("2492")),
             )
@@ -1320,14 +1320,14 @@ object TopicQuestions {
             title = "Properties of Noble Gases",
             mcqIds = ids("1860,5352,5374,5400,5404,5413,5427,5430,5436,5439,5445,5452"),
             shortIds = ids("3966,3967,3968"),
-            longIds = ids(""),
+            longIds = ids("6411"),
         ),
         TopicDef(
             number = "9.5",
             title = "Physical Properties of Metals and Non-metals",
             mcqIds = ids("1855,5372,5406,5412,5414,5416,5435,5446,5448,5453,5463,5464,5465,5466,5469"),
             shortIds = ids("3956,3957,3958,3969,3970,3973,3977"),
-            longIds = ids(""),
+            longIds = ids("6414"),
         ),
     )
 
@@ -1346,29 +1346,29 @@ object TopicQuestions {
             number = "10.1",
             title = "Composition Of Atmosphere",
             mcqIds = ids("5470,5493,5494,5504,5515,5519,5537,5540,5545"),
-            shortIds = ids("3979,3980,3981"),
+            shortIds = ids("3979,3980,3981,13718,13719"),
             longIds = ids("2493"),
         ),
         TopicDef(
             number = "10.2",
             title = "Air Pollutants",
-            mcqIds = ids("1863,1868,1870,5473,5474,5479,5480,5481,5483,5484,5488,5490,5492,5499,5505,5507,5508,5517,5518,5520,5524,5539,5542,5543"),
-            shortIds = ids("3982,3987,3989,3990,3991,3992,3996"),
-            longIds = ids("5394"),
+            mcqIds = ids("1863,1868,1870,5473,5474,5479,5480,5481,5483,5484,5488,5490,5492,5499,5505,5507,5508,5517,5518,5520,5524,5539,5542,5543,5747,5748"),
+            shortIds = ids("3982,3987,3989,3990,3991,3992,3996,13720"),
+            longIds = ids("5394,6342"),
             subtopics = listOf(
                 SubtopicDef("Major Air Pollutants", ids("5473,5474,5479,5480,5481,5483,5490,5492,5499,5505,5508,5517,5518,5539,5542"), ids("3982,3987,3989"), ids("5394")),
-                SubtopicDef("Sources of Air Pollutants", ids("1863,5484,5490,5499,5517,5520,5524,5543"), ids("3982,3992,3996"), ids("5394")),
+                SubtopicDef("Sources of Air Pollutants", ids("1863,5484,5490,5499,5517,5520,5524,5543,5747"), ids("3982,3992,3996"), ids("5394")),
                 SubtopicDef("Smog", ids("1868,1870,5481,5488,5507"), ids("3990,3991"), ids("")),
             )
         ),
         TopicDef(
             number = "10.3",
             title = "Acid Rain",
-            mcqIds = ids("1867,1871,5475,5476,5485,5491,5495,5497,5498,5503,5506,5511,5513,5514,5522,5526,5538"),
-            shortIds = ids("3983,3984,3985,3986,3999,11391"),
+            mcqIds = ids("1867,1871,5475,5476,5485,5491,5495,5497,5498,5503,5506,5511,5513,5514,5522,5526,5538,5749"),
+            shortIds = ids("3983,3984,3985,3986,3999,11391,13721,13723"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("Effects of Acid Rain", ids("5485,5497,5506,5513,5514"), ids("3984,3985,3986"), ids("")),
+                SubtopicDef("Effects of Acid Rain", ids("5485,5497,5506,5513,5514"), ids("3984,3985,3986,13721,13723"), ids("")),
             )
         ),
         TopicDef(
@@ -1376,7 +1376,7 @@ object TopicQuestions {
             title = "Global Warming (Greenhouse Effect)",
             mcqIds = ids("1862,5471,5477,5478,5489,5500,5501,5512,5516,5532,5535,5541,5544"),
             shortIds = ids("3988,3993,3994,3995,4002"),
-            longIds = ids(""),
+            longIds = ids("6343"),
             subtopics = listOf(
                 SubtopicDef("Sources of Greenhouse Gases", ids("5512"), ids("3994"), ids("")),
                 SubtopicDef("Effects of Global Warming", ids("5489,5501,5544"), ids("3995"), ids("")),
@@ -1386,7 +1386,7 @@ object TopicQuestions {
             number = "10.5",
             title = "Strategies to Reduce Environmental Issues",
             mcqIds = ids("1864,1865,1866,1869,5472,5482,5486,5487,5496,5502,5509,5510,5521,5523,5525,5527,5528,5529,5530,5531,5533,5534,5536"),
-            shortIds = ids("3997,3998,4000,4001"),
+            shortIds = ids("3997,3998,4000,4001,13722"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("Photosynthesis", ids("1864,5482,5528"), ids(""), ids("")),
@@ -1410,51 +1410,51 @@ object TopicQuestions {
         TopicDef(
             number = "11.0",
             title = "Introduction - Organic Chemistry",
-            mcqIds = ids("1872,5551,5555,5556,5568,5572,5582,5584,5598,5599"),
-            shortIds = ids("13520,13521,13525,13526"),
+            mcqIds = ids("1872,5551,5555,5556,5568,5572,5582,5584,5598,5599,5750,5751,5755,5756"),
+            shortIds = ids("13520,13521,13525,13526,13724,13725,13732,13734"),
             longIds = ids("6268,6271,6272,6273,6274,6275"),
             subtopics = listOf(
-                SubtopicDef("Catenation", ids("5556,5572,5598"), ids("13521"), ids("")),
+                SubtopicDef("Catenation", ids("5556,5572,5598,5751"), ids("13521,13725"), ids("")),
             )
         ),
         TopicDef(
             number = "11.1",
             title = "Hyrocarbons",
-            mcqIds = ids("5570,5591,5601"),
+            mcqIds = ids("5570,5591,5601,5753"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.2",
             title = "Alkanes",
-            mcqIds = ids("5552,5557,5563,5566,5567,5576,5578,5588,5592,5603,5604"),
-            shortIds = ids("13524,13527,13528"),
-            longIds = ids("6270"),
+            mcqIds = ids("5552,5557,5563,5566,5567,5576,5578,5588,5592,5603,5604,5752,5754,5757,5758"),
+            shortIds = ids("13524,13527,13528,13726,13727,13728,13733"),
+            longIds = ids("6270,6345"),
             subtopics = listOf(
-                SubtopicDef("IUPAC Nomenclature", ids("5563,5567,5578,5603"), ids("13524,13527"), ids("")),
+                SubtopicDef("IUPAC Nomenclature", ids("5563,5567,5578,5603"), ids("13524,13527,13726,13727,13728"), ids("6345")),
             )
         ),
         TopicDef(
             number = "11.3",
             title = "Preparation of Alkanes",
             mcqIds = ids("1873,1875,1879,5546,5548,5549,5553,5559,5562,5573,5577,5580,5583,5585,5586,5587,5590,5595,5596,5602"),
-            shortIds = ids("13523"),
+            shortIds = ids("13523,13729"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("Cracking of Higher Hyrocarbons", ids("5553,5573,5577,5583,5587,5596"), ids("13523"), ids("")),
                 SubtopicDef("Reduction of Alkenes and Alkynes", ids("5546,5548,5559,5580,5585,5595"), ids(""), ids("")),
-                SubtopicDef("Reduction of Alkyl Halides", ids("1873,1875,1879,5549,5562,5586,5590,5602"), ids(""), ids("")),
+                SubtopicDef("Reduction of Alkyl Halides", ids("1873,1875,1879,5549,5562,5586,5590,5602"), ids("13729"), ids("")),
             )
         ),
         TopicDef(
             number = "11.4",
             title = "Important Reactions",
             mcqIds = ids("1874,1876,1877,1878,1880,1881,5547,5550,5554,5558,5560,5561,5564,5565,5569,5571,5574,5575,5579,5581,5589,5593,5594,5597,5600"),
-            shortIds = ids("13522"),
-            longIds = ids("6267,6269"),
+            shortIds = ids("13522,13730,13731"),
+            longIds = ids("6267,6269,6344"),
             subtopics = listOf(
-                SubtopicDef("Halogenation", ids("1880,5547,5560,5561,5571,5574,5581,5589,5594,5600"), ids(""), ids("6269")),
-                SubtopicDef("Combustion", ids("1874,1876,1878,1881,5550,5558,5565,5569,5579,5597"), ids("13522"), ids("")),
+                SubtopicDef("Halogenation", ids("1880,5547,5560,5561,5571,5574,5581,5589,5594,5600"), ids("13731"), ids("6269")),
+                SubtopicDef("Combustion", ids("1874,1876,1878,1881,5550,5558,5565,5569,5579,5597"), ids("13522,13730"), ids("6344")),
             )
         ),
     )
@@ -1878,10 +1878,10 @@ object TopicQuestions {
             number = "6.1",
             title = "Network as a System",
             mcqIds = ids("100,104"),
-            shortIds = ids("2772,2773,2774,2775,2776,2777,2778,2779,2948,6019"),
+            shortIds = ids("2772,2773,2774,2775,2776,2777,2778,2779,2948,6019,13892"),
             longIds = ids("2310"),
             subtopics = listOf(
-                SubtopicDef("Objectives of Computer Networks", ids("100"), ids("2948"), ids("2310")),
+                SubtopicDef("Objectives of Computer Networks", ids("100"), ids("2948,13892"), ids("2310")),
             )
         ),
         TopicDef(
@@ -1911,7 +1911,7 @@ object TopicQuestions {
             title = "Network Topologies",
             mcqIds = ids("107,2165,2178,2181,2182,2183,2184,2185,2186,2187,2188,2189"),
             shortIds = ids("2790,2791,2792,2793,2794,2824"),
-            longIds = ids("5408"),
+            longIds = ids("5408,6542"),
             subtopics = listOf(
                 SubtopicDef("Bus Topology", ids("2183,2184"), ids("2791"), ids("")),
                 SubtopicDef("Star Topology", ids("107,2165,2185"), ids("2792,2824"), ids("")),
@@ -2006,11 +2006,11 @@ object TopicQuestions {
             number = "6.13",
             title = "Network Security Methods",
             mcqIds = ids("106"),
-            shortIds = ids("2809,2823,2825,11431"),
+            shortIds = ids("2809,2823,2825,11431,13891"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("Firewalls", ids("106"), ids("2825,11431"), ids("")),
-                SubtopicDef("Encryption", ids(""), ids("2823"), ids("")),
+                SubtopicDef("Encryption", ids(""), ids("2823,13891"), ids("")),
             )
         ),
     )
@@ -4166,12 +4166,12 @@ object TopicQuestions {
             title = "Length Measuring Instruments",
             mcqIds = ids("149,157,159"),
             shortIds = ids("87,88,3041,3043,3045,3046,3070,3072,3074,3077,3078,3085,3086"),
-            longIds = ids("24,25,26,81,6248"),
+            longIds = ids("24,25,26,81,6248,6415,6416,6417"),
             subtopics = listOf(
-                SubtopicDef("Meter Rule", ids(""), ids("88,3074"), ids("24,25,26")),
+                SubtopicDef("Meter Rule", ids(""), ids("88,3074"), ids("24,25,26,6415")),
                 SubtopicDef("Measuring Tape", ids(""), ids(""), ids("")),
-                SubtopicDef("Vernier Callipers", ids("149,157,159"), ids("87,3043,3070,3077,3078,3086"), ids("81")),
-                SubtopicDef("Screw Gauge", ids(""), ids("3045,3046,3072,3085"), ids("")),
+                SubtopicDef("Vernier Callipers", ids("149,157,159"), ids("87,3043,3070,3077,3078,3086"), ids("81,6416")),
+                SubtopicDef("Screw Gauge", ids(""), ids("3045,3046,3072,3085"), ids("6417")),
             )
         ),
         TopicDef(
@@ -4214,7 +4214,7 @@ object TopicQuestions {
             title = "Significant Figures",
             mcqIds = ids("156"),
             shortIds = ids("3055,3071,3076,3083"),
-            longIds = ids("2242"),
+            longIds = ids("2242,6418"),
         ),
         TopicDef(
             number = "1.12",
@@ -4248,7 +4248,7 @@ object TopicQuestions {
             title = "Scalars and Vectors",
             mcqIds = ids(""),
             shortIds = ids("89,90,91,94,3091,3092,3093,3094,3095,3096,3097,3122,3123,3124,3125,3147,3148,3149,3152"),
-            longIds = ids("2246,6260"),
+            longIds = ids("2246,6260,6419"),
         ),
         TopicDef(
             number = "2.2",
@@ -4356,8 +4356,8 @@ object TopicQuestions {
             number = "3.1",
             title = "Concept of Force",
             mcqIds = ids("172"),
-            shortIds = ids("97,98,3155,3156,3158,3159,3160,3161,3162,3163,3164,3186,3187,3188,3189,3190,3216"),
-            longIds = ids("6291"),
+            shortIds = ids("97,98,3155,3156,3158,3159,3160,3161,3162,3163,3164,3186,3187,3188,3189,3190,3216,13876"),
+            longIds = ids("6291,6422"),
         ),
         TopicDef(
             number = "3.2",
@@ -4376,13 +4376,13 @@ object TopicQuestions {
         TopicDef(
             number = "3.4",
             title = "Newton's Laws of Motion",
-            mcqIds = ids("170,171"),
-            shortIds = ids("99,101,102,103,106,3171,3172,3173,3174,3175,3194,3195,3196,3197,3198,3199,3200,3201,3217,3218,3219,3220,3222"),
-            longIds = ids("33,35,37,2256,2258,2262,6292"),
+            mcqIds = ids("170,171,5773"),
+            shortIds = ids("99,101,102,103,106,3171,3172,3173,3174,3175,3194,3195,3196,3197,3198,3199,3200,3201,3217,3218,3219,3220,3222,13879"),
+            longIds = ids("33,35,37,2256,2258,2262,6292,6420,6425"),
             subtopics = listOf(
-                SubtopicDef("Newton's First Law of Motion", ids(""), ids("99,101,102,3171,3172,3194,3195,3196,3197,3217,3218,3219"), ids("")),
-                SubtopicDef("Newton's Second Law of Motion", ids("171"), ids("103,3173,3174,3198,3199,3220"), ids("2256,2258,2262")),
-                SubtopicDef("Newton's Third Law of Motion", ids("170"), ids("106,3175,3200,3201,3222"), ids("33,35,37")),
+                SubtopicDef("Newton's First Law of Motion", ids("5773"), ids("99,101,102,3171,3172,3194,3195,3196,3197,3217,3218,3219"), ids("6420")),
+                SubtopicDef("Newton's Second Law of Motion", ids("171"), ids("103,3173,3174,3198,3199,3220"), ids("2256,2258,2262,6425")),
+                SubtopicDef("Newton's Third Law of Motion", ids("170"), ids("106,3175,3200,3201,3222,13879"), ids("33,35,37")),
             )
         ),
         TopicDef(
@@ -4395,9 +4395,9 @@ object TopicQuestions {
         TopicDef(
             number = "3.6",
             title = "Mass and Weight",
-            mcqIds = ids("2327,2328,2330"),
-            shortIds = ids("3176,3177,3203,3204,3206,3207"),
-            longIds = ids("2257"),
+            mcqIds = ids("2327,2328,2330,5774,5776"),
+            shortIds = ids("3176,3177,3203,3204,3206,3207,13878"),
+            longIds = ids("2257,6423"),
         ),
         TopicDef(
             number = "3.7",
@@ -4411,7 +4411,7 @@ object TopicQuestions {
             title = "Friction",
             mcqIds = ids("178,2331"),
             shortIds = ids("104,105,3157,3178,3179,3180,3181,3182,3208,3209,3210,3211,3221,9363,9365"),
-            longIds = ids("38,6281,6295"),
+            longIds = ids("38,6281,6295,6424"),
             subtopics = listOf(
                 SubtopicDef("Terminal Velocity", ids(""), ids("105,3181,9363"), ids("")),
             )
@@ -4419,14 +4419,14 @@ object TopicQuestions {
         TopicDef(
             number = "3.9",
             title = "Momentum and Impulse",
-            mcqIds = ids("173,176,177"),
-            shortIds = ids("100,3183,3184,3212,3213,3214,9366"),
-            longIds = ids("34,36,2263,6293"),
+            mcqIds = ids("173,176,177,5775,5777"),
+            shortIds = ids("100,3183,3184,3212,3213,3214,9366,13877"),
+            longIds = ids("34,36,2263,6293,6421"),
         ),
         TopicDef(
             number = "3.10",
             title = "Principle of Conservation of Momentum",
-            mcqIds = ids("174,175"),
+            mcqIds = ids("174,175,5778"),
             shortIds = ids("3185,3215,9364"),
             longIds = ids("2259,2260,2261,2264,6294"),
         ),
@@ -4844,10 +4844,10 @@ object TopicQuestions {
             title = "Magnetic Fields",
             mcqIds = ids("207"),
             shortIds = ids("150,151,3461,3462,3463,3486,3487,3488,3489"),
-            longIds = ids(""),
+            longIds = ids("6426"),
             subtopics = listOf(
                 SubtopicDef("Magnetic Lines of Force", ids("207"), ids("151,3462,3487"), ids("")),
-                SubtopicDef("Strength of the Magnetic Field", ids(""), ids("3463,3488,3489"), ids("")),
+                SubtopicDef("Strength of the Magnetic Field", ids(""), ids("3463,3488,3489"), ids("6426")),
             )
         ),
         TopicDef(
@@ -4866,9 +4866,9 @@ object TopicQuestions {
             title = "Electromagnets",
             mcqIds = ids(""),
             shortIds = ids("3464,3465,3466,3467,3491,3492,3493,3494,3495"),
-            longIds = ids(""),
+            longIds = ids("6427,6428"),
             subtopics = listOf(
-                SubtopicDef("Circuit Breaker", ids(""), ids("3466,3494"), ids("")),
+                SubtopicDef("Circuit Breaker", ids(""), ids("3466,3494"), ids("6428")),
                 SubtopicDef("Electromagnetic Cranes", ids(""), ids(""), ids("")),
                 SubtopicDef("Magnetic Relay", ids(""), ids("3465,3493"), ids("")),
                 SubtopicDef("Telephone Receiver", ids(""), ids(""), ids("")),
@@ -4892,9 +4892,9 @@ object TopicQuestions {
             title = "Magnetisation and Demagnetisation",
             mcqIds = ids("210"),
             shortIds = ids("3500,3501"),
-            longIds = ids("72"),
+            longIds = ids("72,6429,6431"),
             subtopics = listOf(
-                SubtopicDef("Demagnetisation of Magnets", ids(""), ids("3501"), ids("")),
+                SubtopicDef("Demagnetisation of Magnets", ids(""), ids("3501"), ids("6429")),
                 SubtopicDef("Making a Magnet using Solenoid", ids(""), ids(""), ids("72")),
                 SubtopicDef("Stroking", ids("210"), ids("3500"), ids("")),
             )
@@ -4923,7 +4923,7 @@ object TopicQuestions {
     private fun phy9Ch8ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy9Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun phy9Ch8ChapterLongIds(): Set<Int> = ids("6430")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy9Ch8ChapterShortIds(): Set<Int> = ids("152")
@@ -5177,9 +5177,9 @@ object TopicQuestions {
         TopicDef(
             number = "3.2",
             title = "Ibtida — Qiyamat, Takhleeq ka Maqsad aur Kainati Nishaniyan (Ayat 1-47)",
-            mcqIds = ids("617"),
+            mcqIds = ids("617,5779"),
             shortIds = ids("4064,4069"),
-            longIds = ids("2605,2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,3158"),
+            longIds = ids("2605,2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,3158,6543"),
         ),
         TopicDef(
             number = "3.3",
@@ -5192,7 +5192,7 @@ object TopicQuestions {
             number = "3.4",
             title = "Ikhtitam — Aik Ummah aur Rahmatan lil-Alamin (Ayat 92-112)",
             mcqIds = ids("616"),
-            shortIds = ids(""),
+            shortIds = ids("13893"),
             longIds = ids(""),
         ),
         TopicDef(
@@ -5218,8 +5218,8 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Ta'aruf-e-Surah — Madani Surah, Khulasa, Mazameen",
-            mcqIds = ids("620,698"),
-            shortIds = ids("4072,4073,4074"),
+            mcqIds = ids("620,698,5780"),
+            shortIds = ids("4072,4073,4074,13894"),
             longIds = ids(""),
         ),
         TopicDef(
@@ -5248,7 +5248,7 @@ object TopicQuestions {
             title = "Ikhtitam — Har Ummah ke Manasik aur Aakhri Faisla (Ayat 65-78)",
             mcqIds = ids(""),
             shortIds = ids(""),
-            longIds = ids("2619,2620,2621,2622,2623,2624,2625,2626,2627,2628,2629,3159"),
+            longIds = ids("2619,2620,2621,2622,2623,2624,2625,2626,2627,2628,2629,3159,6544"),
         ),
     )
 
@@ -5478,7 +5478,7 @@ object TopicQuestions {
         TopicDef(
             number = "10.2",
             title = "Ibtida — Room/Fars Peshin Goi aur Pichli Qaumein (Ayat 1-10)",
-            mcqIds = ids("650,651,653"),
+            mcqIds = ids("650,651,653,5781"),
             shortIds = ids("4126,4127,4128,4131,4133"),
             longIds = ids(""),
         ),
@@ -5486,7 +5486,7 @@ object TopicQuestions {
             number = "10.3",
             title = "Allah ki Nishaniyan aur Deen-e-Fitrat (Ayat 11-32)",
             mcqIds = ids(""),
-            shortIds = ids(""),
+            shortIds = ids("13895"),
             longIds = ids(""),
         ),
         TopicDef(
@@ -5930,14 +5930,15 @@ object TopicQuestions {
             number = "2.1",
             title = "نعت (نظم — مولانا ظفر علی خان)",
             mcqIds = ids("801,802,803,804,805,806,807,808,809,810,811,812,813,814,815,816,817,818,819,820,821,822"),
-            shortIds = ids("4499,4500,4501,4502,4503,4504,4505,4506,4507,4508,4509,4510,4511,4512,4513,4514,4515,4516,4517,4518,4519,4520,4521,4522,4523,4524,4525,4526,4527,4528,4529,4530"),
-            longIds = ids("2539,2540,2541,2542,2543,2544"),
+            shortIds = ids("4499,4500,4501,4502,4503,4504,4505,4506,4507,4508,4509,4510,4511,4512,4513,4514,4515,4516,4517,4518,4519,4520,4521,4522,4523,4524,4525,4526,4527,4528,4529,4530,13869,13870"),
+            longIds = ids("2539,2540,2541,2542,2543,2544,6465"),
             subtopics = listOf(
                 SubtopicDef("شاعر کا تعارف", ids("801,802,803,804,805,806,807,808,822"), ids(""), ids("")),
                 SubtopicDef("اشعار کی تشریح", ids(""), ids("4524"), ids("2539,2540,2541,2542,2543,2544")),
                 SubtopicDef("مشکل الفاظ", ids(""), ids("4499,4500,4501,4502,4503,4504,4505,4506,4507,4508,4509,4510,4511,4512,4513,4514,4515,4516"), ids("")),
-                SubtopicDef("متن و سوال جواب", ids("809,810,811,812,813,814,815,816,817"), ids("4522,4523,4525,4526,4527"), ids("")),
+                SubtopicDef("متن و سوال جواب", ids("809,810,811,812,813,814,815,816,817"), ids("4522,4523,4525,4526,4527,13869,13870"), ids("")),
                 SubtopicDef("اصطلاحات و مشق", ids("818,819,820,821"), ids("4517,4518,4519,4520,4521,4528,4529,4530"), ids("")),
+                SubtopicDef("مرکزی خیال و خلاصہ", ids(""), ids(""), ids("6465")),
             )
         ),
         TopicDef(
@@ -6343,7 +6344,7 @@ object TopicQuestions {
             title = "درخواستیں",
             mcqIds = ids(""),
             shortIds = ids(""),
-            longIds = ids("4307"),
+            longIds = ids("4307,6466"),
         ),
     )
 
@@ -6438,30 +6439,30 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Blood and its Components",
-            mcqIds = ids("1094,1095,1098,1104,1105,1106,1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,3827,3829,3831,3833,3835,3839,3844,3847,3849,3851,4391,4392,4672,4699,4716,4737,4741"),
-            shortIds = ids("628,632,633,634,635,636,637,9423,9425,9427,9428,9430,11681,11683,11684,11685"),
-            longIds = ids("4468,4471,5481"),
+            mcqIds = ids("1094,1095,1098,1104,1105,1106,1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,3827,3829,3831,3833,3835,3839,3844,3847,3849,3851,4391,4392,4672,4699,4716,4737,4741,5619,5620"),
+            shortIds = ids("628,632,633,634,635,636,637,9423,9425,9427,9428,9430,11681,11683,11684,11685,13864,13867,13868"),
+            longIds = ids("4468,4471,5481,6463"),
         ),
         TopicDef(
             number = "3.2",
             title = "Human Heart",
             mcqIds = ids("1097,1099,1103,1117,1118,1119,1120,1121,1122,1123,1125,1126,1127,3825,3828,3834,3837,3841,3845,4390,4393,4394,4678,4702,4735"),
-            shortIds = ids("629,638,639,640,641,642,643,9426,9429,9432"),
+            shortIds = ids("629,638,639,640,641,642,643,9426,9429,9432,13863"),
             longIds = ids("4470"),
         ),
         TopicDef(
             number = "3.3",
             title = "Blood Vessels",
             mcqIds = ids("1096,1100,1129,1130,3830,3836,3842"),
-            shortIds = ids("644,645,646,11682"),
+            shortIds = ids("644,645,646,11682,13866"),
             longIds = ids("4469,5480"),
         ),
         TopicDef(
             number = "3.4",
             title = "Arterial & Venous Systems",
-            mcqIds = ids("1101,1124,1128,1131,1132,1133,1134,3823,3826,3838,3840,3846,4395,4679,4684,4700,4704,4705,4712,4715,4720,4725"),
-            shortIds = ids("630,647,648,9424,9431"),
-            longIds = ids(""),
+            mcqIds = ids("1101,1124,1128,1131,1132,1133,1134,3823,3826,3838,3840,3846,4395,4679,4684,4700,4704,4705,4712,4715,4720,4725,5618"),
+            shortIds = ids("630,647,648,9424,9431,13862,13865"),
+            longIds = ids("6464"),
         ),
         TopicDef(
             number = "3.5",
@@ -6766,11 +6767,11 @@ object TopicQuestions {
         TopicDef(
             number = "14.0",
             title = "Kinetic Particle Theory (Introduction)",
-            mcqIds = ids("1377,1379,1386,1387,1388,1389,1390,1391,1392,1393,1394,1395,1396,1397,1398,1399,1400,4766,4769,4770,5193"),
-            shortIds = ids("822,825,828,829,830,831,832,849"),
+            mcqIds = ids("1377,1379,1386,1387,1388,1389,1390,1391,1392,1393,1394,1395,1396,1397,1398,1399,1400,4766,4769,4770,5193,5334"),
+            shortIds = ids("822,825,828,829,830,831,832,849,13758,13759"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("Kinetic Particle Theory", ids("1377,1391,1395,1396,4766,4769"), ids("828,829,830,849"), ids("")),
+                SubtopicDef("Kinetic Particle Theory", ids("1377,1391,1395,1396,4766,4769,5334"), ids("828,829,830,849,13758,13759"), ids("")),
                 SubtopicDef("States of Matter and Their Properties", ids("1379,1386,1387,1388,1389,1390,1392,1393,1394,1397,1398,1399,1400,4770,5193"), ids("822,825,831,832"), ids("")),
             )
         ),
@@ -6778,18 +6779,18 @@ object TopicQuestions {
             number = "14.1",
             title = "Internal Energy",
             mcqIds = ids("1381,1401,1402,4787"),
-            shortIds = ids("833"),
+            shortIds = ids("833,13760"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "14.2",
             title = "Interconversion of Physical States",
-            mcqIds = ids("1384,1403,1404,1405,1406,1407,1411,1412,1415,1418,1419,4817,4832"),
-            shortIds = ids("819,827,834,835,839,858,859"),
+            mcqIds = ids("1384,1403,1404,1405,1406,1407,1411,1412,1415,1418,1419,4817,4832,5337"),
+            shortIds = ids("819,827,834,835,839,858,859,13761,13764"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("Melting", ids("1403,1404,1405,1406,1407,4832"), ids("834,835"), ids("")),
-                SubtopicDef("Condensation", ids("1384,1412,4817"), ids("819,827,839"), ids("")),
+                SubtopicDef("Melting", ids("1403,1404,1405,1406,1407,4832"), ids("834,835,13761"), ids("")),
+                SubtopicDef("Condensation", ids("1384,1412,4817"), ids("819,827,839,13764"), ids("")),
             )
         ),
         TopicDef(
@@ -6803,23 +6804,23 @@ object TopicQuestions {
             number = "14.4",
             title = "Evaporation and Boiling",
             mcqIds = ids("1378,1382,1408,1409,1410,1417,1420,1421,1422,4744,4805"),
-            shortIds = ids("818,823,824,836,837,838,841,842,856"),
+            shortIds = ids("818,823,824,836,837,838,841,842,856,13762,13763"),
             longIds = ids("5397"),
             subtopics = listOf(
                 SubtopicDef("Evaporation", ids("1378,1382,1408,1409,1420,1421"), ids("818,824,836,856"), ids("")),
-                SubtopicDef("Boiling", ids("1410,1417,4805"), ids("837,838,841"), ids("")),
+                SubtopicDef("Boiling", ids("1410,1417,4805"), ids("837,838,841,13763"), ids("")),
                 SubtopicDef("Effect of External Pressure on Boiling and Evaporation", ids("1422,4744"), ids("823,842"), ids("")),
             )
         ),
         TopicDef(
             number = "14.5",
             title = "Sublimation",
-            mcqIds = ids("1380,1385,1423,1424,4781"),
-            shortIds = ids("820,843,844,845,11406,11407"),
+            mcqIds = ids("1380,1385,1423,1424,4781,5335"),
+            shortIds = ids("820,843,844,845,11406,11407,13765"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("Sublimation", ids("1385,1423,4781"), ids("820,843,844,11407"), ids("")),
-                SubtopicDef("Deposition", ids("1380,1424"), ids("845,11406"), ids("")),
+                SubtopicDef("Deposition", ids("1380,1424,5335"), ids("845,11406,13765"), ids("")),
             )
         ),
         TopicDef(
@@ -6837,23 +6838,23 @@ object TopicQuestions {
             number = "14.7",
             title = "Kinetic Theory and the Gas Laws",
             mcqIds = ids("1426,1427,1428,1429,1430,4754,4795,4798"),
-            shortIds = ids("850,851,852,13465"),
+            shortIds = ids("850,851,852,13465,13766,13767"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("Boyle's Law", ids("1426,1427,4798"), ids("850,13465"), ids("")),
-                SubtopicDef("Charles's Law", ids("1428,1430"), ids("851"), ids("")),
-                SubtopicDef("Avogadro's Law", ids("1429,4795"), ids("852"), ids("")),
+                SubtopicDef("Charles's Law", ids("1428,1430"), ids("851,13766"), ids("")),
+                SubtopicDef("Avogadro's Law", ids("1429,4795"), ids("852,13767"), ids("")),
             )
         ),
         TopicDef(
             number = "14.8",
             title = "Diffusion",
-            mcqIds = ids("1383,1431,1432,1433"),
+            mcqIds = ids("1383,1431,1432,1433,5336"),
             shortIds = ids("826,853,854"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("Diffusion of Gases", ids("1432,1433"), ids("853"), ids("")),
-                SubtopicDef("Rates of Diffusion", ids("1383,1431"), ids("854"), ids("")),
+                SubtopicDef("Rates of Diffusion", ids("1383,1431,5336"), ids("854"), ids("")),
             )
         ),
         TopicDef(
@@ -6881,9 +6882,9 @@ object TopicQuestions {
             title = "Molar Volume",
             mcqIds = ids("1436,1437,1444,1445,1446,1447,4743,4811"),
             shortIds = ids("860,861,862,866,867,868"),
-            longIds = ids("6251"),
+            longIds = ids("6251,6349,6350,6351"),
             subtopics = listOf(
-                SubtopicDef("Molar Volume at RTP", ids("1436,1437,1445,1446,1447,4743,4811"), ids("860,861,862,866,868"), ids("6251")),
+                SubtopicDef("Molar Volume at RTP", ids("1436,1437,1445,1446,1447,4743,4811"), ids("860,861,862,866,868"), ids("6251,6349,6350,6351")),
                 SubtopicDef("Room Temperature and Pressure (RTP)", ids("1444"), ids("867"), ids("")),
             )
         ),
@@ -6892,10 +6893,10 @@ object TopicQuestions {
             title = "Concentration of a Solution",
             mcqIds = ids("1438,1439,1448,1449,1450,1451,1452,1453,4745,4801"),
             shortIds = ids("865,869,870"),
-            longIds = ids("6252"),
+            longIds = ids("6252,6352,6353,6354,6355"),
             subtopics = listOf(
-                SubtopicDef("Concentration in g/dm3", ids("1439,1449,1450,1451,1453,4745"), ids("870"), ids("")),
-                SubtopicDef("Concentration in mol/dm3", ids("1438"), ids("865"), ids("")),
+                SubtopicDef("Concentration in g/dm3", ids("1439,1449,1450,1451,1453,4745"), ids("870"), ids("6352,6353,6354")),
+                SubtopicDef("Concentration in mol/dm3", ids("1438"), ids("865"), ids("6355")),
             )
         ),
         TopicDef(
@@ -6903,28 +6904,28 @@ object TopicQuestions {
             title = "Calculate the Concentration of a Solution in Titration using Empirical Data",
             mcqIds = ids("1440,1454,1455,1456,4803"),
             shortIds = ids(""),
-            longIds = ids(""),
+            longIds = ids("6356"),
         ),
         TopicDef(
             number = "15.4",
             title = "Percentage Composition by Mass, Empirical Formula and Molecular Formula",
             mcqIds = ids("1457,1458,1459,1460,1461,1462,1463,4788,4818"),
             shortIds = ids("871,872,873,874"),
-            longIds = ids("6253"),
+            longIds = ids("6253,6357"),
             subtopics = listOf(
-                SubtopicDef("Percentage Composition by Mass", ids("1457,1458,1459,1460,1461,1462,1463,4788,4818"), ids("871,872,873,874"), ids("6253")),
+                SubtopicDef("Percentage Composition by Mass", ids("1457,1458,1459,1460,1461,1462,1463,4788,4818"), ids("871,872,873,874"), ids("6253,6357")),
             )
         ),
         TopicDef(
             number = "15.5",
             title = "Empirical Formula",
-            mcqIds = ids("1441,1464,1465,1466,1467,1468,1469,1470,1471,1472,1473,1474,1475,1476,1477,1478,1479,4751,4767,4779"),
+            mcqIds = ids("1441,1464,1465,1466,1467,1468,1469,1470,1471,1472,1473,1474,1475,1476,1477,1478,1479,4751,4767,4779,5338"),
             shortIds = ids("863,875,876,877,878,887,888"),
-            longIds = ids("6254,6255"),
+            longIds = ids("6254,6255,6347,6348,6358,6359,6360,6361,6362,6363"),
             subtopics = listOf(
-                SubtopicDef("Empirical Formula", ids("1464,1465,1466,1467,1468,1469,1470,1471,1472,4751,4767"), ids("863,875,876,887"), ids("6254")),
-                SubtopicDef("Molecular Formula", ids("1441,1474,1475,4779"), ids("877,878,888"), ids("6255")),
-                SubtopicDef("Calculations Based on Chemical Equation", ids("1473,1476,1477,1478,1479"), ids(""), ids("")),
+                SubtopicDef("Empirical Formula", ids("1464,1465,1466,1467,1468,1469,1470,1471,1472,4751,4767"), ids("863,875,876,887"), ids("6254,6347,6358,6359,6360")),
+                SubtopicDef("Molecular Formula", ids("1441,1474,1475,4779,5338"), ids("877,878,888"), ids("6255,6348,6361,6362")),
+                SubtopicDef("Calculations Based on Chemical Equation", ids("1473,1476,1477,1478,1479"), ids(""), ids("6363")),
             )
         ),
         TopicDef(
@@ -6932,11 +6933,11 @@ object TopicQuestions {
             title = "Limiting Reactant",
             mcqIds = ids("1442,1443,1480,1481,1482,1483,1484,1485,1486,1487"),
             shortIds = ids("864,879,880,881,882,883,884,885,886"),
-            longIds = ids("6256,6257,6258"),
+            longIds = ids("6256,6257,6258,6346"),
             subtopics = listOf(
                 SubtopicDef("Limiting Reactant", ids("1442,1480,1481,1482,1483"), ids("879,880,881,886"), ids("6256")),
                 SubtopicDef("Percentage Yield", ids("1443,1484,1485"), ids("864,882,883"), ids("6257")),
-                SubtopicDef("Percentage Purity", ids("1486,1487"), ids("884,885"), ids("6258")),
+                SubtopicDef("Percentage Purity", ids("1486,1487"), ids("884,885"), ids("6258,6346")),
             )
         ),
     )
@@ -7113,11 +7114,11 @@ object TopicQuestions {
             number = "17.1",
             title = "Collision Theory of Reaction Rate",
             mcqIds = ids("1585,1586,1588,1589,1590,1591,1592,1593,1594,1595,1596,1597,1606"),
-            shortIds = ids("13466,13467,13469"),
+            shortIds = ids("13466,13467,13469,13768,13769,13770,13772,13871,13872,13874,13875"),
             longIds = ids("255,256,257"),
             subtopics = listOf(
-                SubtopicDef("Collision Theory and Effective Collisions", ids("1585,1590,1591,1592,1593,1606"), ids("13466,13467,13469"), ids("256")),
-                SubtopicDef("Kinetic Energy and Activation Energy", ids("1586,1588,1594,1595,1596,1597"), ids(""), ids("257")),
+                SubtopicDef("Collision Theory and Effective Collisions", ids("1585,1590,1591,1592,1593,1606"), ids("13466,13467,13469,13769,13770,13871"), ids("256")),
+                SubtopicDef("Kinetic Energy and Activation Energy", ids("1586,1588,1594,1595,1596,1597"), ids("13772,13872,13874,13875"), ids("257")),
             )
         ),
         TopicDef(
@@ -7138,10 +7139,10 @@ object TopicQuestions {
             number = "17.4",
             title = "Factors Affecting the Rates of Reactions",
             mcqIds = ids("1587,1602,1607,1608,1609,1610,1611,1612,1613,1614,1615,1616,1617"),
-            shortIds = ids("13468,13470"),
-            longIds = ids("260,261,262,263,264,265,266"),
+            shortIds = ids("13468,13470,13771,13873"),
+            longIds = ids("260,261,262,263,264,265,266,6467"),
             subtopics = listOf(
-                SubtopicDef("Concentration of Reactants", ids("1602,1608,1610,1611"), ids("13470"), ids("261,262")),
+                SubtopicDef("Concentration of Reactants", ids("1602,1608,1610,1611"), ids("13470,13771,13873"), ids("261,262")),
                 SubtopicDef("Reactants Present in Gas Phase", ids("1609,1612"), ids(""), ids("")),
                 SubtopicDef("Effect of Surface Area of Solids", ids("1613"), ids(""), ids("")),
                 SubtopicDef("Effect of Temperature", ids("1614"), ids(""), ids("264")),
@@ -7173,7 +7174,7 @@ object TopicQuestions {
             number = "18.1",
             title = "Arrangement of Ions in Salts",
             mcqIds = ids("1623,1624,1625,1626,1627,1628,1629,1630"),
-            shortIds = ids("947,951,953"),
+            shortIds = ids("947,951,953,13773"),
             longIds = ids("268"),
             subtopics = listOf(
                 SubtopicDef("Crystal Lattice", ids("1625,1626,1627,1628,1629"), ids("951"), ids("268")),
@@ -7190,24 +7191,24 @@ object TopicQuestions {
             number = "18.3",
             title = "Conduction of Electricity by Ionic Compounds",
             mcqIds = ids("1635,1636,1637"),
-            shortIds = ids("955,956"),
+            shortIds = ids("955,956,13774"),
             longIds = ids("270"),
         ),
         TopicDef(
             number = "18.4",
             title = "Soluble and Insoluble Salts",
             mcqIds = ids("1638,1639,1640,1641,1642,1643,4775,4777,4799,4812,4816,4825"),
-            shortIds = ids("948,949,950,957,958,959,963"),
+            shortIds = ids("948,949,950,957,958,959,963,13775,13776"),
             longIds = ids("271"),
         ),
         TopicDef(
             number = "18.5",
             title = "Preparation of Soluble Salts",
             mcqIds = ids("1644,1645,1646,1647,1648,1649,1650,1651,1652,1653,1654,4783,4784,4789,4797"),
-            shortIds = ids("952,960,961,962,965,966,967,968,969,970,973,975"),
+            shortIds = ids("952,960,961,962,965,966,967,968,969,970,973,975,13777,13778"),
             longIds = ids("272,273,274,275"),
             subtopics = listOf(
-                SubtopicDef("Titration Method (Acid with Alkali)", ids("1645,1646,1649,1650"), ids("960,966,967"), ids("273")),
+                SubtopicDef("Titration Method (Acid with Alkali)", ids("1645,1646,1649,1650"), ids("960,966,967,13777"), ids("273")),
                 SubtopicDef("Acid with Excess Insoluble Base, Metal or Carbonate", ids("1651,1652,1653,1654"), ids("961,962,965,968,969,970,973,975"), ids("274,275")),
             )
         ),
@@ -7228,10 +7229,10 @@ object TopicQuestions {
             number = "19.1",
             title = "Ammonia",
             mcqIds = ids("1655,1663,1664,1665,1666,1667,1668,1669,1670,1671,1672,1673,1674,1675,1676,1677,1678,1679,3066"),
-            shortIds = ids("976,977,983,984,985,986,987,988,9367,9373"),
+            shortIds = ids("976,977,983,984,985,986,987,988,9367,9373,13779"),
             longIds = ids("277,279"),
             subtopics = listOf(
-                SubtopicDef("Haber Process", ids("1655,1663,1664,1665,1666,1667,1668,1669,1670,1671,1672,1673,3066"), ids("983,984,987,988,9373"), ids("277")),
+                SubtopicDef("Haber Process", ids("1655,1663,1664,1665,1666,1667,1668,1669,1670,1671,1672,1673,3066"), ids("983,984,987,988,9373,13779"), ids("277")),
                 SubtopicDef("Source of Nitrogen", ids("1674,1675,1676,1677,1678"), ids("976,985,9367"), ids("")),
                 SubtopicDef("Source of Hydrogen", ids("1679"), ids("977"), ids("279")),
             )
@@ -7252,20 +7253,20 @@ object TopicQuestions {
             number = "19.3",
             title = "Oxides",
             mcqIds = ids("1657,1661,1690,1691,1692,1693,1694,1695,1696,1697,1698,1699,1700,1701,1702,1703,1704,1705"),
-            shortIds = ids("979,996,997,998,999,1000,9368,9370,9371"),
+            shortIds = ids("979,996,997,998,999,1000,9368,9370,9371,13780,13781,13782,13783,13784"),
             longIds = ids("281,282,4302"),
             subtopics = listOf(
                 SubtopicDef("Basic Oxides", ids("1661,1692,1696,1701"), ids("998,9370"), ids("")),
                 SubtopicDef("Acidic Oxides", ids("1693,1697,1698,1699,1700"), ids("979"), ids("")),
-                SubtopicDef("Neutral Oxides", ids("1657,1702"), ids(""), ids("")),
-                SubtopicDef("Amphoteric Oxides", ids("1703,1704,1705"), ids("999,1000,9368,9371"), ids("")),
+                SubtopicDef("Neutral Oxides", ids("1657,1702"), ids("13783"), ids("")),
+                SubtopicDef("Amphoteric Oxides", ids("1703,1704,1705"), ids("999,1000,9368,9371,13784"), ids("")),
             )
         ),
         TopicDef(
             number = "19.4",
             title = "Metals",
             mcqIds = ids("1706,1707,1708,1709,1710,1711,1712,1713,1714,1715,1716,1717,1718,1719,3068,3069"),
-            shortIds = ids("980,1001,1002,1003,1004,1005,9372"),
+            shortIds = ids("980,1001,1002,1003,1004,1005,9372,13785"),
             longIds = ids("283,284,285"),
             subtopics = listOf(
                 SubtopicDef("Reactions of Metals with Cold Water", ids("1707,1718,1719,3068"), ids("980,1002"), ids("")),
@@ -7312,24 +7313,24 @@ object TopicQuestions {
             number = "20.2",
             title = "Purity of Water",
             mcqIds = ids("1795,1796,1797,1798,4829"),
-            shortIds = ids("1018,13475,13476,13499"),
+            shortIds = ids("1018,13475,13476,13499,13786,13787"),
             longIds = ids("289"),
         ),
         TopicDef(
             number = "20.3",
             title = "Difference between distilled water and tap water",
             mcqIds = ids("1781,1799,1800,1801,1802,1803,1804,1805,4758,4815"),
-            shortIds = ids("1019,13477,13478,13479,13500,13503,13504"),
+            shortIds = ids("1019,13477,13478,13479,13500,13503,13504,13788,13789"),
             longIds = ids("290"),
         ),
         TopicDef(
             number = "20.4",
             title = "Substances present in water obtained from natural sources",
             mcqIds = ids("1783,1784,1806,1808,1809,1810,1811,1812,1813,1814,1823,4749,4757,4771,4809"),
-            shortIds = ids("13474,13480,13481,13482,13483,13501,13502"),
-            longIds = ids("291,292,293,294,295"),
+            shortIds = ids("13474,13480,13481,13482,13483,13501,13502,13790"),
+            longIds = ids("291,292,293,294,295,6432"),
             subtopics = listOf(
-                SubtopicDef("Dissolved Oxygen", ids("1784,1806"), ids("13481"), ids("291")),
+                SubtopicDef("Dissolved Oxygen", ids("1784,1806"), ids("13481,13790"), ids("291")),
                 SubtopicDef("Metal Compounds", ids("1808,1809"), ids("13480,13501"), ids("293")),
                 SubtopicDef("Plastics", ids("1810"), ids("13482"), ids("294")),
                 SubtopicDef("Sewage and Harmful Microbes", ids("1783,4771"), ids(""), ids("292")),
@@ -7340,8 +7341,8 @@ object TopicQuestions {
             number = "20.5",
             title = "Treatment of Domestic Water Supply",
             mcqIds = ids("1782,1815,1816,1817,1818,1819,1820,1821,1822"),
-            shortIds = ids("13484,13485,13486,13487"),
-            longIds = ids("296"),
+            shortIds = ids("13484,13485,13486,13487,13791"),
+            longIds = ids("296,6434"),
             subtopics = listOf(
                 SubtopicDef("Sedimentation and Filtration", ids("1815,1816,1817,1818,1819"), ids("13484,13485"), ids("")),
                 SubtopicDef("Carbon and Chlorination", ids("1782,1820,1821"), ids("13486"), ids("")),
@@ -7353,7 +7354,7 @@ object TopicQuestions {
             title = "Effects of Pollutants Present in Water",
             mcqIds = ids("1807,1824,1825,4762"),
             shortIds = ids("1020,1021,13488,13493"),
-            longIds = ids("297,298"),
+            longIds = ids("297,298,6433"),
         ),
         TopicDef(
             number = "20.7",
@@ -7366,12 +7367,12 @@ object TopicQuestions {
             number = "20.8",
             title = "Elements Essential for Plant Growth",
             mcqIds = ids("1785,1786,1829,1830,1831,1832,1833,1834,1835,1836,1837,1838,4752,4753,4821"),
-            shortIds = ids("1023,13489,13490,13491,13492,13496,13497,13498"),
-            longIds = ids("300,301,302,303"),
+            shortIds = ids("1023,13489,13490,13491,13492,13496,13497,13498,13792"),
+            longIds = ids("300,301,302,303,6435"),
             subtopics = listOf(
                 SubtopicDef("Micro-nutrients", ids("1829,1830"), ids("13489,13496"), ids("")),
                 SubtopicDef("Macro-nutrients", ids("1831,1832"), ids(""), ids("")),
-                SubtopicDef("Fertilizers", ids("1785,1786,1833,1834,1835,1836,1837,1838,4752,4753,4821"), ids("1023,13491,13492,13497,13498"), ids("301,302,303")),
+                SubtopicDef("Fertilizers", ids("1785,1786,1833,1834,1835,1836,1837,1838,4752,4753,4821"), ids("1023,13491,13492,13497,13498,13792"), ids("301,302,303,6435")),
             )
         ),
     )
@@ -7391,7 +7392,7 @@ object TopicQuestions {
             number = "21.1",
             title = "Classifications of Organic Compounds",
             mcqIds = ids("1730,1737,1738,1739,1740,1741,1742,1743,1744,1745,1746,1747,1748,1749,1750,1751"),
-            shortIds = ids("1024,1025,1040,1041,1042,1043,1044,1045,1046,1047,1076"),
+            shortIds = ids("1024,1025,1040,1041,1042,1043,1044,1045,1046,1047,1076,13793,13794,13795"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("Open Chain (Aliphatic) Compounds", ids("1730,1742,1743,1744"), ids("1045"), ids("")),
@@ -7402,22 +7403,22 @@ object TopicQuestions {
             number = "21.2",
             title = "Structural Formula",
             mcqIds = ids("1731,1752,1753"),
-            shortIds = ids("1026,1034,1048,1049,1077"),
+            shortIds = ids("1026,1034,1048,1049,1077,13796"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("Displayed Formula", ids("1731,1753"), ids("1034,1049"), ids("")),
-                SubtopicDef("Condensed Structural Formula", ids(""), ids("1048"), ids("")),
+                SubtopicDef("Condensed Structural Formula", ids(""), ids("1048,13796"), ids("")),
             )
         ),
         TopicDef(
             number = "21.3",
             title = "Homologous Series",
             mcqIds = ids("1733,1754,1755,1756,1758,1759,1760"),
-            shortIds = ids("1027,1028,1050,1051,1052,1071,1078"),
+            shortIds = ids("1027,1028,1050,1051,1052,1071,1078,13797"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("General Formulae", ids("1733,1756,1758,1760"), ids("1027,1028,1051"), ids("")),
-                SubtopicDef("Characteristics of a Homologous Series", ids("1754,1755,1759"), ids("1050,1052,1071,1078"), ids("")),
+                SubtopicDef("Characteristics of a Homologous Series", ids("1754,1755,1759"), ids("1050,1052,1071,1078,13797"), ids("")),
             )
         ),
         TopicDef(
@@ -7431,7 +7432,7 @@ object TopicQuestions {
             number = "21.5",
             title = "Functional Group",
             mcqIds = ids("1732,1736,1757,1765,1766,1767,1768,1769,1770,1771"),
-            shortIds = ids("1029,1030,1035,1036,1039,1054,1055,1056,1057,1075"),
+            shortIds = ids("1029,1030,1035,1036,1039,1054,1055,1056,1057,1075,13798"),
             longIds = ids("317"),
             subtopics = listOf(
                 SubtopicDef("Hydroxyl Group (-OH)", ids("1757,1765,1766,1767"), ids("1029"), ids("")),
@@ -7471,34 +7472,34 @@ object TopicQuestions {
             number = "22.1",
             title = "Alkenes",
             mcqIds = ids("1845,1847,1848,1849,1850,1851,1852,1853,1854,1855,4774,4793"),
-            shortIds = ids("1087,1088,1089,1090,1091,1092,1093,1094,1115,1120,1123"),
-            longIds = ids("304"),
+            shortIds = ids("1087,1088,1089,1090,1091,1092,1093,1094,1115,1120,1123,13799,13800,13801"),
+            longIds = ids("304,6436,6437"),
             subtopics = listOf(
-                SubtopicDef("Preparation of Alkenes", ids("1845,1850,1851,1852,1854,4774"), ids("1090,1091,1092,1093,1115,1120"), ids("")),
-                SubtopicDef("Cracking of Alkanes", ids("1855"), ids("1094,1123"), ids("")),
+                SubtopicDef("Preparation of Alkenes", ids("1845,1850,1851,1852,1854,4774"), ids("1090,1091,1092,1093,1115,1120"), ids("6436")),
+                SubtopicDef("Cracking of Alkanes", ids("1855"), ids("1094,1123,13800"), ids("6437")),
             )
         ),
         TopicDef(
             number = "22.2",
             title = "Important Reactions of Alkenes",
             mcqIds = ids("1839,1841,1842,1843,1856,1857,1858,1859,1860,1861,4792,4802,4827"),
-            shortIds = ids("1081,1083,1084,1086,1095,1096,1097,1098,1116,1119"),
-            longIds = ids("306,307"),
+            shortIds = ids("1081,1083,1084,1086,1095,1096,1097,1098,1116,1119,13802,13803"),
+            longIds = ids("306,307,6438"),
             subtopics = listOf(
                 SubtopicDef("Addition of Halogens", ids("1843,1858"), ids("1098"), ids("")),
-                SubtopicDef("Hydrogenation", ids("4792,4802"), ids("1097"), ids("")),
+                SubtopicDef("Hydrogenation", ids("4792,4802"), ids("1097,13802"), ids("")),
                 SubtopicDef("Oxidation with KMnO4", ids("1842,1859,4827"), ids("1083"), ids("")),
-                SubtopicDef("Addition of Water (Steam)", ids("1861"), ids(""), ids("")),
+                SubtopicDef("Addition of Water (Steam)", ids("1861"), ids("13803"), ids("")),
             )
         ),
         TopicDef(
             number = "22.3",
             title = "Alkynes",
             mcqIds = ids("1862,1863,1864,4764"),
-            shortIds = ids("1085,1099,1100,1101,1117,1118,1124"),
-            longIds = ids("308"),
+            shortIds = ids("1085,1099,1100,1101,1117,1118,1124,13804,13805"),
+            longIds = ids("308,6439"),
             subtopics = listOf(
-                SubtopicDef("Ethyne and Its Uses", ids("1862,1863,1864"), ids("1085,1100,1101,1117,1124"), ids("")),
+                SubtopicDef("Ethyne and Its Uses", ids("1862,1863,1864"), ids("1085,1100,1101,1117,1124,13805"), ids("6439")),
             )
         ),
         TopicDef(
@@ -7536,11 +7537,11 @@ object TopicQuestions {
             number = "23.1",
             title = "Manufacture of Ethyl Alcohol (CH3-CH2-OH)",
             mcqIds = ids("1881,1882,1883,1884,1885,1886,1887,1888,1889,1890,1891"),
-            shortIds = ids("1125,1126,1127,1128,13505,13506,13510,13513,13516,13517,13518,13519"),
-            longIds = ids("326,327,328"),
+            shortIds = ids("1125,1126,1127,1128,13505,13506,13510,13513,13516,13517,13518,13519,13806,13807"),
+            longIds = ids("326,327,328,6440"),
             subtopics = listOf(
-                SubtopicDef("Fermentation of Glucose and Yeast", ids("1882,1883,1884,1885,1886,1887"), ids("1125,1126,1127,13505,13506,13513,13516,13518"), ids("326")),
-                SubtopicDef("Hydration of Ethene or Ethylene", ids("1888,1889,1890,1891"), ids("1128,13517"), ids("327")),
+                SubtopicDef("Fermentation of Glucose and Yeast", ids("1882,1883,1884,1885,1886,1887"), ids("1125,1126,1127,13505,13506,13513,13516,13518,13806"), ids("326")),
+                SubtopicDef("Hydration of Ethene or Ethylene", ids("1888,1889,1890,1891"), ids("1128,13517,13807"), ids("327,6440")),
             )
         ),
         TopicDef(
@@ -7548,7 +7549,7 @@ object TopicQuestions {
             title = "Combustion of Alcohols",
             mcqIds = ids("1892,1893,1894"),
             shortIds = ids("1129,1130,13507,13515"),
-            longIds = ids("329"),
+            longIds = ids("329,6441"),
         ),
         TopicDef(
             number = "23.3",
@@ -7592,7 +7593,7 @@ object TopicQuestions {
             number = "24.1",
             title = "Preparation of Acetic Acid or Ethanoic Acid",
             mcqIds = ids("1912,1913,1921,1922,1923,1924,1925,1926,1927,1929,1942,4748,4750,4804,4820,4826"),
-            shortIds = ids("1136,1137,1142,1144,1145,1146,1147,1171,1176,1177,1180"),
+            shortIds = ids("1136,1137,1142,1144,1145,1146,1147,1171,1176,1177,1180,13809"),
             longIds = ids("333"),
             subtopics = listOf(
                 SubtopicDef("Oxidation of Ethanol", ids("1912,1922,1923,1924,4820,4826"), ids("1136,1144,1145,1176"), ids("")),
@@ -7603,7 +7604,7 @@ object TopicQuestions {
             number = "24.2",
             title = "Reactions of Carboxylic Acids as Acids",
             mcqIds = ids("1920,1928,1930,1931,1932,1933,1934,1935,1936,4785,4808,4813"),
-            shortIds = ids("1143,1148,1149,1168,1174,1178,1179"),
+            shortIds = ids("1143,1148,1149,1168,1174,1178,1179,13808"),
             longIds = ids("334"),
         ),
         TopicDef(
@@ -7647,17 +7648,58 @@ object TopicQuestions {
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem10Ch24ChapterShortIds(): Set<Int> = ids("")
 
+    /** chemistry Class 10 Chapter 25 topics, in book order. */
+    private fun chem10Ch25Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "25.1",
+            title = "Carbohydrates",
+            mcqIds = ids(""),
+            shortIds = ids(""),
+            longIds = ids("6443"),
+        ),
+        TopicDef(
+            number = "25.2",
+            title = "Proteins",
+            mcqIds = ids(""),
+            shortIds = ids(""),
+            longIds = ids("6444"),
+        ),
+        TopicDef(
+            number = "25.3",
+            title = "Lipids",
+            mcqIds = ids(""),
+            shortIds = ids(""),
+            longIds = ids("6445"),
+        ),
+        TopicDef(
+            number = "25.4",
+            title = "Nucleic Acids",
+            mcqIds = ids(""),
+            shortIds = ids(""),
+            longIds = ids("6446"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem10Ch25ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem10Ch25ChapterLongIds(): Set<Int> = ids("6442")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem10Ch25ChapterShortIds(): Set<Int> = ids("")
+
     /** chemistry Class 10 Chapter 26 topics, in book order. */
     private fun chem10Ch26Topics(): List<TopicDef> = listOf(
         TopicDef(
             number = "26.1",
             title = "Types of Polymers",
             mcqIds = ids("1957,1958,1959,1961,1962,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1987,1988,1989,4746,4747,4759,4760,4761,4765,4780,4800,4814,4819,4824"),
-            shortIds = ids("1183,1184,1200,1202,1203,1204,1207,1208,1209,1210,1215"),
+            shortIds = ids("1183,1184,1200,1202,1203,1204,1207,1208,1209,1210,1215,13810,13811,13812,13813,13814"),
             longIds = ids("340,341,342,343"),
             subtopics = listOf(
-                SubtopicDef("Addition Polymers", ids("1967,1968,1969,1970,1979,1981,1983,1984,1988,4761,4780,4814"), ids("1200,1207"), ids("")),
-                SubtopicDef("Condensation Polymers", ids("1958,1959,1961,1963,1971,1972,1973,1974,1975,1976,1977,1978,1982,1985,1987,1989,4746,4747,4759,4760,4819,4824"), ids("1202,1204,1209,1210"), ids("342")),
+                SubtopicDef("Addition Polymers", ids("1967,1968,1969,1970,1979,1981,1983,1984,1988,4761,4780,4814"), ids("1200,1207,13812"), ids("")),
+                SubtopicDef("Condensation Polymers", ids("1958,1959,1961,1963,1971,1972,1973,1974,1975,1976,1977,1978,1982,1985,1987,1989,4746,4747,4759,4760,4819,4824"), ids("1202,1204,1209,1210,13813,13814"), ids("342")),
                 SubtopicDef("Differences between Addition and Condensation Polymerizations", ids(""), ids("1203"), ids("343")),
             )
         ),
@@ -7665,11 +7707,11 @@ object TopicQuestions {
             number = "26.2",
             title = "Structure of Monomer from Polymer",
             mcqIds = ids("1960,1986,4768,4790"),
-            shortIds = ids("1201,1211,1212,1213,1214"),
+            shortIds = ids("1201,1211,1212,1213,1214,13815,13816"),
             longIds = ids("344"),
             subtopics = listOf(
-                SubtopicDef("Monomer from Addition Polymers", ids("1960,1986,4790"), ids("1201"), ids("")),
-                SubtopicDef("Monomer from Condensation Polymers", ids(""), ids("1212,1213,1214"), ids("344")),
+                SubtopicDef("Monomer from Addition Polymers", ids("1960,1986,4790"), ids("1201,13815"), ids("")),
+                SubtopicDef("Monomer from Condensation Polymers", ids(""), ids("1212,1213,1214,13816"), ids("344")),
             )
         ),
         TopicDef(
@@ -10214,14 +10256,14 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "نظریہ (Ideology)",
-            mcqIds = ids("2579,2580,2586,4164,4165,4166,4174,4412"),
-            shortIds = ids("1793,11951"),
+            mcqIds = ids("2579,2580,2586,4164,4165,4166,4174,4412,5339,5343,5344"),
+            shortIds = ids("1793,11951,13817"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.2",
             title = "نظریہ پاکستان (Ideology of Pakistan)",
-            mcqIds = ids("2578,4167,4168,4169,4170,4171,4411,5185"),
+            mcqIds = ids("2578,4167,4168,4169,4170,4171,4411,5185,5340"),
             shortIds = ids("1794"),
             longIds = ids(""),
         ),
@@ -10249,47 +10291,47 @@ object TopicQuestions {
         TopicDef(
             number = "1.5",
             title = "ہندوستان میں مسلمانوں کی سماجی اور معاشی محرومی (Social and Economic Deprivation of Muslims in India)",
-            mcqIds = ids("2583,2584,2585,5175"),
+            mcqIds = ids("2583,2584,2585,5175,5341,5349"),
             shortIds = ids("1815"),
             longIds = ids("453"),
         ),
         TopicDef(
             number = "1.6",
             title = "نظریہ پاکستان کے بنیادی عناصر / اجزا (Basic Components of Ideology of Pakistan)",
-            mcqIds = ids("2587,2588,2589,2590,2591,2593,2594,4413,5184"),
-            shortIds = ids("1797,1799,1800,1803,1804,1805,1810,1811,1812,1813,11949,11952"),
+            mcqIds = ids("2587,2588,2589,2590,2591,2593,2594,4413,5184,5350,5351,5352,5353,5354"),
+            shortIds = ids("1797,1799,1800,1803,1804,1805,1810,1811,1812,1813,11949,11952,13818,13820"),
             longIds = ids("451"),
             subtopics = listOf(
-                SubtopicDef("عقائد", ids(""), ids("1797,1799"), ids("")),
+                SubtopicDef("عقائد", ids("5354"), ids("1797,1799,13818"), ids("")),
                 SubtopicDef("عبادات (ارکان اسلام)", ids("2587,2588,2589,2590,2591"), ids("1811,11952"), ids("")),
-                SubtopicDef("اللہ تعالیٰ کی حاکمیت", ids(""), ids("1805"), ids("")),
-                SubtopicDef("قانون کی حکمرانی", ids(""), ids(""), ids("")),
-                SubtopicDef("اخوت و مساوات", ids(""), ids("1803,1810"), ids("")),
+                SubtopicDef("اللہ تعالیٰ کی حاکمیت", ids("5350"), ids("1805"), ids("")),
+                SubtopicDef("قانون کی حکمرانی", ids("5353"), ids(""), ids("")),
+                SubtopicDef("اخوت و مساوات", ids("5352"), ids("1803,1810"), ids("")),
                 SubtopicDef("عدل و انصاف", ids("2593"), ids("1812,1813,11949"), ids("")),
-                SubtopicDef("جمہوریت", ids("2594,4413"), ids("1804"), ids("")),
+                SubtopicDef("جمہوریت", ids("2594,4413,5351"), ids("1804,13820"), ids("")),
                 SubtopicDef("اقلیتوں کے مساوی حقوق", ids(""), ids("1800"), ids("")),
             )
         ),
         TopicDef(
             number = "1.7",
             title = "علامہ محمد اقبال اور قائد اعظم کے ارشادات کی روشنی میں نظریہ پاکستان کی وضاحت",
-            mcqIds = ids("2571,2575,2576,2595,2596,2597,2598,2599,4414,5163"),
-            shortIds = ids("1798,1802,1806,1807,1808,1809,11950"),
+            mcqIds = ids("2571,2575,2576,2595,2596,2597,2598,2599,4414,5163,5342,5355,5356,5357,5358,5359"),
+            shortIds = ids("1798,1802,1806,1807,1808,1809,11950,13819,13821"),
             longIds = ids("452,5547"),
             subtopics = listOf(
-                SubtopicDef("اقبال", ids("2575,2576,4414"), ids("1798,11950"), ids("")),
-                SubtopicDef("قائد اعظم", ids("2571,2595,2596,2597,2598,2599,5163"), ids("1802,1806,1807,1808,1809"), ids("5547")),
+                SubtopicDef("اقبال", ids("2575,2576,4414,5357,5358,5359"), ids("1798,11950"), ids("")),
+                SubtopicDef("قائد اعظم", ids("2571,2595,2596,2597,2598,2599,5163,5342,5355,5356"), ids("1802,1806,1807,1808,1809,13819,13821"), ids("5547")),
             )
         ),
         TopicDef(
             number = "1.8",
             title = "مسلمان مصلحین اور مسلم ہندوستان کے سماجی ثقافتی پہلو",
-            mcqIds = ids("2600,2601,2602"),
+            mcqIds = ids("2600,2601,2602,5346,5347,5348,5363,5367,5368,5369,5370"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("مسلمان مصلحین", ids("2600,2601,2602"), ids(""), ids("")),
-                SubtopicDef("برصغیر کے مسلمانوں کے معاشرتی اور ثقافتی پہلو", ids(""), ids(""), ids("")),
+                SubtopicDef("مسلمان مصلحین", ids("2600,2601,2602,5363,5367,5368"), ids(""), ids("")),
+                SubtopicDef("برصغیر کے مسلمانوں کے معاشرتی اور ثقافتی پہلو", ids("5346,5347,5348,5369,5370"), ids(""), ids("")),
             )
         ),
         TopicDef(
@@ -10302,13 +10344,13 @@ object TopicQuestions {
         TopicDef(
             number = "1.10",
             title = "دو قومی نظریہ: ابتدا اور ارتقا (Two-Nation Theory: Origin and Evolution)",
-            mcqIds = ids("2572,2574,2577,2603,2604,2605,2606,2607,2608,2609,5168,5169,5182"),
-            shortIds = ids("1796,1801,1814"),
+            mcqIds = ids("2572,2574,2577,2603,2604,2605,2606,2607,2608,2609,5168,5169,5182,5360,5361,5362,5364,5365,5366"),
+            shortIds = ids("1796,1801,1814,13822"),
             longIds = ids("450"),
             subtopics = listOf(
-                SubtopicDef("برصغیر میں دو قومی نظریہ کی ابتدا", ids("2574,2603,5169"), ids("1796,1814"), ids("")),
-                SubtopicDef("سرسید احمد خان اور دو قومی نظریہ", ids("2572,2604,2605,2609,5168,5182"), ids(""), ids("")),
-                SubtopicDef("چودھری رحمت علی اور دو قومی نظریہ", ids("2577,2606,2607,2608"), ids("1801"), ids("")),
+                SubtopicDef("برصغیر میں دو قومی نظریہ کی ابتدا", ids("2574,2603,5169,5361"), ids("1796,1814,13822"), ids("")),
+                SubtopicDef("سرسید احمد خان اور دو قومی نظریہ", ids("2572,2604,2605,2609,5168,5182,5360,5366"), ids(""), ids("")),
+                SubtopicDef("چودھری رحمت علی اور دو قومی نظریہ", ids("2577,2606,2607,2608,5362,5364,5365"), ids("1801"), ids("")),
             )
         ),
     )
@@ -10327,56 +10369,56 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "تحریک پاکستان کا پس منظر (Background of Pakistan Movement)",
-            mcqIds = ids("2515,2516,2517,2518,2519,2520"),
+            mcqIds = ids("2515,2516,2517,2518,2519,2520,5373,5380,5395"),
             shortIds = ids("11953,11954"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.2",
             title = "برطانوی نو آبادیاتی نظام اور اس کے اثرات (British Colonialism and Its Impacts)",
-            mcqIds = ids("2521,2550"),
+            mcqIds = ids("2521,2550,5371,5378,5379,5381,5402"),
             shortIds = ids("1774,1783,11441"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("مثبت اور منفی اثرات", ids(""), ids("1774,1783,11441"), ids("")),
+                SubtopicDef("مثبت اور منفی اثرات", ids("5378,5381"), ids("1774,1783,11441"), ids("")),
             )
         ),
         TopicDef(
             number = "2.3",
             title = "سرسید احمد خاں کا کردار / تحریک علی گڑھ (Sir Syed Ahmad Khan / Aligarh Movement)",
-            mcqIds = ids("2513,2522,2523,2524,2525,2526,2527,2528"),
+            mcqIds = ids("2513,2522,2523,2524,2525,2526,2527,2528,5372,5374,5376,5377"),
             shortIds = ids("1768,11955"),
             longIds = ids("445"),
             subtopics = listOf(
                 SubtopicDef("مقاصد", ids(""), ids("1768"), ids("")),
-                SubtopicDef("اقدامات", ids("2513,2522,2523,2524,2525,2526,2528"), ids("11955"), ids("")),
+                SubtopicDef("اقدامات", ids("2513,2522,2523,2524,2525,2526,2528,5372,5374,5376"), ids("11955"), ids("")),
             )
         ),
         TopicDef(
             number = "2.4",
             title = "1906–1920 سیاسی پیش رفت (Political Developments 1906–1920)",
-            mcqIds = ids("2505,2509,2529,2530,2531,2532,4415"),
+            mcqIds = ids("2505,2509,2529,2530,2531,2532,4415,5383,5386,5387,5388,5389,5390,5391,5392,5393,5413"),
             shortIds = ids("1769,1776,1784,1785,1786"),
             longIds = ids("447"),
             subtopics = listOf(
-                SubtopicDef("تقسیم بنگال 1905", ids("2529,2530"), ids("1776"), ids("")),
-                SubtopicDef("شملہ وفد 1906", ids("2531"), ids(""), ids("")),
-                SubtopicDef("مسلم لیگ کا قیام 1906", ids("2505,2532"), ids("1769,1784"), ids("")),
-                SubtopicDef("منٹو مارلے اصلاحات 1909", ids("4415"), ids("1785"), ids("")),
-                SubtopicDef("میثاق لکھنؤ 1916", ids("2509"), ids("1786"), ids("")),
+                SubtopicDef("تقسیم بنگال 1905", ids("2529,2530,5390,5391"), ids("1776"), ids("")),
+                SubtopicDef("شملہ وفد 1906", ids("2531,5388,5389,5393"), ids(""), ids("")),
+                SubtopicDef("مسلم لیگ کا قیام 1906", ids("2505,2532,5383"), ids("1769,1784"), ids("")),
+                SubtopicDef("منٹو مارلے اصلاحات 1909", ids("4415,5387"), ids("1785"), ids("")),
+                SubtopicDef("میثاق لکھنؤ 1916", ids("2509,5386,5392"), ids("1786"), ids("")),
             )
         ),
         TopicDef(
             number = "2.5",
             title = "تحریک خلافت 1919 (Khilafat Movement)",
-            mcqIds = ids("2506,2533,2534,2537,5176"),
+            mcqIds = ids("2506,2533,2534,2537,5176,5382"),
             shortIds = ids("1787,11957"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.6",
             title = "تحریک عدم تعاون 1920 (Non-Cooperation Movement)",
-            mcqIds = ids("2535"),
+            mcqIds = ids("2535,5384"),
             shortIds = ids("1788"),
             longIds = ids(""),
         ),
@@ -10390,11 +10432,11 @@ object TopicQuestions {
         TopicDef(
             number = "2.8",
             title = "1920–1939 سیاسی پیش رفت (Political Developments 1920–1939)",
-            mcqIds = ids("2508,2538,2539"),
+            mcqIds = ids("2508,2538,2539,5398"),
             shortIds = ids("1780,1790,1791"),
             longIds = ids("446,5548"),
             subtopics = listOf(
-                SubtopicDef("تجاویز دہلی", ids(""), ids("1790"), ids("")),
+                SubtopicDef("تجاویز دہلی", ids("5398"), ids("1790"), ids("")),
                 SubtopicDef("سائمن کمیشن 1927", ids("2538"), ids("1780"), ids("")),
                 SubtopicDef("نہرو رپورٹ 1928", ids("2508"), ids("1791"), ids("")),
                 SubtopicDef("قائد اعظم کے چودہ نکات 1929", ids("2539"), ids(""), ids("446,5548")),
@@ -10403,34 +10445,34 @@ object TopicQuestions {
         TopicDef(
             number = "2.9",
             title = "خطبہ الہ آباد 1930 (Allahabad Address 1930)",
-            mcqIds = ids("2511,2540,2541,2542,5186"),
+            mcqIds = ids("2511,2540,2541,2542,5186,5396"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.10",
             title = "1935 کا ایکٹ، صوبائی خودمختاری اور کانگریسی وزارتیں (Government of India Act 1935, Provincial Autonomy and Congress Ministries)",
-            mcqIds = ids("2545,5187"),
+            mcqIds = ids("2545,5187,5394,5410"),
             shortIds = ids("1781"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.11",
             title = "1940–1947 سیاسی پیش رفت (Political Developments 1940–1947)",
-            mcqIds = ids("2546,2547,2548,2549,2551,2552,2553,2554,2555,2556,2557,2558,5161,5189"),
-            shortIds = ids("1771,1772,1773,1775,1777,1778,1779,1782,1789,1792,11956"),
+            mcqIds = ids("2546,2547,2548,2549,2551,2552,2553,2554,2555,2556,2557,2558,5161,5189,5399,5400,5401,5403,5404,5405,5409,5417"),
+            shortIds = ids("1771,1772,1773,1775,1777,1778,1779,1782,1789,1792,11956,13824,13826,13827,13829,13830"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("قرارداد لاہور 1940", ids("2546,2547,5161"), ids("1792"), ids("")),
-                SubtopicDef("کرپس مشن 1942", ids("2549"), ids("1775"), ids("")),
-                SubtopicDef("ویول پلان 1945", ids("2551"), ids(""), ids("")),
-                SubtopicDef("شملہ کانفرنس 1945 اور انتخابات 1945-46", ids(""), ids("1772"), ids("")),
-                SubtopicDef("کابینہ مشن پلان 1946", ids(""), ids("1777"), ids("")),
-                SubtopicDef("یوم راست اقدام 1946", ids("2553"), ids("1779"), ids("")),
+                SubtopicDef("کرپس مشن 1942", ids("2549,5400"), ids("1775"), ids("")),
+                SubtopicDef("ویول پلان 1945", ids("2551,5401"), ids(""), ids("")),
+                SubtopicDef("شملہ کانفرنس 1945 اور انتخابات 1945-46", ids("5409"), ids("1772"), ids("")),
+                SubtopicDef("کابینہ مشن پلان 1946", ids(""), ids("1777,13826,13827"), ids("")),
+                SubtopicDef("یوم راست اقدام 1946", ids("2553,5403"), ids("1779,13829"), ids("")),
                 SubtopicDef("عبوری حکومت 1946", ids("2554"), ids("1773"), ids("")),
-                SubtopicDef("3 جون 1947 کا منصوبہ", ids("2555,2556"), ids("1789"), ids("")),
-                SubtopicDef("قانون آزادی ہند 1947", ids("2557"), ids("1778"), ids("")),
-                SubtopicDef("ریڈ کلف ایوارڈ", ids("2558,5189"), ids("1771,1782,11956"), ids("")),
+                SubtopicDef("3 جون 1947 کا منصوبہ", ids("2555,2556,5404"), ids("1789"), ids("")),
+                SubtopicDef("قانون آزادی ہند 1947", ids("2557,5405"), ids("1778"), ids("")),
+                SubtopicDef("ریڈ کلف ایوارڈ", ids("2558,5189"), ids("1771,1782,11956,13824,13830"), ids("")),
             )
         ),
         TopicDef(
@@ -10443,21 +10485,21 @@ object TopicQuestions {
         TopicDef(
             number = "2.13",
             title = "قیام پاکستان میں قائد اعظم کا کردار (Quaid-e-Azam's Role in the Creation of Pakistan)",
-            mcqIds = ids("2512,2543,2544,2560,2561,2562,2563,2564"),
+            mcqIds = ids("2512,2543,2544,2560,2561,2562,2563,2564,5406,5407,5408,5411,5412"),
             shortIds = ids(""),
             longIds = ids("448"),
         ),
         TopicDef(
             number = "2.14",
             title = "قیام پاکستان میں فاطمہ جناح کا کردار (Fatima Jinnah's Role in the Creation of Pakistan)",
-            mcqIds = ids("2514,2565,2566,2569"),
+            mcqIds = ids("2514,2565,2566,2569,5414,5416"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.15",
             title = "قیام پاکستان میں ایس پی سنگھا کا کردار (S. P. Singha's Role in the Creation of Pakistan)",
-            mcqIds = ids("2510,2567,2568"),
+            mcqIds = ids("2510,2567,2568,5418,5419"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -10470,20 +10512,20 @@ object TopicQuestions {
     private fun pak10Ch2ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun pak10Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun pak10Ch2ChapterShortIds(): Set<Int> = ids("13828")
 
     /** pak studies Class 10 Chapter 3 topics, in book order. */
     private fun pak10Ch3Topics(): List<TopicDef> = listOf(
         TopicDef(
             number = "3.1",
             title = "پاکستان کو درپیش ابتدائی مشکلات (Initial Challenges)",
-            mcqIds = ids("2800,2801,2802,2803,2804,2805,2806,2807,2808,2809,2810,2811,2812,2813,2814,2820"),
+            mcqIds = ids("2800,2801,2802,2803,2804,2805,2806,2807,2808,2809,2810,2811,2812,2813,2814,2820,5420,5421,5423,5424,5425,5426,5427,5428"),
             shortIds = ids("1889"),
             longIds = ids("468"),
             subtopics = listOf(
-                SubtopicDef("معاشی مسائل", ids("2800,2801,2802,2803,2804,2805,2806,2807"), ids("1889"), ids("")),
-                SubtopicDef("جغرافیائی مسائل", ids("2808,2809"), ids(""), ids("")),
-                SubtopicDef("ریاستوں کی تقسیم کے مسائل", ids("2810,2811"), ids(""), ids("")),
+                SubtopicDef("معاشی مسائل", ids("2800,2801,2802,2803,2804,2805,2806,2807,5420,5421"), ids("1889"), ids("")),
+                SubtopicDef("جغرافیائی مسائل", ids("2808,2809,5425,5426,5427"), ids(""), ids("")),
+                SubtopicDef("ریاستوں کی تقسیم کے مسائل", ids("2810,2811,5428"), ids(""), ids("")),
                 SubtopicDef("آئینی مسائل", ids("2812,2820"), ids(""), ids("")),
                 SubtopicDef("انتظامی مشکلات", ids("2813,2814"), ids(""), ids("")),
             )
@@ -10491,91 +10533,91 @@ object TopicQuestions {
         TopicDef(
             number = "3.2",
             title = "پہلے گورنر جنرل کی حیثیت سے قائد اعظم کا کردار (Quaid-e-Azam as First Governor General)",
-            mcqIds = ids("4416"),
+            mcqIds = ids("4416,5470,5471,5472"),
             shortIds = ids("1879"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.3",
             title = "پہلے وزیر اعظم کی حیثیت سے لیاقت علی خان کا کردار (Liaqat Ali Khan as First Prime Minister)",
-            mcqIds = ids("2815,2816,2817,2818,2819"),
+            mcqIds = ids("2815,2816,2817,2818,2819,5483,5485,5486"),
             shortIds = ids("1874"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.4",
             title = "ایوب خان کا دور 1958-1969 (Ayub Khan's Era)",
-            mcqIds = ids("2821,2822,2823,2824,2825,2826,2827,2828,2829"),
+            mcqIds = ids("2821,2822,2823,2824,2825,2826,2827,2828,2829,5487,5489,5490,5491,5492,5493"),
             shortIds = ids("1890,1891,1894,11958"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("مارشل لا کے اسباب", ids(""), ids("1890"), ids("")),
-                SubtopicDef("بنیادی جمہوریتیں 1959", ids("2822"), ids("1891"), ids("")),
-                SubtopicDef("مسلم عائلی قوانین 1961", ids("2823,2824,2825"), ids("1894"), ids("")),
-                SubtopicDef("صدارتی انتخابات 1965", ids("2826"), ids("11958"), ids("")),
+                SubtopicDef("بنیادی جمہوریتیں 1959", ids("2822,5489"), ids("1891"), ids("")),
+                SubtopicDef("مسلم عائلی قوانین 1961", ids("2823,2824,2825,5490,5491"), ids("1894"), ids("")),
+                SubtopicDef("صدارتی انتخابات 1965", ids("2826,5492"), ids("11958"), ids("")),
                 SubtopicDef("اصلاحات", ids("2827,2828"), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "3.5",
             title = "یحییٰ خان کا دور 1969-71 (Yahya Khan's Regime)",
-            mcqIds = ids("2791,2792,2793,2830,2831,2832,2833,2834,2836,5166"),
+            mcqIds = ids("2791,2792,2793,2830,2831,2832,2833,2834,2836,5166,5494,5495,5496,5497,5498,5499,5500,5502,5503,5504,5505"),
             shortIds = ids("1875,1895,1896"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("لیگل فریم ورک آرڈر 1970", ids("2792,5166"), ids("1875,1895"), ids("")),
-                SubtopicDef("1970 کے عام انتخابات", ids("2791,2830,2831,2832,2833"), ids("1896"), ids("")),
+                SubtopicDef("لیگل فریم ورک آرڈر 1970", ids("2792,5166,5496,5497,5498,5499,5500,5502"), ids("1875,1895"), ids("")),
+                SubtopicDef("1970 کے عام انتخابات", ids("2791,2830,2831,2832,2833,5503,5504,5505"), ids("1896"), ids("")),
             )
         ),
         TopicDef(
             number = "3.6",
             title = "مشرقی پاکستان کی علیحدگی اور بنگلہ دیش کا قیام (Separation of East Pakistan and Creation of Bangladesh)",
-            mcqIds = ids("2835"),
+            mcqIds = ids("2835,5506,5507,5508,5509"),
             shortIds = ids(""),
             longIds = ids("470,5549"),
         ),
         TopicDef(
             number = "3.7",
             title = "ذوالفقار علی بھٹو کا دور 1971-77 (Zulfikar Ali Bhutto's Era)",
-            mcqIds = ids("2837,2838,2839,2840,2841,2842,2843,2844,2845,2846,2847,2848,2849,2850,2851,4418"),
+            mcqIds = ids("2837,2838,2839,2840,2841,2842,2843,2844,2845,2846,2847,2848,2849,2850,2851,4418,5501,5510,5511,5512,5513,5514,5515"),
             shortIds = ids("11961"),
             longIds = ids("471,5551"),
             subtopics = listOf(
-                SubtopicDef("زرعی اصلاحات", ids("2840,2841,2842"), ids(""), ids("")),
-                SubtopicDef("تعلیمی اصلاحات", ids("2843,2844,2845,4418"), ids("11961"), ids("")),
+                SubtopicDef("زرعی اصلاحات", ids("2840,2841,2842,5511"), ids(""), ids("")),
+                SubtopicDef("تعلیمی اصلاحات", ids("2843,2844,2845,4418,5512"), ids("11961"), ids("")),
                 SubtopicDef("معاشی اصلاحات", ids("2846,2847"), ids(""), ids("")),
                 SubtopicDef("امور خارجہ", ids("2849,2850"), ids(""), ids("")),
-                SubtopicDef("انتظامی اصلاحات", ids("2839,2848,2851"), ids(""), ids("")),
+                SubtopicDef("انتظامی اصلاحات", ids("2839,2848,2851,5514"), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "3.8",
             title = "جنرل محمد ضیاء الحق کا دور 1977-88 (General Muhammad Zia-ul-Haq's Era)",
-            mcqIds = ids("2852,2853,2854,2855,2856,2857,2858,2859,2862,2863"),
+            mcqIds = ids("2852,2853,2854,2855,2856,2857,2858,2859,2862,2863,5516,5517,5518,5519,5520"),
             shortIds = ids(""),
             longIds = ids("475"),
             subtopics = listOf(
-                SubtopicDef("تعلیمی اصلاحات", ids("2858"), ids(""), ids("")),
-                SubtopicDef("معاشی / معاشرتی اصلاحات", ids("2859"), ids(""), ids("")),
+                SubtopicDef("تعلیمی اصلاحات", ids("2858,5519"), ids(""), ids("")),
+                SubtopicDef("معاشی / معاشرتی اصلاحات", ids("2859,5520"), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "3.9",
             title = "بے نظیر بھٹو کا پہلا دور 1988-90 (Benazir Bhutto's First Term)",
-            mcqIds = ids("2861,2864,2865,2866,2867,2868"),
+            mcqIds = ids("2861,2864,2865,2866,2867,2868,5429,5430,5431,5432,5433"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.10",
             title = "میاں محمد نواز شریف کا پہلا دور 1990-93 (Nawaz Sharif's First Term)",
-            mcqIds = ids("2872,2873,2874,2875,2876,2877,2878,4421"),
+            mcqIds = ids("2872,2873,2874,2875,2876,2877,2878,4421,5436,5438,5439"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("صنعتی اصلاحات / نجکاری", ids("2873,2874"), ids(""), ids("")),
                 SubtopicDef("تعلیمی اصلاحات", ids("2875"), ids(""), ids("")),
-                SubtopicDef("آئینی اصلاحات", ids("2876"), ids(""), ids("")),
+                SubtopicDef("آئینی اصلاحات", ids("2876,5438,5439"), ids(""), ids("")),
                 SubtopicDef("معاشرتی اصلاحات", ids("2877"), ids(""), ids("")),
                 SubtopicDef("خود روزگار اسکیم", ids("4421"), ids(""), ids("")),
             )
@@ -10583,76 +10625,76 @@ object TopicQuestions {
         TopicDef(
             number = "3.11",
             title = "بے نظیر بھٹو کا دوسرا دور 1993-96 (Benazir Bhutto's Second Term)",
-            mcqIds = ids("2869,2870,2871"),
+            mcqIds = ids("2869,2870,2871,5434,5435"),
             shortIds = ids("11960,11965"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.12",
             title = "میاں محمد نواز شریف کا دوسرا دور 1997-99 (Nawaz Sharif's Second Term)",
-            mcqIds = ids("2797,2879,2881,2882"),
+            mcqIds = ids("2797,2879,2881,2882,5437,5441,5442,5443"),
             shortIds = ids("11964"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("موٹروے پراجیکٹ", ids("2797"), ids("11964"), ids("")),
-                SubtopicDef("آئینی اصلاحات", ids("2882"), ids(""), ids("")),
+                SubtopicDef("موٹروے پراجیکٹ", ids("2797,5441"), ids("11964"), ids("")),
+                SubtopicDef("آئینی اصلاحات", ids("2882,5442"), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "3.13",
             title = "پاکستان بطور ایٹمی قوت (Pakistan as Nuclear Power)",
-            mcqIds = ids("2796,2798"),
+            mcqIds = ids("2796,2798,5444"),
             shortIds = ids("1880"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.14",
             title = "میاں محمد نواز شریف کا تیسرا دور 2013-17 (Nawaz Sharif's Third Term)",
-            mcqIds = ids("2883,2884,4417"),
+            mcqIds = ids("2883,2884,4417,5445,5446"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("نیشنل اینڈومنٹ NEST", ids("2884"), ids(""), ids("")),
-                SubtopicDef("اقتصادی ترقی", ids("4417"), ids(""), ids("")),
+                SubtopicDef("اقتصادی ترقی", ids("4417,5446"), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "3.15",
             title = "جنرل پرویز مشرف کا دور 1999-2008 (General Pervez Musharraf's Era)",
-            mcqIds = ids("2880,2885,2886,2887,2888,2889"),
-            shortIds = ids("1884"),
+            mcqIds = ids("2880,2885,2886,2887,2888,2889,5447,5448,5449,5450"),
+            shortIds = ids("1884,13833"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("آئینی اصلاحات", ids("2886"), ids(""), ids("")),
-                SubtopicDef("مقامی حکومتیں", ids("2887"), ids(""), ids("")),
-                SubtopicDef("عام انتخابات 2002", ids("2888,2889"), ids(""), ids("")),
+                SubtopicDef("آئینی اصلاحات", ids("2886,5448"), ids(""), ids("")),
+                SubtopicDef("مقامی حکومتیں", ids("2887,5449"), ids(""), ids("")),
+                SubtopicDef("عام انتخابات 2002", ids("2888,2889,5450"), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "3.16",
             title = "سید یوسف رضا گیلانی کا دور 2008-12 (Syed Yousaf Raza Gillani's Era)",
-            mcqIds = ids("2890,2891,2892,4420"),
+            mcqIds = ids("2890,2891,2892,4420,5451,5452,5453"),
             shortIds = ids("11959"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.17",
             title = "عمران خان کا دور 2018-22 (Imran Khan's Era)",
-            mcqIds = ids("2893,2895"),
+            mcqIds = ids("2893,2895,5454,5455,5456,5457"),
             shortIds = ids("1893"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.18",
             title = "میاں محمد شہباز شریف کا پہلا دور 2022-23 (Shehbaz Sharif's First Term)",
-            mcqIds = ids("2896"),
+            mcqIds = ids("2896,5458"),
             shortIds = ids("1887,11962"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.19",
             title = "میاں محمد شہباز شریف کا دوسرا دور 2024 تا حال (Shehbaz Sharif's Second Term)",
-            mcqIds = ids("2897,2898,2899,2900,5170,5181"),
+            mcqIds = ids("2897,2898,2899,2900,5170,5181,5459,5460"),
             shortIds = ids("1888"),
             longIds = ids(""),
             subtopics = listOf(
@@ -10662,59 +10704,59 @@ object TopicQuestions {
         TopicDef(
             number = "3.20",
             title = "پاکستان اور بھارت کے درمیان جنگیں (Wars Between Pakistan and India)",
-            mcqIds = ids("2795,2901,2902,2903,2904,2905,2906,2907,2908,5172"),
+            mcqIds = ids("2795,2901,2902,2903,2904,2905,2906,2907,2908,5172,5461,5462,5463,5464,5465,5466,5467,5468,5469"),
             shortIds = ids("1877,1881,1882,1897"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("1948 کی جنگ", ids("2901"), ids("1877"), ids("")),
-                SubtopicDef("1965 کی جنگ", ids("2795,2902,2903,2904"), ids("1882"), ids("")),
+                SubtopicDef("1948 کی جنگ", ids("2901,5461"), ids("1877"), ids("")),
+                SubtopicDef("1965 کی جنگ", ids("2795,2902,2903,2904,5462,5469"), ids("1882"), ids("")),
                 SubtopicDef("1971 کی جنگ", ids("5172"), ids(""), ids("")),
                 SubtopicDef("کارگل جنگ 1999", ids("2905"), ids("1897"), ids("")),
-                SubtopicDef("آپریشن بنیان المرصوص 2025", ids("2906,2907,2908"), ids("1881"), ids("")),
+                SubtopicDef("آپریشن بنیان المرصوص 2025", ids("2906,2907,2908,5463,5464,5465,5466,5467,5468"), ids("1881"), ids("")),
             )
         ),
         TopicDef(
             number = "3.21",
             title = "پاکستان پر بین الاقوامی جنگوں کے اثرات (Impacts of International Wars on Pakistan)",
-            mcqIds = ids("2799,2860"),
+            mcqIds = ids("2799,2860,5473,5474,5475"),
             shortIds = ids("11963"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("دہشت گردی کے خلاف جنگ", ids("2799"), ids("11963"), ids("")),
-                SubtopicDef("سوویت افغان جنگ", ids("2860"), ids(""), ids("")),
+                SubtopicDef("دہشت گردی کے خلاف جنگ", ids("2799,5473,5475"), ids("11963"), ids("")),
+                SubtopicDef("سوویت افغان جنگ", ids("2860,5474"), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "3.22",
             title = "قرارداد مقاصد 1949 (Objectives Resolution 1949)",
-            mcqIds = ids("2790"),
+            mcqIds = ids("2790,5476,5484"),
             shortIds = ids("1892"),
             longIds = ids("469"),
         ),
         TopicDef(
             number = "3.23",
             title = "1956، 1962 اور 1973 کے آئین کی نمایاں خصوصیات (Salient Features of the Constitutions of 1956, 1962 and 1973)",
-            mcqIds = ids("2794,2909,2910,2911,2912,2913,2914,4419,5162,5165"),
-            shortIds = ids("1876,1878,1883,1885,1886,1898"),
+            mcqIds = ids("2794,2909,2910,2911,2912,2913,2914,4419,5162,5165,5477,5478,5479,5480,5481"),
+            shortIds = ids("1876,1878,1883,1885,1886,1898,13835"),
             longIds = ids("472,5550"),
             subtopics = listOf(
-                SubtopicDef("1956 کے آئین کی خصوصیات", ids("2909,2910"), ids("1876"), ids("")),
-                SubtopicDef("آئین کی منسوخی", ids("2911"), ids(""), ids("")),
-                SubtopicDef("1962 کے آئین کی خصوصیات", ids("2912,2913"), ids("1886,1898"), ids("")),
-                SubtopicDef("1973 کے آئین کی خصوصیات", ids("2794,2914"), ids("1883"), ids("")),
+                SubtopicDef("1956 کے آئین کی خصوصیات", ids("2909,2910,5477"), ids("1876"), ids("")),
+                SubtopicDef("آئین کی منسوخی", ids("2911,5479"), ids(""), ids("")),
+                SubtopicDef("1962 کے آئین کی خصوصیات", ids("2912,2913,5478"), ids("1886,1898"), ids("")),
+                SubtopicDef("1973 کے آئین کی خصوصیات", ids("2794,2914,5480,5481"), ids("1883,13835"), ids("")),
             )
         ),
         TopicDef(
             number = "3.24",
             title = "قانون کی حکمرانی کی اہمیت اور امن و امان کی صورتحال کو بہتر بنانے کی تجاویز (Importance of Rule of Law; Suggestions for Improving Law and Order)",
-            mcqIds = ids(""),
+            mcqIds = ids("5482"),
             shortIds = ids(""),
-            longIds = ids("476"),
+            longIds = ids("476,6448"),
         ),
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun pak10Ch3ChapterMcqIds(): Set<Int> = ids("2894")
+    private fun pak10Ch3ChapterMcqIds(): Set<Int> = ids("2894,5488")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun pak10Ch3ChapterLongIds(): Set<Int> = ids("473,474")
@@ -10926,28 +10968,28 @@ object TopicQuestions {
         TopicDef(
             number = "5.1",
             title = "پاکستان کی خارجہ پالیسی (Foreign Policy of Pakistan)",
-            mcqIds = ids(""),
-            shortIds = ids("1726"),
+            mcqIds = ids("5522"),
+            shortIds = ids("1726,13836"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.2",
             title = "پاکستان کی خارجہ پالیسی کی اہمیت (Importance of Foreign Policy of Pakistan)",
-            mcqIds = ids(""),
+            mcqIds = ids("5521,5525,5526,5527"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("علاقائی استحکام (Regional Stability)", ids(""), ids(""), ids("")),
-                SubtopicDef("مضبوط دفاع (Strong Defense)", ids(""), ids(""), ids("")),
-                SubtopicDef("تجارت اور سرمایہ کاری (Trade and Investment)", ids(""), ids(""), ids("")),
-                SubtopicDef("اقتصادی سفارت کاری (Economic Diplomacy)", ids(""), ids(""), ids("")),
+                SubtopicDef("علاقائی استحکام (Regional Stability)", ids("5527"), ids(""), ids("")),
+                SubtopicDef("مضبوط دفاع (Strong Defense)", ids("5521"), ids(""), ids("")),
+                SubtopicDef("تجارت اور سرمایہ کاری (Trade and Investment)", ids("5526"), ids(""), ids("")),
+                SubtopicDef("اقتصادی سفارت کاری (Economic Diplomacy)", ids("5525"), ids(""), ids("")),
                 SubtopicDef("مثبت شبیہ (Positive Image)", ids(""), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "5.3",
             title = "خارجہ پالیسی کے رہنما اصول (Guiding Principles of Foreign Policy)",
-            mcqIds = ids(""),
+            mcqIds = ids("5523,5524"),
             shortIds = ids("1738"),
             longIds = ids(""),
         ),
@@ -10968,26 +11010,26 @@ object TopicQuestions {
             number = "5.5",
             title = "پڑوسی ممالک کے حوالے سے پاکستان کی جغرافیائی اور سیاسی اہمیت (Geo-Political Importance of Pakistan with Reference to its Neighbouring Countries)",
             mcqIds = ids("2427"),
-            shortIds = ids("1727"),
+            shortIds = ids("1727,13837"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.6",
             title = "خطے کے پڑوسی ممالک کے ساتھ پاکستان کے سفارتی تعلقات (Diplomatic Ties of Pakistan with Neighbouring Countries in the Region)",
-            mcqIds = ids("2418"),
+            mcqIds = ids("2418,5528"),
             shortIds = ids("1723"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.7",
             title = "پاکستان کے بھارت کے ساتھ سفارتی تعلقات (Diplomatic Ties of Pakistan with India)",
-            mcqIds = ids("2419,2420,2421"),
+            mcqIds = ids("2419,2420,2421,5529,5530"),
             shortIds = ids("1724"),
             longIds = ids("438"),
             subtopics = listOf(
                 SubtopicDef("تاریخی تناظر (Historical Context)", ids(""), ids("1724"), ids("")),
                 SubtopicDef("متعدد جنگیں (Multiple Wars)", ids("2419"), ids(""), ids("")),
-                SubtopicDef("بھارت کے اقدامات (India's Actions)", ids("2420"), ids(""), ids("")),
+                SubtopicDef("بھارت کے اقدامات (India's Actions)", ids("2420,5529,5530"), ids(""), ids("")),
                 SubtopicDef("کرتارپور راہداری (Kartarpur Corridor)", ids("2421"), ids(""), ids("")),
                 SubtopicDef("سفارتی نمائندگی (Diplomatic Representation)", ids(""), ids(""), ids("")),
                 SubtopicDef("مستقبل کے تعلقات کے امکانات (Prospects for Future Relations)", ids(""), ids(""), ids("")),
@@ -10996,8 +11038,8 @@ object TopicQuestions {
         TopicDef(
             number = "5.8",
             title = "پاکستان کے ایران کے ساتھ سفارتی تعلقات (Diplomatic Ties of Pakistan with Iran)",
-            mcqIds = ids("2414,2416,2422,2423,2424,2425"),
-            shortIds = ids("1729,11972"),
+            mcqIds = ids("2414,2416,2422,2423,2424,2425,5533"),
+            shortIds = ids("1729,11972,13838"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("خوشگوار اور مضبوط سفارتی تعلقات (Pleasant and Strong Diplomatic Relations)", ids("2414"), ids(""), ids("")),
@@ -11011,13 +11053,13 @@ object TopicQuestions {
         TopicDef(
             number = "5.9",
             title = "پاکستان کے افغانستان کے ساتھ سفارتی تعلقات (Diplomatic Ties of Pakistan with Afghanistan)",
-            mcqIds = ids("2426,2428"),
+            mcqIds = ids("2426,2428,5531,5532"),
             shortIds = ids("1728,11967,11971"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("سفارتی تعلقات کی ابتدا (Beginning of Diplomatic Relations)", ids("2426"), ids(""), ids("")),
-                SubtopicDef("مشترکہ سرحد (Common Border)", ids(""), ids("1728,11971"), ids("")),
-                SubtopicDef("پاکستان کی بندرگاہوں کا استعمال (Use of Pakistan's Ports)", ids(""), ids(""), ids("")),
+                SubtopicDef("مشترکہ سرحد (Common Border)", ids("5531"), ids("1728,11971"), ids("")),
+                SubtopicDef("پاکستان کی بندرگاہوں کا استعمال (Use of Pakistan's Ports)", ids("5532"), ids(""), ids("")),
                 SubtopicDef("امریکا کا افغانستان پر حملہ (US Attack on Afghanistan)", ids("2428"), ids(""), ids("")),
                 SubtopicDef("دہشت گردی (Terrorism)", ids(""), ids(""), ids("")),
                 SubtopicDef("مستقبل کے تعلقات کے امکانات (Prospects for Future Relations)", ids(""), ids(""), ids("")),
@@ -11026,7 +11068,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.10",
             title = "پاکستان کے چین کے ساتھ سفارتی تعلقات (Diplomatic Ties of Pakistan with China)",
-            mcqIds = ids("2412,2429,2430,2431,2432,4422,4423"),
+            mcqIds = ids("2412,2429,2430,2431,2432,4422,4423,5535"),
             shortIds = ids("1739,1741,1742"),
             longIds = ids("437,5553"),
             subtopics = listOf(
@@ -11041,44 +11083,44 @@ object TopicQuestions {
         TopicDef(
             number = "5.11",
             title = "اقوام متحدہ (United Nations)",
-            mcqIds = ids("2410,2413,2433,2434,2435,2436,2437,2438,2439,2440,2441,2442,2453,2454,5171,5179,5183"),
+            mcqIds = ids("2410,2413,2433,2434,2435,2436,2437,2438,2439,2440,2441,2442,2453,2454,5171,5179,5183,5536,5538,5539,5540,5541,5542"),
             shortIds = ids("1734,1736,1737,1740,1745,1747"),
-            longIds = ids("439"),
+            longIds = ids("439,6457"),
             subtopics = listOf(
                 SubtopicDef("اقوام متحدہ کی اہمیت (Importance of United Nations)", ids(""), ids("1736"), ids("")),
-                SubtopicDef("اقوام متحدہ کے بنیادی ادارے (Basic Organs of the United Nations)", ids("2436,2437,2438,2439,2440,2441,2453,2454"), ids("1734,1745,1747"), ids("439")),
-                SubtopicDef("اقوام متحدہ اور پاکستان (United Nations and Pakistan)", ids("2413,2442,5171"), ids("1737"), ids("")),
+                SubtopicDef("اقوام متحدہ کے بنیادی ادارے (Basic Organs of the United Nations)", ids("2436,2437,2438,2439,2440,2441,2453,2454,5538,5539"), ids("1734,1745,1747"), ids("439")),
+                SubtopicDef("اقوام متحدہ اور پاکستان (United Nations and Pakistan)", ids("2413,2442,5171,5536"), ids("1737"), ids("")),
             )
         ),
         TopicDef(
             number = "5.12",
             title = "پاکستان کے سارک ممالک کے ساتھ تعلقات (Pakistan's Relations with SAARC Countries)",
-            mcqIds = ids("2417,2443"),
+            mcqIds = ids("2417,2443,5543"),
             shortIds = ids("1732,1735,11966"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.13",
             title = "پاکستان کے اسلامی تعاون تنظیم کے رکن ممالک کے ساتھ تعلقات (Pakistan's Relation with OIC Member Countries)",
-            mcqIds = ids("2411,2444,2445,2446,2447,2448,5180"),
+            mcqIds = ids("2411,2444,2445,2446,2447,2448,5180,5544,5545,5546"),
             shortIds = ids("1730,1744"),
             longIds = ids("436"),
             subtopics = listOf(
-                SubtopicDef("اسلامی تعاون تنظیم OIC", ids("2411,2444,2445,2446"), ids("1744"), ids("436")),
-                SubtopicDef("اقتصادی تعاون کی تنظیم ECO", ids("2447,2448,5180"), ids("1730"), ids("")),
+                SubtopicDef("اسلامی تعاون تنظیم OIC", ids("2411,2444,2445,2446,5544"), ids("1744"), ids("436")),
+                SubtopicDef("اقتصادی تعاون کی تنظیم ECO", ids("2447,2448,5180,5545,5546"), ids("1730"), ids("")),
             )
         ),
         TopicDef(
             number = "5.14",
             title = "پاکستان اور برطانیہ کے تعلقات (Pakistan's and Britain Relations)",
-            mcqIds = ids("2449"),
+            mcqIds = ids("2449,5547,5548"),
             shortIds = ids("1733"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.15",
             title = "پاکستان کے دولت مشترکہ کے ممالک کے ساتھ تعلقات (Pakistan's Relations with Commonwealth Countries)",
-            mcqIds = ids("2415,2450,2451,2452"),
+            mcqIds = ids("2415,2450,2451,2452,5549,5550,5551"),
             shortIds = ids("1725"),
             longIds = ids(""),
         ),
@@ -11110,45 +11152,45 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "زراعت (Agriculture)",
-            mcqIds = ids("2390,2391,2393,2394,2395,2404,4434"),
+            mcqIds = ids("2390,2391,2393,2394,2395,2404,4434,5552,5554,5555"),
             shortIds = ids("1705,1713,1714,11990"),
             longIds = ids("431"),
             subtopics = listOf(
-                SubtopicDef("زراعت کی اہمیت (Importance of Agriculture)", ids("2390,2391,2395,2404,4434"), ids("1713"), ids("")),
-                SubtopicDef("زراعت کے مسائل (Problems of Agriculture)", ids(""), ids("1705,11990"), ids("")),
+                SubtopicDef("زراعت کی اہمیت (Importance of Agriculture)", ids("2390,2391,2395,2404,4434,5552,5554"), ids("1713"), ids("")),
+                SubtopicDef("زراعت کے مسائل (Problems of Agriculture)", ids("5555"), ids("1705,11990"), ids("")),
                 SubtopicDef("پاکستان کی زراعت میں جدیدیت (Modernisation in Pakistan's Agriculture)", ids(""), ids("1714"), ids("")),
             )
         ),
         TopicDef(
             number = "6.2",
             title = "پاکستان کی بڑی فصلوں کی پیداوار اور تقسیم (Production and Distribution of Major Crops of Pakistan)",
-            mcqIds = ids("2387,2392,2396,2397,2398,2399,2400,2401,2402,2403,2405,2409"),
-            shortIds = ids("1703,1721"),
+            mcqIds = ids("2387,2392,2396,2397,2398,2399,2400,2401,2402,2403,2405,2409,5553,5556,5558,5559,5560,5561,5562,5563,5564,5565,5566,5567,5568"),
+            shortIds = ids("1703,1721,13845"),
             longIds = ids(""),
             subtopics = listOf(
-                SubtopicDef("گندم (Wheat)", ids("2387,2392,2396"), ids(""), ids("")),
-                SubtopicDef("چاول (Rice)", ids("2397,2400,2405"), ids(""), ids("")),
-                SubtopicDef("کپاس (Cotton)", ids("2401"), ids(""), ids("")),
-                SubtopicDef("گنا (Sugarcane)", ids("2402"), ids(""), ids("")),
-                SubtopicDef("مکئی (Maize)", ids("2403"), ids(""), ids("")),
-                SubtopicDef("ربیع اور خریف فصلیں", ids("2398,2399,2409"), ids("1703"), ids("")),
+                SubtopicDef("گندم (Wheat)", ids("2387,2392,2396,5553,5558,5559,5568"), ids(""), ids("")),
+                SubtopicDef("چاول (Rice)", ids("2397,2400,2405,5556,5567"), ids(""), ids("")),
+                SubtopicDef("کپاس (Cotton)", ids("2401,5563"), ids(""), ids("")),
+                SubtopicDef("گنا (Sugarcane)", ids("2402,5560,5566"), ids(""), ids("")),
+                SubtopicDef("مکئی (Maize)", ids("2403,5565"), ids(""), ids("")),
+                SubtopicDef("ربیع اور خریف فصلیں", ids("2398,2399,2409,5561,5562,5564"), ids("1703,13845"), ids("")),
             )
         ),
         TopicDef(
             number = "6.3",
             title = "لائیو سٹاک اور فش فارمنگ (ماہی پروری) (Livestock and Fish Farming)",
-            mcqIds = ids("2407,4436"),
-            shortIds = ids("1704,1709,1718,1719"),
-            longIds = ids(""),
+            mcqIds = ids("2407,4436,5573,5574,5575,5576"),
+            shortIds = ids("1704,1709,1718,1719,13846"),
+            longIds = ids("6459"),
             subtopics = listOf(
-                SubtopicDef("لائیو سٹاک (Livestock)", ids("4436"), ids("1704,1718,1719"), ids("")),
-                SubtopicDef("ماہی پروری (Fish Farming)", ids("2407"), ids("1709"), ids("")),
+                SubtopicDef("لائیو سٹاک (Livestock)", ids("4436,5574,5575,5576"), ids("1704,1718,1719,13846"), ids("6459")),
+                SubtopicDef("ماہی پروری (Fish Farming)", ids("2407,5573"), ids("1709"), ids("")),
             )
         ),
         TopicDef(
             number = "6.4",
             title = "پاکستان میں ماہی گیری کی صنعت کے لیے ممکنہ معاشی اثرات (Possible Economic Impacts of Fishing Industry in Pakistan)",
-            mcqIds = ids("2386"),
+            mcqIds = ids("2386,5571"),
             shortIds = ids("1706,1722"),
             longIds = ids(""),
         ),
@@ -11162,7 +11204,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.6",
             title = "گوادر پورٹ، سی پیک، مکران کوسٹل ہائی وے اور ماہی گیری کی منڈیاں (Gwadar Port, CPEC, Makran Coastal Highway and Fishing Markets)",
-            mcqIds = ids("2385,2406,2408,5178"),
+            mcqIds = ids("2385,2406,2408,5178,5570,5572"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -11176,25 +11218,25 @@ object TopicQuestions {
         TopicDef(
             number = "6.8",
             title = "ٹیلی کمیونیکیشن (Telecommunications)",
-            mcqIds = ids("2388,2389"),
-            shortIds = ids("1707,1708,1711,1716,1717"),
-            longIds = ids("433"),
+            mcqIds = ids("2388,2389,5577,5578,5579"),
+            shortIds = ids("1707,1708,1711,1716,1717,13848,13849,13850"),
+            longIds = ids("433,6458"),
             subtopics = listOf(
-                SubtopicDef("تعریف", ids(""), ids("1707,1717"), ids("")),
+                SubtopicDef("تعریف", ids("5578"), ids("1707,1717,13848"), ids("")),
                 SubtopicDef("ٹیلی کمیونیکیشن کی اہمیت اور اثرات (Importance and Impacts)", ids("2388,2389"), ids("1716"), ids("")),
                 SubtopicDef("ٹیلی کمیونیکیشن کا کردار (Role)", ids(""), ids("1708"), ids("")),
-                SubtopicDef("ٹیلی کمیونیکیشن کی فراہمی کے مسائل (Challenges)", ids(""), ids("1711"), ids("")),
+                SubtopicDef("ٹیلی کمیونیکیشن کی فراہمی کے مسائل (Challenges)", ids(""), ids("1711,13850"), ids("")),
             )
         ),
         TopicDef(
             number = "6.9",
             title = "پاکستان میں سیاحت، ٹرانسپورٹ اور انفراسٹرکچر کے اہم مسائل (Main Problems Related to Tourism, Transport and Infrastructure)",
-            mcqIds = ids(""),
+            mcqIds = ids("5580,5581"),
             shortIds = ids("1710,1712"),
-            longIds = ids(""),
+            longIds = ids("6460"),
             subtopics = listOf(
-                SubtopicDef("سیاحت (Tourism)", ids(""), ids("1710"), ids("")),
-                SubtopicDef("ٹرانسپورٹ (Transport)", ids(""), ids("1712"), ids("")),
+                SubtopicDef("سیاحت (Tourism)", ids("5580"), ids("1710"), ids("6460")),
+                SubtopicDef("ٹرانسپورٹ (Transport)", ids("5581"), ids("1712"), ids("")),
                 SubtopicDef("انفراسٹرکچر (Infrastructure)", ids(""), ids(""), ids("")),
             )
         ),
@@ -11454,77 +11496,77 @@ object TopicQuestions {
         TopicDef(
             number = "8.1",
             title = "قرآن و سنت کی روشنی میں اسلام میں خواتین کے حقوق (Women's Rights in Islam in the light of Quran and Sunnah)",
-            mcqIds = ids("2455,2456,2462,2463,2464,2465,2466,4437,4438"),
+            mcqIds = ids("2455,2456,2462,2463,2464,2465,2466,4437,4438,5582,5583,5584,5585,5587,5588,5589"),
             shortIds = ids("1748,1749,1760,1761,1762,11998"),
-            longIds = ids("440"),
+            longIds = ids("440,6461"),
         ),
         TopicDef(
             number = "8.2",
             title = "تحریک پاکستان میں خواتین کا کردار (Women's Role in Pakistan Movement)",
-            mcqIds = ids("2457,2467,2468,2469,2471,2472,2473,2474,2475,2476,2477"),
+            mcqIds = ids("2457,2467,2468,2469,2471,2472,2473,2474,2475,2476,2477,5590,5593,5594,5595,5597"),
             shortIds = ids("1750,1751,1763,1764,1765"),
             longIds = ids("441"),
         ),
         TopicDef(
             number = "8.3",
             title = "قیام پاکستان 1947ء سے عہد حاضر تک قومی ترقی میں خواتین کی خدمات (Women's Contribution in National Development From 1947 Till Now)",
-            mcqIds = ids("2458,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2489,2503,2504,4439"),
-            shortIds = ids("1752,1753,1754,1757,11443,11994,11995,11997"),
+            mcqIds = ids("2458,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2489,2503,2504,4439,5592,5596,5598,5599,5600,5601,5602,5603,5605"),
+            shortIds = ids("1752,1753,1754,1757,11443,11994,11995,11997,13854"),
             longIds = ids("442,5560"),
             subtopics = listOf(
-                SubtopicDef("محترمہ فاطمہ جناح", ids("2479"), ids(""), ids("")),
-                SubtopicDef("محترمہ بے نظیر بھٹو", ids("2480,2481"), ids("11995"), ids("")),
-                SubtopicDef("محترمہ فہمیدہ مرزا", ids("2503"), ids(""), ids("")),
+                SubtopicDef("محترمہ فاطمہ جناح", ids("2479,5605"), ids(""), ids("")),
+                SubtopicDef("محترمہ بے نظیر بھٹو", ids("2480,2481,5596"), ids("11995"), ids("")),
+                SubtopicDef("محترمہ فہمیدہ مرزا", ids("2503,5602"), ids(""), ids("")),
                 SubtopicDef("محترمہ مریم نواز", ids("2489"), ids("1753"), ids("")),
-                SubtopicDef("محترمہ شمشاد اختر", ids("2483,2504"), ids("11443"), ids("")),
+                SubtopicDef("محترمہ شمشاد اختر", ids("2483,2504,5600"), ids("11443"), ids("")),
                 SubtopicDef("محترمہ نگار جوہر", ids("2487,4439"), ids("1752,11997"), ids("")),
                 SubtopicDef("محترمہ ثمینہ بیگ", ids("2488"), ids("11994"), ids("")),
-                SubtopicDef("محترمہ ارفع کریم", ids("2482"), ids("1754"), ids("")),
-                SubtopicDef("جسٹس عالیہ نیلم", ids("2485,2486"), ids(""), ids("")),
+                SubtopicDef("محترمہ ارفع کریم", ids("2482,5598"), ids("1754"), ids("")),
+                SubtopicDef("جسٹس عالیہ نیلم", ids("2485,2486,5599"), ids(""), ids("")),
                 SubtopicDef("محترمہ بلقیس ایدھی", ids("2458,2484"), ids(""), ids("")),
-                SubtopicDef("محترمہ کلثوم نواز", ids(""), ids("1757"), ids("")),
+                SubtopicDef("محترمہ کلثوم نواز", ids(""), ids("1757,13854"), ids("")),
             )
         ),
         TopicDef(
             number = "8.4",
             title = "تشدد اور خواتین پر تشدد کی تعریف (Definition of Violence and Violence Against Women)",
-            mcqIds = ids(""),
+            mcqIds = ids("5606"),
             shortIds = ids("1755,1766,1767"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.5",
             title = "آئینی دفعات کے حوالے سے تشدد کے معاشرے پر اثرات (Violence Impacts Upon Pakistan's Society with reference to Constitutional Provisions)",
-            mcqIds = ids("2499,2500,2501,2502"),
+            mcqIds = ids("2499,2500,2501,2502,5607"),
             shortIds = ids("1759"),
             longIds = ids("443"),
             subtopics = listOf(
                 SubtopicDef("خواتین پر تشدد کے بارے میں عام تصورات (Common Ideas About Violence Against Women)", ids(""), ids(""), ids("")),
-                SubtopicDef("آئینی دفعات", ids("2499,2500,2501,2502"), ids(""), ids("")),
+                SubtopicDef("آئینی دفعات", ids("2499,2500,2501,2502,5607"), ids(""), ids("")),
             )
         ),
         TopicDef(
             number = "8.6",
             title = "پاکستان میں خواتین پر تشدد کے خاتمے کے لیے حکومتی سطح پر اقدامات (Government's Efforts to Address the Issues of Violence Against Women in Pakistan)",
-            mcqIds = ids("2459,2460,2461,2491,2492,2493,2494"),
+            mcqIds = ids("2459,2460,2461,2491,2492,2493,2494,5608,5609,5610,5611,5613"),
             shortIds = ids("1756,1758"),
             longIds = ids("444"),
             subtopics = listOf(
-                SubtopicDef("پنجاب میں کم عمری کی شادی پر پابندی کا ایکٹ 2015 (Punjab Marriage Restraint Act, 2015)", ids("2491,2492,2493,2494"), ids("1756"), ids("")),
-                SubtopicDef("حکومت پنجاب کا تحفظ نسواں ایکٹ 2016 (The Punjab Protection of Women Against Violence Act, 2016)", ids("2461"), ids("1758"), ids("")),
+                SubtopicDef("پنجاب میں کم عمری کی شادی پر پابندی کا ایکٹ 2015 (Punjab Marriage Restraint Act, 2015)", ids("2491,2492,2493,2494,5608,5609"), ids("1756"), ids("")),
+                SubtopicDef("حکومت پنجاب کا تحفظ نسواں ایکٹ 2016 (The Punjab Protection of Women Against Violence Act, 2016)", ids("2461,5610"), ids("1758"), ids("")),
             )
         ),
         TopicDef(
             number = "8.7",
             title = "خواتین کے تحفظ اور ان کو بااختیار بنانے میں حکومتی کردار (Government's Efforts Regarding Women's Protection and Women's Empowerment)",
             mcqIds = ids("2495,2496,2497,2498,4440,4441"),
-            shortIds = ids("11993,11996"),
+            shortIds = ids("11993,11996,13856"),
             longIds = ids(""),
         ),
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun pak10Ch8ChapterMcqIds(): Set<Int> = ids("2470,2490")
+    private fun pak10Ch8ChapterMcqIds(): Set<Int> = ids("2470,2490,5591,5604,5612")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun pak10Ch8ChapterLongIds(): Set<Int> = ids("")
@@ -11586,7 +11628,7 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun phy10Ch10ChapterMcqIds(): Set<Int> = ids("")
+    private fun phy10Ch10ChapterMcqIds(): Set<Int> = ids("5616")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun phy10Ch10ChapterLongIds(): Set<Int> = ids("")
@@ -11599,9 +11641,9 @@ object TopicQuestions {
         TopicDef(
             number = "11.1",
             title = "Conduction",
-            mcqIds = ids("21,4200,4201,4202,4203,4204,4205,4206,4554,4556,4560,4561,4881"),
+            mcqIds = ids("21,4200,4201,4202,4203,4204,4205,4206,4554,4556,4560,4561,4881,5615"),
             shortIds = ids("11515,11522,11523,11524,11525,11526,11536,11539,12151,12164,12166"),
-            longIds = ids("89,90"),
+            longIds = ids("89,90,6462"),
             subtopics = listOf(
                 SubtopicDef("Conduction in Metals (Free Electrons)", ids("4202,4554,4556"), ids("11515,11524,11536,12164"), ids("90")),
             )
@@ -11610,11 +11652,11 @@ object TopicQuestions {
             number = "11.2",
             title = "Convection in liquids and Gases",
             mcqIds = ids("22,23,4207,4208,4209,4210,4211,4212,4213,4214,4215,4544,4546,4555,4557,4887,4898,4900"),
-            shortIds = ids("167,168,11516,11517,11518,11520,11521,11527,11528,11529,11530,11531,11532,11533,11534,11535,11537,11538,11540,12152,12155,12156,12158,12161"),
+            shortIds = ids("167,168,11516,11517,11518,11520,11521,11527,11528,11529,11530,11531,11532,11533,11534,11535,11537,11538,11540,12152,12155,12156,12158,12161,13857"),
             longIds = ids("91,92,93,5418,5420"),
             subtopics = listOf(
                 SubtopicDef("Convection in Liquids", ids("4207,4208,4209"), ids("11528,11540"), ids("91")),
-                SubtopicDef("Convection in Air (Sea and Land Breezes)", ids("4210,4211,4212,4557"), ids("167,11517,11529,11530,11531,11535,12156"), ids("92,5418,5420")),
+                SubtopicDef("Convection in Air (Sea and Land Breezes)", ids("4210,4211,4212,4557"), ids("167,11517,11529,11530,11531,11535,12156,13857"), ids("92,5418,5420")),
                 SubtopicDef("Gliding and Birds (Thermals)", ids("4213,4544,4887,4898"), ids("168,11518,11521,12152"), ids("")),
                 SubtopicDef("Convection in Seawater and Marine Life", ids("4214"), ids("11538"), ids("")),
                 SubtopicDef("Heating and Cooling of Rooms by Convection", ids("4215"), ids("11532,11537,12161"), ids("")),
@@ -11624,7 +11666,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.3",
             title = "Heat Transfer through Radiation",
-            mcqIds = ids("24,25,4501,4545,4547,4548,4550,4551,4558,4562"),
+            mcqIds = ids("24,25,4501,4545,4547,4548,4550,4551,4558,4562,5614"),
             shortIds = ids("12144,12145,12146,12147,12148,12150,12153,12154,12157,12159,12160,12165,12168,12169"),
             longIds = ids("94,95,96,97,98,5633,5634"),
             subtopics = listOf(
@@ -11668,7 +11710,7 @@ object TopicQuestions {
             number = "12.2",
             title = "Types of Waves",
             mcqIds = ids("28,30,982,983,4523,4526,4536,4540,4889,4918"),
-            shortIds = ids("72,76,12117,12118,12120,12128,12130,12131,12132,12141,12143"),
+            shortIds = ids("72,76,12117,12118,12120,12128,12130,12131,12132,12141,12143,13859"),
             longIds = ids("13,14,5623,5631"),
             subtopics = listOf(
                 SubtopicDef("Mechanical Waves", ids("30,982,983,4526"), ids("12120"), ids("14")),
@@ -11680,16 +11722,16 @@ object TopicQuestions {
         TopicDef(
             number = "12.3",
             title = "Terms and Parameters of Waves",
-            mcqIds = ids("29,31,32,4529,4530,4531,4532,4534,4535,4538,4541,4888,4910,4941,4942"),
-            shortIds = ids("73,77,78,12115,12116,12125,12126,12127,12129,12133,12137,12142"),
+            mcqIds = ids("29,31,32,4529,4530,4531,4532,4534,4535,4538,4541,4888,4910,4941,4942,5617"),
+            shortIds = ids("73,77,78,12115,12116,12125,12126,12127,12129,12133,12137,12142,13858,13860,13861"),
             longIds = ids("15,16,5621,5624,5625,5626,5628,5630,5632"),
             subtopics = listOf(
                 SubtopicDef("Amplitude", ids("31,4531"), ids("12133,12137"), ids("15")),
                 SubtopicDef("Wavelength", ids("4530,4538,4942"), ids("73,12115,12129"), ids("15")),
-                SubtopicDef("Frequency", ids("4529,4532,4534"), ids("77,12116,12142"), ids("15")),
+                SubtopicDef("Frequency", ids("4529,4532,4534"), ids("77,12116,12142,13858"), ids("15")),
                 SubtopicDef("Time Period", ids(""), ids("78,12125"), ids("15,5632")),
                 SubtopicDef("Wave Front", ids("32,4535"), ids("12127"), ids("15")),
-                SubtopicDef("Wave Equation (v = fλ)", ids("4541,4888,4910,4941"), ids("12126"), ids("16,5621,5624,5625,5626,5628,5630")),
+                SubtopicDef("Wave Equation (v = fλ)", ids("4541,4888,4910,4941"), ids("12126,13861"), ids("16,5621,5624,5625,5626,5628,5630")),
             )
         ),
         TopicDef(
@@ -14424,14 +14466,14 @@ object TopicQuestions {
             title = "Salient Features of Kingdoms of Domain Eukarya",
             mcqIds = ids("372,373,374,375,376,377,378,379,380,381,3748,3749,4464,4465"),
             shortIds = ids("6443,6444,6445,6446,6447,6448,6449,6450,6451,6452,6453,6454,6455,6456,6457,6510,6511,9657,10555,10560,10584"),
-            longIds = ids("4694,5114"),
+            longIds = ids("4694,5114,6468"),
         ),
         TopicDef(
             number = "1.4",
             title = "Classification of Kingdom Animalia",
             mcqIds = ids("396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484,485,4462,4463"),
             shortIds = ids("6458,6459,6460,6461,6462,6463,6464,6465,6466,6467,6468,6469,6470,6471,6472,6473,6474,6475,6476,6477,6478,10556,10557,10558,10559,10562,10563,10564,10565,10585"),
-            longIds = ids("3562,5118"),
+            longIds = ids("3562,5118,6469,6470"),
         ),
         TopicDef(
             number = "1.5",
@@ -14569,7 +14611,7 @@ object TopicQuestions {
             title = "Structure of the Cell",
             mcqIds = ids("664,665,666,667,668,669,670,671,672,673,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,740,741,742,743,744,745,746,747,748,749,750,751,754,755,756,757,760,761,762,766,770,771,3766,3767,3768,3769,3770,3771,3772,3773,3774,3775,4476,4483,4487,4489"),
             shortIds = ids("6556,6557,6558,6559,6560,6561,6562,6566,6581,6587,6588,6589,6590,6591,6592,6593,6594,6595,6596,6597,6598,6599,6600,6601,6602,6603,6604,6605,6606,6607,6608,6609,6610,6611,6612,6613,6614,6615,6616,6617,6618,6619,6620,6621,6622,6623,6624,6625,6626,6627,6628,6629,6630,6631,6632,6633,6634,6635,6636,6637,6638,6639,6640,6641,6642,6643,6644,6645,6646,6647,6648,6649,6650,6651,6652,6653,6654,6655,6656,6657,6658,6659,6660,6661,6662,6663,6664,6665,6666,6667,6668,6669,6670,6671,6674,6675,6676,6680,6684,6685,9673,9674,9675,9677,9679,9680,9681,10575,10586,10587,10588"),
-            longIds = ids("3566,4708,4709,4710,4711,4712,4713,4714,4715,4716,4717,4718,4719,4720,5122"),
+            longIds = ids("3566,4708,4709,4710,4711,4712,4713,4714,4715,4716,4717,4718,4719,4720,5122,6471"),
         ),
         TopicDef(
             number = "3.5",
@@ -15023,7 +15065,7 @@ object TopicQuestions {
             title = "Structure and Functioning of the Heart",
             mcqIds = ids("1403,1404,1405,1406,1407,1408,1409,1410,1411,1412,1413,1414,1415,1416,1417,1418,1419,1420,1421,1422,1423,1424,1425,1426,1427,1428,1429,1430,1431,1432,3842,3843,3844,3845,3846,3849"),
             shortIds = ids("7327,7329,7332,7333,7334,7335,7336,7337,7338,7339,7340,7341,7342,7343,7344,7345,7346,7347,7348,7349,7350,7351,7352,7353,7354,7355,7356,7357,7358,7359,7443,9736,9737,9738,10572"),
-            longIds = ids("3576,4787,4788,4789,5119"),
+            longIds = ids("3576,4787,4788,4789,5119,6473"),
             subtopics = listOf(
                 SubtopicDef("Heart Structure and Cardiac Cycle", ids("1403,1404,1405,1406,1407,1408,1409,1410,1411,1412,1413,1414,1415,1416,1417,3842,3843,3844,3845"), ids("7327,7332,7333,7334,7335,7336,7337,7338,7339,7340,7341,7342,7343,7344,9736,9737,10572"), ids("4787,4788,5119")),
                 SubtopicDef("Heart Sounds, Pacemaker and ECG", ids("1418,1419,1420,1421,1422,1423,1424,1425,1426,1427,1428,1429,1430,1431,1432,3846,3849"), ids("7329,7345,7346,7347,7348,7349,7350,7351,7352,7353,7354,7355,7356,7357,7358,7359,7443,9738"), ids("3576,4789")),
@@ -15034,10 +15076,10 @@ object TopicQuestions {
             title = "Blood Vessels",
             mcqIds = ids("1433,1434,1435,1436,1437,1438,1439,1440,1441,1442,1443,1444,1445,1446,1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1460,1461,1462,3841,4472"),
             shortIds = ids("7330,7331,7360,7361,7362,7363,7364,7365,7366,7367,7368,7369,7370,7371,7372,7373,7374,7375,7376,7377,7378,7379,7380,7381,7382,7383,7384,7385,7386,7387,7388,7389,9735"),
-            longIds = ids("3574,3575,4790,4791,4792"),
+            longIds = ids("3574,3575,4790,4791,4792,6472"),
             subtopics = listOf(
                 SubtopicDef("Blood Vessels (Arteries, Veins, Capillaries)", ids("1433,1434,1435,1436,1437,1438,1439,1440,1441,1442,1443,1444,1445,1446,3841"), ids("7360,7361,7362,7363,7364,7365,7366,7367,7368,7369,7370,7371,7372,7373,7374,9735"), ids("4790")),
-                SubtopicDef("Circulation and Blood Flow", ids("1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1460,1461,1462,4472"), ids("7330,7331,7375,7376,7377,7378,7379,7380,7381,7382,7383,7384,7385,7386,7387,7388,7389"), ids("3574,3575,4791,4792")),
+                SubtopicDef("Circulation and Blood Flow", ids("1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1460,1461,1462,4472"), ids("7330,7331,7375,7376,7377,7378,7379,7380,7381,7382,7383,7384,7385,7386,7387,7388,7389"), ids("3574,3575,4791,4792,6472")),
             )
         ),
         TopicDef(
@@ -15083,10 +15125,10 @@ object TopicQuestions {
             title = "Bones and Cartilage",
             mcqIds = ids("1523,1524,1525,1526,1527,1528,1529,1530,1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1541,1542,1543,1544,1545,1546,1547,1548,1549,1550,1551,1552,1553,1554,1555,1556,1557,1558,1559,1560,1561,1562,1563,1564,1565,1566,1567,1568,1569,1570,1571,1572,1573,1574,1575,1576,1577,1578,1579,1580,3851,4494,4496"),
             shortIds = ids("7444,7451,7455,7456,7457,7458,7459,7460,7461,7462,7463,7464,7465,7466,7467,7468,7469,7470,7471,7472,7473,7474,7475,7476,7477,7478,7479,7480,7481,7482,7483,7484,7485,7486,7487,7488,7489,7490,7491,7492,7493,7494,7495,7496,7497,7498,7499,7500,7501,7502,7569,9742,9743,9744,9745,9746,9747,9748,10573,10600,10601"),
-            longIds = ids("3579,4801,4802,4811,5115,5126"),
+            longIds = ids("3579,4801,4802,4811,5115,5126,6474"),
             subtopics = listOf(
                 SubtopicDef("Bone Structure and Cartilage", ids("1523,1524,1525,1526,1527,1528,1529,1530,1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1541,1542,1543,1544,1545,1546,1547,1548,1549,4494,4496"), ids("7455,7456,7457,7458,7459,7460,7461,7462,7463,7464,7465,7466,7467,7468,7469,7470,7471,7472,7473,7474,7569,9742,9748,10600"), ids("4801,4802")),
-                SubtopicDef("Skeleton (Axial and Appendicular)", ids("1550,1551,1552,1553,1554,1555,1556,1557,1558,1559,1560,1561,1562,1563,1564,1565,3851"), ids("7444,7451,7475,7476,7477,7478,7479,7480,7481,7482,7483,7484,7485,7486,7487,7488,9743,9744,9745,9746"), ids("3579,4811")),
+                SubtopicDef("Skeleton (Axial and Appendicular)", ids("1550,1551,1552,1553,1554,1555,1556,1557,1558,1559,1560,1561,1562,1563,1564,1565,3851"), ids("7444,7451,7475,7476,7477,7478,7479,7480,7481,7482,7483,7484,7485,7486,7487,7488,9743,9744,9745,9746"), ids("3579,4811,6474")),
                 SubtopicDef("Joints", ids("1566,1567,1568,1569,1570,1571,1572,1573,1574,1575,1576,1577,1578,1579,1580"), ids("7489,7490,7491,7492,7493,7494,7495,7496,7497,7498,7499,7500,7501,7502,9747,10573,10601"), ids("5115,5126")),
             )
         ),
@@ -17248,9 +17290,9 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Comprehension",
-            mcqIds = ids("1727,1728,1729,1730,1731,1732,1733,1734,1735,1737,1738,1739,1740,1741,1742,1743,1744,1745,1747,1748,1749,1750,1752,1753,1754,1755,1756,1757,1758,1759,1760,1761,1762,1763,1764,1765,1766,1767,1768,4573,4574,4575,4589,4591,4592,6397,6398,6399,6401"),
+            mcqIds = ids("1727,1728,1729,1730,1731,1732,1733,1734,1735,1737,1738,1739,1740,1741,1742,1743,1744,1745,1747,1748,1749,1750,1752,1753,1754,1755,1756,1757,1758,1759,1760,1761,1762,1763,1764,1765,1766,1767,1768,4573,4574,4575,4589,4591,4592,6397,6398,6399,6401,6735,6736,6737,6738,6739,6740,6741,6742,6743,6744,6745,6746,6747,6748,6749,6750,6751,6752,6753,6754"),
             shortIds = ids("7572,7573,7574,7575,7576,7577,7578,7579,7580,7581,7582,7583,7584,7585,7586,7587,7588,7589,7590,7591,7592,7593,7594,7595,7596,7597,7598,7599,7600,7601,7602,7603,7604,7605,7606,7607,9645,9646,9647,9648,9649,9650,10688,10689,10690,10691,10692,10705,10712,11699,11700,11701,11702,11703,11704,11705,11706,11707,11708,11709,11710,11711"),
-            longIds = ids(""),
+            longIds = ids("6475,6476,6477,6478,6479,6480,6481,6482"),
         ),
         TopicDef(
             number = "1.2",
@@ -17281,7 +17323,7 @@ object TopicQuestions {
             title = "Translation (English to Urdu)",
             mcqIds = ids(""),
             shortIds = ids("10693"),
-            longIds = ids("5489"),
+            longIds = ids("5489,6529"),
         ),
     )
 
@@ -17299,9 +17341,9 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Comprehension",
-            mcqIds = ids("1769,1770,1771,1772,1773,1774,1775,1776,1815,1816,1817,1818,1819,1820,1821,1822,1823,1824,1825,1826,1827,1828,1829,1830,1831,1832,1834,1835,1836,1837,1838,1839,1840,1841,1842,1843,1844,1845,1846,1847,1848,1849,1850,1851,1852,1853,1854,1855,1856,1857,1858,1859,1860,1861,1862,1863,1864,1865,1866,1867,1868,1869,1870,1871,3681,3682,3683,3684,3685,3686,3687,3688,3689,3690,4577,4593,4594,4595,6406,6407,6408,6409,6411"),
+            mcqIds = ids("1769,1770,1771,1772,1773,1774,1775,1776,1815,1816,1817,1818,1819,1820,1821,1822,1823,1824,1825,1826,1827,1828,1829,1830,1831,1832,1834,1835,1836,1837,1838,1839,1840,1841,1842,1843,1844,1845,1846,1847,1848,1849,1850,1851,1852,1853,1854,1855,1856,1857,1858,1859,1860,1861,1862,1863,1864,1865,1866,1867,1868,1869,1870,1871,3681,3682,3683,3684,3685,3686,3687,3688,3689,3690,4577,4593,4594,4595,6406,6407,6408,6409,6411,6755,6756,6757,6758,6759,6760,6761,6762,6763,6764,6765,6766,6767,6768,6769,6770,6771,6772,6773"),
             shortIds = ids("7608,7609,7610,7611,7612,7613,7614,7615,7616,7617,7618,7619,7620,7621,7622,7623,7624,7625,7626,7627,7628,7629,7630,7631,7632,7633,7634,7635,7636,7637,7638,7639,7640,7641,7642,7643,7644,7645,7646,7647,7648,7649,7650,7651,7652,7653,7654,7655,7656,7657,7658,7659,7660,7661,7662,7663,7664,7665,7666,7667,9520,9521,9522,9523,9524,9525,9526,9527,9528,9529,9530,9531,10706,10707,10713,11712,11713,11714,11715,11716,11717,11718,11719,11720,11721,11722,11723"),
-            longIds = ids(""),
+            longIds = ids("6483,6484,6485,6486,6487,6488,6489,6490"),
         ),
         TopicDef(
             number = "2.2",
@@ -17331,7 +17373,7 @@ object TopicQuestions {
             title = "Translation (English to Urdu)",
             mcqIds = ids(""),
             shortIds = ids(""),
-            longIds = ids("5490,5491,5492,5493"),
+            longIds = ids("5490,5491,5492,5493,6530"),
         ),
         TopicDef(
             number = "2.5",
@@ -17360,9 +17402,9 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Poem Comprehension",
-            mcqIds = ids("1897,1898,1902,1903,1904,1905,1906,1907,1908,1909,1910,1911,1912,1913,1914,1917,1918,1919,1920,1921,3691,3692,3693,3694,4596,4601"),
+            mcqIds = ids("1897,1898,1902,1903,1904,1905,1906,1907,1908,1909,1910,1911,1912,1913,1914,1917,1918,1919,1920,1921,3691,3692,3693,3694,4596,4601,6832,6833,6834,6835,6836,6837,6838,6839,6840,6841,6842,6843,6844,6845,6846,6847,6848,6849"),
             shortIds = ids("7669,7670,7671,7672,7673,7676,7677,7678,7679,7681,7683,9559,9560,9561,9562,9563,9564,9565,9566,10708,10709,11748,11749,11750,11751,11752,11753,11756"),
-            longIds = ids(""),
+            longIds = ids("6491,6492,6493,6494,6495,6496,6497,6498,6499,6500"),
         ),
         TopicDef(
             number = "3.2",
@@ -17489,9 +17531,9 @@ object TopicQuestions {
         TopicDef(
             number = "5.1",
             title = "Comprehension",
-            mcqIds = ids("2015,2016,2017,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105,2106,2107,2108,2109,2110,2111,2112,2113,2114,2115,2116,2117,2118,2119,2121,2122,2123,2124,2125,2126,2127,2128,2130,2131,2132,2133,2134,2136,2137,2138,2139,2140,2141,2142,2143,2144,3695,3696,3697,4579,6422,6423,6424,6425"),
+            mcqIds = ids("2015,2016,2017,2085,2086,2087,2088,2089,2090,2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105,2106,2107,2108,2109,2110,2111,2112,2113,2114,2115,2116,2117,2118,2119,2121,2122,2123,2124,2125,2126,2127,2128,2130,2131,2132,2133,2134,2136,2137,2138,2139,2140,2141,2142,2143,2144,3695,3696,3697,4579,6422,6423,6424,6425,6774,6775,6776,6777,6778,6779,6780,6781,6782,6783,6784,6785,6786,6787,6788,6789,6790,6791,6792"),
             shortIds = ids("7745,7746,7747,7748,7749,7750,7753,7754,7755,7756,7757,7758,7759,7760,7761,7762,7763,7764,7765,7766,7767,7768,7769,7770,7771,7772,7773,7774,7775,7776,7777,7778,7779,7780,7781,7782,7783,7784,7785,7786,7787,7788,7789,7790,7791,7792,7793,7794,7795,7796,7797,7798,7799,7800,7801,7802,7803,7804,7805,9567,9568,9569,9570,9571,9572,9573,9574,9575,9576,9577,9578,9579,9580,9581,9582,10710,11724,11725,11726,11727,11728,11729"),
-            longIds = ids("3583"),
+            longIds = ids("3583,6501,6502,6503,6504,6505,6506,6507,6508"),
         ),
         TopicDef(
             number = "5.2",
@@ -17521,7 +17563,7 @@ object TopicQuestions {
             title = "Translation (English to Urdu)",
             mcqIds = ids(""),
             shortIds = ids(""),
-            longIds = ids("5494"),
+            longIds = ids("5494,6531,6532"),
         ),
         TopicDef(
             number = "5.5",
@@ -17549,9 +17591,9 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "Poem Comprehension",
-            mcqIds = ids("2169,2170,2171,2172,2173,2175,2176,2177,2179,2180,2181,2183,2184,2185,2186,2187,2188,2189,6430,6431,6432"),
+            mcqIds = ids("2169,2170,2171,2172,2173,2175,2176,2177,2179,2180,2181,2183,2184,2185,2186,2187,2188,2189,6430,6431,6432,6850,6851,6852,6853,6854,6855,6856,6857,6858,6859,6860,6861,6862,6863,6864,6865,6866,6867,6868"),
             shortIds = ids("7806,7807,7808,7809,7811,7812,7816,7817,7819,7821,7825,7827,7829,7830,7831,9545,9547,9549,10714,11758,11759,11760,11761"),
-            longIds = ids("3584"),
+            longIds = ids("3584,6509,6510,6511,6512"),
         ),
         TopicDef(
             number = "6.2",
@@ -17687,9 +17729,9 @@ object TopicQuestions {
         TopicDef(
             number = "8.1",
             title = "Comprehension",
-            mcqIds = ids("2323,2324,2325,2327,2328,2332,2334,2335,2336,2337,2346,2347,2349,4605,6437,6438,6439,6702"),
+            mcqIds = ids("2323,2324,2325,2327,2328,2332,2334,2335,2336,2337,2346,2347,2349,4605,6437,6438,6439,6702,6793,6794,6795,6796,6797,6798,6799,6800,6801,6802,6803,6804,6805,6806,6807,6808,6809,6810,6811"),
             shortIds = ids("7886,7887,7888,7889,7890,7891,7892,7893,7894,7895,7896,7897,7898,7899,7900,7901,7902,7903,7904,7905,7906,7907,7908,7909,7910,7911,7912,7913,7914,7915,7916,7917,7918,7919,7920,7921,7922,7923,7924,7925,9596,9597,9598,9599,9600,9601,9602,9603,9604,9605,9606,9607,9608,9609,10715,11730,11731,11732,11733,11734,11735,11736,11737,11738"),
-            longIds = ids(""),
+            longIds = ids("6513,6514,6515"),
         ),
         TopicDef(
             number = "8.2",
@@ -17717,7 +17759,7 @@ object TopicQuestions {
             title = "Translation (English to Urdu)",
             mcqIds = ids(""),
             shortIds = ids(""),
-            longIds = ids("5495,5496,5497"),
+            longIds = ids("5495,5496,5497,6533,6534"),
         ),
     )
 
@@ -17799,9 +17841,9 @@ object TopicQuestions {
         TopicDef(
             number = "10.1",
             title = "Comprehension",
-            mcqIds = ids("2387,2388,2389,2390,2391,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469,2470,2471,2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2490,2491,2492,2493,2494,2495,2496,2497,2498,2499,2500,2501,4582,6445,6446"),
+            mcqIds = ids("2387,2388,2389,2390,2391,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469,2470,2471,2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2490,2491,2492,2493,2494,2495,2496,2497,2498,2499,2500,2501,4582,6445,6446,6812,6813,6814,6815,6816,6817,6818,6819,6820,6821,6822,6823,6824,6825,6826,6827,6828,6829,6830,6831"),
             shortIds = ids("7979,7980,7981,7982,7984,7985,7986,7993,7994,7995,7996,7997,7998,7999,8000,8001,8002,8003,8004,8005,8006,8007,8008,8009,8010,8011,8012,8013,8014,8015,8016,8017,8018,8019,8020,8021,8022,8023,8024,8025,8026,8027,8028,8029,10716,11739,11740,11741,11742,11743,11744,11745,11746,11747"),
-            longIds = ids("3589,3590,4657,4658,4659,4660,4661,4662,4663,4664,4665,4666,4667,4668,4669,4670,4671"),
+            longIds = ids("3589,3590,4657,4658,4659,4660,4661,4662,4663,4664,4665,4666,4667,4668,4669,4670,4671,6516,6517,6518"),
         ),
         TopicDef(
             number = "10.2",
@@ -17843,7 +17885,7 @@ object TopicQuestions {
             title = "Translation (English to Urdu)",
             mcqIds = ids(""),
             shortIds = ids(""),
-            longIds = ids("5498,5499,5500,5501"),
+            longIds = ids("5498,5499,5500,5501,6535,6536,6537"),
         ),
     )
 
@@ -17863,7 +17905,7 @@ object TopicQuestions {
             title = "Poem Comprehension",
             mcqIds = ids("2502,2513,2514,2515,2516,2517,2519,2520,2521,2530,2531,4598,6373,6450,6451,6452,6453"),
             shortIds = ids("8030,8031,8032,8034,8035,8036,8037,8038,8039,8040,8041,8042,8043,8044,8045,8046,8047,8048,8049,8050,8052,8053,8054,8055,8056,8057,8058,8059,8060,8062,8063,8064,8065,8066,8067,8069,8070,8072,8074,8076,8077,8080,8081,8082,8083,8085,8086,8087,9610,9611,9612,9613,9614,9615,9616,9617,9619,10694,11762,11763,11764,11766,11767,11768"),
-            longIds = ids(""),
+            longIds = ids("6519,6520,6521,6522"),
         ),
         TopicDef(
             number = "11.2",
@@ -17974,9 +18016,9 @@ object TopicQuestions {
         TopicDef(
             number = "13.1",
             title = "Poem Comprehension",
-            mcqIds = ids("2669,2670,2690,2691,2692,2693,2694,2695,2696,2697,2698,2699,2700,2701,2702,2703,2704,2705,2706,2708,2709,2710,2711,2712,2713,2714,2715,2716,2717,2718,2719,2720,2721,2722,2723,2724,2725,2726,2727,2728,2729,2730,2731,2732,2733,2734,2735,2736,2737,2738,6456,6457,6458,6460"),
+            mcqIds = ids("2669,2670,2690,2691,2692,2693,2694,2695,2696,2697,2698,2699,2700,2701,2702,2703,2704,2705,2706,2708,2709,2710,2711,2712,2713,2714,2715,2716,2717,2718,2719,2720,2721,2722,2723,2724,2725,2726,2727,2728,2729,2730,2731,2732,2733,2734,2735,2736,2737,2738,6456,6457,6458,6460,6869,6870,6871,6872,6873,6874,6875,6876,6877,6878,6879,6880,6881,6882,6883"),
             shortIds = ids("8139,8140,8141,8142,8143,8144,8145,8146,8147,8148,8149,8150,8151,8152,8153,8154,8155,8156,8158,8159,8160,8161,8162,8163,8164,8165,8166,8167,8168,8169,8170,8171,8172,8173,8174,8175,8176,8177,8178,8179,8180,8181,8182,8183,8184,8185,8186,8187,8188,8189,8190,8191,11769,11770,11771,11772"),
-            longIds = ids(""),
+            longIds = ids("6523,6524"),
         ),
         TopicDef(
             number = "13.2",
@@ -18023,7 +18065,7 @@ object TopicQuestions {
             title = "Comprehension",
             mcqIds = ids("2739,2878,2879,2880,2881,2882,2883,2884,2885,2886,2887,2888,2889,2890,2891,2892,2893,2894,2895,2896,2897,2898,2899,2900,2901,2902,2903,2904,2905,2906,2907,2908,2909,2910,2911,2912,2913,2914,2915,2916,2917,2918,2919,2920,2921,2922,2923,2924,2925,2926,2927,2928,2929,2930,2931,2933,2934,2935,2936,2937,2938,2939,2940,2941,2942,2943,2944,2945,2946,2947,2948,2949,2950,2951,2952,2953,2954,2955,2956,2957,2958,2959,2960,2961,2962,2963,2964,2965,2966,2967,2968,2969,2970,2971,2972,2973,2974,2975,2976,2977,2978,2979,2980,2981,2982,2983,2984,3726,3727,3728,3729,3730,3731,3732,3733,3734,3736,3737,3738,3739,3740,4588,6464"),
             shortIds = ids("8192,8193,8194,8195,8196,8197,8198,8199,8200,8202,8203,8204,8205,8206,8207,8208,8209,8210,8211,8212,8213,8214,8215,8216,8217,8218,8219,8220,8221,8222,8223,8224,8225,8226,8227,8228,8229,8230,8231,8232,8233,8234,8235,8236,8237,8238,8239,8240,8241,8242,8243,8244,8245,8246,8247,8248,8249,8250,8251,8252,8253,8254,8255,8256,8257,8258,8259,8260,8261,8262,8263,8264,8265,8266,8267,8268,8269,8270,8271,8272,8273,8274,8275,8276,8277,8278,8279,8280,8281,8282,8283,8284,8285,8286,8287,8288,8289,8290,8291,8292,8293,8294,8295,8296,8297,8298,8299,8300,8301,8302,8303,8304,8305,8306,8307,8308,8309,8310,8311,8312,8313,8314,9640,9641,9642,9643,9644,10698,10699,10700,10701,11773,11774,11775,11776,11777,11778,11779,11780,11781,11782"),
-            longIds = ids("4682,4683,4684,4685,4686,4687,4688,4689,4690"),
+            longIds = ids("4682,4683,4684,4685,4686,4687,4688,4689,4690,6525,6526,6527,6528"),
         ),
         TopicDef(
             number = "14.2",
@@ -18184,7 +18226,7 @@ object TopicQuestions {
         TopicDef(
             number = "17.1",
             title = "Correct Use of Verb",
-            mcqIds = ids("2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3019,3020,3021,3022,3023,3024,3025,3026,3027,3028,3029,3030,3031,3032,3033,3034,3035,3036,3037,3038,3039,3040,3041,3042,3043,3044,3045,3046,3047,3048,3049,3050,3051,3052,3053,3054,3055,3056,3057,3058,3059,3060,3061,3062,3063,3064,3065,3066,3067,3068,3069,3070,3071,3072,3073,3074,3075,3076,3077,3078,3079,3080,3081,3082,3083,3084,3085,3086,3087,3088,3089,3090,3091,3092,3093,3094,3095,3096,3097,3098,3099,3100,3101,3102,3103,3104,3105,3106,3107,3108,3109,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3124,3125,3126,3127,3128,3129,3130,3131,3132,3133,3134,3135,3136,3137,3138,3139,3140,3141,3142,3143,3144,3145,3146,3147,3148,3149,3150,3151,3152,3153,3154,3155,3156,3157,3158,3159,3160,3161,3162,3163,3164,3165,3166,3167,3168,3169,3170,3171,3172,3173,3174,3175,3176,3177,3178,3179,3180,3181,3182,3183,3184,3185,3186,3187,3188,3189,3190,3191,3192,3193,3194,3195,3196,3197,3198,3199,3200,3201,3202,3203,3204,3205,3206,3207,3208,3209,3210,3211,3212,3213,3214,3215,3216,3217,3218,3219,3220,3221,3222,3223,3224,3225,3226,3227,3228,3229,3230,3231,3232,3233,3234,3235,3236,3237,3238,3239,3240,3241,3242,3243,3244,3245,3246,3247,3248,3249,3250,3251,3252,3253,3254,3255,3256,3257,3258,3259,3260,3261,3262,3263,3264,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3278,3279,3280,3281,3282,3283,3284,3285,3286,3287,3288,3289,3290,3291,3292,3293,3294,3295,3296,3297,3298,3299,3300,3301,3302,3303,3304,3305,3306,3307,3308,3309,3310,3311,3312,3313,3314,3315,3316,3317,3318,3319,3320,3321,3322,3323,3324,3325,3326,3327,3328,3329,3330,3331,3332,3333,3334,3335,3336,3337,3338,3339,3340,3341,3342,3343,3344,3345,3346,3347,3348,3349,3350,3351,3352,3353,3354,3355,3356,3357,3358,3359,3360,3361,3362,3363,3364,3365,3366,3367,3368,3369,3370,3371,3372,3373,3374,3375,3376,3377,3378,3379,3380,3381,3382,3383,3384,3385,3386,3387,3388,3389,3390,3391,3392,3393,3394,3395,3396,3397,3398,3399,3400,3401,3402,3403,3404,3405,3406,3407,3408,3409,3410,3411,3412,3413,3414,3415,3416,3417,3418,3419,3420,3421,3422,3423,3424,3425,3426,3427,3428,3429,3430,3431,3432,3433,3434,3435,3436,3437,3438,3439,3440,3441,3442,3443,3444,3445,3446,3447,3448,3449,3450,3451,3452,3453,3454,3455,3456,3457,3458,3459,3460,3461,3462,3463,3464,3465,3466,3467,3468,3469,3470,3471,3472,3473,3474,3475,3476,3477,3478,3479,3480,3481,3482,3483,3484,3485,3486,3487,3488,3489,3490,3491,3492,3493,3494,3495,3496,3497,3498,3499,3500,3501,3502,3503,3504,3505,3506,3507,3508,3509,3510,6465,6466,6467,6468,6469,6470,6471,6472,6473,6474,6475,6476,6477,6478,6479,6480,6481,6482,6483,6484,6485,6486,6487,6488,6489,6490,6491,6492,6493,6494,6495,6496,6497,6498,6499,6500,6501,6502,6503,6504,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6515,6516,6517"),
+            mcqIds = ids("2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3019,3020,3021,3022,3023,3024,3025,3026,3027,3028,3029,3030,3031,3032,3033,3034,3035,3036,3037,3038,3039,3040,3041,3042,3043,3044,3045,3046,3047,3048,3049,3050,3051,3052,3053,3054,3055,3056,3057,3058,3059,3060,3061,3062,3063,3064,3065,3066,3067,3068,3069,3070,3071,3072,3073,3074,3075,3076,3077,3078,3079,3080,3081,3082,3083,3084,3085,3086,3087,3088,3089,3090,3091,3092,3093,3094,3095,3096,3097,3098,3099,3100,3101,3102,3103,3104,3105,3106,3107,3108,3109,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3124,3125,3126,3127,3128,3129,3130,3131,3132,3133,3134,3135,3136,3137,3138,3139,3140,3141,3142,3143,3144,3145,3146,3147,3148,3149,3150,3151,3152,3153,3154,3155,3156,3157,3158,3159,3160,3161,3162,3163,3164,3165,3166,3167,3168,3169,3170,3171,3172,3173,3174,3175,3176,3177,3178,3179,3180,3181,3182,3183,3184,3185,3186,3187,3188,3189,3190,3191,3192,3193,3194,3195,3196,3197,3198,3199,3200,3201,3202,3203,3204,3205,3206,3207,3208,3209,3210,3211,3212,3213,3214,3215,3216,3217,3218,3219,3220,3221,3222,3223,3224,3225,3226,3227,3228,3229,3230,3231,3232,3233,3234,3235,3236,3237,3238,3239,3240,3241,3242,3243,3244,3245,3246,3247,3248,3249,3250,3251,3252,3253,3254,3255,3256,3257,3258,3259,3260,3261,3262,3263,3264,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3278,3279,3280,3281,3282,3283,3284,3285,3286,3287,3288,3289,3290,3291,3292,3293,3294,3295,3296,3297,3298,3299,3300,3301,3302,3303,3304,3305,3306,3307,3308,3309,3310,3311,3312,3313,3314,3315,3316,3317,3318,3319,3320,3321,3322,3323,3324,3325,3326,3327,3328,3329,3330,3331,3332,3333,3334,3335,3336,3337,3338,3339,3340,3341,3342,3343,3344,3345,3346,3347,3348,3349,3350,3351,3352,3353,3354,3355,3356,3357,3358,3359,3360,3361,3362,3363,3364,3365,3366,3367,3368,3369,3370,3371,3372,3373,3374,3375,3376,3377,3378,3379,3380,3381,3382,3383,3384,3385,3386,3387,3388,3389,3390,3391,3392,3393,3394,3395,3396,3397,3398,3399,3400,3401,3402,3403,3404,3405,3406,3407,3408,3409,3410,3411,3412,3413,3414,3415,3416,3417,3418,3419,3420,3421,3422,3423,3424,3425,3426,3427,3428,3429,3430,3431,3432,3433,3434,3435,3436,3437,3438,3439,3440,3441,3442,3443,3444,3445,3446,3447,3448,3449,3450,3451,3452,3453,3454,3455,3456,3457,3458,3459,3460,3461,3462,3463,3464,3465,3466,3467,3468,3469,3470,3471,3472,3473,3474,3475,3476,3477,3478,3479,3480,3481,3482,3483,3484,3485,3486,3487,3488,3489,3490,3491,3492,3493,3494,3495,3496,3497,3498,3499,3500,3501,3502,3503,3504,3505,3506,3507,3508,3509,3510,6465,6466,6467,6468,6469,6470,6471,6472,6473,6474,6475,6476,6477,6478,6479,6480,6481,6482,6483,6484,6485,6486,6487,6488,6489,6490,6491,6492,6493,6494,6495,6496,6497,6498,6499,6500,6501,6502,6503,6504,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6515,6516,6517,6884,6885,6886,6887,6888,6889,6890,6891,6892,6893,6894,6895,6896,6897,6898,6899,6900,6901,6902,6903,6904,6905,6906,6907,6908,6909,6910,6911,6912,6913,6914,6915,6916,6917,6918,6919,6920,6921,6922,6923,6924,6925,6926,6927,6928,6929,6930,6931,6932,6933,6934,6935,6936,6937,6938,6939,6940,6941,6942,6943,6944,6945,6946,6947,6948,6949,6950,6951,6952,6953,6954,6955,6956,6957,6958,6959,6960,6961,6962,6963,6964,6965,6966,6967,6968,6969,6970,6971,6972,6973,6974,6975,6976,6977,6978,6979,6980,6981,6982,6983,6984,6985,6986,6987,6988,6989,6990,6991,6992,6993,6994,6995,6996,6997,6998,6999,7000,7001,7002,7003,7004,7005,7006,7007,7008,7009,7010,7011,7012,7013"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -18216,7 +18258,7 @@ object TopicQuestions {
             title = "Stories",
             mcqIds = ids(""),
             shortIds = ids(""),
-            longIds = ids("3592,3593,3594,3595,3596,3597,3598,3599,3600,3601,3602,3603,3604,3605,3606,3607,3608,3609,3610,3611,3612,3613,3614,3615,3616,3617,3618,3619,3620,3621,3622,3623,3624,3625,3626,3627,3628,3629,5145,5147,5149,5151,5152,5153,5155,5157"),
+            longIds = ids("3592,3593,3594,3595,3596,3597,3598,3599,3600,3601,3602,3603,3604,3605,3606,3607,3608,3609,3610,3611,3612,3613,3614,3615,3616,3617,3618,3619,3620,3621,3622,3623,3624,3625,3626,3627,3628,3629,5145,5147,5149,5151,5152,5153,5155,5157,6538,6539,6540,6541"),
         ),
     )
 
@@ -18289,7 +18331,7 @@ object TopicQuestions {
             number = "24.1",
             title = "Pair of Words: Use in Sentences",
             mcqIds = ids(""),
-            shortIds = ids("8315,8316,8317,8318,8319,8320,8321,8322,8323,8324,8325,8326,8327,8328,8329,8330,8331,8332,8333,8334,8335,8336,8337,8338,8339,8340,8341,8342,8343,8344,8345,8346,8347,8348,8349,8350,8351,8352,8353,8354,8355,8356,8357,8358,8359,8360,8361,8362,8363,8364,8365,8366,8367,8368,8369,8370,8371,8372,8373,8374,8375,8376,8377,8378,8379,8380,8381,8382,8383,8384,8385,8386,8387,8388,8389,8390,8391,8392,8393,8394,8395,8396,8397,8398,8399,8400,8401,8402,8403,8404,8405,8406,8407,8408,8409,8410,8411,8412,8413,8414,8415,8416,8417,8418,8419,8420,8421,8422,8423,8424,8425,8426,8427,8428,8429,8430,8431,8432,8433,8434,8435,8436,8437,8438,8439,8440,8441,8442,8443,8444,8445,8446,8447,8448,8449,8450,8451,8452,8453,8454,8455,8456,8457,8458,8459,8460,8461,8462,8463,8464,8465,8466,8467,8468,8469,8470,8471,8472,8473,8474,8475,8476,8477,8478,8479,8480,8481,8482,8483,8484,8485,8486,8487,8488,8489,8490,8491,8492,8493,8494,8495,8496,8497,8498,8499,8500,8501,8502,8503,8504,8505,8506,8507,8508,8509,8510,8511,8512,8513,8514,8515,8516,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8527,8528,8529,8530,8531,8532,8533,8534,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8569,8570,8571,8572,8573,8574,8575,8576,8577,8578,8579,8580,8581,8582,8583,8584,8585,8586,8587,8588,8589,8590,8591,8592,8593,8594,8595,8596,8597,8598,8599,8600,8601,8602,8603,8604,8605,8606,8607,8608,8609,8610,8611,8612,8613,8614,8615,8616,8617,8618,8619,8620,8621,8622,8623,8624,8625,8626,8627,8628,8629,8630,8631,8632,8633,8634,8635,8636,8637,8638,8639,8640,8641,8642,8643,8644,8645,8646,8647,8648,8649,8650,8651,8652,8653,8654,8655,8656,8657,8658,8659,8660,8661,8662,8663,8664,8665,8666,8667,8668,8669,8670,8671,8672,8673,8674,8675,8676,8677,8678,8679,8680,8681,8682,8683,8684,8685,8686,8687,8688,8689,8690,8691,8692,8693,8694,8695,8696,8697,8698,8699,8700,8701,10703,10704,10711,10717,10718,10719,11804,11805,11806,11807,11808,11809,11810,11811,11812"),
+            shortIds = ids("8315,8316,8317,8318,8319,8320,8321,8322,8323,8324,8325,8326,8327,8328,8329,8330,8331,8332,8333,8334,8335,8336,8337,8338,8339,8340,8341,8342,8343,8344,8345,8346,8347,8348,8349,8350,8351,8352,8353,8354,8355,8356,8357,8358,8359,8360,8361,8362,8363,8364,8365,8366,8367,8368,8369,8370,8371,8372,8373,8374,8375,8376,8377,8378,8379,8380,8381,8382,8383,8384,8385,8386,8387,8388,8389,8390,8391,8392,8393,8394,8395,8396,8397,8398,8399,8400,8401,8402,8403,8404,8405,8406,8407,8408,8409,8410,8411,8412,8413,8414,8415,8416,8417,8418,8419,8420,8421,8422,8423,8424,8425,8426,8427,8428,8429,8430,8431,8432,8433,8434,8435,8436,8437,8438,8439,8440,8441,8442,8443,8444,8445,8446,8447,8448,8449,8450,8451,8452,8453,8454,8455,8456,8457,8458,8459,8460,8461,8462,8463,8464,8465,8466,8467,8468,8469,8470,8471,8472,8473,8474,8475,8476,8477,8478,8479,8480,8481,8482,8483,8484,8485,8486,8487,8488,8489,8490,8491,8492,8493,8494,8495,8496,8497,8498,8499,8500,8501,8502,8503,8504,8505,8506,8507,8508,8509,8510,8511,8512,8513,8514,8515,8516,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8527,8528,8529,8530,8531,8532,8533,8534,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8569,8570,8571,8572,8573,8574,8575,8576,8577,8578,8579,8580,8581,8582,8583,8584,8585,8586,8587,8588,8589,8590,8591,8592,8593,8594,8595,8596,8597,8598,8599,8600,8601,8602,8603,8604,8605,8606,8607,8608,8609,8610,8611,8612,8613,8614,8615,8616,8617,8618,8619,8620,8621,8622,8623,8624,8625,8626,8627,8628,8629,8630,8631,8632,8633,8634,8635,8636,8637,8638,8639,8640,8641,8642,8643,8644,8645,8646,8647,8648,8649,8650,8651,8652,8653,8654,8655,8656,8657,8658,8659,8660,8661,8662,8663,8664,8665,8666,8667,8668,8669,8670,8671,8672,8673,8674,8675,8676,8677,8678,8679,8680,8681,8682,8683,8684,8685,8686,8687,8688,8689,8690,8691,8692,8693,8694,8695,8696,8697,8698,8699,8700,8701,10703,10704,10711,10717,10718,10719,11804,11805,11806,11807,11808,11809,11810,11811,11812,13880,13881,13882,13883,13884,13885,13886,13887,13888,13889,13890"),
             longIds = ids(""),
         ),
     )
@@ -27920,7 +27962,7 @@ object TopicQuestions {
     /**
      * Topics for a chapter, or null when the chapter has no topic map.
      * Milestone 6 final bundle scope: Classes 9-12, all mapped
-     * subjects/chapters (437 files; 3 website-only maps excluded —
+     * subjects/chapters (438 files; 3 website-only maps excluded —
      * see the class doc).
      */
     fun topicsFor(classDigits: String, subject: String, chapterNumber: Int?): List<TopicDef>? {
@@ -28084,6 +28126,7 @@ object TopicQuestions {
                     22 -> chem10Ch22Topics()
                     23 -> chem10Ch23Topics()
                     24 -> chem10Ch24Topics()
+                    25 -> chem10Ch25Topics()
                     26 -> chem10Ch26Topics()
                     else -> null
                 }
@@ -28653,6 +28696,7 @@ object TopicQuestions {
                     22 -> chem10Ch22ChapterMcqIds()
                     23 -> chem10Ch23ChapterMcqIds()
                     24 -> chem10Ch24ChapterMcqIds()
+                    25 -> chem10Ch25ChapterMcqIds()
                     26 -> chem10Ch26ChapterMcqIds()
                     else -> emptySet()
                 }
@@ -29222,6 +29266,7 @@ object TopicQuestions {
                     22 -> chem10Ch22ChapterLongIds()
                     23 -> chem10Ch23ChapterLongIds()
                     24 -> chem10Ch24ChapterLongIds()
+                    25 -> chem10Ch25ChapterLongIds()
                     26 -> chem10Ch26ChapterLongIds()
                     else -> emptySet()
                 }
@@ -29791,6 +29836,7 @@ object TopicQuestions {
                     22 -> chem10Ch22ChapterShortIds()
                     23 -> chem10Ch23ChapterShortIds()
                     24 -> chem10Ch24ChapterShortIds()
+                    25 -> chem10Ch25ChapterShortIds()
                     26 -> chem10Ch26ChapterShortIds()
                     else -> emptySet()
                 }

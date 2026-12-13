@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Generate TopicQuestions.kt from the verified topic maps — ALL FOUR CLASSES.
 
-Final app bundle (Milestone 6, v160): Class 9 (103 chapters) + Class 10
-(126 files) + Class 11 (138 files) + Class 12 (73 files) = 440 map files,
-2,573 topics, 38,520 questions (MCQ 19,063 / Short 13,392 / Long 6,065),
-653 ambiguous chapter-level items.
+Final app bundle (Milestone 6, v160 + Chem-10 ALP 2026-11-29): Class 9 (103 chapters) + Class 10
+(127 files) + Class 11 (138 files) + Class 12 (73 files) = 441 map files,
+2,577 topics, 39,559 questions (MCQ 19,683 / Short 13,594 / Long 6,279),
+663 ambiguous chapter-level items (app; +1 in the website-only maps).
 
-The APP wires 437 of the 440 files (2,551 topics, 38,412 questions):
-  MCQ 19,063 (18,787 topic + 276 ambiguous) /
-  Short 13,311 (13,094 topic + 217 ambiguous) /
-  Long 6,038 (5,879 topic + 159 ambiguous).
+The APP wires 438 of the 441 files (2,555 topics, 39,451 questions):
+  MCQ 19,683 (19,401 topic + 282 ambiguous) /
+  Short 13,515 (13,295 topic + 220 ambiguous) /
+  Long 6,253 (6,092 topic + 161 ambiguous).
 Three maps are WEBSITE-ONLY and are deliberately NOT in the app — their
 rows have a BLANK chapter_number in the sheet, so the app (which addresses
 chapters by number) has no chapter to attach them to; they stay visible in
@@ -189,10 +189,10 @@ for path in sorted(os.listdir(MAPS_DIR)):
     with open(os.path.join(MAPS_DIR, path), encoding="utf-8") as f:
         chapters.setdefault((cls, subj, ch), []).append((stem, json.load(f)))
 
-assert scanned == 440, scanned
+assert scanned == 441, scanned
 assert sorted(excluded) == ["eng12_bank_essays", "eng12_mrchips",
                             "urdu12_letters"], excluded
-assert len(chapters) == 437 - 1, len(chapters)  # 437 files, 1 merged chapter
+assert len(chapters) == 438 - 1, len(chapters)  # 438 files, 1 merged chapter
 merges = {k: v for k, v in chapters.items() if len(v) > 1}
 assert list(merges.keys()) == [("12", "english", 13)], merges
 assert [s for s, _ in merges[("12", "english", 13)]] == [
@@ -205,11 +205,11 @@ lines.append("/**")
 lines.append(" * Topic-wise question map for the Paper Generator and MCQ Practice.")
 lines.append(" *")
 lines.append(" * Milestone 6 final bundle (v160): ALL FOUR CLASSES — Class 9 (103")
-lines.append(" * chapters, 546 topics), Class 10 (126 files, 715 topics), Class 11")
-lines.append(" * (138 files, 820 topics), Class 12 (73 files, 492 topics). 440 map")
-lines.append(" * files in total; the app wires 437 of them (2,551 topics, 38,412")
-lines.append(" * questions: MCQ 19,063 / Short 13,311 / Long 6,038, incl. 652")
-lines.append(" * ambiguous chapter-level items: 276 MCQ, 217 Shorts, 159 Longs).")
+lines.append(" * chapters, 546 topics), Class 10 (127 files, 719 topics), Class 11")
+lines.append(" * (138 files, 820 topics), Class 12 (73 files, 492 topics). 441 map")
+lines.append(" * files in total; the app wires 438 of them (2,555 topics, 39,451")
+lines.append(" * questions: MCQ 19,683 / Short 13,515 / Long 6,253, incl. 663")
+lines.append(" * ambiguous chapter-level items: 282 MCQ, 220 Shorts, 161 Longs).")
 lines.append(" * Three maps are website-only (blank chapter_number in the sheet —")
 lines.append(" * eng12_mrchips, eng12_bank_essays, urdu12_letters — 108 questions);")
 lines.append(" * they stay visible in the app's flat view. One chapter is merged")
@@ -357,17 +357,17 @@ for (cls, subj, ch) in sorted(chapters.keys(),
     tot_files += len(files)
     dispatch_table.setdefault(cls, {}).setdefault(subj, []).append((ch, fn))
 
-# Expected grand totals (all 440 maps minus the 3 website-only maps;
+# Expected grand totals (all 441 maps minus the 3 website-only maps;
 # coordinators verified live, parent re-counted from the JSONs):
-# 437 files, 2,551 topics, 38,412 questions
-# (MCQ 19,063 / Short 13,311 / Long 6,038), ambiguous (276, 217, 159).
-assert tot_files == 437, tot_files
-assert tot_topics == 2551, tot_topics
+# 438 files, 2,555 topics, 39,451 questions
+# (MCQ 19,683 / Short 13,515 / Long 6,253), ambiguous (282, 220, 161).
+assert tot_files == 438, tot_files
+assert tot_topics == 2555, tot_topics
 assert (tot_mcq + tot_amb_mcq,
         tot_short + tot_amb_short,
-        tot_long + tot_amb_long) == (19063, 13311, 6038), (
+        tot_long + tot_amb_long) == (19683, 13515, 6253), (
     tot_mcq + tot_amb_mcq, tot_short + tot_amb_short, tot_long + tot_amb_long)
-assert (tot_amb_mcq, tot_amb_short, tot_amb_long) == (276, 217, 159), (
+assert (tot_amb_mcq, tot_amb_short, tot_amb_long) == (282, 220, 161), (
     tot_amb_mcq, tot_amb_short, tot_amb_long)
 
 
@@ -401,7 +401,7 @@ def dispatch(fun, ret, empty_ret):
 lines.append("    /**")
 lines.append("     * Topics for a chapter, or null when the chapter has no topic map.")
 lines.append("     * Milestone 6 final bundle scope: Classes 9-12, all mapped")
-lines.append("     * subjects/chapters (437 files; 3 website-only maps excluded —")
+lines.append("     * subjects/chapters (438 files; 3 website-only maps excluded —")
 lines.append("     * see the class doc).")
 lines.append("     */")
 dispatch("topicsFor", "List<TopicDef>?", "null")

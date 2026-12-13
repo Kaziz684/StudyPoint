@@ -63,6 +63,27 @@ package com.example.studypoint.practicetest
  * ALP is applied, these 91 stay in (they are exam-important) unless the
  * user says otherwise.
  *
+ * NOTE (29 Nov 2026): Class-10 Chemistry ALP set — the FIRST Class-10 Chemistry ALP entries.
+ * The 74 net-new rows from the "10TH CHEMISTRY IMPORTANT SHORT AND LONG QUESTION ACCORDING TO ALP"
+ * PDF (Shorts 13758-13816, Longs 6432-6446; Ch14, 17-26 incl. the first Ch25 Biochemistry rows)
+ * are tagged ALP here. These are IMPORTANT/GUESS questions per the PDF's own title, NOT
+ * Smart-Syllabus-derived: the official Class-10 ALP file is still awaited from the teacher.
+ * The PDF prints NO answers, so all 74 rows have blank answers in the sheet. Do NOT read this
+ * set as the Grade-10 ALP syllabus — when the Grade-10 ALP is applied, these 74 stay in
+ * (they are exam-important) unless the teacher says otherwise.
+ *
+ * NOTE (29 Nov 2026): Class-10 Pak Studies ALP set — Wisdom Academy Smart-Syllabus-Crossed PDF.
+ * The 293 net-new rows from the "Wisdom Academy 10th Pak Studies Smart Syllabus Crossed 2026-27"
+ * PDF (MCQs 5339-5613, Shorts 13817-13856, Longs 6447-6465; Ch1, 2, 3, 5, 6, 8) are tagged ALP
+ * here. Basis: the PDF's own Smart-Syllabus crossing — retained chapters only. Ch4 Geography
+ * and Ch7 Culture/Population/Society are stamped DELETED (PLA 2026-27) in the same PDF, so
+ * their 188 items were NOT appended and are NOT in this set. NOT Smart-Syllabus-derived from
+ * the official PECTAA Class-10 ALP file (still awaited from the teacher). Shorts carry the
+ * PDF's printed answers; Longs have blank answers (the PDF prints none). When the Grade-10
+ * ALP is applied, these 293 stay in (they are exam-important) unless the teacher says otherwise.
+ * REWIND (29 Nov 2026): 41 of the 334 were duplicates of rows already in the sheet (same question,
+ * same key; dedupe threshold miss) — deleted from the sheet and removed from this set the same day.
+ *
  * NOTE (21 Nov 2026, v153): Grade-9 ALP sets ARE applied here, from the
  * PECTAA Grade-9 Smart Syllabus 2027 (all-subjects file, Waqas Nawaz Notes;
  * notifications 2026/1238, 2026/1253, 2026/1255). Whole-chapter exclusions
@@ -133,7 +154,36 @@ object AlpQuestions {
             // Ch7 paper 18 Nov 2026: 10 MCQs (already in the sheet)
             2685, 2686, 2687, 2688, 2689, 2690, 2691, 2692, 2693, 2694,
             // Ch8 paper 18 Nov 2026: 8 MCQs (already in the sheet)
-            2455, 2456, 2457, 2458, 2459, 2460, 2461, 2462
+            2455, 2456, 2457, 2458, 2459, 2460, 2461, 2462,
+            // Wisdom Academy Smart-Syllabus-Crossed PDF (29 Nov 2026): 263 net-new MCQs (12 duplicates removed 29 Nov 2026), Ch1/2/3/5/6/8 (Ch4 + Ch7 DELETED, not added)
+            5339, 5340, 5341, 5342, 5343, 5344, 5346, 5347, 5348,
+            5349, 5350, 5351, 5352, 5353, 5354, 5355, 5356, 5357, 5358,
+            5359, 5360, 5361, 5362, 5363, 5364, 5365, 5366, 5367, 5368,
+            5369, 5370, 5371, 5372, 5373, 5374, 5376, 5377, 5378,
+            5379, 5380, 5381, 5382, 5383, 5384, 5386, 5387, 5388,
+            5389, 5390, 5391, 5392, 5393, 5394, 5395, 5396, 5398,
+            5399, 5400, 5401, 5402, 5403, 5404, 5405, 5406, 5407, 5408,
+            5409, 5410, 5411, 5412, 5413, 5414, 5416, 5417, 5418,
+            5419, 5420, 5421, 5423, 5424, 5425, 5426, 5427, 5428,
+            5429, 5430, 5431, 5432, 5433, 5434, 5435, 5436, 5437, 5438,
+            5439, 5441, 5442, 5443, 5444, 5445, 5446, 5447, 5448,
+            5449, 5450, 5451, 5452, 5453, 5454, 5455, 5456, 5457, 5458,
+            5459, 5460, 5461, 5462, 5463, 5464, 5465, 5466, 5467, 5468,
+            5469, 5470, 5471, 5472, 5473, 5474, 5475, 5476, 5477, 5478,
+            5479, 5480, 5481, 5482, 5483, 5484, 5485, 5486, 5487, 5488,
+            5489, 5490, 5491, 5492, 5493, 5494, 5495, 5496, 5497, 5498,
+            5499, 5500, 5501, 5502, 5503, 5504, 5505, 5506, 5507, 5508,
+            5509, 5510, 5511, 5512, 5513, 5514, 5515, 5516, 5517, 5518,
+            5519, 5520, 5521, 5522, 5523, 5524, 5525, 5526, 5527, 5528,
+            5529, 5530, 5531, 5532, 5533, 5535, 5536, 5538,
+            5539, 5540, 5541, 5542, 5543, 5544, 5545, 5546, 5547, 5548,
+            5549, 5550, 5551, 5552, 5553, 5554, 5555, 5556, 5558,
+            5559, 5560, 5561, 5562, 5563, 5564, 5565, 5566, 5567, 5568,
+            5570, 5571, 5572, 5573, 5574, 5575, 5576, 5577, 5578,
+            5579, 5580, 5581, 5582, 5583, 5584, 5585, 5587, 5588,
+            5589, 5590, 5591, 5592, 5593, 5594, 5595, 5596, 5597, 5598,
+            5599, 5600, 5601, 5602, 5603, 5604, 5605, 5606, 5607, 5608,
+            5609, 5610, 5611, 5612, 5613
         ),
         // Class 10th, Tarjuma-tul-Quran (sheet subject "Tarjuma-tul-Quran")
         ("10" to "tarjuma-tul-quran") to setOf(
@@ -189,6 +239,8 @@ object AlpQuestions {
     /** class digits -> normalised sheet subject -> ALP SHORT question ids
      *  (Shorts tab; same key scheme as alpIds, ids are Shorts-tab ids). */
     private val alpShortIds: Map<Pair<String, String>, Set<Int>> = mapOf(
+        // Class 10th, Chemistry: Important Short/Long Questions According to ALP (29 Nov 2026)
+        ("10" to "chemistry") to ids("13758,13759,13760,13761,13762,13763,13764,13765,13766,13767,13768,13769,13770,13771,13772,13773,13774,13775,13776,13777,13778,13779,13780,13781,13782,13783,13784,13785,13786,13787,13788,13789,13790,13791,13792,13793,13794,13795,13796,13797,13798,13799,13800,13801,13802,13803,13804,13805,13806,13807,13808,13809,13810,13811,13812,13813,13814,13815,13816"),
         // Class 10th, Math: Ch1 Complex Numbers shorts (Section-II paper, 18 Nov 2026)
         ("10" to "math") to setOf(
             // Exercise 1.1 Q1-3 + Exercise 1.2 Q1-3 (already in the sheet)
@@ -229,7 +281,12 @@ object AlpQuestions {
             // Ch8: Section-II Q1 (i)-(ix), (xi), (xiii); (ii) repeats (i), both id 1748
             1748, 1749, 1750, 1751, 1752, 1753, 1754, 1755, 1756, 1759,
             // Ch8: Section-II Q1 (x) Shamshad Akhtar, new (id 11443)
-            11443
+            11443,
+            // Wisdom Academy Smart-Syllabus-Crossed PDF (29 Nov 2026): 24 net-new Shorts (16 duplicates removed 29 Nov 2026), Ch1/2/3/5/6/8 (Ch4 + Ch7 DELETED, not added)
+            13817, 13818, 13819, 13820, 13821, 13822, 13824, 13826,
+            13827, 13828, 13829, 13830, 13833, 13835, 13836,
+            13837, 13838, 13845, 13846,
+            13848, 13849, 13850, 13854, 13856
         ),
         // Class 10th, Tarjuma-tul-Quran: Section-II paper, 18 Nov 2026
         ("10" to "tarjuma-tul-quran") to setOf(
@@ -302,6 +359,8 @@ object AlpQuestions {
     /** class digits -> normalised sheet subject -> ALP LONG question ids
      *  (Longs tab; same key scheme, ids are Longs-tab ids). */
     private val alpLongIds: Map<Pair<String, String>, Set<Int>> = mapOf(
+        // Class 10th, Chemistry: Important Short/Long Questions According to ALP (29 Nov 2026)
+        ("10" to "chemistry") to ids("6432,6433,6434,6435,6436,6437,6438,6439,6440,6441,6442,6443,6444,6445,6446"),
         // Class 10th, Pak Studies: Ch1 Nazriya-e-Pakistan longs (full paper, 18 Nov 2026)
         ("10" to "pak studies") to setOf(
             // Ch1: Section-III Q2 (a)-(e), all already in the sheet
@@ -319,7 +378,10 @@ object AlpQuestions {
             // Ch7: Section-II Q2 (xviii)-(xx), (21), all already in the sheet
             463, 465, 466, 467,
             // Ch8: Section-III Q2 (a)-(e), all already in the sheet
-            440, 441, 442, 443, 444
+            440, 441, 442, 443, 444,
+            // Wisdom Academy Smart-Syllabus-Crossed PDF (29 Nov 2026): 6 net-new Longs (13 duplicates removed 29 Nov 2026), Ch3/5/6/8 (Ch4 + Ch7 DELETED, not added)
+            6448,
+            6457, 6458, 6459, 6460, 6461
         ),
         // Class 10th, Tarjuma-tul-Quran: Section-II paper, 18 Nov 2026
         ("10" to "tarjuma-tul-quran") to setOf(
@@ -344,7 +406,7 @@ object AlpQuestions {
         // Class 9th, Math (Smart Syllabus 2027, 21 Nov 2026) — 126 ALP Longs
         ("9" to "math") to ids("2780,2781,2782,2783,2784,2785,2786,2787,2788,2789,2790,2791,2792,2793,2794,2795,2796,2797,2798,2799,2800,2801,2802,2803,2804,2805,2814,2815,2817,2818,2819,2827,2828,2830,2840,2841,2842,2843,2855,2856,2857,2858,2859,2860,2861,2862,2863,2864,2865,2866,2867,2868,2869,2870,2871,2872,2873,2874,2875,2876,2877,2878,2887,2888,2889,2890,2901,2902,2903,2904,2905,2906,2907,2908,2909,2910,2911,2912,2916,2917,2918,2919,2920,2921,2922,2923,2924,2925,2926,2927,2930,2931,2943,2944,2951,2952,2953,2955,2958,2959,2962,2963,2964,2965,2966,2967,2968,2969,2970,2971,2972,3005,3006,3030,3031,3032,3033,3034,3035,3036,3037,3039,3041,3043,3044,3045"),
         // Class 9th, Physics (Smart Syllabus 2027, 21 Nov 2026) — 128 ALP Longs
-        ("9" to "physics") to ids("22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,42,44,45,46,47,48,49,50,51,52,54,56,57,59,60,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,81,82,83,84,85,86,87,2236,2237,2238,2239,2240,2241,2242,2243,2244,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2258,2259,2260,2261,2262,2263,2264,2265,2266,2268,2269,2270,2271,2272,2273,2274,2275,2276,2277,2278,2279,2280,2281,2282,2283,2284,2285,2286,2287,2288,2289,2290,2291,2292,2293,2294,2295,2296,2297,2298,2299,2300,2301,2302,2303,2304,4301"),
+        ("9" to "physics") to ids("22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,42,44,45,46,47,48,49,50,51,52,54,56,57,59,60,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,81,82,83,84,85,86,87,2236,2237,2238,2239,2240,2241,2242,2243,2244,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2258,2259,2260,2261,2262,2263,2264,2265,2266,2268,2269,2270,2271,2272,2273,2274,2275,2276,2277,2278,2279,2280,2281,2282,2283,2284,2285,2286,2287,2288,2289,2290,2291,2292,2293,2294,2295,2296,2297,2298,2299,2300,2301,2302,2303,2304,4301,6415,6416,6417,6418,6419,6420,6421,6422,6423,6424,6425,6426,6427,6428,6429,6431"),
         // Class 9th, Chemistry (Smart Syllabus 2027, 21 Nov 2026) — 74 ALP Longs
         ("9" to "chemistry") to ids("2428,2430,2431,2432,2433,2434,2435,2436,2437,2438,2439,2440,2441,2442,2443,2445,2446,2447,2449,2450,2451,2452,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469,2470,2471,2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2489,2490,2491,2492,2493,4303,5389,5390,5391,5392,5393,5394,5400,5401,5402,5403,5404"),
         // Class 9th, Biology (Smart Syllabus 2027, 21 Nov 2026) — 81 ALP Longs
@@ -431,6 +493,10 @@ object AlpQuestions {
             5725, 5726, 5727, 5728, 5729, 5730, 5731, 5732, 5733, 5734, 5735,
             5736, 5737, 5738, 5739, 5740, 5741, 5742, 5743, 5744, 5745, 5746
         ),
+        // Class 9th, Chemistry (composed-notes handouts, 27 Nov 2026) — 12 exercise MCQs
+        "9" to "chemistry" to ids("5761,5762,5763,5764,5765,5766,5767,5768,5769,5770,5771,5772"),
+        // Class 10th, Chemistry (composed-notes handouts, 27 Nov 2026) — 5 exercise MCQs
+        "10" to "chemistry" to ids("5334,5335,5336,5337,5338"),
         // Class 11th, Physics (Important Questions PDFs, 26 Nov 2026) — 31 exercise MCQs
         "11" to "physics" to ids("6704,6705,6706,6707,6708,6709,6710,6711,6712,6713,6714,6715,6716,6717,6718,6719,6720,6721,6722,6723,6724,6725,6726,6727,6728,6729,6730,6731,6732,6733,6734")
     )
