@@ -140,12 +140,34 @@ dependencies {
     implementation("androidx.browser:browser:1.8.0")
 }
 
-// CI diagnosis: surface the real build failure as GitHub annotations
+// CI diagnosis v2: surface the real build failure as GitHub annotations
 // (Actions logs are not readable through our tooling). Remove once green.
+println("::notice::DIAG build script evaluated")
+System.err.println("::notice::DIAG stderr channel")
+val diagKeyTasks = setOf(
+    "preBuild", "processReleaseResources", "mergeReleaseResources",
+    "compileReleaseKotlin", "compileReleaseJavaWithJavac",
+    "dexBuilderRelease", "mergeDexRelease", "packageRelease",
+    "assembleRelease", "lintVitalRelease"
+)
+tasks.configureEach {
+    if (name in diagKeyTasks) {
+        doFirst { println("::notice::DIAG TASK-START $path") }
+        doLast { println("::notice::DIAG TASK-DONE $path") }
+    }
+}
 gradle.buildFinished {
-    var cause: Throwable? = failure
-    while (cause != null) {
-        println("::error::BUILDFAIL: ${cause.javaClass.name}: ${cause.message}")
-        cause = cause.cause
+    val f = failure
+    if (f == null) {
+        println("::notice::DIAG buildFinished success")
+    } else {
+        var cause: Throwable? = f
+        while (cause != null) {
+            val msg = (cause.message ?: "").replace("%", "%25")
+                .replace("\r", " ").replace("\n", " | ")
+            println("::error file=app/build.gradle.kts::BUILDFAIL ${cause.javaClass.name}: $msg")
+            System.err.println("::error::BUILDFAIL-ERR ${cause.javaClass.name}: $msg")
+            cause = cause.cause
+        }
     }
 }
