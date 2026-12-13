@@ -140,33 +140,27 @@ dependencies {
     implementation("androidx.browser:browser:1.8.0")
 }
 
-// CI diagnosis v2: surface the real build failure as GitHub annotations
-// (Actions logs are not readable through our tooling). Remove once green.
-println("::notice::DIAG build script evaluated")
-System.err.println("::notice::DIAG stderr channel")
-val diagKeyTasks = setOf(
-    "preBuild", "processReleaseResources", "mergeReleaseResources",
-    "compileReleaseKotlin", "compileReleaseJavaWithJavac",
-    "dexBuilderRelease", "mergeDexRelease", "packageRelease",
-    "assembleRelease", "lintVitalRelease"
-)
+// CI diagnosis v3: record every task start/done; a JVM shutdown hook
+// prints the tail as an error annotation (buildFinished does not fire,
+// Actions logs are not readable through our tooling). Remove once green.
+val diagState = java.util.Collections.synchronizedList(mutableListOf<String>())
 tasks.configureEach {
-    if (name in diagKeyTasks) {
-        doFirst { println("::notice::DIAG TASK-START $path") }
-        doLast { println("::notice::DIAG TASK-DONE $path") }
-    }
+    doFirst { diagState.add("START $path") }
+    doLast { diagState.add("DONE $path") }
 }
+Runtime.getRuntime().addShutdownHook(Thread {
+    val tail = diagState.takeLast(14).joinToString(" | ")
+    println("::error::DIAG-TAIL total=${diagState.size} $tail")
+    System.out.flush()
+})
 gradle.buildFinished {
     val f = failure
-    if (f == null) {
-        println("::notice::DIAG buildFinished success")
-    } else {
+    if (f != null) {
         var cause: Throwable? = f
         while (cause != null) {
             val msg = (cause.message ?: "").replace("%", "%25")
                 .replace("\r", " ").replace("\n", " | ")
             println("::error file=app/build.gradle.kts::BUILDFAIL ${cause.javaClass.name}: $msg")
-            System.err.println("::error::BUILDFAIL-ERR ${cause.javaClass.name}: $msg")
             cause = cause.cause
         }
     }
