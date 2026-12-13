@@ -1,4 +1,3 @@
-println("::notice::DIAG app script start")
 // signing test
 import java.io.FileInputStream
 import java.util.Properties
@@ -140,4 +139,3 @@ dependencies {
     // AndroidX Browser for Custom Tabs and social links
     implementation("androidx.browser:browser:1.8.0")
 }
-println("::notice::DIAG app script end")
