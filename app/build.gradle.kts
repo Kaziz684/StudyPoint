@@ -139,31 +139,3 @@ dependencies {
     // AndroidX Browser for Custom Tabs and social links
     implementation("androidx.browser:browser:1.8.0")
 }
-
-// CI diagnosis v4: track post-compile release tasks via annotations
-// (notice bucket = START, warning bucket = DONE; caps are 10/step).
-// Compile + resources already proven DONE. Remove once green.
-val diagTasks = setOf(
-    "checkReleaseDuplicateClasses", "desugarReleaseFileDependencies",
-    "mergeExtDexRelease", "mergeLibDexRelease", "dexBuilderRelease",
-    "mergeProjectDexRelease", "validateSigningRelease",
-    "packageRelease", "assembleRelease"
-)
-tasks.configureEach {
-    if (name in diagTasks) {
-        doFirst { println("::notice::DIAG START $path") }
-        doLast { println("::warning::DIAG DONE $path") }
-    }
-}
-gradle.buildFinished {
-    val f = failure
-    if (f != null) {
-        var cause: Throwable? = f
-        while (cause != null) {
-            val msg = (cause.message ?: "").replace("%", "%25")
-                .replace("\r", " ").replace("\n", " | ")
-            println("::error file=app/build.gradle.kts::BUILDFAIL ${cause.javaClass.name}: $msg")
-            cause = cause.cause
-        }
-    }
-}
