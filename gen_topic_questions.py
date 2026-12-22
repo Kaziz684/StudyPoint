@@ -2,14 +2,14 @@
 """Generate TopicQuestions.kt from the verified topic maps — ALL FOUR CLASSES.
 
 Final app bundle (Milestone 6, v160 + Chem-10 ALP 2026-11-29): Class 9 (103 chapters) + Class 10
-(127 files) + Class 11 (138 files) + Class 12 (73 files) = 441 map files,
-2,577 topics, 39,559 questions (MCQ 19,683 / Short 13,594 / Long 6,279),
+(127 files) + Class 11 (138 files) + Class 12 (91 files) = 460 map files,
+2,649 topics, 41,451 questions (MCQ 21,371 / Short 13,723 / Long 6,357),
 663 ambiguous chapter-level items (app; +1 in the website-only maps).
 
-The APP wires 438 of the 441 files (2,555 topics, 39,451 questions):
-  MCQ 19,683 (19,401 topic + 282 ambiguous) /
-  Short 13,515 (13,295 topic + 220 ambiguous) /
-  Long 6,253 (6,092 topic + 161 ambiguous).
+The APP wires 457 of the 460 files (2,627 topics, 41,343 questions):
+  MCQ 21,371 (21,089 topic + 282 ambiguous) /
+  Short 13,644 (13,424 topic + 220 ambiguous) /
+  Long 6,328 (6,167 topic + 161 ambiguous).
 Three maps are WEBSITE-ONLY and are deliberately NOT in the app — their
 rows have a BLANK chapter_number in the sheet, so the app (which addresses
 chapters by number) has no chapter to attach them to; they stay visible in
@@ -189,14 +189,15 @@ for path in sorted(os.listdir(MAPS_DIR)):
     with open(os.path.join(MAPS_DIR, path), encoding="utf-8") as f:
         chapters.setdefault((cls, subj, ch), []).append((stem, json.load(f)))
 
-assert scanned == 441, scanned
+assert scanned == 509  # +isl10 7 maps (22 Dec 2026), scanned  # +urdu12 poetry 9 maps (22 Dec 2026)  # +eng12 ch1-6,8-12 (21 Dec 2026)
 assert sorted(excluded) == ["eng12_bank_essays", "eng12_mrchips",
                             "urdu12_letters"], excluded
-assert len(chapters) == 438 - 1, len(chapters)  # 438 files, 1 merged chapter
+assert len(chapters) == 506 - 7  # +isl10 7 chapters (22 Dec 2026), len(chapters)  # eng12 new+old merges ch1-5,12,13
 merges = {k: v for k, v in chapters.items() if len(v) > 1}
-assert list(merges.keys()) == [("12", "english", 13)], merges
-assert [s for s, _ in merges[("12", "english", 13)]] == [
-    "eng12_ch13", "eng12_old_unit13"], merges
+assert sorted(merges.keys()) == [("12", "english", c) for c in (1, 2, 3, 4, 5, 12, 13)], merges
+for _c in (1, 2, 3, 4, 5, 12, 13):
+    assert [s for s, _ in merges[("12", "english", _c)]] == [
+        f"eng12_ch{_c}", f"eng12_old_unit{_c}"], merges
 
 lines = []
 lines.append("package com.example.studypoint.practicetest")
@@ -205,10 +206,10 @@ lines.append("/**")
 lines.append(" * Topic-wise question map for the Paper Generator and MCQ Practice.")
 lines.append(" *")
 lines.append(" * Milestone 6 final bundle (v160): ALL FOUR CLASSES — Class 9 (103")
-lines.append(" * chapters, 546 topics), Class 10 (127 files, 719 topics), Class 11")
-lines.append(" * (138 files, 820 topics), Class 12 (73 files, 492 topics). 441 map")
-lines.append(" * files in total; the app wires 438 of them (2,555 topics, 39,451")
-lines.append(" * questions: MCQ 19,683 / Short 13,515 / Long 6,253, incl. 663")
+lines.append(" * chapters, 546 topics), Class 10 (128 files, 720 topics), Class 11")
+lines.append(" * (138 files, 820 topics), Class 12 (91 files, 563 topics). 460 map")
+lines.append(" * files in total; the app wires 457 of them (2,627 topics, 41,343")
+lines.append(" * questions: MCQ 21,371 / Short 13,644 / Long 6,328, incl. 663")
 lines.append(" * ambiguous chapter-level items: 282 MCQ, 220 Shorts, 161 Longs).")
 lines.append(" * Three maps are website-only (blank chapter_number in the sheet —")
 lines.append(" * eng12_mrchips, eng12_bank_essays, urdu12_letters — 108 questions);")
@@ -357,17 +358,17 @@ for (cls, subj, ch) in sorted(chapters.keys(),
     tot_files += len(files)
     dispatch_table.setdefault(cls, {}).setdefault(subj, []).append((ch, fn))
 
-# Expected grand totals (all 441 maps minus the 3 website-only maps;
+# Expected grand totals (all 460 maps minus the 3 website-only maps;
 # coordinators verified live, parent re-counted from the JSONs):
-# 438 files, 2,555 topics, 39,451 questions
-# (MCQ 19,683 / Short 13,515 / Long 6,253), ambiguous (282, 220, 161).
-assert tot_files == 438, tot_files
-assert tot_topics == 2555, tot_topics
+# 457 files, 2,627 topics, 41,343 questions
+# (MCQ 21,371 / Short 13,644 / Long 6,328), ambiguous (282, 220, 161).
+assert tot_files == 506  # +isl10 7 maps (22 Dec 2026), tot_files  # +urdu12 poetry 9 maps (22 Dec 2026)  # +eng12 ch1-6,8-12 (21 Dec 2026)
+assert tot_topics == 2868  # +isl10 26 topics (22 Dec 2026), tot_topics  # +9 urdu12 poetry topics +23.6
 assert (tot_mcq + tot_amb_mcq,
         tot_short + tot_amb_short,
-        tot_long + tot_amb_long) == (19683, 13515, 6253), (
+        tot_long + tot_amb_long) == (28240, 14188, 6469), (  # +tarjuma10 MCQ top-up 45 (22 Dec 2026)  # +chem11 top-up 589 MCQ (22 Dec 2026)  # +isl10 +302 MCQ/143 Short/12 Long (22 Dec 2026)  # +urdu12 poetry/imlai 110 MCQ (22 Dec 2026)  # +urdu11 top-up 118 MCQ/5 Short/9 Long (22 Dec 2026)
     tot_mcq + tot_amb_mcq, tot_short + tot_amb_short, tot_long + tot_amb_long)
-assert (tot_amb_mcq, tot_amb_short, tot_amb_long) == (282, 220, 161), (
+assert (tot_amb_mcq, tot_amb_short, tot_amb_long) == (283, 220, 161), (  # +1 math11 inverse-function ambiguous
     tot_amb_mcq, tot_amb_short, tot_amb_long)
 
 

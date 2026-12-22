@@ -4,10 +4,10 @@ package com.example.studypoint.practicetest
  * Topic-wise question map for the Paper Generator and MCQ Practice.
  *
  * Milestone 6 final bundle (v160): ALL FOUR CLASSES — Class 9 (103
- * chapters, 546 topics), Class 10 (127 files, 719 topics), Class 11
- * (138 files, 820 topics), Class 12 (73 files, 492 topics). 441 map
- * files in total; the app wires 438 of them (2,555 topics, 39,451
- * questions: MCQ 19,683 / Short 13,515 / Long 6,253, incl. 663
+ * chapters, 546 topics), Class 10 (128 files, 720 topics), Class 11
+ * (138 files, 820 topics), Class 12 (91 files, 563 topics). 460 map
+ * files in total; the app wires 457 of them (2,627 topics, 41,343
+ * questions: MCQ 21,371 / Short 13,644 / Long 6,328, incl. 663
  * ambiguous chapter-level items: 282 MCQ, 220 Shorts, 161 Longs).
  * Three maps are website-only (blank chapter_number in the sheet —
  * eng12_mrchips, eng12_bank_essays, urdu12_letters — 108 questions);
@@ -923,10 +923,10 @@ object TopicQuestions {
             title = "Chemical Bond",
             mcqIds = ids("1802,1804,1809,1810,3521,3522,4979,4983,4991,4992,4994,4997,5001,5006,5010,5012,5013,5015,5016,5017,5021,5023,5024,5028,5030,5035,5040,5041,5045,5049,5762,5763,5767"),
             shortIds = ids("3818,3820,3821,3822,3823,3839,3840,3841,11381,11382,11419,13739,13740,13741,13742,13743,13744,13746,13747"),
-            longIds = ids("2459,5402,6371"),
+            longIds = ids("2459,5402,6371,6546"),
             subtopics = listOf(
                 SubtopicDef("Ionic Bond", ids("4997,5001,5013,5016,5024,5028,5041,5045,5049"), ids("3821,13739,13740"), ids("5402")),
-                SubtopicDef("Covalent Bond", ids("1804,1810,3521,3522,4983,4992,5010,5012,5017,5021,5030,5040,5763,5767"), ids("3822,3839,3840,3841,11381,11382,11419,13741,13746"), ids("6371")),
+                SubtopicDef("Covalent Bond", ids("1804,1810,3521,3522,4983,4992,5010,5012,5017,5021,5030,5040,5763,5767"), ids("3822,3839,3840,3841,11381,11382,11419,13741,13746"), ids("6371,6546")),
                 SubtopicDef("Coordinate Covalent Bond", ids("4979"), ids("3823,13743,13744,13747"), ids("2459")),
             )
         ),
@@ -963,10 +963,10 @@ object TopicQuestions {
             title = "Intermolecular Forces of Attraction",
             mcqIds = ids("1803,1806,4978,4987,4988,4989,4998,5009,5018,5025,5027,5033,5043,5047,5764"),
             shortIds = ids("3819,3835,3836,3837,11420"),
-            longIds = ids("5391,5401,6368"),
+            longIds = ids("5391,5401,6368,6547"),
             subtopics = listOf(
                 SubtopicDef("Dipole-Dipole Forces of Attraction", ids("4988"), ids("3836,11420"), ids("5391")),
-                SubtopicDef("Hydrogen Bonding", ids("1803,4978,4989,4998,5018,5047"), ids("3837"), ids("5401,6368")),
+                SubtopicDef("Hydrogen Bonding", ids("1803,4978,4989,4998,5018,5047"), ids("3837"), ids("5401,6368,6547")),
             )
         ),
         TopicDef(
@@ -1036,7 +1036,7 @@ object TopicQuestions {
             title = "The Mole and Molar Mass",
             mcqIds = ids("1811,1815,1816,3520,5054,5062,5065,5067,5069,5070,5074,5078,5083,5088,5090,5095,5096,5102,5106,5114,5116,5120,5133,5135"),
             shortIds = ids("3853,11384,11385,11417,13749"),
-            longIds = ids("2462,6383,6397"),
+            longIds = ids("2462,6383,6397,6545"),
         ),
         TopicDef(
             number = "4.8",
@@ -1130,22 +1130,22 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "Reversible and Irreversible Changes",
-            mcqIds = ids("3524,5195,5196,5203,5204,5212,5214,5218,5221,5222,5237,5239,5242,5246,5250,5771"),
-            shortIds = ids("3885,3886,3887,3888,3890,3893,3894,3895,3901,11388,11422"),
+            mcqIds = ids("3524,5195,5196,5203,5204,5212,5214,5218,5221,5222,5237,5239,5242,5246,5250,5771,5783"),
+            shortIds = ids("3885,3886,3887,3888,3890,3893,3894,3895,3901,11388,11422,13901"),
             longIds = ids("6405,6406,6407,6409,6410"),
         ),
         TopicDef(
             number = "6.2",
             title = "Dynamic Equilibrium",
-            mcqIds = ids("1826,1828,1830,5202,5206,5207,5208,5210,5211,5213,5216,5217,5224,5230,5240,5241,5243,5244,5252,5253,5769,5772"),
-            shortIds = ids("3898,3899,11421"),
+            mcqIds = ids("1826,1828,1830,5202,5206,5207,5208,5210,5211,5213,5216,5217,5224,5230,5240,5241,5243,5244,5252,5253,5769,5772,5785"),
+            shortIds = ids("3898,3899,11421,13898"),
             longIds = ids("2468,6403,6404,6408"),
         ),
         TopicDef(
             number = "6.3",
             title = "Changing the Physical Conditions of a Chemical Reaction",
-            mcqIds = ids("1827,1829,1831,1832,5194,5197,5198,5199,5200,5201,5205,5209,5215,5219,5220,5223,5225,5226,5227,5228,5229,5231,5232,5233,5234,5235,5236,5238,5245,5247,5248,5249,5251,5770"),
-            shortIds = ids("3889,3891,3892,3896,3897,3900,3902,3903,3904,13753"),
+            mcqIds = ids("1827,1829,1831,1832,5194,5197,5198,5199,5200,5201,5205,5209,5215,5219,5220,5223,5225,5226,5227,5228,5229,5231,5232,5233,5234,5235,5236,5238,5245,5247,5248,5249,5251,5770,5782,5784"),
+            shortIds = ids("3889,3891,3892,3896,3897,3900,3902,3903,3904,13753,13899,13900"),
             longIds = ids("2469,2471,2472"),
             subtopics = listOf(
                 SubtopicDef("Changing the Concentration", ids("5200,5215,5220,5225,5247,5248"), ids("3897"), ids("")),
@@ -1170,33 +1170,33 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "Acids and Bases",
-            mcqIds = ids("1833,1838,1840,5256,5270,5272,5274,5278,5282,5286,5295,5296,5305,5306,5309,5317,5326"),
-            shortIds = ids("3905,3906,3907,3915,3916,3917,3919,3922,3923,11423"),
+            mcqIds = ids("1833,1838,1840,5256,5270,5272,5274,5278,5282,5286,5295,5296,5305,5306,5309,5317,5326,5786,5788"),
+            shortIds = ids("3905,3906,3907,3915,3916,3917,3919,3922,3923,11423,13902"),
             longIds = ids("5392"),
         ),
         TopicDef(
             number = "7.2",
             title = "Different Concepts of Acids and Bases",
-            mcqIds = ids("1836,3525,5255,5257,5259,5263,5264,5265,5268,5280,5281,5285,5301,5303,5307,5308,5315,5319,5322,5324,5325"),
-            shortIds = ids("3908,3909,3910,3911"),
-            longIds = ids("2473,2477,5404"),
+            mcqIds = ids("1836,3525,5255,5257,5259,5263,5264,5265,5268,5280,5281,5285,5301,5303,5307,5308,5315,5319,5322,5324,5325,5787"),
+            shortIds = ids("3908,3909,3910,3911,13903,13904"),
+            longIds = ids("2473,2477,5404,6548"),
             subtopics = listOf(
-                SubtopicDef("Arrhenius Acids and Bases", ids("3525,5280,5281,5285,5303,5315"), ids("3911"), ids("2473,5404")),
-                SubtopicDef("Strong and Weak Acids and Bases", ids("1836,5259,5263,5264,5265,5301,5307,5319,5322,5324,5325"), ids("3908,3909,3910"), ids("")),
+                SubtopicDef("Arrhenius Acids and Bases", ids("3525,5280,5281,5285,5303,5315,5787"), ids("3911,13903"), ids("2473,5404")),
+                SubtopicDef("Strong and Weak Acids and Bases", ids("1836,5259,5263,5264,5265,5301,5307,5319,5322,5324,5325"), ids("3908,3909,3910"), ids("6548")),
             )
         ),
         TopicDef(
             number = "7.3",
             title = "Bronsted - Lowry concepts of Acids and Bases",
             mcqIds = ids("1841,3527,5266,5269,5276,5283,5288,5289,5293,5297,5300"),
-            shortIds = ids("3912,3918,3920,3921,11424"),
+            shortIds = ids("3912,3918,3920,3921,11424,13905"),
             longIds = ids("2476"),
         ),
         TopicDef(
             number = "7.4",
             title = "Properties of Acids and Bases",
             mcqIds = ids("1834,1835,1837,1842,3526,5254,5258,5260,5261,5262,5267,5299,5302,5304,5310,5311,5312,5313,5318,5320,5321,5327"),
-            shortIds = ids("11425,11426"),
+            shortIds = ids("11425,11426,13906"),
             longIds = ids("2475,5403"),
             subtopics = listOf(
                 SubtopicDef("Properties of Acids", ids("1835,3526,5261,5299,5302,5310,5311,5318,5321"), ids("11426"), ids("2475,5403")),
@@ -3067,6 +3067,62 @@ object TopicQuestions {
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun eng9Ch10ChapterShortIds(): Set<Int> = ids("")
 
+    /** english Class 9 Chapter 11 topics, in book order. */
+    private fun eng9Ch11Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "11.1",
+            title = "Comprehension",
+            mcqIds = ids("5789,5790,5791,5792,5793"),
+            shortIds = ids("14281,14282,14283,14284,14285,14286,14287,14288,14289,14290,14291"),
+            longIds = ids(""),
+            subtopics = listOf(
+                SubtopicDef("Analysis & Inference", ids("5789,5790,5791,5792,5793"), ids("14281,14282,14283,14284,14285,14286,14287,14288,14289,14290,14291"), ids("")),
+            )
+        ),
+        TopicDef(
+            number = "11.2",
+            title = "Vocabulary",
+            mcqIds = ids("5794,5795,5796,5797,5798,5799,5800,5801,5802,5803,5804,5805,5806,5807,5808,5809,5810,5811,5812,5813,5814,5815,5816,5817,5818,5819,5820,5821,5822,5823,5824,5825,5826,5827,5828"),
+            shortIds = ids(""),
+            longIds = ids(""),
+            subtopics = listOf(
+                SubtopicDef("Spelling", ids("5794,5795,5796,5797,5798,5799,5800,5801,5802,5803,5804,5805,5806,5807,5808,5809,5810,5811,5812,5813"), ids(""), ids("")),
+                SubtopicDef("Synonyms & Antonyms", ids("5814,5815,5816,5817,5818,5819,5820,5821"), ids(""), ids("")),
+                SubtopicDef("Word Meanings", ids("5822,5823,5824,5825,5826,5827,5828"), ids(""), ids("")),
+            )
+        ),
+        TopicDef(
+            number = "11.3",
+            title = "Grammar: Direct & Indirect Narration",
+            mcqIds = ids("5829,5830,5831,5832,5833"),
+            shortIds = ids("14292,14293,14294,14295,14296,14297,14298,14299,14300,14301"),
+            longIds = ids(""),
+            subtopics = listOf(
+                SubtopicDef("Direct & Indirect Narration", ids("5829,5830"), ids("14292,14293,14294,14295,14296,14297,14298,14299,14300,14301"), ids("")),
+                SubtopicDef("Sentence Types", ids("5831,5832,5833"), ids(""), ids("")),
+            )
+        ),
+        TopicDef(
+            number = "11.4",
+            title = "Theme & Writing",
+            mcqIds = ids(""),
+            shortIds = ids(""),
+            longIds = ids("6727,6728,6729,6730,6731"),
+            subtopics = listOf(
+                SubtopicDef("Theme & Writing", ids(""), ids(""), ids("6727,6728,6729,6730,6731")),
+            )
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun eng9Ch11ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun eng9Ch11ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun eng9Ch11ChapterShortIds(): Set<Int> = ids("")
+
     /** islamiyat Class 9 Chapter 1 topics, in book order. */
     private fun isl9Ch1Topics(): List<TopicDef> = listOf(
         TopicDef(
@@ -3503,15 +3559,15 @@ object TopicQuestions {
             number = "6.7",
             title = "صوفیہ کرام",
             mcqIds = ids("4294,4297,4302,4306,4308,4310,4313,4318,4325,4327,4329,4336,4345,4347,4352,4358,4361,4362,4363,4368,4382,4391,4410,4412,4424,4432,4434,4439,4445,4449,4462,4468,4474,4477,4482,4486,4494,4496,4502,4509,4510,4519,4522,4527,4531,4532"),
-            shortIds = ids(""),
+            shortIds = ids("13907,13908,13909"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("حضرت شیخ فرید الدین عطار رحمۃ اللہ علیہ", ids("4294,4308,4531"), ids(""), ids("")),
-                SubtopicDef("حضرت امام بری (سید عبداللطیف) رحمۃ اللہ علیہ", ids("4297,4329,4361,4382,4412,4519"), ids(""), ids("")),
+                SubtopicDef("حضرت امام بری (سید عبداللطیف) رحمۃ اللہ علیہ", ids("4297,4329,4361,4382,4412,4519"), ids("13909"), ids("")),
                 SubtopicDef("حضرت خواجہ نظام الدین اولیاء رحمۃ اللہ علیہ", ids("4302,4325,4336,4345,4352,4362,4434,4494,4522"), ids(""), ids("")),
                 SubtopicDef("حضرت مولانا عبدالرحمن جامی رحمۃ اللہ علیہ", ids("4306,4347,4358,4410,4439,4449,4482,4527"), ids(""), ids("")),
                 SubtopicDef("حضرت ابن عربی رحمۃ اللہ علیہ", ids("4310,4368,4424,4432,4468,4486"), ids(""), ids("")),
-                SubtopicDef("حضرت لعل شہباز قلندر رحمۃ اللہ علیہ", ids("4313,4318,4391,4474,4496,4509,4510,4532"), ids(""), ids("")),
+                SubtopicDef("حضرت لعل شہباز قلندر رحمۃ اللہ علیہ", ids("4313,4318,4391,4474,4496,4509,4510,4532"), ids("13907,13908"), ids("")),
                 SubtopicDef("حضرت ابو القاسم قشیری رحمۃ اللہ علیہ", ids("4327,4363,4445,4462,4477,4502"), ids(""), ids("")),
             )
         ),
@@ -3573,21 +3629,21 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Introduction to Real Numbers",
-            mcqIds = ids("1904,1905,1906,1907,1908,1909,1911"),
+            mcqIds = ids("1904,1905,1906,1907,1908,1909,1911,6499,6500,6501,6502,6503,6504,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6515,6516,6517"),
             shortIds = ids("5090,5091,5092,5093,5094,5095,5096,5097,5098,5099,5100,5101,5102,5103,5104,5105,5106,5107,5108,5109,5110,5111,5112,5113,5114,5115,5116,5117,5118,5119,5121,5122,5123"),
             longIds = ids("2814,2815,2816"),
         ),
         TopicDef(
             number = "1.2",
             title = "Radical Expressions",
-            mcqIds = ids("1910,1912,1913"),
+            mcqIds = ids("1910,1912,1913,6518,6519"),
             shortIds = ids(""),
             longIds = ids("2780,2781,2782,2783,2784,2785,2786,2787,2788,2789,2790,2791,2792,2793,2794,2795,2796,2797,2798,2799,2800,2801,2802,2803,2804,2805,2817,2818,2819"),
         ),
         TopicDef(
             number = "1.3",
             title = "Application of Real Numbers in Daily Life",
-            mcqIds = ids(""),
+            mcqIds = ids("6520"),
             shortIds = ids("5120"),
             longIds = ids("2806,2807,2808,2809,2810,2811,2812,2813,2820,2821,2822"),
         ),
@@ -3607,7 +3663,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Scientific Notation",
-            mcqIds = ids("1914,1915"),
+            mcqIds = ids("1914,1915,6521,6522"),
             shortIds = ids("5124,5125,5126,5127,5128,5129,5130,5131,5132,5133,5134,5135,5136,5137,5138,5139,5211,5212,5213,5214,5215,5216"),
             longIds = ids(""),
             subtopics = listOf(
@@ -3618,7 +3674,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.2",
             title = "Logarithm",
-            mcqIds = ids("1917,1918,1920,1921,1923"),
+            mcqIds = ids("1917,1918,1920,1921,1923,6523,6524,6525"),
             shortIds = ids("5140,5141,5142,5143,5144,5145,5146,5147,5148,5149,5150,5151,5152,5153,5154,5155,5156,5157,5158,5159,5160,5161,5217,5218,5219,5220,5221,5222,5223,5224,5225"),
             longIds = ids(""),
             subtopics = listOf(
@@ -3628,7 +3684,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.3",
             title = "Common Logarithm",
-            mcqIds = ids("1916,1919"),
+            mcqIds = ids("1916,1919,6526,6527,6528,6529,6530,6531"),
             shortIds = ids("5162,5163,5164,5165,5166,5167,5168,5169,5170,5171,5172,5173,5174,5175,5176,5177,5178,5179,5180,5181,5182,5232,5233,5234"),
             longIds = ids(""),
             subtopics = listOf(
@@ -3641,7 +3697,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.4",
             title = "Laws of Logarithm",
-            mcqIds = ids("1922"),
+            mcqIds = ids("1922,6532,6533"),
             shortIds = ids("5183,5184,5185,5186,5187,5188,5189,5190,5191,5192,5193,5194,5195,5196,5197,5198,5199,5200,5201,5202,5203,5204,5205,5206,5207,5208,5209,5210,5226,5227,5228,5229,5230,5231"),
             longIds = ids("2823,2824,2825,2826"),
         ),
@@ -3661,21 +3717,21 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Mathematics as the Study of Patterns, Structures and Relationships",
-            mcqIds = ids("1924,1925"),
+            mcqIds = ids("1924,1925,6534,6535,6536,6537,6538,6539,6540"),
             shortIds = ids("5235,5236,5237,5238,5239,5240,5241,5242,5243,5244,5245,5246,5247,5248,5249,5250,5251,5252,5253,5254,5255,5256,5257,5258,5259,5260,5261,5262,5263,5264,5265,5266,5267,5268,5269,5270,5297,5298,5299,5300,5301,5302,5303,5304"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.2",
             title = "Operations on Sets",
-            mcqIds = ids("1926,1927,1928,1929"),
+            mcqIds = ids("1926,1927,1928,1929,6541,6542,6543,6544,6545,6546,6547,6548,6549,6550,6551"),
             shortIds = ids("5271,5272,5273,5274,5275,5276,5277,5278,5279,5280,5281,5282,5283,5284,5305,5306,5307,5308,5309,5310,5311,5312,5313,5314,5315,5316,5317,5318,5319,5320,5321,5322,5323"),
             longIds = ids("2827,2828,2829,2830,2831,2832,2833,2834,2835,2836,2840,2841,2842,2843,2847,2848,2849,2850,2851,2852,2853,2854"),
         ),
         TopicDef(
             number = "3.3",
             title = "Binary Relations",
-            mcqIds = ids("1930,1931,1932,1933"),
+            mcqIds = ids("1930,1931,1932,1933,6552,6553,6554,6555,6556,6557,6558,6559,6560,6561,6562,6563"),
             shortIds = ids("5285,5286,5287,5288,5289,5290,5291,5292,5293,5294,5295,5296,5324,5325,5326,5327,5328,5329,5330"),
             longIds = ids("2837,2838,2839,2844,2845"),
             subtopics = listOf(
@@ -3700,21 +3756,21 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Identifying Common Factors and Trinomials Concretely, Pictorially and Symbolically",
-            mcqIds = ids("1934,1935"),
+            mcqIds = ids("1934,1935,6564,6565,6566,6567"),
             shortIds = ids("5331,5332,5333,5334,5335,5336,5337,5338,5339,5340,5341,5342,5343,5344,5345,5346,5347,5348,5349,5350,5351,5352,5353,5354,5355,5356,5379,5382,5383"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.2",
             title = "Factorization of Quadratic and Cubic Expressions",
-            mcqIds = ids("1941,1942,1943"),
+            mcqIds = ids("1941,1942,1943,6568,6569,6570,6571,6572,6573"),
             shortIds = ids("5357,5358,5359,5360,5361,5362,5363,5364,5365,5366,5367,5368,5369,5370,5371,5372,5380,5381,5384,5385,5386,5387"),
             longIds = ids("2855,2856,2857,2858,2859,2860"),
         ),
         TopicDef(
             number = "4.3",
             title = "Highest Common Factor (HCF) and Least Common Multiple (LCM) of Algebraic Expressions",
-            mcqIds = ids("1936,1937,1938,1940"),
+            mcqIds = ids("1936,1937,1938,1940,6574,6575,6576,6577,6578,6579"),
             shortIds = ids(""),
             longIds = ids("2861,2862,2863,2864,2865,2866,2867,2868,2869,2870,2871,2872,2873,2874,2875,2876,2877,2878,2887,2888,2889,2890"),
         ),
@@ -3748,7 +3804,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.2",
             title = "Linear Inequalities",
-            mcqIds = ids("1946,1947,1948,1949,1951"),
+            mcqIds = ids("1946,1947,1948,1949,1951,6580,6581,6582,6583,6584,6585,6586,6587,6588"),
             shortIds = ids("5394,5395,5396,5397,5398,5399,5402,5403"),
             longIds = ids(""),
         ),
@@ -3775,35 +3831,35 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "Identifying Angles in Standard Position (Degrees and Radians)",
-            mcqIds = ids("1954,1959,1960"),
+            mcqIds = ids("1954,1959,1960,6589,6590,6591,6592"),
             shortIds = ids("5404,5405,5406,5407,5408,5409,5410,5411,5412,5413,5414,5415,5416,5417,5418,5419,5420,5421,5510,5511,5512,5513,5514,5515"),
             longIds = ids("2901,2902,2903,2904"),
         ),
         TopicDef(
             number = "6.2",
             title = "Trigonometric Ratios",
-            mcqIds = ids("1955,1961"),
+            mcqIds = ids("1955,1961,6593,6594"),
             shortIds = ids("5422,5423,5424,5425,5426,5427,5428,5429,5430,5431,5432,5433,5434,5435,5436,5437,5438,5439,5440,5441,5442,5443,5444,5445,5446,5447,5448,5449,5450,5451,5452,5453,5454,5455,5456,5457,5458,5459,5460,5461,5462,5463,5464,5465,5466,5467,5468,5469,5470,5471,5472,5473,5474,5475,5476,5477,5478,5479"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.3",
             title = "Trigonometric Identities",
-            mcqIds = ids("1957,1958,1963"),
+            mcqIds = ids("1957,1958,1963,6595,6596,6597,6598,6599,6600,6601"),
             shortIds = ids("5480,5481,5482,5483,5484,5516"),
             longIds = ids("2905,2906,2907,2908,2909,2910,2911,2912,2913,2914,2915,2943,2944,2945,2946,2947,2948"),
         ),
         TopicDef(
             number = "6.4",
             title = "Values of Trigonometric Ratios of Special Angles",
-            mcqIds = ids("1962"),
+            mcqIds = ids("1962,6602"),
             shortIds = ids("5485,5486,5487,5488,5489,5490,5491,5492,5493,5494,5495,5496,5497,5498,5499,5500,5501,5502,5503,5504,5505,5506,5507"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.5",
             title = "Solution of a Triangle",
-            mcqIds = ids(""),
+            mcqIds = ids("6603"),
             shortIds = ids("5508,5509"),
             longIds = ids("2916,2917,2918,2919,2920,2921,2922,2923,2924,2925,2926,2927,2928,2929,2930,2931,2932"),
         ),
@@ -3830,14 +3886,14 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "Coordinate Plane",
-            mcqIds = ids("1967,1968"),
+            mcqIds = ids("1967,1968,6604,6605,6606,6607,6608,6609"),
             shortIds = ids("5517,5518,5519,5520,5521,5522,5523,5524,5525,5526,5527,5528,5529,5530,5531,5532,5533,5534,5535,5536,5537,5556,5557"),
             longIds = ids("2951,2952,2953,2954,2955,2956,2957"),
         ),
         TopicDef(
             number = "7.2",
             title = "Equations of Straight Lines",
-            mcqIds = ids("1964,1965,1966,1969,1970,1971,1972,1973"),
+            mcqIds = ids("1964,1965,1966,1969,1970,1971,1972,1973,6610,6611,6612,6613,6614,6615,6616,6617,6618"),
             shortIds = ids("5538,5539,5540,5541,5542,5543,5544,5545,5546,5547,5548,5549,5550,5551,5552,5558,5559,5560,9355"),
             longIds = ids("2958,2959,2960,2961,2962,2963,2964,2965,2966,2967,2968,2969,2970,2971,2972,2973,2974,2985"),
         ),
@@ -3864,7 +3920,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.1",
             title = "Statement",
-            mcqIds = ids("1976,1977,1978,1979,1980,1981,1982,1983"),
+            mcqIds = ids("1976,1977,1978,1979,1980,1981,1982,1983,6619,6620,6621,6622,6623,6624,6625,6626"),
             shortIds = ids("5562,5563,5564,5565,5566,5567,5568,5569,5570"),
             longIds = ids("2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004"),
             subtopics = listOf(
@@ -3891,28 +3947,28 @@ object TopicQuestions {
         TopicDef(
             number = "9.1",
             title = "Similarity of Polygons",
-            mcqIds = ids("1984"),
+            mcqIds = ids("1984,6627,6628,6629,6630,6631"),
             shortIds = ids("5571,5572,5573,5574,5575,5576,5577,5578,5579,5580,5624,5625,5630"),
             longIds = ids("3005,3006,3007"),
         ),
         TopicDef(
             number = "9.2",
             title = "Area of Similar Figures",
-            mcqIds = ids("1985,1988,1990"),
+            mcqIds = ids("1985,1988,1990,6632,6633"),
             shortIds = ids("5581,5582,5583,5584,5585,5586,5587,5588,5589,5590,5591,5592,5593,5594,5595,5596,5597,5622,5628,5631,5632"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "9.3",
             title = "Volume of Similar Solids",
-            mcqIds = ids("1986"),
+            mcqIds = ids("1986,6634"),
             shortIds = ids("5598,5599,5600,5601,5602,5603,5604,5605,5606,5607,5608,5609,5623,5626,5627,5629,5633"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "9.4",
             title = "Geometrical Properties of Polygon and their Applications",
-            mcqIds = ids("1987,1989,1991,1992,1993"),
+            mcqIds = ids("1987,1989,1991,1992,1993,6635,6636,6637,6638,6639,6640,6641"),
             shortIds = ids("5610,5611,5612,5613,5614,5615,5616,5617,5618,5619,5620"),
             longIds = ids("3008,3009,3010,3011"),
             subtopics = listOf(
@@ -3938,7 +3994,7 @@ object TopicQuestions {
         TopicDef(
             number = "10.1",
             title = "Functions and their Graphs",
-            mcqIds = ids("1994,1995,1996,1997,1998,1999,2000,2001,2002,2003"),
+            mcqIds = ids("1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,6642,6643,6644,6645,6646,6647,6648,6649"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -3977,35 +4033,35 @@ object TopicQuestions {
         TopicDef(
             number = "11.1",
             title = "Construction of Triangles",
-            mcqIds = ids("2004,2005,2006"),
+            mcqIds = ids("2004,2005,2006,6650,6651,6652,6653,6654,6655,6656,6657"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.2",
             title = "Perpendicular Bisectors and Medians of a Triangle",
-            mcqIds = ids("2007"),
+            mcqIds = ids("2007,6658,6659,6660,6661,6662,6663"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.3",
             title = "Angle Bisector of a Triangle",
-            mcqIds = ids("2008"),
+            mcqIds = ids("2008,6664,6665,6666"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.4",
             title = "Altitudes of Triangle",
-            mcqIds = ids(""),
+            mcqIds = ids("6667,6668,6669"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.5",
             title = "Loci and Construction",
-            mcqIds = ids("2009,2010,2011,2012,2013"),
+            mcqIds = ids("2009,2010,2011,2012,2013,6670,6671,6672"),
             shortIds = ids("5639,5640,5641,5642,5645,5646,5647,5648"),
             longIds = ids("3017,3018,3019,3020,3021,3022,3023,3024,3025,3026,3027,3028,3029"),
             subtopics = listOf(
@@ -4016,7 +4072,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.6",
             title = "Real Life Application of Loci",
-            mcqIds = ids(""),
+            mcqIds = ids("6673,6674"),
             shortIds = ids("5643,5644"),
             longIds = ids(""),
         ),
@@ -4036,7 +4092,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.1",
             title = "Ungrouped and Grouped Data",
-            mcqIds = ids("2014,2015,2016,2017,2018"),
+            mcqIds = ids("2014,2015,2016,2017,2018,6675,6676,6677,6678,6679,6680"),
             shortIds = ids("5649,5650,5651,5652,5653,5654,5655,5656,5680,5681,5684,5685,5686,5687"),
             longIds = ids("3030,3031,3032,3033,3041"),
             subtopics = listOf(
@@ -4048,7 +4104,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.2",
             title = "Measures of Location (Central Tendency)",
-            mcqIds = ids("2019,2020,2021,2022,2023"),
+            mcqIds = ids("2019,2020,2021,2022,2023,6681,6682,6683,6684,6685,6686"),
             shortIds = ids("5657,5658,5659,5660,5661,5662,5663,5664,5665,5666,5667,5668,5669,5670,5671,5672,5673,5674,5675,5676,5677,5678,5679,5682,5683,5688,5689,5690,5691,5692"),
             longIds = ids("3034,3035,3036,3037,3038,3039,3040,3042"),
             subtopics = listOf(
@@ -4074,14 +4130,14 @@ object TopicQuestions {
         TopicDef(
             number = "13.1",
             title = "Probability of Single Event",
-            mcqIds = ids("2024,2025,2029,2030,2031,2032"),
+            mcqIds = ids("2024,2025,2029,2030,2031,2032,6687,6688"),
             shortIds = ids("5693,5694,5695,5696,5697,5698,5699,5700,5701,5704,5706,5707,5708,5712,5713,5714,5717,5718,5719,5730,5731,5732,5735,5736,5739"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "13.2",
             title = "Probability of an Event Not Occurring",
-            mcqIds = ids("2033"),
+            mcqIds = ids("2033,6689,6690,6691,6692"),
             shortIds = ids("5702,5703,5705,5709,5710,5711,5715,5716,5720,5733,5734,5737,5738,5740"),
             longIds = ids(""),
         ),
@@ -4109,7 +4165,7 @@ object TopicQuestions {
         TopicDef(
             number = "13.6",
             title = "Expected Frequency",
-            mcqIds = ids(""),
+            mcqIds = ids("6693,6694"),
             shortIds = ids("5729,5742"),
             longIds = ids("3046"),
         ),
@@ -4136,35 +4192,35 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Physical and Non-Physical Quantities",
-            mcqIds = ids("152"),
+            mcqIds = ids("152,5834,5835,5836,5837,5838,5839,5840,5841"),
             shortIds = ids("80,3031,3032,3033"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.2",
             title = "Base and Derived Quantities",
-            mcqIds = ids("151"),
+            mcqIds = ids("151,5842,5843,5844,5845,5846,5847,5848,5849,5850,5851"),
             shortIds = ids("81,83,3034,3035,3036,3037,3073,3087"),
             longIds = ids("6247"),
         ),
         TopicDef(
             number = "1.3",
             title = "International System of Units",
-            mcqIds = ids("150"),
+            mcqIds = ids("150,5852,5853,5854,5855,5856,5857,5858,5859,5860,5861,5862,5863,5864,5865,5866,5867,5868,5869,5870,5871,5872,5873,5874,5875,5876,5877,5878,5879,5880,5881"),
             shortIds = ids("82,84,85,86,164,3038,3039,3059,3061"),
             longIds = ids("22,23,27,2236,2244"),
         ),
         TopicDef(
             number = "1.4",
             title = "Scientific Notation",
-            mcqIds = ids("158"),
+            mcqIds = ids("158,5882,5883,5884,5885,5886,5887,5888,5889,5890,5891,5892"),
             shortIds = ids("3040"),
             longIds = ids("2238,2239,2240,2241,2243,2245"),
         ),
         TopicDef(
             number = "1.5",
             title = "Length Measuring Instruments",
-            mcqIds = ids("149,157,159"),
+            mcqIds = ids("149,157,159,5893,5894,5895,5896,5897,5898,5899,5900,5901,5902,5903,5904,5905,5906,5907"),
             shortIds = ids("87,88,3041,3043,3045,3046,3070,3072,3074,3077,3078,3085,3086"),
             longIds = ids("24,25,26,81,6248,6415,6416,6417"),
             subtopics = listOf(
@@ -4177,56 +4233,56 @@ object TopicQuestions {
         TopicDef(
             number = "1.6",
             title = "Mass Measuring Instruments",
-            mcqIds = ids(""),
+            mcqIds = ids("5908,5909,5910,5911"),
             shortIds = ids("3047,3048,3058,3080"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.7",
             title = "Time Measuring Instruments",
-            mcqIds = ids(""),
+            mcqIds = ids("5912,5913"),
             shortIds = ids("3075,3079"),
             longIds = ids("28"),
         ),
         TopicDef(
             number = "1.8",
             title = "Volume Measuring Instruments",
-            mcqIds = ids("153,154,155"),
+            mcqIds = ids("153,154,155,5914,5915,5916,5917"),
             shortIds = ids("3049,3050,3069,3081,3082"),
             longIds = ids("29"),
         ),
         TopicDef(
             number = "1.9",
             title = "Errors in Measurements",
-            mcqIds = ids(""),
+            mcqIds = ids("5918,5919,5920,5921,5922,5923,5924,5925"),
             shortIds = ids("3042,3044,3051,3052,3053,3060,3062,3063,3064,3065"),
             longIds = ids("6249"),
         ),
         TopicDef(
             number = "1.10",
             title = "Uncertainty in a Measurement",
-            mcqIds = ids(""),
+            mcqIds = ids("5926,5927,5928,5929,5930"),
             shortIds = ids("3054"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.11",
             title = "Significant Figures",
-            mcqIds = ids("156"),
+            mcqIds = ids("156,5931,5932,5933,5934,5935,5936,5937,5938,5939,5940"),
             shortIds = ids("3055,3071,3076,3083"),
             longIds = ids("2242,6418"),
         ),
         TopicDef(
             number = "1.12",
             title = "Precision and Accuracy",
-            mcqIds = ids(""),
+            mcqIds = ids("5941,5942,5943,5944"),
             shortIds = ids("3056,3057,3084"),
             longIds = ids("6250"),
         ),
         TopicDef(
             number = "1.13",
             title = "Rounding Off the Digits",
-            mcqIds = ids(""),
+            mcqIds = ids("5945,5946,5947"),
             shortIds = ids("3066,3067,3068"),
             longIds = ids(""),
         ),
@@ -4246,21 +4302,21 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Scalars and Vectors",
-            mcqIds = ids(""),
+            mcqIds = ids("5948,5949,5950,5951,5952,5953,5954,5955,5956,5957,5958,5959,5960,5961,5962"),
             shortIds = ids("89,90,91,94,3091,3092,3093,3094,3095,3096,3097,3122,3123,3124,3125,3147,3148,3149,3152"),
             longIds = ids("2246,6260,6419"),
         ),
         TopicDef(
             number = "2.2",
             title = "Rest and Motion",
-            mcqIds = ids("161"),
+            mcqIds = ids("161,5963,5964"),
             shortIds = ids("3098,3099,3126,3127"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.3",
             title = "Types of Motion",
-            mcqIds = ids(""),
+            mcqIds = ids("5965,5966,5967,5968,5969,5970,5971,5972,5973,5974,5975,5976"),
             shortIds = ids("3100,3101,3102,3103,3104,3105,3128,3129,3130"),
             longIds = ids("6262"),
             subtopics = listOf(
@@ -4272,49 +4328,49 @@ object TopicQuestions {
         TopicDef(
             number = "2.4",
             title = "Distance and Displacement",
-            mcqIds = ids("160"),
+            mcqIds = ids("160,5977,5978,5979,5980,5981,5982,5983,5984"),
             shortIds = ids("3106,3107"),
             longIds = ids("6259,6263"),
         ),
         TopicDef(
             number = "2.5",
             title = "Speed and Velocity",
-            mcqIds = ids(""),
+            mcqIds = ids("5985,5986,5987,5988,5989,5990,5991,5992,5993,5994,5995,5996,5997,5998"),
             shortIds = ids("95,3108,3109,3110,3111,3112,3131,3132,3133,3134,3153"),
             longIds = ids("31,2248,2254"),
         ),
         TopicDef(
             number = "2.6",
             title = "Acceleration",
-            mcqIds = ids(""),
+            mcqIds = ids("5999,6000,6001,6002,6003,6004,6005,6006,6007,6008,6009"),
             shortIds = ids("96,3113,3114,3115,3116,3135,3136,3137,3154"),
             longIds = ids("32,2249"),
         ),
         TopicDef(
             number = "2.7",
             title = "Graphical Analysis of Motion",
-            mcqIds = ids(""),
+            mcqIds = ids("6010,6011,6012,6013,6014,6015"),
             shortIds = ids("92,3117,3138,3139,3150"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.8",
             title = "Gradient of a Distance-Time Graph",
-            mcqIds = ids("165,168"),
+            mcqIds = ids("165,168,6016"),
             shortIds = ids("3118,3141"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.9",
             title = "Speed-Time Graph",
-            mcqIds = ids("169"),
+            mcqIds = ids("169,6017"),
             shortIds = ids("3140"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.10",
             title = "Gradient of a Speed-Time Graph",
-            mcqIds = ids("167"),
+            mcqIds = ids("167,6018,6019"),
             shortIds = ids("3142"),
             longIds = ids(""),
         ),
@@ -4328,14 +4384,14 @@ object TopicQuestions {
         TopicDef(
             number = "2.12",
             title = "Solving Problems for Motion Under Gravity",
-            mcqIds = ids("163,164"),
+            mcqIds = ids("163,164,6020,6021,6022,6023"),
             shortIds = ids(""),
             longIds = ids("30,2250,2251,2252"),
         ),
         TopicDef(
             number = "2.13",
             title = "Free Fall Acceleration",
-            mcqIds = ids("162"),
+            mcqIds = ids("162,6024,6025,6026,6027,6028,6029,6030,6031"),
             shortIds = ids("93,3119,3144,3145,3151"),
             longIds = ids("2247,2253,2255,6266"),
         ),
@@ -4355,28 +4411,28 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Concept of Force",
-            mcqIds = ids("172"),
+            mcqIds = ids("172,6032,6033,6034,6035,6036,6037,6038,6039,6040,6041,6042,6043"),
             shortIds = ids("97,98,3155,3156,3158,3159,3160,3161,3162,3163,3164,3186,3187,3188,3189,3190,3216,13876"),
             longIds = ids("6291,6422"),
         ),
         TopicDef(
             number = "3.2",
             title = "Fundamental Forces",
-            mcqIds = ids(""),
+            mcqIds = ids("6044,6045,6046,6047,6048,6049,6050,6051"),
             shortIds = ids("3165,3166,3167,3168,3169,3191,3192"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.3",
             title = "Forces in a Free-Body Diagram",
-            mcqIds = ids(""),
+            mcqIds = ids("6052,6053,6054,6055"),
             shortIds = ids("3170,3193"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.4",
             title = "Newton's Laws of Motion",
-            mcqIds = ids("170,171,5773"),
+            mcqIds = ids("170,171,5773,6056,6057,6058,6059,6060,6061,6062,6063,6064,6065,6066,6067,6068,6069,6070,6071,6072,6073,6074,6075,6076"),
             shortIds = ids("99,101,102,103,106,3171,3172,3173,3174,3175,3194,3195,3196,3197,3198,3199,3200,3201,3217,3218,3219,3220,3222,13879"),
             longIds = ids("33,35,37,2256,2258,2262,6292,6420,6425"),
             subtopics = listOf(
@@ -4388,28 +4444,28 @@ object TopicQuestions {
         TopicDef(
             number = "3.5",
             title = "Limitations of Newton's Laws of Motion",
-            mcqIds = ids(""),
+            mcqIds = ids("6077,6078,6079,6080"),
             shortIds = ids("3202"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.6",
             title = "Mass and Weight",
-            mcqIds = ids("2327,2328,2330,5774,5776"),
+            mcqIds = ids("2327,2328,2330,5774,5776,6081,6082,6083,6084,6085,6086"),
             shortIds = ids("3176,3177,3203,3204,3206,3207,13878"),
             longIds = ids("2257,6423"),
         ),
         TopicDef(
             number = "3.7",
             title = "Mechanical and Electronic Balances",
-            mcqIds = ids("2329"),
+            mcqIds = ids("2329,6087,6088,6089,6090,6091,6092"),
             shortIds = ids("3205"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.8",
             title = "Friction",
-            mcqIds = ids("178,2331"),
+            mcqIds = ids("178,2331,6093,6094,6095,6096,6097,6098,6099"),
             shortIds = ids("104,105,3157,3178,3179,3180,3181,3182,3208,3209,3210,3211,3221,9363,9365"),
             longIds = ids("38,6281,6295,6424"),
             subtopics = listOf(
@@ -4419,14 +4475,14 @@ object TopicQuestions {
         TopicDef(
             number = "3.9",
             title = "Momentum and Impulse",
-            mcqIds = ids("173,176,177,5775,5777"),
+            mcqIds = ids("173,176,177,5775,5777,6100,6101,6102,6103,6104,6105,6106,6107,6108,6109,6110,6111,6112"),
             shortIds = ids("100,3183,3184,3212,3213,3214,9366,13877"),
             longIds = ids("34,36,2263,6293,6421"),
         ),
         TopicDef(
             number = "3.10",
             title = "Principle of Conservation of Momentum",
-            mcqIds = ids("174,175,5778"),
+            mcqIds = ids("174,175,5778,6113,6114,6115,6116,6117"),
             shortIds = ids("3185,3215,9364"),
             longIds = ids("2259,2260,2261,2264,6294"),
         ),
@@ -4446,56 +4502,56 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Like and Unlike Parallel Forces",
-            mcqIds = ids(""),
+            mcqIds = ids("6118,6119"),
             shortIds = ids("107,3233,3234"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.2",
             title = "Addition of Forces",
-            mcqIds = ids("179"),
+            mcqIds = ids("179,6120"),
             shortIds = ids("3235"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.3",
             title = "Turning Effect of a Force",
-            mcqIds = ids("181"),
+            mcqIds = ids("181,6121,6122,6123,6124,6125,6126,6127,6128,6129"),
             shortIds = ids("109,110,111,3236,3237,3238,3239,3240,3241,3242,3243,3264,3265"),
             longIds = ids("2266,2270"),
         ),
         TopicDef(
             number = "4.4",
             title = "Resolution of Vectors",
-            mcqIds = ids("180"),
+            mcqIds = ids("180,6130,6131,6132,6133,6134,6135,6136,6137"),
             shortIds = ids("108,3244,3245,3263"),
             longIds = ids("2265"),
         ),
         TopicDef(
             number = "4.5",
             title = "Determination of a Force from its Perpendicular Components",
-            mcqIds = ids(""),
+            mcqIds = ids("6138,6139,6140,6141,6142,6143,6144,6145"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.6",
             title = "Principle of Moments",
-            mcqIds = ids("183,184"),
+            mcqIds = ids("183,184,6146"),
             shortIds = ids("3246"),
             longIds = ids("2267,2268,2269,2273,6282"),
         ),
         TopicDef(
             number = "4.7",
             title = "Centre of Gravity and Centre of Mass",
-            mcqIds = ids("186"),
+            mcqIds = ids("186,6147,6148,6149,6150"),
             shortIds = ids("113,3223,3247,3248,3249,3268"),
             longIds = ids("6283"),
         ),
         TopicDef(
             number = "4.8",
             title = "Equilibrium",
-            mcqIds = ids(""),
+            mcqIds = ids("6151,6152,6153,6154,6155,6156,6157,6158"),
             shortIds = ids("112,3224,3225,3226,3250,3251,3252,3253,3267"),
             longIds = ids("42"),
             subtopics = listOf(
@@ -4506,14 +4562,14 @@ object TopicQuestions {
         TopicDef(
             number = "4.9",
             title = "Conditions of Equilibrium",
-            mcqIds = ids("182"),
+            mcqIds = ids("182,6159,6160,6161,6162,6163,6164"),
             shortIds = ids("3227,3228,3254,3255"),
             longIds = ids("2271,2272,2274,6284"),
         ),
         TopicDef(
             number = "4.10",
             title = "States of Equilibrium",
-            mcqIds = ids("185,187"),
+            mcqIds = ids("185,187,6165,6166,6167,6168"),
             shortIds = ids("3229,3230,3231,3258,3259,3266"),
             longIds = ids(""),
             subtopics = listOf(
@@ -4525,21 +4581,21 @@ object TopicQuestions {
         TopicDef(
             number = "4.11",
             title = "Improvement of Stability",
-            mcqIds = ids(""),
+            mcqIds = ids("6169,6170,6171"),
             shortIds = ids("114,3256,3269"),
             longIds = ids("41,43,6285"),
         ),
         TopicDef(
             number = "4.12",
             title = "Application of Stability in Real Life",
-            mcqIds = ids(""),
+            mcqIds = ids("6172,6173,6174,6175,6176"),
             shortIds = ids("3257"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.13",
             title = "Centripetal Force",
-            mcqIds = ids("188"),
+            mcqIds = ids("188,6177,6178,6179,6180,6181,6182,6183,6184,6185,6186,6187,6188,6189,6190,6191,6192,6193,6194"),
             shortIds = ids("115,3232,3260,3261,3262,3270"),
             longIds = ids("39"),
         ),
@@ -4559,14 +4615,14 @@ object TopicQuestions {
         TopicDef(
             number = "5.1",
             title = "Work",
-            mcqIds = ids("189,190"),
+            mcqIds = ids("189,190,6195,6196,6197,6198,6199,6200,6201,6202"),
             shortIds = ids("116,120,3271,3272,3297,3298,3299,3300,3301,3302,3324,3325,3327"),
             longIds = ids("84,2275,2276,2282,2283,2287"),
         ),
         TopicDef(
             number = "5.2",
             title = "Energy",
-            mcqIds = ids("193,194,195,196"),
+            mcqIds = ids("193,194,195,196,6203,6204,6205,6206,6207,6208,6209,6210,6211,6212,6213,6214,6215,6216,6217,6218,6219,6220"),
             shortIds = ids("117,119,121,122,3273,3274,3275,3276,3277,3278,3279,3280,3281,3303,3304,3305,3306,3307,3326,3328,3329"),
             longIds = ids("44,45,46,82,2278,2279,6276"),
             subtopics = listOf(
@@ -4577,14 +4633,14 @@ object TopicQuestions {
         TopicDef(
             number = "5.3",
             title = "Conservation of Energy",
-            mcqIds = ids(""),
+            mcqIds = ids("6221,6222,6223,6224,6225"),
             shortIds = ids("3282,3308"),
             longIds = ids("47,83,2280,2281,6277"),
         ),
         TopicDef(
             number = "5.4",
             title = "Sources of Energy",
-            mcqIds = ids(""),
+            mcqIds = ids("6226,6227,6228,6229,6230,6231,6232,6233,6234,6235,6236,6237,6238,6239,6240,6241"),
             shortIds = ids("3283,3284,3285,3286,3287,3288,3309,3310,3311,3312,3313"),
             longIds = ids("6280"),
             subtopics = listOf(
@@ -4602,28 +4658,28 @@ object TopicQuestions {
         TopicDef(
             number = "5.5",
             title = "Renewable and Non-Renewable Sources",
-            mcqIds = ids("197"),
+            mcqIds = ids("197,6242,6243,6244,6245,6246,6247"),
             shortIds = ids("125,3289,3290,3314,3315,3332"),
             longIds = ids("48,6278"),
         ),
         TopicDef(
             number = "5.6",
             title = "The Advantages and Disadvantages of Methods of Energy Production",
-            mcqIds = ids(""),
+            mcqIds = ids("6248,6249,6250,6251,6252,6253"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.7",
             title = "Power",
-            mcqIds = ids("191,192"),
+            mcqIds = ids("191,192,6254,6255,6256,6257,6258,6259,6260,6261"),
             shortIds = ids("118,124,3291,3292,3293,3316,3317,3318,3319,3323,3331"),
             longIds = ids("2277,2285,2286"),
         ),
         TopicDef(
             number = "5.8",
             title = "Efficiency",
-            mcqIds = ids(""),
+            mcqIds = ids("6262,6263,6264,6265,6266,6267,6268"),
             shortIds = ids("123,3294,3295,3296,3320,3321,3322,3330"),
             longIds = ids("2284,6279"),
             subtopics = listOf(
@@ -4646,14 +4702,14 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "Deformation of Solids",
-            mcqIds = ids(""),
+            mcqIds = ids("6269,6270,6271,6272"),
             shortIds = ids("130,3333,3334,3335,3336,3337,3338,3339,3354,3355,3358,3383"),
             longIds = ids("49,50"),
         ),
         TopicDef(
             number = "6.2",
             title = "Hooke's Law",
-            mcqIds = ids("198,199,204"),
+            mcqIds = ids("198,199,204,6273,6274,6275,6276,6277,6278,6279,6280,6281,6282,6283,6284"),
             shortIds = ids("131,3340,3341,3353,3356,3357,3359,3360,3384"),
             longIds = ids("2288,6286"),
             subtopics = listOf(
@@ -4663,7 +4719,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.3",
             title = "Density",
-            mcqIds = ids(""),
+            mcqIds = ids("6285,6286,6287,6288,6289,6290,6291,6292,6293,6294,6295,6296,6297,6298,6299,6300"),
             shortIds = ids("3342,3361,3362"),
             longIds = ids("56,57,2289,2290,2291"),
             subtopics = listOf(
@@ -4673,7 +4729,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.4",
             title = "Pressure",
-            mcqIds = ids(""),
+            mcqIds = ids("6301,6302,6303,6304,6305,6306,6307"),
             shortIds = ids("126,127,128,132,3343,3344,3363,3364,3365,3379,3380,3381"),
             longIds = ids("2292"),
             subtopics = listOf(
@@ -4683,14 +4739,14 @@ object TopicQuestions {
         TopicDef(
             number = "6.5",
             title = "Pressure in Liquids",
-            mcqIds = ids("200,201"),
+            mcqIds = ids("200,201,6308,6309,6310,6311"),
             shortIds = ids("133,3366,3367,3378,3385"),
             longIds = ids("51,2295,6289"),
         ),
         TopicDef(
             number = "6.6",
             title = "Atmospheric Pressure",
-            mcqIds = ids("205"),
+            mcqIds = ids("205,6312,6313,6314,6315,6316,6317,6318"),
             shortIds = ids("3345,3346,3347,3368,3369,3370,3371"),
             longIds = ids("54,2297,6290"),
             subtopics = listOf(
@@ -4701,7 +4757,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.7",
             title = "Measurement of Atmospheric Pressure",
-            mcqIds = ids(""),
+            mcqIds = ids("6319,6320,6321,6322,6323,6324,6325,6326"),
             shortIds = ids("134,3348,3372,3373,3386"),
             longIds = ids("53,55,2293"),
             subtopics = listOf(
@@ -4711,14 +4767,14 @@ object TopicQuestions {
         TopicDef(
             number = "6.8",
             title = "Measurement of Pressure by Manometer",
-            mcqIds = ids(""),
+            mcqIds = ids("6327,6328,6329"),
             shortIds = ids("3349,3374"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.9",
             title = "Pascal's Law",
-            mcqIds = ids("202,203"),
+            mcqIds = ids("202,203,6330,6331,6332,6333,6334,6335,6336"),
             shortIds = ids("129,135,3350,3351,3352,3375,3376,3377,3382,3387"),
             longIds = ids("52,2294,2296,2298,2299,6288"),
             subtopics = listOf(
@@ -4742,7 +4798,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "Kinetic Molecular Theory of Matter",
-            mcqIds = ids("5725,5726"),
+            mcqIds = ids("5725,5726,6337,6338,6339,6340,6341,6342,6343,6344,6345,6346,6347,6348,6349,6350,6351,6352"),
             shortIds = ids("136,137,138,139,3388,3389,3390,3391,3392,3393,3394,3411,3412,3413,3414,3415,3435,3439,3440,3441,3442"),
             longIds = ids("58,67,68,70,6296"),
             subtopics = listOf(
@@ -4752,7 +4808,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.2",
             title = "Temperature and Heat",
-            mcqIds = ids("5727,5728"),
+            mcqIds = ids("5727,5728,6353,6354,6355,6356,6357,6358,6359"),
             shortIds = ids("140,141,146,147,148,166,3395,3396,3397,3416,3417,3418,3419,3443,3446,3447,3448,3449"),
             longIds = ids("62,65,69"),
             subtopics = listOf(
@@ -4762,7 +4818,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.3",
             title = "Thermometers",
-            mcqIds = ids("5729,5730,5731,5732,5733,5735"),
+            mcqIds = ids("5729,5730,5731,5732,5733,5735,6360,6361,6362,6363,6364,6365,6366,6367,6368,6369,6370,6371,6372,6373,6374,6375,6376,6377,6378,6379"),
             shortIds = ids("142,165,3398,3399,3400,3401,3402,3403,3404,3405,3406,3407,3420,3421,3422,3423,3424,3425,3427,3436,3437,3438,3444"),
             longIds = ids("59,60,63,64,66,2300,2301,2302,2303,2304,2305,6298"),
             subtopics = listOf(
@@ -4776,7 +4832,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.4",
             title = "Sensitivity, Range and Linearity of Thermometers",
-            mcqIds = ids("5734"),
+            mcqIds = ids("5734,6380,6381,6382,6383,6384,6385,6386,6387"),
             shortIds = ids("143,144,145,3408,3409,3410,3426,3428,3429,3430,3432,3433,3434,3445"),
             longIds = ids("61,6299"),
             subtopics = listOf(
@@ -4788,7 +4844,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.5",
             title = "Structure of a Liquid-in-Glass Thermometer",
-            mcqIds = ids(""),
+            mcqIds = ids("6388,6389,6390,6391,6392"),
             shortIds = ids("3431"),
             longIds = ids("6300"),
         ),
@@ -4808,14 +4864,14 @@ object TopicQuestions {
         TopicDef(
             number = "8.1",
             title = "Magnetic Materials",
-            mcqIds = ids("206"),
+            mcqIds = ids("206,6393,6394,6395,6396"),
             shortIds = ids("3450,3451,3452,3453,3475,3476,3477"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.2",
             title = "Properties of Magnets",
-            mcqIds = ids(""),
+            mcqIds = ids("6397,6398,6399,6400,6401,6402,6403,6404"),
             shortIds = ids("3454,3455,3456,3478,3479,3480,3481"),
             longIds = ids("71,6301,6302"),
             subtopics = listOf(
@@ -4828,21 +4884,21 @@ object TopicQuestions {
         TopicDef(
             number = "8.3",
             title = "Induced Magnetism",
-            mcqIds = ids(""),
+            mcqIds = ids("6405,6406,6407,6408,6409,6410,6411,6412"),
             shortIds = ids("3457,3458,3482,3483"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.4",
             title = "Temporary and Permanent Magnets",
-            mcqIds = ids("208"),
+            mcqIds = ids("208,6413,6414,6415,6416,6417,6418,6419,6420,6421,6422"),
             shortIds = ids("149,3459,3460,3484,3485"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.5",
             title = "Magnetic Fields",
-            mcqIds = ids("207"),
+            mcqIds = ids("207,6423,6424,6425,6426,6427,6428,6429,6430,6431,6432"),
             shortIds = ids("150,151,3461,3462,3463,3486,3487,3488,3489"),
             longIds = ids("6426"),
             subtopics = listOf(
@@ -4853,7 +4909,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.6",
             title = "Uses of Permanent Magnets",
-            mcqIds = ids("209"),
+            mcqIds = ids("209,6433,6434,6435,6436,6437,6438,6439"),
             shortIds = ids("3490"),
             longIds = ids("73"),
             subtopics = listOf(
@@ -4864,7 +4920,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.7",
             title = "Electromagnets",
-            mcqIds = ids(""),
+            mcqIds = ids("6440,6441,6442,6443,6444,6445,6446,6447,6448,6449"),
             shortIds = ids("3464,3465,3466,3467,3491,3492,3493,3494,3495"),
             longIds = ids("6427,6428"),
             subtopics = listOf(
@@ -4877,7 +4933,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.8",
             title = "Domain Theory of Magnetism",
-            mcqIds = ids(""),
+            mcqIds = ids("6450,6451,6452,6453,6454,6455,6456,6457,6458"),
             shortIds = ids("153,154,155,3468,3469,3470,3471,3472,3496,3497,3498,3499"),
             longIds = ids("6303,6304"),
             subtopics = listOf(
@@ -4890,7 +4946,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.9",
             title = "Magnetisation and Demagnetisation",
-            mcqIds = ids("210"),
+            mcqIds = ids("210,6459,6460,6461,6462"),
             shortIds = ids("3500,3501"),
             longIds = ids("72,6429,6431"),
             subtopics = listOf(
@@ -4902,7 +4958,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.10",
             title = "Applications of Magnets in Recording Technology",
-            mcqIds = ids(""),
+            mcqIds = ids("6463,6464,6465,6466,6467"),
             shortIds = ids("3502,3503"),
             longIds = ids(""),
             subtopics = listOf(
@@ -4913,7 +4969,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.11",
             title = "Soft Iron as Magnetic Shield",
-            mcqIds = ids("211"),
+            mcqIds = ids("211,6468,6469,6470,6471"),
             shortIds = ids("3473,3474,3504"),
             longIds = ids(""),
         ),
@@ -4933,14 +4989,14 @@ object TopicQuestions {
         TopicDef(
             number = "9.1",
             title = "Scope of Physics",
-            mcqIds = ids("5736"),
+            mcqIds = ids("5736,6472,6473,6474,6475,6476,6477,6478,6479"),
             shortIds = ids("156,3505,3506,3507,3508,3509,3510,3511,3540,3541,3542,3543,3544,3568"),
             longIds = ids("6308"),
         ),
         TopicDef(
             number = "9.2",
             title = "Branches of Physics",
-            mcqIds = ids(""),
+            mcqIds = ids("6480,6481,6482"),
             shortIds = ids("157,3512,3513,3514,3515,3516,3517,3518,3519,3520,3521,3522,3545,3546,3547,3548,3569"),
             longIds = ids("6305"),
             subtopics = listOf(
@@ -4961,7 +5017,7 @@ object TopicQuestions {
         TopicDef(
             number = "9.3",
             title = "Interdisciplinary Nature of Physics",
-            mcqIds = ids(""),
+            mcqIds = ids("6483,6484,6485,6486"),
             shortIds = ids("158,3523,3524,3525,3526,3527,3528,3529,3549,3550,3566,3570"),
             longIds = ids(""),
             subtopics = listOf(
@@ -4976,14 +5032,14 @@ object TopicQuestions {
         TopicDef(
             number = "9.4",
             title = "Interdisciplinary Research",
-            mcqIds = ids(""),
+            mcqIds = ids("6487,6488,6489,6490,6491"),
             shortIds = ids("3551"),
             longIds = ids("80"),
         ),
         TopicDef(
             number = "9.5",
             title = "Scientific Method",
-            mcqIds = ids("5741,5742,5743,5744,5745,5746"),
+            mcqIds = ids("5741,5742,5743,5744,5745,5746,6492,6493"),
             shortIds = ids("159,160,161,163,3530,3531,3532,3533,3534,3535,3536,3537,3553,3554,3555,3556,3557,3558,3567,3571,3572,3574"),
             longIds = ids("74,75,77,78,79,85,86,87,6306"),
             subtopics = listOf(
@@ -4999,7 +5055,7 @@ object TopicQuestions {
         TopicDef(
             number = "9.6",
             title = "Scientific Base of Technologies and Engineering",
-            mcqIds = ids("5737,5738,5739,5740"),
+            mcqIds = ids("5737,5738,5739,5740,6494,6495,6496,6497,6498"),
             shortIds = ids("162,3538,3539,3552,3559,3560,3561,3562,3563,3564,3565,3573"),
             longIds = ids("76"),
         ),
@@ -5019,28 +5075,28 @@ object TopicQuestions {
         TopicDef(
             number = "0.1",
             title = "Aqaid — Tawhid, Risalat aur Akhirat",
-            mcqIds = ids("613,614,619,639,644,649,685,688,697"),
+            mcqIds = ids("613,614,619,639,644,649,685,688,697,6695,6697,6702,6705"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "0.2",
             title = "Akhlaq aur Kirdar",
-            mcqIds = ids("612,618,629,668,669,684"),
+            mcqIds = ids("612,618,629,668,669,684,6696,6700,6701,6703,6704"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "0.3",
             title = "Quran ki Hidayat aur Pichli Qaumon se Sabaq",
-            mcqIds = ids("637,654,672"),
+            mcqIds = ids("637,654,672,6698"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "0.4",
             title = "Seerat-e-Tayyaba — Khandani Pas Manzar",
-            mcqIds = ids("686"),
+            mcqIds = ids("686,6699"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -5060,7 +5116,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Ta'aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("608,695"),
+            mcqIds = ids("608,695,6709,6710"),
             shortIds = ids("4031,4032,4034,4035,4036,4037,4038"),
             longIds = ids(""),
         ),
@@ -5102,7 +5158,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.7",
             title = "Hijrat-e-Habasha aur Najashi (Kitab ka Tareekhi Pas Manzar)",
-            mcqIds = ids("605,606,607"),
+            mcqIds = ids("605,606,607,6706,6707,6708,6711,6712,6713,6714,6715"),
             shortIds = ids("4026,4027,4033,4042,4043"),
             longIds = ids(""),
         ),
@@ -5122,7 +5178,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Ta'aruf-e-Surah — Naam, Khulasa, Mazameen, Fazilat, Aam Asbaq",
-            mcqIds = ids("610,696"),
+            mcqIds = ids("610,696,6716,6717,6718,6719,6720"),
             shortIds = ids("4044,4048,4049,4050,4051,4052,4053,4054,4055"),
             longIds = ids(""),
         ),
@@ -5170,7 +5226,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Ta'aruf-e-Surah — Naam, Khulasa, Mazameen, Fazilat",
-            mcqIds = ids("615"),
+            mcqIds = ids("615,6721,6722,6723"),
             shortIds = ids("4061,4062,4063,4065,4066,4067,4068"),
             longIds = ids(""),
         ),
@@ -5218,7 +5274,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Ta'aruf-e-Surah — Madani Surah, Khulasa, Mazameen",
-            mcqIds = ids("620,698,5780"),
+            mcqIds = ids("620,698,5780,6724,6725,6726,6727,6728"),
             shortIds = ids("4072,4073,4074,13894"),
             longIds = ids(""),
         ),
@@ -5266,7 +5322,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.1",
             title = "Ta'aruf-e-Surah — Furqan ka Ma'ni, Khulasa, Mazameen, Nukat",
-            mcqIds = ids("625,699"),
+            mcqIds = ids("625,699,6729,6730"),
             shortIds = ids("4078,4079,4080,4081,4082"),
             longIds = ids(""),
         ),
@@ -5307,7 +5363,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "Ta'aruf-e-Surah — Sab se Taweel Surah, Khulasa, Mazameen",
-            mcqIds = ids("630,700"),
+            mcqIds = ids("630,700,6731,6732"),
             shortIds = ids("4085,4086,4087,4088,4089"),
             longIds = ids(""),
         ),
@@ -5341,7 +5397,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "Ta'aruf-e-Surah — Naam, Khulasa, Mazameen, Nukat",
-            mcqIds = ids("635"),
+            mcqIds = ids("635,6733,6734,6735,6736,6737,6738"),
             shortIds = ids("4095,4096,4097,4098,4099,4100,4101"),
             longIds = ids("4306"),
         ),
@@ -5382,7 +5438,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.1",
             title = "Ta'aruf-e-Surah — Khulasa, Zamanah Nuzul, Wajah Tasmia, Nukat",
-            mcqIds = ids(""),
+            mcqIds = ids("6739,6740,6741,6742"),
             shortIds = ids("4105,4106,4107,4108,4109,4110"),
             longIds = ids(""),
         ),
@@ -5423,7 +5479,7 @@ object TopicQuestions {
         TopicDef(
             number = "9.1",
             title = "Ta'aruf-e-Surah — Naam, Khulasa, Mazameen, Sabr ka Paigham",
-            mcqIds = ids("645,646,702"),
+            mcqIds = ids("645,646,702,6743,6744"),
             shortIds = ids("4116,4117,4119,4120,4121"),
             longIds = ids(""),
         ),
@@ -5512,7 +5568,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.1",
             title = "Ta'aruf-e-Surah — Khulasa, Zamanah Nuzul, Wajah Tasmia, Mazameen",
-            mcqIds = ids(""),
+            mcqIds = ids("6745,6746,6747"),
             shortIds = ids("4139,4140,4141,4143,4144"),
             longIds = ids(""),
         ),
@@ -5546,7 +5602,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.1",
             title = "Ta'aruf-e-Surah — Dusra Naam, Khulasa, Fazilat, Mamul-e-Nabawi",
-            mcqIds = ids("660,663"),
+            mcqIds = ids("660,663,6748,6749,6750"),
             shortIds = ids("4148,4149,4150,4151,4153,4155"),
             longIds = ids(""),
         ),
@@ -5587,7 +5643,7 @@ object TopicQuestions {
         TopicDef(
             number = "13.1",
             title = "Ta'aruf-e-Surah — Khulasa, Wajah Tasmia, Mazameen, Nukat",
-            mcqIds = ids(""),
+            mcqIds = ids("6751,6752"),
             shortIds = ids("4158,4159,4161,4162,4163"),
             longIds = ids(""),
         ),
@@ -5635,7 +5691,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.1",
             title = "Ta'aruf-e-Surah — Fatir ka Ma'ni, Dusra Naam (Malaika), Khulasa",
-            mcqIds = ids("670,671"),
+            mcqIds = ids("670,671,6753"),
             shortIds = ids("4169,4170,4171,4174,4175"),
             longIds = ids(""),
         ),
@@ -5683,7 +5739,7 @@ object TopicQuestions {
         TopicDef(
             number = "15.1",
             title = "Ta'aruf-e-Surah — Quran ka Dil, Khulasa, Fazilat, Ajr-o-Sawab",
-            mcqIds = ids("675,676,678"),
+            mcqIds = ids("675,676,678,6754,6755,6756,6757,6758,6759"),
             shortIds = ids("4178,4179,4180,4181,4182,4183,4184,4187,4188,4189"),
             longIds = ids(""),
         ),
@@ -5731,7 +5787,7 @@ object TopicQuestions {
         TopicDef(
             number = "16.1",
             title = "Ta'aruf aur Ibtida — Saf Bandhe Farishte (Ayat 1-10)",
-            mcqIds = ids("680"),
+            mcqIds = ids("680,6760,6761,6762"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -5765,7 +5821,7 @@ object TopicQuestions {
         TopicDef(
             number = "17.1",
             title = "Ta'aruf-e-Surah — Khulasa, Wajah Tasmia, Shan-e-Nuzul, Mazameen",
-            mcqIds = ids("687"),
+            mcqIds = ids("687,6763,6764,6765,6766,6767"),
             shortIds = ids("4206,4207,4208,4211,4212"),
             longIds = ids(""),
         ),
@@ -5813,7 +5869,7 @@ object TopicQuestions {
         TopicDef(
             number = "18.1",
             title = "Ta'aruf-e-Surah — Khulasa, Shan-e-Nuzul, Wajah Tasmia, Tasalli",
-            mcqIds = ids("690"),
+            mcqIds = ids("690,6768,6769,6770,6771,6772"),
             shortIds = ids("4217,4218,4219,4220,4221,4224"),
             longIds = ids(""),
         ),
@@ -7751,7 +7807,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Introduction to Operating System (OS)",
-            mcqIds = ids("3011,3012,3013,4845,4869"),
+            mcqIds = ids("3011,3012,3013,4845,4869,5626,5627,5628,5629"),
             shortIds = ids("2275,2276,2277,2278,2279,2324,2325,2326,2327"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7764,7 +7820,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.2",
             title = "Architecture of an Operating System",
-            mcqIds = ids("3014,3015,4853"),
+            mcqIds = ids("3014,3015,4853,5630,5631,5632,5633,5634"),
             shortIds = ids("2280,2281,2282,2283,2284,2285,2286,2287,2288,2328,2329"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7776,7 +7832,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.3",
             title = "Process Management in Operating System (OS)",
-            mcqIds = ids("3016,4838,4868"),
+            mcqIds = ids("3016,4838,4868,5635,5636,5637"),
             shortIds = ids("2289,2290,2291,2292,2293,2294,2295,2296,2297,2298,2299,2300,2301,2302,2303,2304,2330,2334"),
             longIds = ids("4511"),
             subtopics = listOf(
@@ -7789,7 +7845,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.4",
             title = "Memory",
-            mcqIds = ids(""),
+            mcqIds = ids("5638,5639"),
             shortIds = ids("2305,2306,2307,2308,2331"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7800,7 +7856,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.5",
             title = "Processes vs Threads",
-            mcqIds = ids("3017"),
+            mcqIds = ids("3017,5640,5641,5642,5643"),
             shortIds = ids("2309,2310,2311"),
             longIds = ids("2210"),
             subtopics = listOf(
@@ -7811,7 +7867,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.6",
             title = "System Calls",
-            mcqIds = ids("3018,4859"),
+            mcqIds = ids("3018,4859,5644,5645,5646,5647"),
             shortIds = ids("2312,2313,2332"),
             longIds = ids("2211"),
             subtopics = listOf(
@@ -7821,7 +7877,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.7",
             title = "File System Structure and Management",
-            mcqIds = ids("4833,4848,4851"),
+            mcqIds = ids("4833,4848,4851,5648,5649,5650,5651"),
             shortIds = ids("2314,2315,2316,2317,2318,2333"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7834,7 +7890,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.8",
             title = "Types of Operating Systems",
-            mcqIds = ids(""),
+            mcqIds = ids("5652,5653,5654"),
             shortIds = ids("2319,2320,2321,2322,2323"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7860,7 +7916,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Introduction to Post-Troubleshooting",
-            mcqIds = ids(""),
+            mcqIds = ids("5655,5656,5657"),
             shortIds = ids("2335,2336,2337,2338,9492"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7872,7 +7928,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.2",
             title = "Using Built-in Diagnostic Tools",
-            mcqIds = ids("3019"),
+            mcqIds = ids("3019,5658,5659,5660,5661,5662,5663,5664,5665,5666,5667,5668"),
             shortIds = ids("2339,2340,2341,2342,2343,2344,2345,2346,2347,2348,2394,9493"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7884,7 +7940,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.3",
             title = "System Recovery Options",
-            mcqIds = ids("3020,3021,3022"),
+            mcqIds = ids("3020,3021,3022,5669,5670,5671,5672,5673"),
             shortIds = ids("2349,2350,2351,2352,2353,2354,2355,2356,2357,2358,2359,2360,2361,2362,2395,2396,2398"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7898,7 +7954,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.4",
             title = "BIOS/UEFI and Boot Process Awareness",
-            mcqIds = ids("3023"),
+            mcqIds = ids("3023,5674,5675,5676,5677,5678,5679,5680"),
             shortIds = ids("2363,2364,2365,2366,2367,2368,2369,2370,2371,2372,2373,2374,2375,2397,9494"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7922,7 +7978,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.6",
             title = "Best Practices for Preventive Maintenance",
-            mcqIds = ids("3026"),
+            mcqIds = ids("3026,5681,5682,5683,5684,5685,5686,5687"),
             shortIds = ids("2385,2386,2387,2388,2389,2390,2391,2392,2399,2400"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7955,7 +8011,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Introduction to Python Programming",
-            mcqIds = ids("3027,3028,4839,4849"),
+            mcqIds = ids("3027,3028,4839,4849,5688,5689,5690,5691,5692,5693,5694,5695"),
             shortIds = ids("2401,2402,2403,2404,2405,2406,2407,2408,2409,2410,2411,2412"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7966,7 +8022,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.2",
             title = "Basic Python Syntax and Structure",
-            mcqIds = ids("3030,3034,3035,3036,4840,4847,4855,4858,4866"),
+            mcqIds = ids("3030,3034,3035,3036,4840,4847,4855,4858,4866,5696,5697,5698,5699,5700,5701,5702,5703"),
             shortIds = ids("2413,2414,2415,2416,2417,2418,2419,2420,2421,2422,2423,2424,2425,2433,2434,2435,2437,2438,2440"),
             longIds = ids(""),
             subtopics = listOf(
@@ -7981,7 +8037,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.3",
             title = "Operators and Expressions",
-            mcqIds = ids("3029,3031,3032,3033,4835"),
+            mcqIds = ids("3029,3031,3032,3033,4835,5704,5705,5706,5707,5708,5709,5710,5711,5712,5713"),
             shortIds = ids("2426,2427,2428,2429,2430,2431,2432,2436,2439"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8008,7 +8064,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Decision Making",
-            mcqIds = ids("3040,3041"),
+            mcqIds = ids("3040,3041,5714,5715,5716,5717,5718,5719,5720,5721,5722,5723"),
             shortIds = ids("2441,2442,2443,2444,2445,2446,2447,2448,2449,2450"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8020,7 +8076,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.2",
             title = "Looping Constructs",
-            mcqIds = ids("3037,3038,3042,3045"),
+            mcqIds = ids("3037,3038,3042,3045,5724,5725,5726,5727,5728,5729,5730,5731,5732,5733"),
             shortIds = ids("2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2476,2479,2484"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8033,7 +8089,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.3",
             title = "Libraries in Python",
-            mcqIds = ids("3043"),
+            mcqIds = ids("3043,5734,5735"),
             shortIds = ids("2462,2464,2465,2481"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8043,7 +8099,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.4",
             title = "Lists in Python",
-            mcqIds = ids("3039,3044"),
+            mcqIds = ids("3039,3044,5736,5737,5738,5739,5740,5741"),
             shortIds = ids("2463,2466,2467,2468,2469,2470,2477,2480,2483,2485,2486"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8056,7 +8112,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.5",
             title = "Testing and Debugging in Python",
-            mcqIds = ids("3046"),
+            mcqIds = ids("3046,5742,5743,5744,5745,5746,5747,5748"),
             shortIds = ids("2471,2472,2473,2474,2475,2478,2482"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8080,7 +8136,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.1",
             title = "Introduction to Data Science",
-            mcqIds = ids(""),
+            mcqIds = ids("5749,5750,5751,5752"),
             shortIds = ids("2487,2488,2489"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8091,7 +8147,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.2",
             title = "Overview of the Data Science Life Cycle",
-            mcqIds = ids("3047,3048,3049,3052,3053,4834,4837,4841,4842,4843,4850,4856,4862"),
+            mcqIds = ids("3047,3048,3049,3052,3053,4834,4837,4841,4842,4843,4850,4856,4862,5753,5754,5755,5756,5757,5758,5759,5760,5761,5762,5763,5764,5765,5766,5767,5768,5769,5770,5771,5772,5773"),
             shortIds = ids("2490,2491,2492,2493,2494,2495,2496,2497,2498,2499,2500,2501,2502,2503,2504,2505,2506,2507,2508,2509,2520,2521,2522,2523,2524,2525,2526"),
             longIds = ids("2212,2213,2214,2215"),
             subtopics = listOf(
@@ -8108,7 +8164,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.3",
             title = "Tools for Visualization",
-            mcqIds = ids("3050,3054"),
+            mcqIds = ids("3050,3054,5774,5775"),
             shortIds = ids("2510,2511,2527"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8118,7 +8174,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.4",
             title = "Databases and Storing Data",
-            mcqIds = ids("3051,4854,4861,4863,4865"),
+            mcqIds = ids("3051,4854,4861,4863,4865,5776,5777,5778,5779"),
             shortIds = ids("2512,2513,2514,2515,2516,2517,2518,2519"),
             longIds = ids("2216,2217"),
             subtopics = listOf(
@@ -9705,6 +9761,279 @@ object TopicQuestions {
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun gensci10Ch11ChapterShortIds(): Set<Int> = ids("")
+
+    /** islamiyat Class 10 Chapter 1 topics, in book order. */
+    private fun isl10Ch1Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "1.1",
+            title = "اسماء الحسنیٰ — معانی",
+            mcqIds = ids("5780,5781,5782,5783,5784"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "1.2",
+            title = "حفاظت و تدوین حدیث",
+            mcqIds = ids("5198,5199,5200,5201,5202,5785,5786,5787,5788"),
+            shortIds = ids("13533,13534,13535,13536,13537"),
+            longIds = ids("6309,6310,6311,6312,6313,6314,6315,6316,6317,6318"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch1ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch1ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun isl10Ch1ChapterShortIds(): Set<Int> = ids("")
+
+    /** islamiyat Class 10 Chapter 2 topics, in book order. */
+    private fun isl10Ch2Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "2.1",
+            title = "ملائکہ",
+            mcqIds = ids("5203,5204,5205,5206,5207"),
+            shortIds = ids("13538,13539,13541,13542"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "2.2",
+            title = "آسمانی کتابیں اور انبیاء کرامؑ",
+            mcqIds = ids("5208,5209,5210,5211,5212,5217,5225,5226,5799,5819,5820,5821,5822,5823,5824"),
+            shortIds = ids("13540,13543,13544,13545,13546,13547"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "2.3",
+            title = "عقیدہ آخرت",
+            mcqIds = ids("5213,5214,5215,5216,5811,5812,5813,5814,5815,5816,5817,5818"),
+            shortIds = ids("13548,13549,13550,13551,13552"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "2.4",
+            title = "زکوٰۃ و عشر",
+            mcqIds = ids("5218,5219,5220,5221,5222,5801,5802,5803,5804,5805,5806,5807,5808,5809,5810"),
+            shortIds = ids("13553,13554,13555,13556,13557"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "2.5",
+            title = "حج و قربانی",
+            mcqIds = ids("5223,5224,5227,5789,5790,5791,5792,5793,5794,5795,5796,5797,5798,5800"),
+            shortIds = ids("13558,13559,13560,13561,13562"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch2ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch2ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun isl10Ch2ChapterShortIds(): Set<Int> = ids("")
+
+    /** islamiyat Class 10 Chapter 3 topics, in book order. */
+    private fun isl10Ch3Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "3.1",
+            title = "غزوہ تبوک",
+            mcqIds = ids("5228,5229,5230,5231,5232,5847,5848,5849,5850,5851,5852,5853,5854,5855,5856"),
+            shortIds = ids("13563,13565,13566,13567"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.2",
+            title = "حجۃ الوداع",
+            mcqIds = ids("5233,5234,5235,5236,5237,5838,5839,5840,5841,5842,5843,5844,5845,5846"),
+            shortIds = ids("13568,13569,13571,13572"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.3",
+            title = "وصال نبویﷺ",
+            mcqIds = ids("5836,5837"),
+            shortIds = ids("13573,13574,13575,13576"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.4",
+            title = "صلہ رحمی",
+            mcqIds = ids("5238,5239,5240,5241,5242,5834,5835"),
+            shortIds = ids("13577,13578,13579,13580,13581"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.5",
+            title = "خواتین کے ساتھ حسن سلوک",
+            mcqIds = ids("5243,5244,5245,5246,5247,5831,5833"),
+            shortIds = ids("13582,13583,13584,13585,13586"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.6",
+            title = "انداز تربیت",
+            mcqIds = ids("5248,5249,5250,5251,5332,5825,5826,5827,5828,5829,5830,5832"),
+            shortIds = ids("13564,13570,13587,13588,13589,13590,13591"),
+            longIds = ids("6319"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch3ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch3ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun isl10Ch3ChapterShortIds(): Set<Int> = ids("")
+
+    /** islamiyat Class 10 Chapter 4 topics, in book order. */
+    private fun isl10Ch4Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "4.1",
+            title = "اخلاص و تقویٰ",
+            mcqIds = ids("5252,5253,5254,5255,5256,5890,5891,5892"),
+            shortIds = ids("13592,13593,13594,13595,13596"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.2",
+            title = "پردہ پوشی",
+            mcqIds = ids("5257,5258,5259,5261,5885,5886,5887,5888,5889"),
+            shortIds = ids("13597,13598,13599,13600,13601"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.3",
+            title = "جھوٹ",
+            mcqIds = ids("5262,5263,5264,5265,5266,5868,5873,5874,5875,5876,5877,5878,5879,5880,5881,5882,5883,5884"),
+            shortIds = ids("13602,13603,13604,13605,13606"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.4",
+            title = "غیبت و بہتان",
+            mcqIds = ids("5267,5268,5269,5270,5271,5862,5863,5864,5865,5866,5867,5869,5870,5871,5872"),
+            shortIds = ids("13607,13608,13609,13610,13611"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.5",
+            title = "جادو، فال اور توہم پرستی",
+            mcqIds = ids("5260,5272,5273,5274,5275,5276,5857,5858,5859,5860,5861"),
+            shortIds = ids("13612,13613,13614,13615,13616"),
+            longIds = ids("6320"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch4ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch4ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun isl10Ch4ChapterShortIds(): Set<Int> = ids("")
+
+    /** islamiyat Class 10 Chapter 5 topics, in book order. */
+    private fun isl10Ch5Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "5.1",
+            title = "سود کی حرمت",
+            mcqIds = ids("5277,5278,5279,5280,5281,5908,5909,5910,5911,5912,5913,5914"),
+            shortIds = ids("13617,13618,13619,13620,13621"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "5.2",
+            title = "اسلامی ریاست",
+            mcqIds = ids("5282,5283,5284,5285,5893,5900,5901,5902,5903,5904,5905,5906,5907"),
+            shortIds = ids("13622,13623,13624,13625,13626"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "5.3",
+            title = "جہاد فی سبیل اللہ",
+            mcqIds = ids("5286,5287,5288,5289,5290,5894,5895,5896,5897,5898,5899"),
+            shortIds = ids("13627,13628,13629,13630,13631"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch5ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch5ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun isl10Ch5ChapterShortIds(): Set<Int> = ids("")
+
+    /** islamiyat Class 10 Chapter 6 topics, in book order. */
+    private fun isl10Ch6Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "6.1",
+            title = "صحابہ کرامؓ — امام زیدؒ، عمرو بن العاصؓ، جابرؓ، انسؓ",
+            mcqIds = ids("5291,5292,5293,5294,5295,5296,5297,5298,5299,5300,5301,5302,5303,5304,5305,5306,5307,5308,5923,5929,5930,5931,5932,5934,5935"),
+            shortIds = ids("13632,13633,13634,13635,13636,13637,13638,13639,13640,13641,13642,13643,13644,13645,13646,13647,13648,13649,13650"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.2",
+            title = "صحابیاتؓ",
+            mcqIds = ids("5309,5310,5311,5925,5926,5927,5928"),
+            shortIds = ids("13651,13652,13653,13654,13655"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.3",
+            title = "صوفیاء کرام اور علماء و مفکرین",
+            mcqIds = ids("5312,5313,5314,5315,5316,5317,5318,5319,5320,5321,5333,5915,5916,5917,5918,5919,5920,5921,5922,5924,5933"),
+            shortIds = ids("13656,13657,13658,13659,13660,13661,13662,13663,13664,13665"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch6ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch6ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun isl10Ch6ChapterShortIds(): Set<Int> = ids("")
+
+    /** islamiyat Class 10 Chapter 7 topics, in book order. */
+    private fun isl10Ch7Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "7.1",
+            title = "اسلام میں مستقبل کی منصوبہ بندی",
+            mcqIds = ids("5322,5323,5324,5325,5941,5942,5943,5944,5945"),
+            shortIds = ids("13666,13667,13668,13670"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "7.2",
+            title = "اسلامی تہذیب کی امتیازات",
+            mcqIds = ids("5326,5327,5328,5329,5330,5331,5936,5937,5938,5939,5940"),
+            shortIds = ids("13669,13671,13672,13673,13674,13675"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch7ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun isl10Ch7ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun isl10Ch7ChapterShortIds(): Set<Int> = ids("")
 
     /** math Class 10 Chapter 1 topics, in book order. */
     private fun math10Ch1Topics(): List<TopicDef> = listOf(
@@ -12421,7 +12750,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("2931,2932,4065,4066,4085,4086,4088,4090,4102,4636,4658"),
+            mcqIds = ids("2931,2932,4065,4066,4085,4086,4088,4090,4102,4636,4658,5946,5947,5948,5949"),
             shortIds = ids("1921,1922,11444,11445"),
             longIds = ids("1061,1062,1064"),
         ),
@@ -12581,7 +12910,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("2929,4067,4068,4107,4108,4109,4110,4111,4114,4175,4638"),
+            mcqIds = ids("2929,4067,4068,4107,4108,4109,4110,4111,4114,4175,4638,5950"),
             shortIds = ids("1916,11447"),
             longIds = ids("780,781,785"),
         ),
@@ -12866,7 +13195,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("4071,4072,4121,4122,4123,4176"),
+            mcqIds = ids("4071,4072,4121,4122,4123,4176,5951"),
             shortIds = ids("1906,1907,1908,1909,9385,11452,11454"),
             longIds = ids("621,622,623,625,4305,6242"),
         ),
@@ -12956,7 +13285,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("4077"),
+            mcqIds = ids("4077,5952,5953,5954"),
             shortIds = ids("1927,1928"),
             longIds = ids("1276,1277"),
         ),
@@ -13018,7 +13347,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("4081,4082,4083,4084"),
+            mcqIds = ids("4081,4082,4083,4084,5955,5956,5957,5958"),
             shortIds = ids("1937,11462,11464"),
             longIds = ids("1332,1333,1334"),
         ),
@@ -13087,7 +13416,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("4177,4633,4649,4657"),
+            mcqIds = ids("4177,4633,4649,4657,5959"),
             shortIds = ids("1960,1961,1963,11469,11470"),
             longIds = ids("1732,1733,1734,1737"),
         ),
@@ -13149,7 +13478,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("2945"),
+            mcqIds = ids("2945,5960,5961,5962,5963,5964"),
             shortIds = ids("1938"),
             longIds = ids("1381,1382,1383"),
         ),
@@ -13281,7 +13610,7 @@ object TopicQuestions {
         TopicDef(
             number = "9.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("4628,4630,4635"),
+            mcqIds = ids("4628,4630,4635,5965,5966,5967,5968"),
             shortIds = ids("10842,10845"),
             longIds = ids(""),
         ),
@@ -13385,7 +13714,7 @@ object TopicQuestions {
         TopicDef(
             number = "10.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("2951,4178"),
+            mcqIds = ids("2951,4178,5969,5970,5971,5972,5973,5974,5975"),
             shortIds = ids("1944,1947,11473,11474"),
             longIds = ids("1532,1533,1534"),
         ),
@@ -13489,7 +13818,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("2975"),
+            mcqIds = ids("2975,5976"),
             shortIds = ids(""),
             longIds = ids("1944,1945,1946"),
         ),
@@ -13551,7 +13880,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("2970,2974"),
+            mcqIds = ids("2970,2974,5977,5978,5979,5980,5981"),
             shortIds = ids("1976"),
             longIds = ids("1868,1869"),
         ),
@@ -13627,7 +13956,7 @@ object TopicQuestions {
         TopicDef(
             number = "13.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("4631,4640,4641"),
+            mcqIds = ids("4631,4640,4641,5982"),
             shortIds = ids("1985,1989"),
             longIds = ids("2034,2035,2036,2037"),
         ),
@@ -13710,7 +14039,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("2965,4179"),
+            mcqIds = ids("2965,4179,5983,5984,5985,5986"),
             shortIds = ids("1966,1969"),
             longIds = ids("1796,1797,1798,1799"),
         ),
@@ -13772,7 +14101,7 @@ object TopicQuestions {
         TopicDef(
             number = "15.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("2955,2956,4623"),
+            mcqIds = ids("2955,2956,4623,5987,5988,5989,5990"),
             shortIds = ids("1949"),
             longIds = ids("1661,1662,1663"),
         ),
@@ -14317,6 +14646,31 @@ object TopicQuestions {
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun urdu10Ch15ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 10 Chapter 16 topics, in book order. */
+    private fun urdu10Ch16Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "16.1",
+            title = "خطاب بہ جوانانِ اسلام (نظم — علامہ اقبال)",
+            mcqIds = ids("5621,5622,5623,5624,5625"),
+            shortIds = ids("13896,13897"),
+            longIds = ids(""),
+            subtopics = listOf(
+                SubtopicDef("شاعر کا تعارف", ids("5621"), ids(""), ids("")),
+                SubtopicDef("متن و سوال جواب", ids("5622,5623,5624"), ids("13896,13897"), ids("")),
+                SubtopicDef("قواعد", ids("5625"), ids(""), ids("")),
+            )
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu10Ch16ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu10Ch16ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu10Ch16ChapterShortIds(): Set<Int> = ids("")
 
     /** urdu Class 10 Chapter 21 topics, in book order. */
     private fun urdu10Ch21Topics(): List<TopicDef> = listOf(
@@ -15166,14 +15520,14 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Historical Background",
-            mcqIds = ids("3863"),
+            mcqIds = ids("3863,7498,7499,7500,7501"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.2",
             title = "Modern Periodic Table — Features and Significance",
-            mcqIds = ids(""),
+            mcqIds = ids("7502"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -15194,7 +15548,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.5",
             title = "Families in Periodic Table",
-            mcqIds = ids(""),
+            mcqIds = ids("7494,7495,7496,7497"),
             shortIds = ids("9758,11824"),
             longIds = ids(""),
         ),
@@ -15208,7 +15562,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.7",
             title = "Periodicity of Properties",
-            mcqIds = ids("3865,3866,3867,3868,3870,3872,3873,3874,4498,4499,4555,4556,4557,4558,4565,6518,6522,6528,6529,6530,6532,6533,6534"),
+            mcqIds = ids("3865,3866,3867,3868,3870,3872,3873,3874,4498,4499,4555,4556,4557,4558,4565,6518,6522,6528,6529,6530,6532,6533,6534,7486,7487,7488,7489,7490,7491,7492,7493"),
             shortIds = ids("9754,9755,9757,9763,9764,9765,10610,10612,10613,10658,10659,10660,10661,11813,11814,11815,11816,11817,11818,11819,11820,11821,11823,11825"),
             longIds = ids("4815,4816,5130"),
             subtopics = listOf(
@@ -15223,14 +15577,14 @@ object TopicQuestions {
         TopicDef(
             number = "1.8",
             title = "Reactions of Na and Mg with Water, Oxygen and Chlorine",
-            mcqIds = ids(""),
+            mcqIds = ids("7483,7484"),
             shortIds = ids("9762,11826"),
             longIds = ids("4813"),
         ),
         TopicDef(
             number = "1.9",
             title = "Trends in Bonding in Oxides and Chlorides of Period 3",
-            mcqIds = ids("4497,4564,6519,6523,6524,6525"),
+            mcqIds = ids("4497,4564,6519,6523,6524,6525,7480,7481,7482"),
             shortIds = ids("9761,9766,10611,11827,11828,11829,11830,11831"),
             longIds = ids("4814,5128"),
             subtopics = listOf(
@@ -15241,7 +15595,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.10",
             title = "Variation in Oxidation Number in Oxides and Chlorides",
-            mcqIds = ids("3869,3871,6520,6521"),
+            mcqIds = ids("3869,3871,6520,6521,7478,7479,7485"),
             shortIds = ids("9759,11832"),
             longIds = ids(""),
         ),
@@ -15261,7 +15615,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Atomic Number, Proton Number and Nucleon Number; Identity of an Element",
-            mcqIds = ids("4501,4502,6543,6544"),
+            mcqIds = ids("4501,4502,6543,6544,7523,7524,7525,7526,7527,7528"),
             shortIds = ids("9772,10620,11835,11836,11837"),
             longIds = ids(""),
         ),
@@ -15275,7 +15629,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.3",
             title = "Experimental Evidences for the Electronic Configuration",
-            mcqIds = ids("3880"),
+            mcqIds = ids("3880,7521,7522"),
             shortIds = ids("9768,9769,9770,9774,9775"),
             longIds = ids("4819"),
         ),
@@ -15289,7 +15643,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.5",
             title = "Quantum Numbers",
-            mcqIds = ids("3875,3877,3878,3879,4503,4559,4560,4561,6535,6536,6537,6538,6539,6540,6542"),
+            mcqIds = ids("3875,3877,3878,3879,4503,4559,4560,4561,6535,6536,6537,6538,6539,6540,6542,7508,7510,7513,7514,7515,7516,7517,7518,7519,7520,7529"),
             shortIds = ids("9767,10616,10662,10663,10664,10665,11839"),
             longIds = ids("4817,5129,5139,5141,5503"),
             subtopics = listOf(
@@ -15301,14 +15655,14 @@ object TopicQuestions {
         TopicDef(
             number = "2.6",
             title = "Shapes of Atomic Orbitals",
-            mcqIds = ids("3881,3882,3883"),
+            mcqIds = ids("3881,3882,3883,7509,7511,7512"),
             shortIds = ids("11838"),
             longIds = ids("4818,5505"),
         ),
         TopicDef(
             number = "2.7",
             title = "Electronic Configuration",
-            mcqIds = ids("3876,4504,4505,4506,6541"),
+            mcqIds = ids("3876,4504,4505,4506,6541,7503,7504,7505,7506,7507"),
             shortIds = ids("9771,9773,9776,9777,10617,10618,10619,10622,11840,11841,11842,11843"),
             longIds = ids("5504"),
             subtopics = listOf(
@@ -15354,7 +15708,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Lewis Concept of Bonding",
-            mcqIds = ids("3887,3888,3895,3896,3900,4510,4511,4514"),
+            mcqIds = ids("3887,3888,3895,3896,3900,4510,4511,4514,7552,7553,7554,7558,7559"),
             shortIds = ids("9779,9788"),
             longIds = ids(""),
             subtopics = listOf(
@@ -15366,14 +15720,14 @@ object TopicQuestions {
         TopicDef(
             number = "3.2",
             title = "Electronegativity and the Type of Bond",
-            mcqIds = ids("3893"),
+            mcqIds = ids("3893,7550,7551,7555"),
             shortIds = ids("9789,9791"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.3",
             title = "Dipole Moment and Shapes of Molecules (VSEPR)",
-            mcqIds = ids("3889,3892,3894,3897,4512,4568,4569,6545,6546,6547,6548,6549"),
+            mcqIds = ids("3889,3892,3894,3897,4512,4568,4569,6545,6546,6547,6548,6549,7536,7537,7539,7540,7541,7542,7543,7544,7545,7556,7557"),
             shortIds = ids("9780,9783,9786,9790,10623,10624,10625,10670,10672,11846,11847,11848,11854"),
             longIds = ids("4821,5132,5142,5507"),
             subtopics = listOf(
@@ -15391,14 +15745,14 @@ object TopicQuestions {
         TopicDef(
             number = "3.5",
             title = "Atomic Orbital Hybridization and Shapes of Molecules",
-            mcqIds = ids("3898,3899,6550,6551"),
+            mcqIds = ids("3898,3899,6550,6551,7535,7538"),
             shortIds = ids("9785,11849"),
             longIds = ids("4822,5131,5509"),
         ),
         TopicDef(
             number = "3.6",
             title = "Molecular Orbital Theory (MOT)",
-            mcqIds = ids("3891"),
+            mcqIds = ids("3891,7530,7531,7532,7533,7534"),
             shortIds = ids("9784,10627,10671,10674,11850,11851,11852"),
             longIds = ids("4823,5510"),
             subtopics = listOf(
@@ -15415,7 +15769,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.9",
             title = "Bond Energy and Bond Length",
-            mcqIds = ids("4508,4509"),
+            mcqIds = ids("4508,4509,7546,7547,7548,7549"),
             shortIds = ids("9793,11853"),
             longIds = ids(""),
         ),
@@ -15442,21 +15796,21 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Concept of Mole",
-            mcqIds = ids("3901,3903,3908,6554,6555,6557,6558,6559"),
+            mcqIds = ids("3901,3903,3908,6554,6555,6557,6558,6559,7585,7588"),
             shortIds = ids("9794,9797,9799,10615,10666,11856,11858,11860,11861"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.2",
             title = "Relationship between Mole, Molar Mass and Avogadro's Number",
-            mcqIds = ids("6553"),
+            mcqIds = ids("6553,7567,7568,7572,7573,7574,7575,7576,7577,7578,7579,7580,7581,7582,7583,7584,7586,7587,7589,7590,7591"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.3",
             title = "Molar Volume",
-            mcqIds = ids("3902,3904,3905,6556,6560,6561"),
+            mcqIds = ids("3902,3904,3905,6556,6560,6561,7566,7570,7571"),
             shortIds = ids("9796,9798,11857,11859"),
             longIds = ids(""),
         ),
@@ -15477,14 +15831,14 @@ object TopicQuestions {
         TopicDef(
             number = "4.6",
             title = "Stoichiometry",
-            mcqIds = ids("4562"),
+            mcqIds = ids("4562,7560,7562,7565,7569"),
             shortIds = ids("9800,10614,11855"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.7",
             title = "Limiting and Excess Reactant",
-            mcqIds = ids(""),
+            mcqIds = ids("7561,7563,7564"),
             shortIds = ids("9801"),
             longIds = ids("4825"),
         ),
@@ -15518,28 +15872,28 @@ object TopicQuestions {
         TopicDef(
             number = "5.1",
             title = "Properties of Gases",
-            mcqIds = ids("4570"),
+            mcqIds = ids("4570,7643,7644,7645,7646"),
             shortIds = ids("11863,11864"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.2",
             title = "Ideal Gas Equation",
-            mcqIds = ids("6567"),
+            mcqIds = ids("6567,7642"),
             shortIds = ids(""),
             longIds = ids("5516"),
         ),
         TopicDef(
             number = "5.3",
             title = "Properties of Liquids",
-            mcqIds = ids("4521"),
+            mcqIds = ids("4521,7637,7638,7639,7640,7641,7647"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.4",
             title = "Intermolecular Forces",
-            mcqIds = ids("3913,3916,3917,3920,6563,6564,6565"),
+            mcqIds = ids("3913,3916,3917,3920,6563,6564,6565,7623,7624,7625,7626,7627,7628,7629,7630,7631,7632,7633,7634,7635,7636"),
             shortIds = ids("9815,9816,10632,11865"),
             longIds = ids("4827,4828,5511,5512"),
             subtopics = listOf(
@@ -15550,63 +15904,63 @@ object TopicQuestions {
         TopicDef(
             number = "5.5",
             title = "Surface Tension of Liquids",
-            mcqIds = ids("3914,4522"),
+            mcqIds = ids("3914,4522,7618,7619,7621"),
             shortIds = ids("9814,10633"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.6",
             title = "Viscosity of Liquids",
-            mcqIds = ids("3919"),
+            mcqIds = ids("3919,7616,7617,7620"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.7",
             title = "Evaporation",
-            mcqIds = ids(""),
+            mcqIds = ids("7612,7615"),
             shortIds = ids("9804,9805,9806,10675,10676"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.8",
             title = "Vapour Pressure",
-            mcqIds = ids("4563"),
+            mcqIds = ids("4563,7613,7614"),
             shortIds = ids("9807,10667"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.9",
             title = "Boiling Point",
-            mcqIds = ids("3911,4518,4519,4520,6562,6566"),
+            mcqIds = ids("3911,4518,4519,4520,6562,6566,7608,7609,7610,7611"),
             shortIds = ids("9808,9810,9813,10668,11867"),
             longIds = ids("5133,5513"),
         ),
         TopicDef(
             number = "5.10",
             title = "Energetics of Phase Changes",
-            mcqIds = ids(""),
+            mcqIds = ids("7606,7607,7622"),
             shortIds = ids("11869"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "5.11",
             title = "General Properties of Solids",
-            mcqIds = ids("3912"),
+            mcqIds = ids("3912,7603,7604,7605"),
             shortIds = ids("9809"),
             longIds = ids("4829"),
         ),
         TopicDef(
             number = "5.12",
             title = "Types of Solids",
-            mcqIds = ids("3915,3918"),
+            mcqIds = ids("3915,3918,7598,7599,7600,7601,7602"),
             shortIds = ids("9812,10634,10677,10678,11871,11872"),
             longIds = ids("4831,5515"),
         ),
         TopicDef(
             number = "5.13",
             title = "Liquid Crystals",
-            mcqIds = ids("3921"),
+            mcqIds = ids("3921,7592,7593,7594,7595,7596,7597"),
             shortIds = ids("9811,10630,11870"),
             longIds = ids("4830,5514"),
         ),
@@ -15626,7 +15980,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "Enthalpy Change",
-            mcqIds = ids("4523,4524,4525,4526,4528,4529,4530"),
+            mcqIds = ids("4523,4524,4525,4526,4528,4529,4530,7657,7659,7665,7669,7671,7676,7679,7680,7683,7685,7686"),
             shortIds = ids("9817,9818,10635,10637,10638,11873,11874"),
             longIds = ids(""),
         ),
@@ -15640,7 +15994,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.3",
             title = "Standard Enthalpy Changes",
-            mcqIds = ids("3922,3930,6568,6570,6574,6575,6576,6580"),
+            mcqIds = ids("3922,3930,6568,6570,6574,6575,6576,6580,7666,7667,7668,7673,7674,7675,7677,7678,7681"),
             shortIds = ids("9820,11876"),
             longIds = ids(""),
             subtopics = listOf(
@@ -15653,7 +16007,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.4",
             title = "Bond Energy (Bond Dissociation Energy) and Enthalpy Changes",
-            mcqIds = ids(""),
+            mcqIds = ids("7664,7682"),
             shortIds = ids("9825"),
             longIds = ids(""),
         ),
@@ -15667,28 +16021,28 @@ object TopicQuestions {
         TopicDef(
             number = "6.6",
             title = "Measurement of Enthalpy Change of a Reaction",
-            mcqIds = ids(""),
+            mcqIds = ids("7661,7662,7663"),
             shortIds = ids("10639,10640,11880"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.7",
             title = "Enthalpy Change and Calorie Content of Food",
-            mcqIds = ids("3926,6572"),
+            mcqIds = ids("3926,6572,7660"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.8",
             title = "Hess' Law of Heat Summation",
-            mcqIds = ids("3927,3931,4527,6573,6579"),
+            mcqIds = ids("3927,3931,4527,6573,6579,7684"),
             shortIds = ids("11877"),
             longIds = ids("4832,5134"),
         ),
         TopicDef(
             number = "6.9",
             title = "Energetics of Solution",
-            mcqIds = ids("3923,3928,3929,6569,6571,6577,6578"),
+            mcqIds = ids("3923,3928,3929,6569,6571,6577,6578,7655,7656,7658,7670,7672"),
             shortIds = ids("9822,9823,9824,9827,9828,11878,11879"),
             longIds = ids(""),
             subtopics = listOf(
@@ -15700,21 +16054,21 @@ object TopicQuestions {
         TopicDef(
             number = "6.10",
             title = "Born-Haber Cycle",
-            mcqIds = ids("4571"),
+            mcqIds = ids("4571,7654"),
             shortIds = ids("10636"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.11",
             title = "Entropy",
-            mcqIds = ids("3924,3932"),
+            mcqIds = ids("3924,3932,7649,7652"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.12",
             title = "Free Energy (G)",
-            mcqIds = ids("3925,3933"),
+            mcqIds = ids("3925,3933,7648,7650,7651,7653"),
             shortIds = ids("9826"),
             longIds = ids(""),
         ),
@@ -15734,21 +16088,21 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "Collision Theory",
-            mcqIds = ids("3935,3936,3938,3939,6585,6586,6587,6588"),
+            mcqIds = ids("3935,3936,3938,3939,6585,6586,6587,6588,7689,7690,7729,7730"),
             shortIds = ids("10682,10684"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "7.2",
             title = "Rate of Reaction",
-            mcqIds = ids("3934,6583"),
+            mcqIds = ids("3934,6583,7724,7726,7727"),
             shortIds = ids("9829,9832,11881,11882,11888"),
             longIds = ids("5519"),
         ),
         TopicDef(
             number = "7.3",
             title = "Factors Affecting Rate of a Chemical Reaction",
-            mcqIds = ids("3943,3944,4572"),
+            mcqIds = ids("3943,3944,4572,7687,7688,7691,7692,7718,7719,7720,7721,7722,7723,7728"),
             shortIds = ids("9833,9837,9838,10683,11883,11884,11887"),
             longIds = ids("4836,5518,5520"),
             subtopics = listOf(
@@ -15760,21 +16114,21 @@ object TopicQuestions {
         TopicDef(
             number = "7.4",
             title = "Rate Law, Rate Constant and Order of Reaction",
-            mcqIds = ids("3937,3940,3945,6581,6582,6584"),
+            mcqIds = ids("3937,3940,3945,6581,6582,6584,7710,7711,7712,7713,7714,7715,7716,7717"),
             shortIds = ids("9831,9834,9835,9839,11885"),
             longIds = ids("4834,5143,5517"),
         ),
         TopicDef(
             number = "7.5",
             title = "Determination of Rate Constant",
-            mcqIds = ids("3946"),
+            mcqIds = ids("3946,7699,7700,7701,7702,7703,7704,7705,7706,7707,7708,7709,7725"),
             shortIds = ids("9836,9840,9841"),
             longIds = ids("4835"),
         ),
         TopicDef(
             number = "7.6",
             title = "Reaction Mechanism",
-            mcqIds = ids("3941,3942"),
+            mcqIds = ids("3941,3942,7693,7694,7695,7696,7697,7698"),
             shortIds = ids(""),
             longIds = ids("4837"),
         ),
@@ -15801,7 +16155,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.2",
             title = "Reversible Reactions, Microscopic Events and Dynamic Equilibrium",
-            mcqIds = ids(""),
+            mcqIds = ids("7763,7771,7772,7773,7774,7775,7777"),
             shortIds = ids("9843,9847,9848,10642,10644,11889"),
             longIds = ids(""),
         ),
@@ -15829,7 +16183,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.6",
             title = "Characteristics of Chemical Equilibrium",
-            mcqIds = ids("4531,4532,4538"),
+            mcqIds = ids("4531,4532,4538,7760,7765,7766,7767,7768,7769,7770,7776"),
             shortIds = ids("9842,9846,10646,11890"),
             longIds = ids(""),
         ),
@@ -15843,7 +16197,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.8",
             title = "Equilibrium Constant and Position of Equilibrium",
-            mcqIds = ids("3947,3949,3956,4534,4536,6589,6590,6591,6593"),
+            mcqIds = ids("3947,3949,3956,4534,4536,6589,6590,6591,6593,7731,7750,7751,7752,7753,7754,7757,7758,7759,7761,7762,7764"),
             shortIds = ids("9852,10643,10685,11893"),
             longIds = ids("5522"),
             subtopics = listOf(
@@ -15853,56 +16207,56 @@ object TopicQuestions {
         TopicDef(
             number = "8.9",
             title = "Relationships between Various Equilibrium Constants",
-            mcqIds = ids("3953"),
+            mcqIds = ids("3953,7732,7755,7756"),
             shortIds = ids("9844"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.10",
             title = "Position of Equilibrium and Reaction Conditions",
-            mcqIds = ids(""),
+            mcqIds = ids("7749"),
             shortIds = ids("9851"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.11",
             title = "Le-Chatelier's Principle",
-            mcqIds = ids("4533"),
+            mcqIds = ids("4533,7748"),
             shortIds = ids("10687,11894"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.12",
             title = "The Effect of Change of Concentrations",
-            mcqIds = ids("3955,4537,6594"),
+            mcqIds = ids("3955,4537,6594,7738,7743,7744"),
             shortIds = ids(""),
             longIds = ids("5135"),
         ),
         TopicDef(
             number = "8.13",
             title = "The Effect of Change in Pressure or Volume",
-            mcqIds = ids("3954,6592"),
+            mcqIds = ids("3954,6592,7742,7745,7746"),
             shortIds = ids("9845,11895"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.14",
             title = "The Effect of Change in Temperature",
-            mcqIds = ids("3948,3951,3952"),
+            mcqIds = ids("3948,3951,3952,7741,7747"),
             shortIds = ids("10645,11896"),
             longIds = ids("5144"),
         ),
         TopicDef(
             number = "8.15",
             title = "Effect of Catalyst on Equilibrium",
-            mcqIds = ids("4535"),
+            mcqIds = ids("4535,7739,7740"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.16",
             title = "Industrial Applications of Chemical Equilibrium",
-            mcqIds = ids(""),
+            mcqIds = ids("7733,7734,7735,7736,7737"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -15922,70 +16276,70 @@ object TopicQuestions {
         TopicDef(
             number = "9.1",
             title = "Bronsted-Lowry Concept",
-            mcqIds = ids("3958,3962,3965"),
+            mcqIds = ids("3958,3962,3965,7815,7816,7817,7818,7820,7821,7822,7823,7824,7825,7826,7827"),
             shortIds = ids("9855,9856,9858"),
             longIds = ids("4838"),
         ),
         TopicDef(
             number = "9.2",
             title = "Lewis Concept of Acids and Bases",
-            mcqIds = ids("3963"),
+            mcqIds = ids("3963,7814"),
             shortIds = ids("9864"),
             longIds = ids("4839"),
         ),
         TopicDef(
             number = "9.3",
             title = "Ionic Product of Water",
-            mcqIds = ids("6600"),
+            mcqIds = ids("6600,7801"),
             shortIds = ids("11899"),
             longIds = ids("5525"),
         ),
         TopicDef(
             number = "9.4",
             title = "pH and pOH",
-            mcqIds = ids("3959,3966,6595,6597"),
+            mcqIds = ids("3959,3966,6595,6597,7800,7802,7803,7804,7806,7808,7809,7810,7811,7812,7813"),
             shortIds = ids("9865,11897,11898"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "9.5",
             title = "Ionization Constants of Acids (Ka)",
-            mcqIds = ids(""),
+            mcqIds = ids("7788,7791,7792,7793,7794,7795,7796,7797,7798,7799,7807"),
             shortIds = ids("11900"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "9.6",
             title = "Common Ion Effect",
-            mcqIds = ids("3964,6599"),
+            mcqIds = ids("3964,6599,7789,7790"),
             shortIds = ids("9860,9863,11902"),
             longIds = ids("4840"),
         ),
         TopicDef(
             number = "9.7",
             title = "Buffer Solutions",
-            mcqIds = ids("3967,6596"),
+            mcqIds = ids("3967,6596,7805"),
             shortIds = ids("10686,11901"),
             longIds = ids("3807,5528"),
         ),
         TopicDef(
             number = "9.8",
             title = "Solubility Product",
-            mcqIds = ids("3960,6598"),
+            mcqIds = ids("3960,6598,7782,7787"),
             shortIds = ids("9861,11903"),
             longIds = ids("3808,3809,4841,5526,5527"),
         ),
         TopicDef(
             number = "9.8b",
             title = "Salt Hydrolysis",
-            mcqIds = ids(""),
+            mcqIds = ids("7778,7779,7780,7781,7784,7785,7786"),
             shortIds = ids("9859,11904"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "9.9",
             title = "Acid–Base Indicators",
-            mcqIds = ids("3961,3968"),
+            mcqIds = ids("3961,3968,7783,7819"),
             shortIds = ids("9862"),
             longIds = ids("4842"),
         ),
@@ -16005,14 +16359,14 @@ object TopicQuestions {
         TopicDef(
             number = "10.1",
             title = "Oxidation, Reduction, and Redox Reactions",
-            mcqIds = ids("6602,6603,6609"),
+            mcqIds = ids("6602,6603,6609,7871,7873"),
             shortIds = ids("10681"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "10.2",
             title = "Oxidation Number and its Significance",
-            mcqIds = ids("6601,6604,6606,6610"),
+            mcqIds = ids("6601,6604,6606,6610,7872"),
             shortIds = ids("9871,11906"),
             longIds = ids(""),
         ),
@@ -16026,7 +16380,7 @@ object TopicQuestions {
         TopicDef(
             number = "10.4",
             title = "Oxidizing Agent (Oxidant) and Reducing Agent (Reductant)",
-            mcqIds = ids(""),
+            mcqIds = ids("7869,7870"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -16040,21 +16394,21 @@ object TopicQuestions {
         TopicDef(
             number = "10.6",
             title = "Electrolytic Cell",
-            mcqIds = ids("3979,6612"),
+            mcqIds = ids("3979,6612,7828,7852,7853,7864"),
             shortIds = ids("10679,11912"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "10.7",
             title = "Redox Reactions in Electrolysis",
-            mcqIds = ids(""),
+            mcqIds = ids("7835,7836,7837,7838,7839,7840,7841,7842,7843,7845,7846,7847,7863"),
             shortIds = ids("9870,10680"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "10.8",
             title = "Mass of a Substance Deposited During Electrolysis",
-            mcqIds = ids("3975"),
+            mcqIds = ids("3975,7844,7848,7849,7850,7851"),
             shortIds = ids("9874"),
             longIds = ids(""),
         ),
@@ -16075,21 +16429,21 @@ object TopicQuestions {
         TopicDef(
             number = "10.11",
             title = "Electrode Potentials",
-            mcqIds = ids(""),
+            mcqIds = ids("7832"),
             shortIds = ids("9866,11908"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "10.12",
             title = "Standard Hydrogen Electrode",
-            mcqIds = ids(""),
+            mcqIds = ids("7865"),
             shortIds = ids(""),
             longIds = ids("4846"),
         ),
         TopicDef(
             number = "10.13",
             title = "Standard Electrode Potential",
-            mcqIds = ids("3978"),
+            mcqIds = ids("3978,7854,7858,7859"),
             shortIds = ids("9867"),
             longIds = ids(""),
         ),
@@ -16103,7 +16457,7 @@ object TopicQuestions {
         TopicDef(
             number = "10.15",
             title = "Electrochemical Cell (Galvanic Cell)",
-            mcqIds = ids("3971,3972,3974,6605"),
+            mcqIds = ids("3971,3972,3974,6605,7830,7834,7861,7862,7866,7867,7868"),
             shortIds = ids("9868,11911"),
             longIds = ids("4845"),
             subtopics = listOf(
@@ -16113,7 +16467,7 @@ object TopicQuestions {
         TopicDef(
             number = "10.16",
             title = "Calculation of Standard Potential (Eºcell)",
-            mcqIds = ids("6611"),
+            mcqIds = ids("6611,7833,7860"),
             shortIds = ids("9875"),
             longIds = ids(""),
         ),
@@ -16141,14 +16495,14 @@ object TopicQuestions {
         TopicDef(
             number = "10.20",
             title = "Activity Series of Metals and Ease of Oxidation",
-            mcqIds = ids("3969,3970"),
+            mcqIds = ids("3969,3970,7829,7855,7856,7857"),
             shortIds = ids("9872,9873"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "10.21",
             title = "Feasibility of Redox Reactions from Activity Series or Reaction Data",
-            mcqIds = ids(""),
+            mcqIds = ids("7831"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -16182,56 +16536,56 @@ object TopicQuestions {
         TopicDef(
             number = "11.1",
             title = "Aliphatic and Aromatic Hydrocarbons",
-            mcqIds = ids("6616"),
+            mcqIds = ids("6616,7910,7912,7913,7914,7915,7916,7918"),
             shortIds = ids("11914"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.2",
             title = "Nomenclature",
-            mcqIds = ids("6615"),
+            mcqIds = ids("6615,7880,7905,7907,7909,7911"),
             shortIds = ids("9886,11915,11918"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.3",
             title = "Reaction Mechanism and Modes of Bond Breaking",
-            mcqIds = ids(""),
+            mcqIds = ids("7896,7898,7900"),
             shortIds = ids("11916"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.4",
             title = "Unreactive Nature of Alkanes Towards Polar Reagents",
-            mcqIds = ids(""),
+            mcqIds = ids("7917"),
             shortIds = ids("9878"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.5",
             title = "Reactions of Alkanes",
-            mcqIds = ids("3982,3983,6617"),
+            mcqIds = ids("3982,3983,6617,7895,7897,7899,7901,7902"),
             shortIds = ids(""),
             longIds = ids("4847,5529"),
         ),
         TopicDef(
             number = "11.6",
             title = "Alkenes",
-            mcqIds = ids("3991,6619"),
+            mcqIds = ids("3991,6619,7903,7904,7908"),
             shortIds = ids("9879,11920"),
             longIds = ids("4848"),
         ),
         TopicDef(
             number = "11.7",
             title = "Structure and Reactivity of Alkenes",
-            mcqIds = ids("3986,3990,6618"),
+            mcqIds = ids("3986,3990,6618,7906"),
             shortIds = ids("9880,9884"),
             longIds = ids("5532"),
         ),
         TopicDef(
             number = "11.8",
             title = "Reactions of Alkenes",
-            mcqIds = ids("3980,3981,3984,3985,3987,3988,6620,6621"),
+            mcqIds = ids("3980,3981,3984,3985,3987,3988,6620,6621,7875,7885,7886,7887,7888,7889,7890,7891,7892,7893,7894"),
             shortIds = ids("9882,9885,11921,11922"),
             longIds = ids("4849,4850,5530,5531"),
             subtopics = listOf(
@@ -16249,7 +16603,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.10",
             title = "Isomerism",
-            mcqIds = ids("3992"),
+            mcqIds = ids("3992,7874,7876,7877,7878,7879,7881,7882,7883,7884"),
             shortIds = ids("9881"),
             longIds = ids(""),
         ),
@@ -16276,21 +16630,21 @@ object TopicQuestions {
         TopicDef(
             number = "12.1",
             title = "Reactivity of Nitrogen (N2)",
-            mcqIds = ids("3993,6622"),
+            mcqIds = ids("3993,6622,7934,7935,7936"),
             shortIds = ids("9887,9888,11923"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "12.2",
             title = "Ammonia (NH3)",
-            mcqIds = ids("3994,3995,6625"),
+            mcqIds = ids("3994,3995,6625,7933"),
             shortIds = ids("9889,11924"),
             longIds = ids("4851,5535"),
         ),
         TopicDef(
             number = "12.3",
             title = "Oxides of Nitrogen",
-            mcqIds = ids("6623"),
+            mcqIds = ids("6623,7932"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -16325,14 +16679,14 @@ object TopicQuestions {
         TopicDef(
             number = "12.8",
             title = "Sulfur",
-            mcqIds = ids("3999,4500"),
+            mcqIds = ids("3999,4500,7928,7930,7931"),
             shortIds = ids("9893,11928"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "12.9",
             title = "Stability of Oxidation States of Sulphur",
-            mcqIds = ids("4000"),
+            mcqIds = ids("4000,7929"),
             shortIds = ids("9894"),
             longIds = ids("4853"),
         ),
@@ -16346,21 +16700,21 @@ object TopicQuestions {
         TopicDef(
             number = "12.11",
             title = "Uses of Sulfur and its Compounds",
-            mcqIds = ids("6627,6628"),
+            mcqIds = ids("6627,6628,7919,7926"),
             shortIds = ids("9897,9898"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "12.12",
             title = "Role of Sulfur in Organic Synthesis of Drugs, Dyes and Fragrances",
-            mcqIds = ids(""),
+            mcqIds = ids("7927,7937"),
             shortIds = ids("9899"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "12.13",
             title = "Sulphuric Acid (H2SO4)",
-            mcqIds = ids("4001,4002"),
+            mcqIds = ids("4001,4002,7920,7921,7922,7923,7924,7925"),
             shortIds = ids("9890,9900,9901,9902,9903"),
             longIds = ids("4854"),
             subtopics = listOf(
@@ -16384,77 +16738,77 @@ object TopicQuestions {
         TopicDef(
             number = "13.1",
             title = "Volatility of Chlorine, Bromine and Iodine",
-            mcqIds = ids("4541,4543,4546,6629"),
+            mcqIds = ids("4541,4543,4546,6629,7942,7947,7948,7949,7950,7979,7983,7984,7986,7987"),
             shortIds = ids("11932"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "13.2",
             title = "Trend in Volatility of the Halogens",
-            mcqIds = ids("4004,4542,4545"),
+            mcqIds = ids("4004,4542,4545,7980,7981,7982"),
             shortIds = ids("9906,10650,11933"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "13.3",
             title = "The Bond Strength of Halogen Molecules",
-            mcqIds = ids("4003,4539,4540,4544"),
+            mcqIds = ids("4003,4539,4540,4544,7976,7977,7978"),
             shortIds = ids("10647"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "13.4",
             title = "Relative Reactivities of the Halogens as Oxidizing Agents",
-            mcqIds = ids("4005,4010,6631"),
+            mcqIds = ids("4005,4010,6631,7945,7946,7971,7972,7973,7974,7975,7985"),
             shortIds = ids("9904,9905,9909,11937"),
             longIds = ids("4856,5542"),
         ),
         TopicDef(
             number = "13.5",
             title = "Reactions of the Halogens with Hydrogen",
-            mcqIds = ids("4008,6630"),
+            mcqIds = ids("4008,6630,7944,7967,7968,7969,7970"),
             shortIds = ids("9907,11935"),
             longIds = ids("5541"),
         ),
         TopicDef(
             number = "13.6",
             title = "Relative Thermal Stabilities of Hydrogen Halides in Terms of their Bond Strength",
-            mcqIds = ids("4006,4009"),
+            mcqIds = ids("4006,4009,7964,7965,7966"),
             shortIds = ids("9910,9911,11936"),
             longIds = ids("4855"),
         ),
         TopicDef(
             number = "13.7",
             title = "Relative Reactivity of Halide Ions as Reducing Agents",
-            mcqIds = ids("4007"),
+            mcqIds = ids("4007,7962,7963"),
             shortIds = ids(""),
             longIds = ids("4858"),
         ),
         TopicDef(
             number = "13.8",
             title = "Reactions of Halides with Aqueous Silver Ion Followed by Aqueous Ammonia",
-            mcqIds = ids("4011"),
+            mcqIds = ids("4011,7938,7939,7940,7941,7961"),
             shortIds = ids("9912"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "13.9",
             title = "Reactions of Halides (X-) with Concentrated Sulfuric Acid",
-            mcqIds = ids("4012"),
+            mcqIds = ids("4012,7960"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "13.10",
             title = "Reactions of Chlorine with Cold and Hot Aqueous Sodium Hydroxide",
-            mcqIds = ids(""),
+            mcqIds = ids("7954,7957,7958,7959"),
             shortIds = ids("9915,9916"),
             longIds = ids("4857"),
         ),
         TopicDef(
             number = "13.11",
             title = "Use of Chlorine in Water Purification",
-            mcqIds = ids(""),
+            mcqIds = ids("7943,7951,7952,7953,7955,7956"),
             shortIds = ids("9908,9913,9914,10648,10649,10651,11938"),
             longIds = ids("5540"),
         ),
@@ -16474,28 +16828,28 @@ object TopicQuestions {
         TopicDef(
             number = "14.1",
             title = "Layers of the Atmospheres",
-            mcqIds = ids("4547,4548"),
+            mcqIds = ids("4547,4548,8003,8008,8030,8031"),
             shortIds = ids("9919,10652,10669,11939"),
             longIds = ids("5140,5543"),
         ),
         TopicDef(
             number = "14.2",
             title = "Air Pollutants",
-            mcqIds = ids(""),
+            mcqIds = ids("8017,8018,8023,8024,8027"),
             shortIds = ids("10654"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "14.3",
             title = "Sources of Air Pollution",
-            mcqIds = ids(""),
+            mcqIds = ids("8015,8021"),
             shortIds = ids("9917,9920"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "14.4",
             title = "Sources of Air Pollutants",
-            mcqIds = ids("4014,4015,4017,4018,4019,4549,4550,4552,4554,4566,6633,6634"),
+            mcqIds = ids("4014,4015,4017,4018,4019,4549,4550,4552,4554,4566,6633,6634,8011,8012,8016"),
             shortIds = ids("9921,9922,9925,9929,10656"),
             longIds = ids("4859,5137"),
             subtopics = listOf(
@@ -16510,14 +16864,14 @@ object TopicQuestions {
         TopicDef(
             number = "14.5",
             title = "Impact of Human Activities on the Atmosphere",
-            mcqIds = ids(""),
+            mcqIds = ids("8014,8020"),
             shortIds = ids("9918,10653"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "14.6",
             title = "Effects of Air Pollutants",
-            mcqIds = ids("4013,4021,4022,4023,4024,4553,6632,6635"),
+            mcqIds = ids("4013,4021,4022,4023,4024,4553,6632,6635,7988,7994,7995,7996,7997,7998,8005,8006,8007,8010"),
             shortIds = ids("9923,9926,10655,10657,11943,11944,11946"),
             longIds = ids("4861,5138,5546"),
             subtopics = listOf(
@@ -16528,14 +16882,14 @@ object TopicQuestions {
         TopicDef(
             number = "14.7",
             title = "Greenhouse Effect and Global Warming",
-            mcqIds = ids(""),
+            mcqIds = ids("7999,8000,8001,8002,8013,8028,8029"),
             shortIds = ids("11947"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "14.8",
             title = "Air Quality",
-            mcqIds = ids("4016,4020"),
+            mcqIds = ids("4016,4020,7990,7991,7993"),
             shortIds = ids("9924"),
             longIds = ids("4862"),
         ),
@@ -16549,7 +16903,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.10",
             title = "Potential Health Risk Associated with Air Pollution",
-            mcqIds = ids("4551,6636"),
+            mcqIds = ids("4551,6636,8004,8009,8019,8025"),
             shortIds = ids("11941"),
             longIds = ids(""),
         ),
@@ -16577,7 +16931,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.14",
             title = "Strategies Used to Reduce Air Pollution",
-            mcqIds = ids(""),
+            mcqIds = ids("7989,7992,8022,8026"),
             shortIds = ids("9927,9928"),
             longIds = ids(""),
         ),
@@ -16611,28 +16965,28 @@ object TopicQuestions {
         TopicDef(
             number = "15.1",
             title = "Methods of Separation of Mixtures (incl. Filtration)",
-            mcqIds = ids("4030"),
+            mcqIds = ids("4030,8032,8043,8045,8046,8047,8048,8049,8050"),
             shortIds = ids("9931,9932,9933"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "15.2",
             title = "Crystallization",
-            mcqIds = ids("4025,4027"),
+            mcqIds = ids("4025,4027,8042,8044"),
             shortIds = ids("9930"),
             longIds = ids("4864"),
         ),
         TopicDef(
             number = "15.3",
             title = "Separation through Distillation",
-            mcqIds = ids("4031,4032"),
+            mcqIds = ids("4031,4032,8036,8037,8038,8039,8040,8041"),
             shortIds = ids("9934"),
             longIds = ids("4863"),
         ),
         TopicDef(
             number = "15.3b",
             title = "Chromatography",
-            mcqIds = ids("4026,4028,4029,4033"),
+            mcqIds = ids("4026,4028,4029,4033,8033,8034,8035"),
             shortIds = ids("9935,9936,9937,9938,9939,9940"),
             longIds = ids("4865"),
             subtopics = listOf(
@@ -16662,7 +17016,7 @@ object TopicQuestions {
         TopicDef(
             number = "16.1",
             title = "General Instructions to the Students",
-            mcqIds = ids("4034"),
+            mcqIds = ids("4034,8051,8052,8053"),
             shortIds = ids("9946,9951,9953"),
             longIds = ids(""),
         ),
@@ -16690,21 +17044,21 @@ object TopicQuestions {
         TopicDef(
             number = "16.5",
             title = "Acid-Base Titration",
-            mcqIds = ids("4035"),
+            mcqIds = ids("4035,8058,8059,8060,8061,8062,8063,8065,8066"),
             shortIds = ids("9943,9944,9945,9950"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "16.6",
             title = "Tests for Identification of Anions",
-            mcqIds = ids("4038,4039,4040"),
+            mcqIds = ids("4038,4039,4040,8054"),
             shortIds = ids(""),
             longIds = ids("4868"),
         ),
         TopicDef(
             number = "16.7",
             title = "Tests for Identification of Basic Radicals",
-            mcqIds = ids("4036,4037"),
+            mcqIds = ids("4036,4037,8055,8056,8057,8064"),
             shortIds = ids("9947,9948,9949"),
             longIds = ids("4869"),
         ),
@@ -17841,14 +18195,14 @@ object TopicQuestions {
         TopicDef(
             number = "10.1",
             title = "Comprehension",
-            mcqIds = ids("2387,2388,2389,2390,2391,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469,2470,2471,2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2490,2491,2492,2493,2494,2495,2496,2497,2498,2499,2500,2501,4582,6445,6446,6812,6813,6814,6815,6816,6817,6818,6819,6820,6821,6822,6823,6824,6825,6826,6827,6828,6829,6830,6831"),
+            mcqIds = ids("2387,2388,2389,2390,2391,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469,2470,2471,2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2490,2491,2492,2493,2494,2495,2496,2497,2498,2499,2500,2501,4582,6445,6446,6812,6813,6814,6815,6816,6817,6818,6819,6820,6821,6822,6823,6824,6825,6826,6827,6828,6829,6830,6831,7052,7053,7054,7055,7056,7057,7058,7059,7060,7061,7062,7063,7064,7065,7066,7067,7068,7069,7070"),
             shortIds = ids("7979,7980,7981,7982,7984,7985,7986,7993,7994,7995,7996,7997,7998,7999,8000,8001,8002,8003,8004,8005,8006,8007,8008,8009,8010,8011,8012,8013,8014,8015,8016,8017,8018,8019,8020,8021,8022,8023,8024,8025,8026,8027,8028,8029,10716,11739,11740,11741,11742,11743,11744,11745,11746,11747"),
             longIds = ids("3589,3590,4657,4658,4659,4660,4661,4662,4663,4664,4665,4666,4667,4668,4669,4670,4671,6516,6517,6518"),
         ),
         TopicDef(
             number = "10.2",
             title = "Vocabulary",
-            mcqIds = ids("2392,2393,2394,2395,2396,2397,2398,2399,2400,2401,2402,2403,2404,2405,2406,2407,2408,2409,2410,2411,2412,2413,2414,2415,2416,2417,2418,2419,2420,2421,2422,2423,2424,2425,2426,2427,2428,2429,2430,2431,2432,2433,2434,2435,2436,2437,2438,2439,2440,2441,2442,2443,2444,2445,2446,2447,2448,2449,2450,2451,2452,2453,6356,6357,6358,6359,6360,6361,6362,6363,6364,6365,6366,6367,6444,6447"),
+            mcqIds = ids("2392,2393,2394,2395,2396,2397,2398,2399,2400,2401,2402,2403,2404,2405,2406,2407,2408,2409,2410,2411,2412,2413,2414,2415,2416,2417,2418,2419,2420,2421,2422,2423,2424,2425,2426,2427,2428,2429,2430,2431,2432,2433,2434,2435,2436,2437,2438,2439,2440,2441,2442,2443,2444,2445,2446,2447,2448,2449,2450,2451,2452,2453,6356,6357,6358,6359,6360,6361,6362,6363,6364,6365,6366,6367,6444,6447,7014,7015,7016,7017,7018,7019,7020,7021,7022,7023,7024,7025,7026,7027,7028,7029,7030,7031,7032,7033,7034,7035,7036,7037,7038,7039,7040,7041,7042,7043,7044,7045,7046,7047,7048,7049,7050,7051"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -18226,7 +18580,7 @@ object TopicQuestions {
         TopicDef(
             number = "17.1",
             title = "Correct Use of Verb",
-            mcqIds = ids("2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3019,3020,3021,3022,3023,3024,3025,3026,3027,3028,3029,3030,3031,3032,3033,3034,3035,3036,3037,3038,3039,3040,3041,3042,3043,3044,3045,3046,3047,3048,3049,3050,3051,3052,3053,3054,3055,3056,3057,3058,3059,3060,3061,3062,3063,3064,3065,3066,3067,3068,3069,3070,3071,3072,3073,3074,3075,3076,3077,3078,3079,3080,3081,3082,3083,3084,3085,3086,3087,3088,3089,3090,3091,3092,3093,3094,3095,3096,3097,3098,3099,3100,3101,3102,3103,3104,3105,3106,3107,3108,3109,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3124,3125,3126,3127,3128,3129,3130,3131,3132,3133,3134,3135,3136,3137,3138,3139,3140,3141,3142,3143,3144,3145,3146,3147,3148,3149,3150,3151,3152,3153,3154,3155,3156,3157,3158,3159,3160,3161,3162,3163,3164,3165,3166,3167,3168,3169,3170,3171,3172,3173,3174,3175,3176,3177,3178,3179,3180,3181,3182,3183,3184,3185,3186,3187,3188,3189,3190,3191,3192,3193,3194,3195,3196,3197,3198,3199,3200,3201,3202,3203,3204,3205,3206,3207,3208,3209,3210,3211,3212,3213,3214,3215,3216,3217,3218,3219,3220,3221,3222,3223,3224,3225,3226,3227,3228,3229,3230,3231,3232,3233,3234,3235,3236,3237,3238,3239,3240,3241,3242,3243,3244,3245,3246,3247,3248,3249,3250,3251,3252,3253,3254,3255,3256,3257,3258,3259,3260,3261,3262,3263,3264,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3278,3279,3280,3281,3282,3283,3284,3285,3286,3287,3288,3289,3290,3291,3292,3293,3294,3295,3296,3297,3298,3299,3300,3301,3302,3303,3304,3305,3306,3307,3308,3309,3310,3311,3312,3313,3314,3315,3316,3317,3318,3319,3320,3321,3322,3323,3324,3325,3326,3327,3328,3329,3330,3331,3332,3333,3334,3335,3336,3337,3338,3339,3340,3341,3342,3343,3344,3345,3346,3347,3348,3349,3350,3351,3352,3353,3354,3355,3356,3357,3358,3359,3360,3361,3362,3363,3364,3365,3366,3367,3368,3369,3370,3371,3372,3373,3374,3375,3376,3377,3378,3379,3380,3381,3382,3383,3384,3385,3386,3387,3388,3389,3390,3391,3392,3393,3394,3395,3396,3397,3398,3399,3400,3401,3402,3403,3404,3405,3406,3407,3408,3409,3410,3411,3412,3413,3414,3415,3416,3417,3418,3419,3420,3421,3422,3423,3424,3425,3426,3427,3428,3429,3430,3431,3432,3433,3434,3435,3436,3437,3438,3439,3440,3441,3442,3443,3444,3445,3446,3447,3448,3449,3450,3451,3452,3453,3454,3455,3456,3457,3458,3459,3460,3461,3462,3463,3464,3465,3466,3467,3468,3469,3470,3471,3472,3473,3474,3475,3476,3477,3478,3479,3480,3481,3482,3483,3484,3485,3486,3487,3488,3489,3490,3491,3492,3493,3494,3495,3496,3497,3498,3499,3500,3501,3502,3503,3504,3505,3506,3507,3508,3509,3510,6465,6466,6467,6468,6469,6470,6471,6472,6473,6474,6475,6476,6477,6478,6479,6480,6481,6482,6483,6484,6485,6486,6487,6488,6489,6490,6491,6492,6493,6494,6495,6496,6497,6498,6499,6500,6501,6502,6503,6504,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6515,6516,6517,6884,6885,6886,6887,6888,6889,6890,6891,6892,6893,6894,6895,6896,6897,6898,6899,6900,6901,6902,6903,6904,6905,6906,6907,6908,6909,6910,6911,6912,6913,6914,6915,6916,6917,6918,6919,6920,6921,6922,6923,6924,6925,6926,6927,6928,6929,6930,6931,6932,6933,6934,6935,6936,6937,6938,6939,6940,6941,6942,6943,6944,6945,6946,6947,6948,6949,6950,6951,6952,6953,6954,6955,6956,6957,6958,6959,6960,6961,6962,6963,6964,6965,6966,6967,6968,6969,6970,6971,6972,6973,6974,6975,6976,6977,6978,6979,6980,6981,6982,6983,6984,6985,6986,6987,6988,6989,6990,6991,6992,6993,6994,6995,6996,6997,6998,6999,7000,7001,7002,7003,7004,7005,7006,7007,7008,7009,7010,7011,7012,7013"),
+            mcqIds = ids("2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3019,3020,3021,3022,3023,3024,3025,3026,3027,3028,3029,3030,3031,3032,3033,3034,3035,3036,3037,3038,3039,3040,3041,3042,3043,3044,3045,3046,3047,3048,3049,3050,3051,3052,3053,3054,3055,3056,3057,3058,3059,3060,3061,3062,3063,3064,3065,3066,3067,3068,3069,3070,3071,3072,3073,3074,3075,3076,3077,3078,3079,3080,3081,3082,3083,3084,3085,3086,3087,3088,3089,3090,3091,3092,3093,3094,3095,3096,3097,3098,3099,3100,3101,3102,3103,3104,3105,3106,3107,3108,3109,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3124,3125,3126,3127,3128,3129,3130,3131,3132,3133,3134,3135,3136,3137,3138,3139,3140,3141,3142,3143,3144,3145,3146,3147,3148,3149,3150,3151,3152,3153,3154,3155,3156,3157,3158,3159,3160,3161,3162,3163,3164,3165,3166,3167,3168,3169,3170,3171,3172,3173,3174,3175,3176,3177,3178,3179,3180,3181,3182,3183,3184,3185,3186,3187,3188,3189,3190,3191,3192,3193,3194,3195,3196,3197,3198,3199,3200,3201,3202,3203,3204,3205,3206,3207,3208,3209,3210,3211,3212,3213,3214,3215,3216,3217,3218,3219,3220,3221,3222,3223,3224,3225,3226,3227,3228,3229,3230,3231,3232,3233,3234,3235,3236,3237,3238,3239,3240,3241,3242,3243,3244,3245,3246,3247,3248,3249,3250,3251,3252,3253,3254,3255,3256,3257,3258,3259,3260,3261,3262,3263,3264,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3278,3279,3280,3281,3282,3283,3284,3285,3286,3287,3288,3289,3290,3291,3292,3293,3294,3295,3296,3297,3298,3299,3300,3301,3302,3303,3304,3305,3306,3307,3308,3309,3310,3311,3312,3313,3314,3315,3316,3317,3318,3319,3320,3321,3322,3323,3324,3325,3326,3327,3328,3329,3330,3331,3332,3333,3334,3335,3336,3337,3338,3339,3340,3341,3342,3343,3344,3345,3346,3347,3348,3349,3350,3351,3352,3353,3354,3355,3356,3357,3358,3359,3360,3361,3362,3363,3364,3365,3366,3367,3368,3369,3370,3371,3372,3373,3374,3375,3376,3377,3378,3379,3380,3381,3382,3383,3384,3385,3386,3387,3388,3389,3390,3391,3392,3393,3394,3395,3396,3397,3398,3399,3400,3401,3402,3403,3404,3405,3406,3407,3408,3409,3410,3411,3412,3413,3414,3415,3416,3417,3418,3419,3420,3421,3422,3423,3424,3425,3426,3427,3428,3429,3430,3431,3432,3433,3434,3435,3436,3437,3438,3439,3440,3441,3442,3443,3444,3445,3446,3447,3448,3449,3450,3451,3452,3453,3454,3455,3456,3457,3458,3459,3460,3461,3462,3463,3464,3465,3466,3467,3468,3469,3470,3471,3472,3473,3474,3475,3476,3477,3478,3479,3480,3481,3482,3483,3484,3485,3486,3487,3488,3489,3490,3491,3492,3493,3494,3495,3496,3497,3498,3499,3500,3501,3502,3503,3504,3505,3506,3507,3508,3509,3510,6465,6466,6467,6468,6469,6470,6471,6472,6473,6474,6475,6476,6477,6478,6479,6480,6481,6482,6483,6484,6485,6486,6487,6488,6489,6490,6491,6492,6493,6494,6495,6496,6497,6498,6499,6500,6501,6502,6503,6504,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6515,6516,6517,6884,6885,6886,6887,6888,6889,6890,6891,6892,6893,6894,6895,6896,6897,6898,6899,6900,6901,6902,6903,6904,6905,6906,6907,6908,6909,6910,6911,6912,6913,6914,6915,6916,6917,6918,6919,6920,6921,6922,6923,6924,6925,6926,6927,6928,6929,6930,6931,6932,6933,6934,6935,6936,6937,6938,6939,6940,6941,6942,6943,6944,6945,6946,6947,6948,6949,6950,6951,6952,6953,6954,6955,6956,6957,6958,6959,6960,6961,6962,6963,6964,6965,6966,6967,6968,6969,6970,6971,6972,6973,6974,6975,6976,6977,6978,6979,6980,6981,6982,6983,6984,6985,6986,6987,6988,6989,6990,6991,6992,6993,6994,6995,6996,6997,6998,6999,7000,7001,7002,7003,7004,7005,7006,7007,7008,7009,7010,7011,7012,7013,7071,7072,7073,7074,7075,7076,7077,7078,7079,7080,7081,7082,7083,7084,7085"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -19806,7 +20160,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Complex Numbers",
-            mcqIds = ids("4644,4650,4653,4664,4665,4666,4668"),
+            mcqIds = ids("4644,4650,4653,4664,4665,4666,4668,7086,7087,7088,7089,7090,7091,7092,7093,7094"),
             shortIds = ids("9954,9955,9956,9957,9958,9959,9960,9961,9962,9963,9964,9965,9966,9967,9968,9969,10775,10776,10808,10809,10810"),
             longIds = ids("4870,4871,4872,4873,4874,4875,5179"),
             subtopics = listOf(
@@ -19831,7 +20185,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.3",
             title = "Complex Polynomials as a Product of Linear Factors",
-            mcqIds = ids(""),
+            mcqIds = ids("7095"),
             shortIds = ids("9989,9990,9991,9992,9993,9994,9995,9996,9997,9998,9999,10000,10001,10002,10003,10004,10005,10006,10007,10008,10009,10010,10011,10012,10013,10014,10015,10016,10017"),
             longIds = ids("4876,4877,4878"),
             subtopics = listOf(
@@ -19888,7 +20242,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Concept of Function",
-            mcqIds = ids("3658,3659,3660,3662,3663,3664,3672,3673,3675,3676,4610,4611,4612,4613,4614,4615,4616,4617,4645,4680"),
+            mcqIds = ids("3658,3659,3660,3662,3663,3664,3672,3673,3675,3676,4610,4611,4612,4613,4614,4615,4616,4617,4645,4680,7096,7097"),
             shortIds = ids("9395,9397,10740,10741,10742,10745,10746,10777,10778,10807,10811,10812"),
             longIds = ids(""),
             subtopics = listOf(
@@ -19934,7 +20288,7 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun math11Ch2ChapterMcqIds(): Set<Int> = ids("3674,4679")
+    private fun math11Ch2ChapterMcqIds(): Set<Int> = ids("3674,4679,7098")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun math11Ch2ChapterLongIds(): Set<Int> = ids("")
@@ -19947,7 +20301,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Quadratic Function",
-            mcqIds = ids("3677,3678,4618,4619,4620,4621,4622,4623,4624,4625,4646,4651,4681"),
+            mcqIds = ids("3677,3678,4618,4619,4620,4621,4622,4623,4624,4625,4646,4651,4681,7099,7103,7104,7105,7106,7107,7108,7109,7112"),
             shortIds = ids("9404,10747,10748,10749,10779"),
             longIds = ids("5168"),
             subtopics = listOf(
@@ -19976,7 +20330,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.4",
             title = "Solutions of Equations Reducible to the Quadratic Equation",
-            mcqIds = ids("3679"),
+            mcqIds = ids("3679,7100,7101,7102,7113"),
             shortIds = ids("9401,9402"),
             longIds = ids("4373,5161"),
             subtopics = listOf(
@@ -19987,7 +20341,7 @@ object TopicQuestions {
         TopicDef(
             number = "3.5",
             title = "Real World Problems of Quadratic Equations and Inequalities",
-            mcqIds = ids(""),
+            mcqIds = ids("7110,7111"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -20007,14 +20361,14 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Matrix",
-            mcqIds = ids(""),
+            mcqIds = ids("7118,7122"),
             shortIds = ids("10782,10814"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.2",
             title = "Matrix Operations",
-            mcqIds = ids(""),
+            mcqIds = ids("7114"),
             shortIds = ids("10813"),
             longIds = ids(""),
             subtopics = listOf(
@@ -20034,7 +20388,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.4",
             title = "Determinants",
-            mcqIds = ids("4647"),
+            mcqIds = ids("4647,7116,7123"),
             shortIds = ids("10816"),
             longIds = ids("5182"),
             subtopics = listOf(
@@ -20045,7 +20399,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.5",
             title = "Adjoint and Inverse of a Square Matrix",
-            mcqIds = ids(""),
+            mcqIds = ids("7117"),
             shortIds = ids("10781"),
             longIds = ids(""),
         ),
@@ -20066,7 +20420,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.8",
             title = "System of Non-Homogeneous Linear Equations",
-            mcqIds = ids(""),
+            mcqIds = ids("7119,7120,7121"),
             shortIds = ids(""),
             longIds = ids("5169,5181"),
             subtopics = listOf(
@@ -20078,7 +20432,7 @@ object TopicQuestions {
         TopicDef(
             number = "4.9",
             title = "System of Homogeneous Linear Equations",
-            mcqIds = ids(""),
+            mcqIds = ids("7115"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -20146,7 +20500,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.2",
             title = "Arithmetic Progression or Arithmetic Sequence (A.P.)",
-            mcqIds = ids("4652"),
+            mcqIds = ids("4652,7127"),
             shortIds = ids("10784,10818,10819,10821,10825"),
             longIds = ids(""),
             subtopics = listOf(
@@ -20156,21 +20510,21 @@ object TopicQuestions {
         TopicDef(
             number = "6.3",
             title = "Arithmetic Mean (A.M.)",
-            mcqIds = ids(""),
+            mcqIds = ids("7124"),
             shortIds = ids("10824"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.4",
             title = "Series",
-            mcqIds = ids(""),
+            mcqIds = ids("7129,7133,7135,7136"),
             shortIds = ids(""),
             longIds = ids("5171"),
         ),
         TopicDef(
             number = "6.5",
             title = "Geometric Progression (G.P.)",
-            mcqIds = ids("4641,4642"),
+            mcqIds = ids("4641,4642,7128"),
             shortIds = ids("10767,10768,10771,10823"),
             longIds = ids(""),
             subtopics = listOf(
@@ -20181,21 +20535,21 @@ object TopicQuestions {
         TopicDef(
             number = "6.6",
             title = "Geometric Mean (G.M.)",
-            mcqIds = ids("4640"),
+            mcqIds = ids("4640,7125"),
             shortIds = ids("10772,10774,10785,10820"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.7",
             title = "Geometric Series",
-            mcqIds = ids(""),
+            mcqIds = ids("7130,7134"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "6.8",
             title = "Arithmetico-Geometric Progression (A.G.P.)",
-            mcqIds = ids(""),
+            mcqIds = ids("7131,7132"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -20206,7 +20560,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.9",
             title = "Harmonic Progression (H.P.)",
-            mcqIds = ids("4639,4643"),
+            mcqIds = ids("4639,4643,7126"),
             shortIds = ids("10769,10770,10773"),
             longIds = ids("5166"),
             subtopics = listOf(
@@ -20244,14 +20598,14 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "Fundamental Principle of Counting",
-            mcqIds = ids(""),
+            mcqIds = ids("7145,7147,7148"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "7.2",
             title = "Permutations",
-            mcqIds = ids("4648,4654"),
+            mcqIds = ids("4648,4654,7137,7138,7139,7140,7143,7146"),
             shortIds = ids("10786,10789"),
             longIds = ids(""),
         ),
@@ -20265,7 +20619,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.4",
             title = "Combinations",
-            mcqIds = ids(""),
+            mcqIds = ids("7141,7142,7144"),
             shortIds = ids("10787,10790,10826"),
             longIds = ids("5173"),
             subtopics = listOf(
@@ -20288,7 +20642,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.1",
             title = "Principle of Mathematical Induction",
-            mcqIds = ids(""),
+            mcqIds = ids("7149,7155"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -20299,7 +20653,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.2",
             title = "Binomial Theorem",
-            mcqIds = ids("4649"),
+            mcqIds = ids("4649,7150,7151,7152,7153,7154"),
             shortIds = ids("10788"),
             longIds = ids(""),
             subtopics = listOf(
@@ -20310,14 +20664,14 @@ object TopicQuestions {
         TopicDef(
             number = "8.3",
             title = "The Binomial Theorem (When the Index n is a Negative Integer or a Fraction)",
-            mcqIds = ids(""),
+            mcqIds = ids("7156,7157,7159"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.4",
             title = "Binomial Coefficients Using Pascal's Triangle",
-            mcqIds = ids(""),
+            mcqIds = ids("7158"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -20349,7 +20703,7 @@ object TopicQuestions {
         TopicDef(
             number = "9.1",
             title = "Polynomial Function",
-            mcqIds = ids("4671,4672"),
+            mcqIds = ids("4671,4672,7160,7161,7162,7163,7164,7165,7166,7167"),
             shortIds = ids("10828"),
             longIds = ids(""),
             subtopics = listOf(
@@ -20392,21 +20746,21 @@ object TopicQuestions {
         TopicDef(
             number = "10.2",
             title = "Trigonometric Ratios of Allied Angles",
-            mcqIds = ids("4659,4676,4678"),
+            mcqIds = ids("4659,4676,4678,7169,7170,7177"),
             shortIds = ids(""),
             longIds = ids("5184"),
         ),
         TopicDef(
             number = "10.3",
             title = "Further Applications of Basic Identities",
-            mcqIds = ids("4660,4675"),
+            mcqIds = ids("4660,4675,7168,7171,7175,7176"),
             shortIds = ids("10794"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "10.4",
             title = "Double Angle Identities",
-            mcqIds = ids(""),
+            mcqIds = ids("7172"),
             shortIds = ids("10796"),
             longIds = ids(""),
         ),
@@ -20427,7 +20781,7 @@ object TopicQuestions {
         TopicDef(
             number = "10.7",
             title = "Express the Product (of sines and cosines) as Sums or Differences (of sines and cosines)",
-            mcqIds = ids(""),
+            mcqIds = ids("7173,7174"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -20459,14 +20813,14 @@ object TopicQuestions {
         TopicDef(
             number = "11.2",
             title = "Even and Odd Functions",
-            mcqIds = ids(""),
+            mcqIds = ids("7180"),
             shortIds = ids("10831"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.3",
             title = "Period of Trigonometric Functions",
-            mcqIds = ids("4661"),
+            mcqIds = ids("4661,7178"),
             shortIds = ids("10830,10833,10834,10835"),
             longIds = ids(""),
         ),
@@ -20486,7 +20840,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.5",
             title = "Maximum and Minimum Values of Given Functions of the Type",
-            mcqIds = ids(""),
+            mcqIds = ids("7179,7181,7182"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -20616,14 +20970,14 @@ object TopicQuestions {
         TopicDef(
             number = "13.6",
             title = "Theorems on Differentiation",
-            mcqIds = ids("4634,4637"),
+            mcqIds = ids("4634,4637,7183,7184,7189,7190,7191,7193,7194"),
             shortIds = ids("10762,10763,10801"),
             longIds = ids("5164,5177"),
         ),
         TopicDef(
             number = "13.7",
             title = "Application of Differentiation",
-            mcqIds = ids(""),
+            mcqIds = ids("7185,7186,7187,7188,7192"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -20643,7 +20997,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.1",
             title = "Vectors (Recall)",
-            mcqIds = ids("4682"),
+            mcqIds = ids("4682,7198,7203,7204"),
             shortIds = ids("10802,10804,10839"),
             longIds = ids(""),
             subtopics = listOf(
@@ -20660,7 +21014,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.2",
             title = "Dot or Scalar Product",
-            mcqIds = ids(""),
+            mcqIds = ids("7195,7201,7202"),
             shortIds = ids("10803"),
             longIds = ids("5178"),
             subtopics = listOf(
@@ -20677,7 +21031,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.3",
             title = "Cross Product or Vector Product",
-            mcqIds = ids(""),
+            mcqIds = ids("7196,7197,7200"),
             shortIds = ids(""),
             longIds = ids(""),
             subtopics = listOf(
@@ -20692,7 +21046,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.4",
             title = "Scalar Triple Product",
-            mcqIds = ids(""),
+            mcqIds = ids("7199"),
             shortIds = ids("10838"),
             longIds = ids(""),
             subtopics = listOf(
@@ -22009,14 +22363,14 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "Ta’aruf-e-Surah — Naam, Wajah Tasmia, Fazilat, Mazameen, Ilmi wa Amali Nukat",
-            mcqIds = ids("4403,4404,4962"),
+            mcqIds = ids("4403,4404,4962,7236,7238,7240,7249,7250,7251,7252,7253,7254,7258,7259,7260,7262,7263"),
             shortIds = ids("10481"),
             longIds = ids("5107"),
         ),
         TopicDef(
             number = "1.2",
             title = "Teen Giroh — Muttaqeen, Kuffar aur Munafiqeen (Ayat 1-20)",
-            mcqIds = ids("4374,4934,4935,4936"),
+            mcqIds = ids("4374,4934,4935,4936,7211,7212,7223,7232,7233,7241,7245,7246,7257"),
             shortIds = ids("10408,10720"),
             longIds = ids(""),
         ),
@@ -22030,49 +22384,49 @@ object TopicQuestions {
         TopicDef(
             number = "1.4",
             title = "Bani Israel par In'amaat aur Na-Shukri (Ayat 40-66)",
-            mcqIds = ids("4940,4941"),
+            mcqIds = ids("4940,4941,7222,7224,7226,7227,7228,7229,7230,7231,7244"),
             shortIds = ids("10486"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.5",
             title = "Gaaye ka Waqia (Ayat 67-86)",
-            mcqIds = ids("4942,4943"),
+            mcqIds = ids("4942,4943,7225"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.6",
             title = "Yahud ki Ahad-Shikni (Ayat 87-112)",
-            mcqIds = ids(""),
+            mcqIds = ids("7205,7237"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.7",
             title = "Hazrat Ibrahim, Kaaba aur Tahweel-e-Qibla (Ayat 113-152)",
-            mcqIds = ids("4375,4944,4945,4946,4947,4948"),
-            shortIds = ids("10483"),
+            mcqIds = ids("4375,4944,4945,4946,4947,4948,7239"),
+            shortIds = ids("10483,14406"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.8",
             title = "Sabr, Roza aur Hajj ke Ahkam (Ayat 153-202)",
-            mcqIds = ids("4949,4950"),
-            shortIds = ids(""),
+            mcqIds = ids("4949,4950,7217,7218,7219,7220,7221,7256"),
+            shortIds = ids("14407"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.9",
             title = "Nikah, Talaq aur Khandani Ahkam (Ayat 203-242)",
-            mcqIds = ids("4951,4952,4953,4954,4955"),
+            mcqIds = ids("4951,4952,4953,4954,4955,7214,7215,7216"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.10",
             title = "Ayat-ul-Kursi aur Tauhid (Ayat 243-260)",
-            mcqIds = ids("4402"),
+            mcqIds = ids("4402,7213,7247,7248,7261"),
             shortIds = ids("10407,10482,10721"),
             longIds = ids(""),
         ),
@@ -22086,14 +22440,14 @@ object TopicQuestions {
         TopicDef(
             number = "1.12",
             title = "Riba ki Hurmat aur Ayat-ud-Dayn (Ayat 275-282)",
-            mcqIds = ids("4956,4957,4960,4961"),
-            shortIds = ids("10409"),
+            mcqIds = ids("4956,4957,4960,4961,7206,7207,7208,7209,7210,7235,7242,7243,7255"),
+            shortIds = ids("10409,14408,14409"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "1.13",
             title = "Khatima — Iman aur Dua (Ayat 283-286)",
-            mcqIds = ids(""),
+            mcqIds = ids("7234"),
             shortIds = ids("10406"),
             longIds = ids(""),
         ),
@@ -22113,51 +22467,51 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Shan-e-Nuzul, Ilmi wa Amali Nukat",
-            mcqIds = ids("4381,4963"),
+            mcqIds = ids("4381,4963,7265,7266,7268,7275,7281,7295,7298,7299,7301,7307"),
             shortIds = ids("10420,10423,10424,10425"),
             longIds = ids("5098"),
         ),
         TopicDef(
             number = "2.2",
             title = "Tauhid aur Kitab ki Haqqaniyat (Ayat 1-30)",
-            mcqIds = ids(""),
+            mcqIds = ids("7274,7277,7278,7279,7280"),
             shortIds = ids("10426,10427,10428,10724"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.3",
             title = "Aal-e-Imran — Maryam aur Isa ki Wiladat (Ayat 31-54)",
-            mcqIds = ids("4965,4966"),
-            shortIds = ids(""),
+            mcqIds = ids("4965,4966,7269,7270,7271,7272,7273,7296,7297,7306"),
+            shortIds = ids("14413"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.4",
             title = "Raf'-e-Isa, Mubahala aur Najran ka Wafd (Ayat 55-74)",
-            mcqIds = ids("4380,4967,4968,4969"),
-            shortIds = ids(""),
-            longIds = ids(""),
+            mcqIds = ids("4380,4967,4968,4969,7290,7291,7292,7293,7294"),
+            shortIds = ids("14410"),
+            longIds = ids("6739"),
         ),
         TopicDef(
             number = "2.5",
             title = "Amr bil Ma'ruf aur Ittehad ki Dawat (Ayat 75-109)",
-            mcqIds = ids("4383,4970,4971,4972,4973"),
-            shortIds = ids(""),
+            mcqIds = ids("4383,4970,4971,4972,4973,7276,7282,7283,7300,7303,7304"),
+            shortIds = ids("14411"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.6",
             title = "Ghazwa-e-Badr (Ayat 110-129)",
-            mcqIds = ids("4964"),
+            mcqIds = ids("4964,7267"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "2.7",
             title = "Ghazwa-e-Uhud — Shikast ke Asbab aur Sabq (Ayat 130-155)",
-            mcqIds = ids("4382,4384"),
-            shortIds = ids("10421,10422,10725"),
-            longIds = ids(""),
+            mcqIds = ids("4382,4384,7284,7285,7286,7287,7288,7289,7305"),
+            shortIds = ids("10421,10422,10725,14412"),
+            longIds = ids("6736"),
         ),
         TopicDef(
             number = "2.8",
@@ -22169,7 +22523,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.9",
             title = "Tafakkur fi al-Khalq aur Zikr-e-Ilahi (Ayat 181-200)",
-            mcqIds = ids("4974"),
+            mcqIds = ids("4974,7264,7302"),
             shortIds = ids("10429"),
             longIds = ids(""),
         ),
@@ -22189,50 +22543,50 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Shan-e-Nuzul, Ilmi wa Amali Nukat",
-            mcqIds = ids("4376,4976,4977"),
+            mcqIds = ids("4376,4976,4977,7333,7336,7337,7340"),
             shortIds = ids("10415"),
             longIds = ids("5096"),
         ),
         TopicDef(
             number = "3.2",
             title = "Maal-e-Ghanimat aur Iman ki Alamaat (Ayat 1-4)",
-            mcqIds = ids(""),
-            shortIds = ids("10411,10417,10722,10726"),
+            mcqIds = ids("7320,7321,7322,7334,7335"),
+            shortIds = ids("10411,10417,10722,10726,14414"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.3",
             title = "Ghazwa-e-Badr — Tayyari aur Allah ki Madad (Ayat 5-19)",
-            mcqIds = ids("4377,4378,4379,4395,4975,4980"),
+            mcqIds = ids("4377,4378,4379,4395,4975,4980,7312,7315,7317,7319,7326,7327,7328,7329,7330,7331,7332,7338,7339"),
             shortIds = ids("10410,10412,10413,10414"),
             longIds = ids("5099"),
         ),
         TopicDef(
             number = "3.4",
             title = "Jang ke Ahkam aur Sabr (Ayat 20-28)",
-            mcqIds = ids(""),
+            mcqIds = ids("7316"),
             shortIds = ids("10440"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.5",
             title = "Kufr ka Anjam aur Ghanimat ki Taqseem (Ayat 29-44)",
-            mcqIds = ids(""),
+            mcqIds = ids("7311,7313,7323,7324"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.6",
             title = "Sabat-Qadmi aur Ittehad (Ayat 45-48)",
-            mcqIds = ids(""),
-            shortIds = ids("10416,10418,10419,10439,10723,10727"),
+            mcqIds = ids("7309,7310,7318"),
+            shortIds = ids("10416,10418,10419,10439,10723,10727,14415"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "3.7",
             title = "Sulh, Jang aur Ahl-e-Makkah ka Anjam (Ayat 49-64)",
-            mcqIds = ids("4396,4978"),
-            shortIds = ids(""),
+            mcqIds = ids("4396,4978,7308,7314,7325"),
+            shortIds = ids("14416"),
             longIds = ids(""),
         ),
         TopicDef(
@@ -22258,14 +22612,14 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "Ta’aruf-e-Surah — Naam, Khulasa, Mazameen, Shan-e-Nuzul, Ilmi wa Amali Nukat",
-            mcqIds = ids("4389,4390,4393,4394,4981,4982,4987,4988,4989,5009"),
+            mcqIds = ids("4389,4390,4393,4394,4981,4982,4987,4988,4989,5009,7354,7358,7359"),
             shortIds = ids("10430,10431"),
             longIds = ids("5097"),
         ),
         TopicDef(
             number = "4.2",
             title = "Ailan-e-Bara'at aur Mushrikeen ke Mu'ahide (Ayat 1-16)",
-            mcqIds = ids("4983,4993,4995"),
+            mcqIds = ids("4983,4993,4995,7356,7357"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
@@ -22279,30 +22633,30 @@ object TopicQuestions {
         TopicDef(
             number = "4.4",
             title = "Ghazwa-e-Hunayn aur Jizya (Ayat 25-33)",
-            mcqIds = ids("4984,4985,4986,4994,4996,4997"),
-            shortIds = ids(""),
+            mcqIds = ids("4984,4985,4986,4994,4996,4997,7341,7347,7348,7349,7350"),
+            shortIds = ids("14420"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.5",
             title = "Ghazwa-e-Tabuk ki Tayyari aur Ghar-e-Thawr (Ayat 34-47)",
-            mcqIds = ids("4385,4386,4388,4391,4998,4999,5000,5001,5002"),
+            mcqIds = ids("4385,4386,4388,4391,4998,4999,5000,5001,5002,7342,7351,7352,7353,7355"),
             shortIds = ids("10433,10434,10436,10437,10438,10441,10442,10443,10730"),
-            longIds = ids(""),
+            longIds = ids("6737"),
         ),
         TopicDef(
             number = "4.6",
             title = "Munafiqeen ki Sazishein aur Zakat ke Masarif (Ayat 48-66)",
-            mcqIds = ids("4392,5006,5007,5008"),
-            shortIds = ids("10728"),
+            mcqIds = ids("4392,5006,5007,5008,7345,7346"),
+            shortIds = ids("10728,14417"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "4.7",
             title = "Munafiqeen ki Sifaat (Ayat 67-89)",
-            mcqIds = ids("5005"),
-            shortIds = ids(""),
-            longIds = ids(""),
+            mcqIds = ids("5005,7344"),
+            shortIds = ids("14419"),
+            longIds = ids("6738"),
         ),
         TopicDef(
             number = "4.8",
@@ -22314,8 +22668,8 @@ object TopicQuestions {
         TopicDef(
             number = "4.9",
             title = "Al-Sabiqun aur Masjid-e-Dirar (Ayat 100-121)",
-            mcqIds = ids("5003,5004"),
-            shortIds = ids("10444"),
+            mcqIds = ids("5003,5004,7343"),
+            shortIds = ids("10444,14418"),
             longIds = ids(""),
         ),
         TopicDef(
@@ -22341,7 +22695,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "حمد (نظم — حفیظ تائب)",
-            mcqIds = ids("4041,4042,4043,4044,4045"),
+            mcqIds = ids("4041,4042,4043,4044,4045,7360,7361,7362,7363,7364,7365,7366,7367"),
             shortIds = ids("10067,10068,10069,10070,10071"),
             longIds = ids("4888"),
             subtopics = listOf(
@@ -22367,7 +22721,7 @@ object TopicQuestions {
         TopicDef(
             number = "2.1",
             title = "نعت",
-            mcqIds = ids("4046,4047,4048"),
+            mcqIds = ids("4046,4047,4048,7368,7369,7370,7371,7372,7373,7374,7375"),
             shortIds = ids("10072,10073,10074,10075"),
             longIds = ids("4889"),
             subtopics = listOf(
@@ -22392,9 +22746,9 @@ object TopicQuestions {
         TopicDef(
             number = "3.1",
             title = "اخلاق نبوی",
-            mcqIds = ids("4049,4050,4051,4052"),
+            mcqIds = ids("4049,4050,4051,4052,7376,7377,7378,7379,7380,7381"),
             shortIds = ids("10076,10077,10078,10079,10080"),
-            longIds = ids(""),
+            longIds = ids("6740"),
             subtopics = listOf(
                 SubtopicDef("مصنف کا تعارف", ids("4049"), ids(""), ids("")),
                 SubtopicDef("متن و سوال جواب", ids("4050,4051,4052"), ids("10076,10077,10078,10079,10080"), ids("")),
@@ -22416,9 +22770,9 @@ object TopicQuestions {
         TopicDef(
             number = "4.1",
             title = "ایک استاد عدالت کے کٹہرے میں",
-            mcqIds = ids("4053,4054,4055,4056"),
+            mcqIds = ids("4053,4054,4055,4056,7382,7383,7384,7385,7386,7387,7388"),
             shortIds = ids("10081,10082,10083,10084,10085"),
-            longIds = ids(""),
+            longIds = ids("6741"),
             subtopics = listOf(
                 SubtopicDef("مصنف کا تعارف", ids(""), ids("10081"), ids("")),
                 SubtopicDef("متن و سوال جواب", ids("4053,4054,4055,4056"), ids("10082,10083,10084,10085"), ids("")),
@@ -22463,9 +22817,9 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "مکاتیب غالب (خطوط — مرزا غالب)",
-            mcqIds = ids("4057,4058,4059,4060"),
+            mcqIds = ids("4057,4058,4059,4060,7389,7390,7391,7392,7393"),
             shortIds = ids("10089,10090,10091,10092"),
-            longIds = ids(""),
+            longIds = ids("6742"),
             subtopics = listOf(
                 SubtopicDef("متن و سوال جواب", ids("4058,4059,4060"), ids("10089,10090,10091,10092"), ids("")),
                 SubtopicDef("اصطلاحات و مشق", ids("4057"), ids(""), ids("")),
@@ -22487,9 +22841,9 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "فاقہ میں روزہ",
-            mcqIds = ids("4061,4062,4063,4064"),
+            mcqIds = ids("4061,4062,4063,4064,7394,7395,7396,7397,7398,7399,7400"),
             shortIds = ids("10093,10094,10095,10096"),
-            longIds = ids(""),
+            longIds = ids("6743"),
             subtopics = listOf(
                 SubtopicDef("مصنف کا تعارف", ids("4061"), ids(""), ids("")),
                 SubtopicDef("متن و سوال جواب", ids("4063,4064"), ids("10093,10094,10095,10096"), ids("")),
@@ -22535,8 +22889,8 @@ object TopicQuestions {
         TopicDef(
             number = "9.1",
             title = "دلیز",
-            mcqIds = ids("4070,4071,4072,4073"),
-            shortIds = ids("10100,10101"),
+            mcqIds = ids("4070,4071,4072,4073,7401,7402,7403,7404,7405,7406"),
+            shortIds = ids("10100,10101,14423"),
             longIds = ids("4890,4891"),
             subtopics = listOf(
                 SubtopicDef("کرداروں کا تعارف", ids("4071"), ids(""), ids("4891")),
@@ -22561,9 +22915,9 @@ object TopicQuestions {
         TopicDef(
             number = "10.1",
             title = "اور پاکستان بن گیا",
-            mcqIds = ids("4074,4075,4076,4077"),
-            shortIds = ids("10102,10103"),
-            longIds = ids(""),
+            mcqIds = ids("4074,4075,4076,4077,7407,7408,7409,7410,7411"),
+            shortIds = ids("10102,10103,14424"),
+            longIds = ids("6744"),
             subtopics = listOf(
                 SubtopicDef("مصنف کا تعارف", ids("4074"), ids("10102"), ids("")),
                 SubtopicDef("کرداروں کا تعارف", ids("4076"), ids(""), ids("")),
@@ -22587,9 +22941,9 @@ object TopicQuestions {
         TopicDef(
             number = "11.1",
             title = "نیا قانون",
-            mcqIds = ids("4078,4079,4080,4081"),
+            mcqIds = ids("4078,4079,4080,4081,7412,7413,7414,7415,7416,7417"),
             shortIds = ids("10104,10105,10106,10107,10108"),
-            longIds = ids(""),
+            longIds = ids("6745"),
             subtopics = listOf(
                 SubtopicDef("متن و سوال جواب", ids("4078,4080,4081"), ids("10104,10105,10106,10107,10108"), ids("")),
                 SubtopicDef("اصطلاحات و مشق", ids("4079"), ids(""), ids("")),
@@ -22611,9 +22965,9 @@ object TopicQuestions {
         TopicDef(
             number = "12.1",
             title = "تاریخ کا کفن",
-            mcqIds = ids(""),
+            mcqIds = ids("7418,7419,7420,7421,7422,7423,7424,7425"),
             shortIds = ids("10109"),
-            longIds = ids("4892"),
+            longIds = ids("4892,6746"),
             subtopics = listOf(
                 SubtopicDef("متن و سوال جواب", ids(""), ids("10109"), ids("")),
                 SubtopicDef("مرکزی خیال و خلاصہ", ids(""), ids(""), ids("4892")),
@@ -22635,8 +22989,8 @@ object TopicQuestions {
         TopicDef(
             number = "13.1",
             title = "اے وادی لولاب! (نظم — علامہ اقبال)",
-            mcqIds = ids("4082,4083,4084"),
-            shortIds = ids("10110,10111"),
+            mcqIds = ids("4082,4083,4084,7426,7427,7428,7429,7430,7431,7432,7433"),
+            shortIds = ids("10110,10111,14425"),
             longIds = ids("4893"),
             subtopics = listOf(
                 SubtopicDef("اشعار کی تشریح", ids(""), ids(""), ids("4893")),
@@ -22659,7 +23013,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.1",
             title = "او دیس سے آنے والے بتا",
-            mcqIds = ids("4085,4086,4087,4088"),
+            mcqIds = ids("4085,4086,4087,4088,7434,7435,7436,7437,7438"),
             shortIds = ids("10112,10113,10114,10115"),
             longIds = ids("4894,4895"),
             subtopics = listOf(
@@ -22685,7 +23039,7 @@ object TopicQuestions {
         TopicDef(
             number = "15.1",
             title = "آزادی",
-            mcqIds = ids("4089,4090,4091,4092,4093"),
+            mcqIds = ids("4089,4090,4091,4092,4093,7439,7440,7441,7442,7443"),
             shortIds = ids("10116,10117,10118,10119,10120"),
             longIds = ids("4896"),
             subtopics = listOf(
@@ -22710,9 +23064,9 @@ object TopicQuestions {
         TopicDef(
             number = "16.1",
             title = "اخلاص",
-            mcqIds = ids("4094,4096,4097"),
+            mcqIds = ids("4094,4096,4097,7444,7445,7446,7447,7448,7449,7450"),
             shortIds = ids("10121,10122,10123,10124,10125"),
-            longIds = ids(""),
+            longIds = ids("6747"),
             subtopics = listOf(
                 SubtopicDef("شاعر کا تعارف", ids("4094"), ids(""), ids("")),
                 SubtopicDef("متن و سوال جواب", ids("4096,4097"), ids("10123,10124"), ids("")),
@@ -22788,9 +23142,9 @@ object TopicQuestions {
         TopicDef(
             number = "19.1",
             title = "سر میں سودا بھی نہیں، دل میں تمنا بھی نہیں",
-            mcqIds = ids("4104,4105,4106"),
-            shortIds = ids("10130"),
-            longIds = ids(""),
+            mcqIds = ids("4104,4105,4106,7451,7452,7453,7454,7455,7456,7457"),
+            shortIds = ids("10130,14421"),
+            longIds = ids("6748"),
             subtopics = listOf(
                 SubtopicDef("اشعار کی تشریح", ids("4105"), ids(""), ids("")),
                 SubtopicDef("مشکل الفاظ", ids("4106"), ids("10130"), ids("")),
@@ -22813,7 +23167,7 @@ object TopicQuestions {
         TopicDef(
             number = "20.1",
             title = "بے چین بہت پھرنا، گھبرا کے ہوئے رہنا (غزل — منیر نیازی)",
-            mcqIds = ids("4107,4108,4109,4110"),
+            mcqIds = ids("4107,4108,4109,4110,7458,7459,7460,7461,7462,7463"),
             shortIds = ids("10131,10132,10133,10134"),
             longIds = ids("4900"),
             subtopics = listOf(
@@ -22839,8 +23193,8 @@ object TopicQuestions {
         TopicDef(
             number = "21.1",
             title = "سلسلے توڑ گیا وہ بھی جاتے جاتے (غزل — احمد فراز)",
-            mcqIds = ids("4111,4112,4113,4114"),
-            shortIds = ids("10135"),
+            mcqIds = ids("4111,4112,4113,4114,7464,7465,7466,7467,7468,7469,7470"),
+            shortIds = ids("10135,14422"),
             longIds = ids("4901"),
             subtopics = listOf(
                 SubtopicDef("اشعار کی تشریح", ids("4111,4112,4113,4114"), ids(""), ids("4901")),
@@ -22863,7 +23217,7 @@ object TopicQuestions {
         TopicDef(
             number = "22.1",
             title = "باداں کھلنے سے پہلے کا اشارہ دیکھنا (غزل — پروین شاکر)",
-            mcqIds = ids("4115"),
+            mcqIds = ids("4115,7471,7472,7473,7474,7475,7476,7477"),
             shortIds = ids("10136,10137,10138"),
             longIds = ids("4902"),
             subtopics = listOf(
@@ -24227,6 +24581,764 @@ object TopicQuestions {
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem12Ch21ChapterShortIds(): Set<Int> = ids("12637,12657,12662,12663,12667")
 
+    /** chemistry Class 12 Chapter 22 topics, in book order. */
+    private fun chem12Ch22Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "22.1",
+            title = "Alcohols",
+            mcqIds = ids("3643,3644,3645,3646,3647,3648,3649,3650,3651,3652,3653,3654,3655,3656,3657,3658,3659,3660"),
+            shortIds = ids("14080"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "22.2",
+            title = "Acidity of Alcohols and Phenols",
+            mcqIds = ids("3661,3662,3663,3664,3665,3666,3667,3668,3669,3670,3671,3672,3673,3674,3675,3676"),
+            shortIds = ids("14081"),
+            longIds = ids("6638"),
+        ),
+        TopicDef(
+            number = "22.3",
+            title = "Synthesis of Alcohols",
+            mcqIds = ids("3677,3678,3679,3680,3681,3682,3683,3684,3685,3686,3687,3688,3689,3690,3691,3692"),
+            shortIds = ids("14082,14083"),
+            longIds = ids("6639"),
+        ),
+        TopicDef(
+            number = "22.4",
+            title = "Reactions of Alcohols",
+            mcqIds = ids("3693,3694,3695,3696,3697,3698,3699,3700,3701,3702,3703,3704,3705,3706,3707,3708,3709,3710,3711,3712,3713"),
+            shortIds = ids("14084"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "22.5",
+            title = "Phenols",
+            mcqIds = ids("3714,3715,3716,3717,3718,3719,3720,3721"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "22.6",
+            title = "Reactions of Phenol",
+            mcqIds = ids("3722,3723,3724,3725,3726,3727,3728,3729,3730,3731,3732,3733,3734,3735,3736,3737,3738,3739,3740,3741,3742"),
+            shortIds = ids("14085,14086,14087,14088,14089,14090"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch22ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch22ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch22ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 23 topics, in book order. */
+    private fun chem12Ch23Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "23.1",
+            title = "Carbonyl Compounds",
+            mcqIds = ids("3743,3744,3745,3746,3747,3748,3749,3750,3751,3752,3753,3754,3755,3756,3757,3758,3759,3760,3761"),
+            shortIds = ids("14091"),
+            longIds = ids("6640"),
+        ),
+        TopicDef(
+            number = "23.2",
+            title = "Chemistry of Carbonyl Compounds",
+            mcqIds = ids(""),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "23.3",
+            title = "Reactions of Carbonyl Compounds",
+            mcqIds = ids("3762,3763,3764,3765,3766,3767,3768,3769,3770,3771,3772,3773,3774,3775,3776,3777,3778,3779,3780,3781,3782,3783,3784,3785,3786,3787,3788,3789,3790,3791,3792,3793,3794,3795,3796,3797,3798,3799,3800,3801,3802,3803,3804,3805,3806,3807,3808,3809,3810,3811,3812,3813,3814,3815,3816,3817,3818,3819,3820"),
+            shortIds = ids("14092,14093,14094,14095"),
+            longIds = ids("6641"),
+        ),
+        TopicDef(
+            number = "23.4",
+            title = "Carboxylic Acids",
+            mcqIds = ids("3821,3822,3823,3824,3825,3826,3827,3828,3829,3830,3831,3832,3833,3834,3835,3836,3837,3838,3839,3840,3841,3842,3843,3844"),
+            shortIds = ids("14096,14097"),
+            longIds = ids("6642"),
+        ),
+        TopicDef(
+            number = "23.5",
+            title = "Reactions of Carboxylic Acids",
+            mcqIds = ids("3845,3846,3847,3848,3849,3850,3851,3852,3853,3854,3855,3856,3857,3858,3859,3860,3861,3862,3863,3864,3865,3866,3867,3868"),
+            shortIds = ids("14098,14099"),
+            longIds = ids("6643"),
+        ),
+        TopicDef(
+            number = "23.6",
+            title = "Relative Acidities of Carboxylic Acids",
+            mcqIds = ids("3869,3870,3871,3872,3873,3874,3875,3876,3877,3878,3879,3880,3881,3882,3883,3884,3885,3886,3887,3888"),
+            shortIds = ids("14100"),
+            longIds = ids("6644"),
+        ),
+        TopicDef(
+            number = "23.7",
+            title = "Esters",
+            mcqIds = ids("3889,3890,3891,3892,3893,3894,3895,3896,3897,3898,3899,3900,3901,3902,3903,3904,3905,3906"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "23.8",
+            title = "Acyl Chlorides",
+            mcqIds = ids("3907,3908,3909,3910,3911,3912,3913,3914"),
+            shortIds = ids("14101"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "23.9",
+            title = "Hydrolysis of Acyl Chlorides, Alkyl Chlorides and Aryl Chlorides",
+            mcqIds = ids("3915,3916,3917,3918,3919,3920,3921,3922,3923,3924,3925,3926,3927,3928,3929"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch23ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch23ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch23ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 24 topics, in book order. */
+    private fun chem12Ch24Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "24.1",
+            title = "Amines",
+            mcqIds = ids("3930,3931,3932,3933,3934,3935,3936,3937,3938,3939,3940,3941,3942,3943,3944,3945,3946,3947,3948"),
+            shortIds = ids("14102"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "24.2",
+            title = "Preparation of Amines",
+            mcqIds = ids("3949,3950,3951,3952,3953,3954,3955,3956,3957,3958,3959,3960,3961,3962,3963,3964,3965"),
+            shortIds = ids("14103,14104"),
+            longIds = ids("6645"),
+        ),
+        TopicDef(
+            number = "24.3",
+            title = "Reactions of Amines",
+            mcqIds = ids("3966,3967,3968,3969,3970,3971,3972,3973,3974,3975,3976,3977,3978,3979,3980,3981,3982,3983,3984,3985,3986,3987,3988,3989,3990,3991,3992"),
+            shortIds = ids("14105,14106,14107,14108,14109,14110"),
+            longIds = ids("6646"),
+        ),
+        TopicDef(
+            number = "24.4",
+            title = "Alkanenitriles",
+            mcqIds = ids("3993,3994,3995,3996,3997,3998,3999,4000,4001,4002,4003"),
+            shortIds = ids("14111"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "24.5",
+            title = "Amides",
+            mcqIds = ids("4004,4005,4006,4007,4008,4009,4010,4011,4012,4013,4014,4015,4016,4017,4018,4019"),
+            shortIds = ids("14112"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "24.6",
+            title = "Amino Acids",
+            mcqIds = ids("4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4030,4031,4032,4033,4034,4035"),
+            shortIds = ids("14113,14114,14115,14116"),
+            longIds = ids("6647"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch24ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch24ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch24ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 25 topics, in book order. */
+    private fun chem12Ch25Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "25.1",
+            title = "Synthesis and Retrosynthesis",
+            mcqIds = ids("4036,4037,4038,4039,4040,4041,4042,4043,4044,4045,4046,4047,4048,4049,4050,4051,4052,4053"),
+            shortIds = ids("14117,14118,14119,14120,14121,14122,14123,14124,14125,14126"),
+            longIds = ids("6648,6649"),
+        ),
+        TopicDef(
+            number = "25.2",
+            title = "Retrosynthesis and Synthesis of Some Compounds",
+            mcqIds = ids("4054,4055,4056,4057,4058,4059,4060,4061,4062,4063,4064,4065,4066,4067,4068"),
+            shortIds = ids("14127,14128"),
+            longIds = ids("6650"),
+        ),
+        TopicDef(
+            number = "25.3",
+            title = "Synthesis of Pharmaceutical Products",
+            mcqIds = ids("4069,4070,4071,4072,4073,4074,4075,4076,4077,4078,4079,4080,4081,4082,4083,4084,4085,4086,4087"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "25.4",
+            title = "Use of Artificial Intelligence (AI) in Drug Designing",
+            mcqIds = ids("4088,4089,4090,4091,4092,4093,4094,4095,4096,4097,4098,4099,4100,4101,4102,4103,4104"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch25ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch25ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch25ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 26 topics, in book order. */
+    private fun chem12Ch26Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "26.1",
+            title = "Polymerisation",
+            mcqIds = ids("4105,4106"),
+            shortIds = ids("14129,14130,14131,14132"),
+            longIds = ids("6651,6652"),
+        ),
+        TopicDef(
+            number = "26.2",
+            title = "Nylon",
+            mcqIds = ids("4107,4108,4109,4110,4111,4112,4113,4114,4115,4116,4117,4118,4119,4120,4121,4122,4123,4124,4125,4126,4127,4128,4129,4130,4131,4132,4133,4134,4135,4136"),
+            shortIds = ids("14133,14134"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "26.3",
+            title = "Identification of the Type of Polymer, Repeat Unit and Monomers",
+            mcqIds = ids("4137,4138,4139,4140,4141,4142,4143,4144,4145,4146,4147,4148,4149,4150,4151,4152,4153,4154,4155,4156,4157,4158"),
+            shortIds = ids("14135"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "26.4",
+            title = "Using Monomers to Predict the Type of Polymerisation",
+            mcqIds = ids("4159,4160,4161,4162,4163,4164,4165,4166"),
+            shortIds = ids("14136,14137"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "26.5",
+            title = "Challenge of Non-Degradable Polymers",
+            mcqIds = ids("4167,4168,4169,4170,4171,4172,4173,4174,4175,4176,4177,4178,4179,4180,4181,4182,4183,4184,4185,4186,4187"),
+            shortIds = ids("14138,14139"),
+            longIds = ids("6653"),
+        ),
+        TopicDef(
+            number = "26.6",
+            title = "Polymers in Artificial Organs",
+            mcqIds = ids("4188,4189,4190,4191,4192,4193,4194,4195,4196,4197,4198,4199,4200"),
+            shortIds = ids("14140"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch26ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch26ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch26ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 27 topics, in book order. */
+    private fun chem12Ch27Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "27.1",
+            title = "Carbohydrates",
+            mcqIds = ids("4201,4202,4203,4204,4205,4206,4207,4208,4209,4210,4211,4212,4213,4214,4215,4216,4217,4218,4219,4220,4221,4222,4223,4224,4225,4226,4227"),
+            shortIds = ids("14141,14142,14143,14144"),
+            longIds = ids("6654"),
+        ),
+        TopicDef(
+            number = "27.2",
+            title = "Proteins",
+            mcqIds = ids("4228,4229,4230,4231,4232,4233,4234,4235,4236,4237,4238,4239,4240,4241,4242,4243,4244,4245,4246,4247,4248,4249,4250,4251,4252,4253,4254,4255,4256,4257,4258"),
+            shortIds = ids("14145"),
+            longIds = ids("6655"),
+        ),
+        TopicDef(
+            number = "27.3",
+            title = "Enzymes as Biocatalysts",
+            mcqIds = ids("4259,4260,4261,4262,4263,4264,4265,4266,4267,4268,4269,4270,4271,4272"),
+            shortIds = ids("14146,14147,14148"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "27.4",
+            title = "Lipids",
+            mcqIds = ids("4273,4274,4275,4276,4277,4278,4279,4280,4281,4282,4283,4284,4285,4286,4287,4288,4289,4290"),
+            shortIds = ids("14149,14150,14151,14152"),
+            longIds = ids("6656"),
+        ),
+        TopicDef(
+            number = "27.5",
+            title = "Nucleic Acids",
+            mcqIds = ids("4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4305,4306,4307,4308,4309,4310,4311,4312,4313,4314,4315,4316"),
+            shortIds = ids("14153,14154,14155"),
+            longIds = ids("6657"),
+        ),
+        TopicDef(
+            number = "27.6",
+            title = "Minerals",
+            mcqIds = ids("4317,4318,4319,4320,4321,4322,4323,4324,4325,4326,4327,4328,4329,4330,4331"),
+            shortIds = ids("14156,14157"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch27ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch27ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch27ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 28 topics, in book order. */
+    private fun chem12Ch28Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "28.1",
+            title = "Introduction",
+            mcqIds = ids("4332,4333,4334,4335,4336,4337,4338,4339,4340,4341"),
+            shortIds = ids("14158,14159"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "28.2",
+            title = "Paper Chromatography",
+            mcqIds = ids("4342,4343,4344,4345,4346,4347,4348,4349,4350,4351,4352,4353,4354,4355,4356,4357,4358,4359"),
+            shortIds = ids("14160"),
+            longIds = ids("6658"),
+        ),
+        TopicDef(
+            number = "28.3",
+            title = "Thin-Layer Chromatography",
+            mcqIds = ids("4360,4361,4362,4363,4364,4365,4366,4367,4368"),
+            shortIds = ids("14161,14162,14163,14164,14165"),
+            longIds = ids("6659"),
+        ),
+        TopicDef(
+            number = "28.4",
+            title = "Gas Chromatography",
+            mcqIds = ids("4369,4370,4371,4372,4373,4374,4375,4376,4377,4378,4379,4380,4381,4382,4383,4384,4385,4386,4387,4388,4389"),
+            shortIds = ids("14166,14167,14168,14169"),
+            longIds = ids("6660"),
+        ),
+        TopicDef(
+            number = "28.5",
+            title = "Comparison of Three Types of Chromatography",
+            mcqIds = ids(""),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch28ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch28ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch28ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 29 topics, in book order. */
+    private fun chem12Ch29Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "29.1",
+            title = "Index of Hydrogen Deficiency (IHD)",
+            mcqIds = ids("4390,4391,4392,4393,4394,4395,4396,4397,4398,4399,4400,4401,4402,4403,4404,4405"),
+            shortIds = ids("14170,14171"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "29.2",
+            title = "Atomic Spectrum",
+            mcqIds = ids("4406,4407,4408,4409,4410,4411,4412,4413,4414,4415,4416,4417,4418,4419"),
+            shortIds = ids(""),
+            longIds = ids("6661"),
+        ),
+        TopicDef(
+            number = "29.3",
+            title = "Spectroscopy",
+            mcqIds = ids("4420,4421,4422,4423,4424,4425,4426,4427,4428,4429,4430,4431,4432,4433,4434"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "29.4",
+            title = "UV/Visible Spectroscopy",
+            mcqIds = ids("4435,4436,4437,4438,4439,4440,4441,4442,4443,4444,4445,4446,4447,4448"),
+            shortIds = ids("14172"),
+            longIds = ids("6662"),
+        ),
+        TopicDef(
+            number = "29.5",
+            title = "Infrared Spectroscopy",
+            mcqIds = ids("4449,4450,4451,4452,4453,4454,4455,4456,4457,4458,4459,4460,4461"),
+            shortIds = ids("14173,14174"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "29.6",
+            title = "Mass Spectroscopy",
+            mcqIds = ids("4462,4463,4464,4465,4466,4467,4468,4469,4470,4471,4472,4473,4474,4475,4476,4477,4478,4479,4480,4481"),
+            shortIds = ids("14175,14176"),
+            longIds = ids("6663"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch29ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch29ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch29ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 30 topics, in book order. */
+    private fun chem12Ch30Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "30.1",
+            title = "Principle of Proton (1H) NMR",
+            mcqIds = ids("4482,4483,4484,4485,4486,4487,4488,4489,4490,4491,4492,4493,4494,4495"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "30.2",
+            title = "Solvents for NMR Spectroscopy",
+            mcqIds = ids("4496,4497,4498"),
+            shortIds = ids("14177"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "30.3",
+            title = "Chemical Environment and Chemical Shift",
+            mcqIds = ids("4499,4500,4501,4502,4503,4504,4505,4506,4507,4508,4509,4510,4511,4512,4513"),
+            shortIds = ids("14178"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "30.4",
+            title = "Interpretation of 1H NMR Spectra",
+            mcqIds = ids("4514,4515,4516,4517,4518,4519,4520,4521,4522,4523,4524"),
+            shortIds = ids("14179,14180,14181,14182"),
+            longIds = ids("6664"),
+        ),
+        TopicDef(
+            number = "30.5",
+            title = "Prediction of 1H NMR Spectrum for a Given Molecule",
+            mcqIds = ids("4525,4526,4527,4528,4529,4530"),
+            shortIds = ids("14183"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "30.6",
+            title = "Determination of the Possible Structure of a Molecule from 1H NMR",
+            mcqIds = ids("4531,4532,4533,4534,4535,4536,4537"),
+            shortIds = ids("14184,14185"),
+            longIds = ids("6665"),
+        ),
+        TopicDef(
+            number = "30.7",
+            title = "13C NMR Spectroscopy",
+            mcqIds = ids("4538,4539,4540,4541,4542,4543,4544,4545,4546,4547,4548"),
+            shortIds = ids("14186"),
+            longIds = ids("6666"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch30ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch30ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch30ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 31 topics, in book order. */
+    private fun chem12Ch31Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "31.1",
+            title = "Materials",
+            mcqIds = ids("4549,4550,4551,4552,4553,4554,4555,4556,4557,4558,4559,4560,4561,4562,4563,4564,4565,4566,4567,4568,4569,4570"),
+            shortIds = ids("14187,14188,14189,14190,14191"),
+            longIds = ids("6667,6668,6669"),
+        ),
+        TopicDef(
+            number = "31.2",
+            title = "Toxicity and Recycling in Material Science",
+            mcqIds = ids("4571,4572,4573,4574,4575,4576,4577,4578,4579,4580,4581,4582,4583,4584,4585,4586,4587,4588,4589"),
+            shortIds = ids("14192,14193"),
+            longIds = ids("6670"),
+        ),
+        TopicDef(
+            number = "31.3",
+            title = "X-Ray Crystallography and Structure Analysis",
+            mcqIds = ids("4590,4591,4592,4593,4594,4595,4596,4597,4598"),
+            shortIds = ids("14194"),
+            longIds = ids("6671"),
+        ),
+        TopicDef(
+            number = "31.4",
+            title = "Fossil Fuels",
+            mcqIds = ids("4599,4600,4601,4602,4603,4604,4605,4606,4607"),
+            shortIds = ids("14195"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "31.5",
+            title = "Fractional Distillation and Refining of Petroleum",
+            mcqIds = ids("4608,4609,4610,4611,4612,4613,4614,4615,4616,4617,4618,4619,4620"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "31.6",
+            title = "Petrochemicals",
+            mcqIds = ids("4621,4622,4623,4624,4625,4626,4627,4628,4629"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "31.7",
+            title = "Energy Density and Specific Energy",
+            mcqIds = ids("4630,4631,4632,4633,4634,4635,4636,4637,4638"),
+            shortIds = ids("14196"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "31.8",
+            title = "Nuclear Energy - Fission and Fusion",
+            mcqIds = ids("4639,4640,4641,4642,4643,4644,4645,4646,4647,4648"),
+            shortIds = ids("14197,14198"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "31.9",
+            title = "Solar Energy and Photovoltaic Cells",
+            mcqIds = ids("4649,4650,4651,4652,4653,4654,4655,4656"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch31ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch31ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch31ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 32 topics, in book order. */
+    private fun chem12Ch32Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "32.1",
+            title = "Therapeutic Index and Therapeutic Window",
+            mcqIds = ids("4657,4658,4659,4660,4661,4662,4663,4664,4665"),
+            shortIds = ids("14199,14200"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.2",
+            title = "Importance of pH in Stomach",
+            mcqIds = ids("4709,4710,4711,4712,4713"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.3",
+            title = "Mechanism of Drug Action",
+            mcqIds = ids("4714,4715,4716,4717,4718,4719,4720,4721,4722,4723,4724,4725,4726,4727,4728"),
+            shortIds = ids("14205,14206"),
+            longIds = ids("6673"),
+        ),
+        TopicDef(
+            number = "32.4",
+            title = "Challenges in Treating Viral Infections",
+            mcqIds = ids("4729,4730,4731,4732,4733,4734"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.5",
+            title = "Fertilizers",
+            mcqIds = ids("4735,4736,4737,4738,4739,4740,4741,4742,4743,4744"),
+            shortIds = ids("14207,14208"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.6",
+            title = "Pesticides",
+            mcqIds = ids("4745,4746,4747,4748,4749,4750,4751,4752,4753,4754,4755,4756,4757"),
+            shortIds = ids("14209,14210"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.7",
+            title = "Acid Rain",
+            mcqIds = ids("4758,4759,4760,4761,4762,4763,4764,4765,4766,4767,4768,4769,4770"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.8",
+            title = "Effect of Climate Change on Crops",
+            mcqIds = ids("4771,4772,4773,4774,4775,4776,4777,4778,4779,4780,4781,4782,4783"),
+            shortIds = ids("14211"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.9",
+            title = "Genetic Engineering",
+            mcqIds = ids("4784,4785,4786,4787,4788,4789,4790"),
+            shortIds = ids(""),
+            longIds = ids("6674"),
+        ),
+        TopicDef(
+            number = "32.10",
+            title = "Raw Materials in Pakistan",
+            mcqIds = ids("4666,4667,4668,4669,4670,4671,4672,4673,4674,4675,4676,4677"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.11",
+            title = "Chemical Industries and Pakistan's Economy",
+            mcqIds = ids("4678,4679,4680,4681,4682,4683,4684"),
+            shortIds = ids("14201"),
+            longIds = ids("6672"),
+        ),
+        TopicDef(
+            number = "32.12",
+            title = "Industrial Chemical Processes",
+            mcqIds = ids("4685,4686,4687,4688,4689,4690,4691,4692,4693,4694,4695,4696"),
+            shortIds = ids("14202,14203"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.13",
+            title = "Applications of Industrial Chemistry",
+            mcqIds = ids("4697,4698,4699,4700,4701,4702,4703"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "32.14",
+            title = "Safety Measures and Precautions",
+            mcqIds = ids("4704,4705,4706,4707,4708"),
+            shortIds = ids("14204"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch32ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch32ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch32ChapterShortIds(): Set<Int> = ids("")
+
+    /** chemistry Class 12 Chapter 33 topics, in book order. */
+    private fun chem12Ch33Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "33.1",
+            title = "Properties and Quality of Water",
+            mcqIds = ids("4791,4792,4793,4794,4795,4796,4797,4798,4799,4800,4801"),
+            shortIds = ids(""),
+            longIds = ids("6675"),
+        ),
+        TopicDef(
+            number = "33.2",
+            title = "Sources of Water Pollution",
+            mcqIds = ids("4802,4803,4804,4805,4806,4807,4808,4809"),
+            shortIds = ids("14212,14213"),
+            longIds = ids("6676"),
+        ),
+        TopicDef(
+            number = "33.3",
+            title = "Common Water Pollutants",
+            mcqIds = ids("4810,4811,4812,4813,4814,4815,4816,4817,4818,4819,4820,4821,4822,4823,4824,4825,4826,4827,4828,4829,4830"),
+            shortIds = ids("14214,14215,14216,14217"),
+            longIds = ids("6677"),
+        ),
+        TopicDef(
+            number = "33.4",
+            title = "Water Pollution Due to Human Activities",
+            mcqIds = ids("4831,4832,4833,4834,4835,4836,4837"),
+            shortIds = ids("14218"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "33.5",
+            title = "Effect of Water Pollution on the Environment",
+            mcqIds = ids("4838,4839,4840,4841,4842,4843,4844,4845,4846,4847,4848"),
+            shortIds = ids("14219"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "33.6",
+            title = "Wastewater Treatment",
+            mcqIds = ids("4849,4850,4851,4852,4853,4854,4855,4856"),
+            shortIds = ids("14220"),
+            longIds = ids("6678"),
+        ),
+        TopicDef(
+            number = "33.7",
+            title = "Protection and Conservation of Water Resources",
+            mcqIds = ids("4857,4858,4859,4860,4861,4862"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "33.8",
+            title = "Rules and Regulations Regarding Water Pollution and Conservation",
+            mcqIds = ids("4863,4864,4865,4866,4867,4868,4869,4870"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch33ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun chem12Ch33ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun chem12Ch33ChapterShortIds(): Set<Int> = ids("")
+
     /** computer science Class 12 Chapter 1 topics, in book order. */
     private fun cs12Ch1Topics(): List<TopicDef> = listOf(
         TopicDef(
@@ -24531,8 +25643,331 @@ object TopicQuestions {
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs12Ch3ChapterShortIds(): Set<Int> = ids("")
 
+    /** computer science Class 12 Chapter 4 topics, in book order. */
+    private fun cs12Ch4Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "4.1",
+            title = "Graphical User Interface Development with Tkinter",
+            mcqIds = ids("4871,4872,4873,4874,4875,4876,4877,4878,4879,4881,4882,4883,4884,4885,4886,4887,4888,4889,4890,4891,4892,4893,4894,4895,4896,4897,4898,4899,4900,4901,4902,4903,4904,4905,4906,4907,4908,4909,4910,4911,4912,4913,4914,4915,4916,4917,4918,4919,4920,4921,4922,4923,4924,4925,4926,4927,4928"),
+            shortIds = ids("14221,14222,14223,14224,14225,14226,14227,14228"),
+            longIds = ids("6679,6680,6681,6682,6683,6684,6685"),
+        ),
+        TopicDef(
+            number = "4.2",
+            title = "Working with Databases in Python",
+            mcqIds = ids("4880,4929,4930,4931,4932,4933,4934,4935,4936,4937,4938,4939,4940,4941,4942,4943,4944,4945,4946,4947,4948,4949,4950,4951,4952,4953,4954,4955,4956,4957,4958,4959,4960,4961,4962,4963,4964,4965,4966,4967,4968,4969,4970,4971,4972,4973,4974,4975,4976,4977,4978"),
+            shortIds = ids("14229,14230"),
+            longIds = ids("6686"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch4ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch4ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun cs12Ch4ChapterShortIds(): Set<Int> = ids("")
+
+    /** computer science Class 12 Chapter 5 topics, in book order. */
+    private fun cs12Ch5Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "5.1",
+            title = "Introduction",
+            mcqIds = ids("4979,4980,4981,4982,4983,4989,4990,4991,4992,4993,4994,4995,4996,4997,4998,4999,5000,5001,5002,5003,5004,5005,5006,5007,5008,5009,5010,5011,5012"),
+            shortIds = ids("14231,14232,14233,14234,14235"),
+            longIds = ids("6687,6688,6689,6690"),
+        ),
+        TopicDef(
+            number = "5.2",
+            title = "Testing and Debugging Techniques",
+            mcqIds = ids("4984,4985,4986,4987,5013,5014,5015,5016,5017,5018,5019,5020,5021,5022,5023,5024,5025,5026,5027,5028,5029,5030,5031,5032,5033,5034,5035,5036,5037,5038,5039"),
+            shortIds = ids("14236,14237,14238,14239"),
+            longIds = ids("6691,6692,6693,6694"),
+        ),
+        TopicDef(
+            number = "5.3",
+            title = "Profiling and Optimization",
+            mcqIds = ids("4988,5040,5041,5042,5043,5044,5045,5046,5047,5048,5049,5050,5051,5052,5053"),
+            shortIds = ids("14240"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch5ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch5ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun cs12Ch5ChapterShortIds(): Set<Int> = ids("")
+
+    /** computer science Class 12 Chapter 6 topics, in book order. */
+    private fun cs12Ch6Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "6.1",
+            title = "Introduction to Data Science",
+            mcqIds = ids("5054,5064,5065,5066,5067,5068,5069,5070,5071,5072,5073,5074,5075,5076,5077,5078"),
+            shortIds = ids("14241"),
+            longIds = ids("6695"),
+        ),
+        TopicDef(
+            number = "6.2",
+            title = "Understanding Data",
+            mcqIds = ids("5055,5056,5089,5090,5091,5092,5093,5094,5095,5096,5097,5098,5099,5100,5101,5102,5103"),
+            shortIds = ids("14242,14243,14244"),
+            longIds = ids("6696"),
+        ),
+        TopicDef(
+            number = "6.3",
+            title = "Overview of Machine Learning",
+            mcqIds = ids("5057,5104,5105,5106,5107,5108,5109,5110,5111,5112,5113"),
+            shortIds = ids("14245"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.4",
+            title = "Machine Learning Mechanisms",
+            mcqIds = ids("5058,5059,5114,5115,5116,5117,5118,5119,5120,5121,5122,5123,5124,5125,5126,5127"),
+            shortIds = ids("14246"),
+            longIds = ids("6697"),
+        ),
+        TopicDef(
+            number = "6.5",
+            title = "Applications of Machine Learning",
+            mcqIds = ids("5128,5129,5130,5131,5132,5133,5134"),
+            shortIds = ids(""),
+            longIds = ids("6698"),
+        ),
+        TopicDef(
+            number = "6.6",
+            title = "Building a Machine Learning Model",
+            mcqIds = ids("5060,5062,5135,5136,5137,5138,5139,5140,5141,5142,5143,5144,5145,5146,5147,5148,5149,5150,5151,5152,5153,5154,5155,5156"),
+            shortIds = ids("14247"),
+            longIds = ids("6699"),
+        ),
+        TopicDef(
+            number = "6.7",
+            title = "Model Evaluation and Performance Metrics",
+            mcqIds = ids("5061,5157,5158,5159,5160,5161,5162,5163,5164,5165,5166,5167,5168,5169,5170,5171,5172,5173,5174,5175,5176,5177,5178,5179,5180,5181,5182,5183,5184,5185,5186,5187,5188,5189"),
+            shortIds = ids("14248"),
+            longIds = ids("6700"),
+        ),
+        TopicDef(
+            number = "6.8",
+            title = "Validation and Model Improvement",
+            mcqIds = ids("5190,5191,5192,5193,5194,5195,5196,5197,5198,5199,5200,5201,5202,5203"),
+            shortIds = ids(""),
+            longIds = ids("6701"),
+        ),
+        TopicDef(
+            number = "6.9",
+            title = "Predictive Modeling and Causality",
+            mcqIds = ids("5204,5205,5206,5207,5208,5209,5210,5211,5212,5213,5214,5215,5216,5217"),
+            shortIds = ids("14249"),
+            longIds = ids("6702"),
+        ),
+        TopicDef(
+            number = "6.10",
+            title = "Machine Learning Tools and Platforms",
+            mcqIds = ids("5063,5079,5080,5081,5082,5083,5084,5085,5086,5087,5088"),
+            shortIds = ids("14250"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch6ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch6ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun cs12Ch6ChapterShortIds(): Set<Int> = ids("")
+
+    /** computer science Class 12 Chapter 7 topics, in book order. */
+    private fun cs12Ch7Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "7.1",
+            title = "Introduction to Hypothesis Testing",
+            mcqIds = ids("5218,5228,5229,5230,5231,5232,5233,5234,5235,5236,5237,5238,5239"),
+            shortIds = ids("14251,14252"),
+            longIds = ids("6703"),
+        ),
+        TopicDef(
+            number = "7.2",
+            title = "Types of Hypotheses",
+            mcqIds = ids("5219,5220,5240,5241,5242,5243,5244,5245,5246,5247,5248,5249,5250,5251"),
+            shortIds = ids("14253"),
+            longIds = ids("6704"),
+        ),
+        TopicDef(
+            number = "7.3",
+            title = "Concepts in Hypothesis Testing",
+            mcqIds = ids("5221,5222,5223,5224,5252,5253,5254,5255,5256,5257,5258,5259,5260,5261,5262,5263,5264,5265,5266,5267,5268,5269,5270,5271"),
+            shortIds = ids("14254,14255,14256"),
+            longIds = ids("6705"),
+        ),
+        TopicDef(
+            number = "7.4",
+            title = "Performing Hypothesis Tests",
+            mcqIds = ids("5272,5273,5274,5275,5276,5277,5278,5279,5280,5281,5282,5283,5284,5285,5286,5287"),
+            shortIds = ids("14257"),
+            longIds = ids("6706"),
+        ),
+        TopicDef(
+            number = "7.5",
+            title = "Data Visualization for Hypothesis Testing",
+            mcqIds = ids("5225,5226,5288,5289,5290,5291,5292,5293,5294,5295,5296,5297,5298"),
+            shortIds = ids("14258"),
+            longIds = ids("6707"),
+        ),
+        TopicDef(
+            number = "7.6",
+            title = "Ethical Issues in Data Science and Analysis",
+            mcqIds = ids("5227,5299,5300,5301,5302,5303,5304,5305,5306,5307,5308,5309,5310"),
+            shortIds = ids("14259,14260"),
+            longIds = ids("6708"),
+        ),
+        TopicDef(
+            number = "7.7",
+            title = "Communicating Results and Conclusions",
+            mcqIds = ids("5311,5312,5313,5314,5315,5316,5317,5318,5319,5320,5321,5322"),
+            shortIds = ids(""),
+            longIds = ids("6709,6710"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch7ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch7ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun cs12Ch7ChapterShortIds(): Set<Int> = ids("")
+
+    /** computer science Class 12 Chapter 8 topics, in book order. */
+    private fun cs12Ch8Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "8.1",
+            title = "Understanding Emerging Technologies",
+            mcqIds = ids("5323,5324,5325,5326,5333,5334,5335,5336,5337,5338,5339,5340,5341,5342,5343,5344,5345,5346,5347,5348,5349,5350,5351,5352,5353,5354,5355,5356,5357,5358,5359,5360,5361,5362,5363,5364,5365,5366,5367,5368,5369,5370,5371,5372,5373,5374,5375,5376,5377,5378,5379,5380,5381,5382,5383,5384,5385,5386,5387,5388,5389,5390,5391"),
+            shortIds = ids("14261,14262,14263,14264"),
+            longIds = ids("6711,6713,6714,6715"),
+        ),
+        TopicDef(
+            number = "8.2",
+            title = "Cultural and Ethical Implications of AI Systems",
+            mcqIds = ids("5327,5332,5392,5393,5394,5395,5396,5397,5398,5399,5400,5401,5402,5403,5404,5405,5406,5407,5408,5409,5410"),
+            shortIds = ids("14265,14266,14268"),
+            longIds = ids("6712,6717"),
+        ),
+        TopicDef(
+            number = "8.3",
+            title = "Designing Applications for Pakistan Using Emerging Technologies",
+            mcqIds = ids("5329,5330,5411,5412,5413,5414,5415,5416,5417,5418,5419,5420,5421,5422,5423,5424,5425,5426,5427,5428,5429,5430,5431,5432,5433,5434,5435,5436,5437,5438,5439,5440"),
+            shortIds = ids("14267,14269"),
+            longIds = ids("6716"),
+        ),
+        TopicDef(
+            number = "8.4",
+            title = "Policies, Regulations, and Responsible Innovation",
+            mcqIds = ids("5328,5331,5441,5442,5443,5444,5445,5446,5447,5448,5449,5450,5451,5452,5453,5454,5455,5456,5457"),
+            shortIds = ids("14270"),
+            longIds = ids("6718"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch8ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch8ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun cs12Ch8ChapterShortIds(): Set<Int> = ids("")
+
+    /** computer science Class 12 Chapter 9 topics, in book order. */
+    private fun cs12Ch9Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "9.1",
+            title = "Safe and Responsible Digital Practices",
+            mcqIds = ids("5458,5459,5465,5468,5469,5470,5471,5472,5473,5474,5475,5476,5477,5478,5479,5480,5481,5482,5483,5484,5485,5486,5487,5488,5489,5490,5491,5492,5493,5494,5495,5496,5497,5498,5499,5500,5501,5502,5503,5504,5505"),
+            shortIds = ids("14271,14272,14273,14276"),
+            longIds = ids("6719,6720,6721"),
+        ),
+        TopicDef(
+            number = "9.2",
+            title = "Cybersecurity Awareness and Threat Management",
+            mcqIds = ids("5460,5461,5462,5463,5506,5507,5508,5509,5510,5511,5512,5513,5514,5515,5516,5517,5518,5519,5520,5521,5522,5523,5524,5525,5526,5527,5528,5529,5530,5531"),
+            shortIds = ids("14274,14275"),
+            longIds = ids("6722,6723"),
+        ),
+        TopicDef(
+            number = "9.3",
+            title = "Digital Collaboration and Equity in Computing",
+            mcqIds = ids("5464,5532,5533,5534,5535,5536,5537,5538,5539,5540,5541,5542,5543,5544,5545,5546,5547,5548,5549,5550,5551"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "9.4",
+            title = "Digital Entrepreneurship and Innovation",
+            mcqIds = ids("5552,5553,5554,5555,5556,5557,5558,5559,5560,5561,5562,5563,5564,5565,5566,5567,5568,5569,5570,5571,5572,5573,5574"),
+            shortIds = ids("14280"),
+            longIds = ids("6724"),
+        ),
+        TopicDef(
+            number = "9.5",
+            title = "Ethical, Legal and Environmental Impacts of Computing",
+            mcqIds = ids("5466,5467,5575,5576,5577,5578,5579,5580,5581,5582,5583,5584,5585,5586,5587,5588,5589"),
+            shortIds = ids("14277,14278,14279"),
+            longIds = ids("6725,6726"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch9ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun cs12Ch9ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun cs12Ch9ChapterShortIds(): Set<Int> = ids("")
+
     /** english Class 12 Chapter 1 topics, in book order. */
-    private fun eng12OldUnit1Ch1Topics(): List<TopicDef> = listOf(
+    private fun eng12Ch1Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "1.1",
+            title = "Journey to Taif: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("5590,5591,5592,5593,5594,5595,5596,5597,5598,5599,5600,5601,5602,5603,5604,5605,5606,5607,5608,5609,5610,5611,5612,5613,5614,5615,5616,5617,5618,5619,5620,5621,5622,5623,5624,5625,5626,5627,5628,5629,5630,5631,5632,5633,5634,5635,5636,5637,5638,5639,5640,5641,5642,5643,5644,5645,5646,5647,5648,5649,5650,5651,5652,5653"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "1.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("5654,5655,5656,5657,5658,5659,5660,5661,5662,5663,5664,5665,5666,5667,5668,5669,5670,5671,5672,5673,5674,5675,5676,5677,5678,5679,5680,5681,5682,5683,5684,5685,5686,5687,5688,5689,5690,5691,5692,5693,5694,5695,5696,5697,5698,5699"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "1.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("5700,5701,5702,5703,5704,5705,5706,5707,5708,5709,5710,5711,5712,5713,5714,5715,5716,5717,5718,5719,5720,5721,5722,5723,5724,5725,5726,5727,5728"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "1.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14302,14303,14304,14305,14306,14307,14308,14309"),
+            longIds = ids(""),
+        ),
         TopicDef(
             number = "1.1",
             title = "The Birth of the Earth and the Planets",
@@ -24557,16 +25992,44 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit1Ch1ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit1Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch1ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit1Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch1ChapterShortIds(): Set<Int> = ids("")
 
     /** english Class 12 Chapter 2 topics, in book order. */
-    private fun eng12OldUnit2Ch2Topics(): List<TopicDef> = listOf(
+    private fun eng12Ch2Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "2.1",
+            title = "The Last Lesson: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("5729,5730,5731,5732,5733,5734,5735,5736,5737,5738,5739,5740,5741,5742,5743,5744,5745,5746,5747,5748,5749,5750,5751,5752,5753,5754,5755,5756,5757,5758,5759,5760,5761,5762,5763,5764,5765,5766,5767,5768,5769,5770,5771,5772,5773,5774,5775,5776,5777,5778,5779,5780,5781,5782,5783,5784,5785,5786,5787,5788,5789,5790,5791,5792,5793,5794,5795,5796,5797,5798"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "2.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("5799,5800,5801,5802,5803,5804,5805,5806,5807,5808,5809,5810,5811,5812,5813,5814,5815,5816,5817,5818,5819,5820,5821,5822,5823,5824,5825,5826,5827"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "2.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("5828,5829,5830,5831,5832,5833,5834,5835,5836,5837,5838,5839,5840,5841,5842,5843,5844,5845,5846,5847,5848,5849,5850,5851,5852,5853,5854,5855"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "2.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14310,14311,14312,14313,14314,14315,14316,14317"),
+            longIds = ids(""),
+        ),
         TopicDef(
             number = "2.1",
             title = "Science and the Control of Disease",
@@ -24598,16 +26061,44 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit2Ch2ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit2Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch2ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit2Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch2ChapterShortIds(): Set<Int> = ids("")
 
     /** english Class 12 Chapter 3 topics, in book order. */
-    private fun eng12OldUnit3Ch3Topics(): List<TopicDef> = listOf(
+    private fun eng12Ch3Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "3.1",
+            title = "On His Blindness: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("5856,5857,5858,5859,5860,5861,5862,5863,5864,5865,5866,5867,5868,5869,5870,5871,5872,5873"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("5874,5875,5876,5877,5878,5879,5880,5881,5882,5883,5884"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("5885,5886,5887,5888,5889,5890,5891,5892,5893,5894,5895"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14318,14319,14320,14321,14322,14323"),
+            longIds = ids("6732"),
+        ),
         TopicDef(
             number = "3.1",
             title = "Financial Pressure",
@@ -24639,16 +26130,44 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit3Ch3ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit3Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch3ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit3Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch3ChapterShortIds(): Set<Int> = ids("")
 
     /** english Class 12 Chapter 4 topics, in book order. */
-    private fun eng12OldUnit4Ch4Topics(): List<TopicDef> = listOf(
+    private fun eng12Ch4Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "4.1",
+            title = "The Power of Digital Learning: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("5896,5897,5898,5899,5900,5901,5902,5903,5904,5905,5906,5907,5908,5909,5910,5911,5912,5913,5914,5915,5916,5917,5918,5919,5920,5921,5922,5923,5924,5925,5926,5927,5928,5929,5930,5931,5932,5933,5934,5935,5936,5937,5938,5939,5940,5941,5942,5943,5944,5945,5946,5947,5948,5949,5950,5951,5952,5953,5954,5955,5956,5957,5958,5959,5960,5961"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("5962,5963,5964,5965,5966,5967,5968,5969,5970,5971,5972,5973,5974,5975,5976,5977,5978,5979,5980,5981,5982,5983,5984,5985,5986,5987,5988,5989,5990,5991,5992,5993"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("5994,5995,5996,5997,5998,5999,6000,6001,6002,6003,6004,6005,6006,6007,6008,6009,6010,6011,6012,6013,6014,6015,6016,6017,6018,6019,6020,6021"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14324,14325,14326,14327,14328,14329,14330,14331"),
+            longIds = ids(""),
+        ),
         TopicDef(
             number = "4.1",
             title = "Daiches as a Schoolboy",
@@ -24673,16 +26192,44 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit4Ch4ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit4Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch4ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit4Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch4ChapterShortIds(): Set<Int> = ids("")
 
     /** english Class 12 Chapter 5 topics, in book order. */
-    private fun eng12OldUnit5Ch5Topics(): List<TopicDef> = listOf(
+    private fun eng12Ch5Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "5.1",
+            title = "The Giving Tree: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("6022,6023,6024,6025,6026,6027,6028,6029,6030,6031,6032,6033,6034,6035,6036,6037,6038,6039,6040,6041"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "5.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("6042,6043,6044,6045,6046,6047,6048,6049,6050,6051,6052,6053,6054,6055,6056,6057,6058,6059"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "5.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("6060,6061,6062,6063,6064,6065,6066,6067,6068,6069,6070,6071,6072,6073,6074"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "5.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14332,14333,14334,14335,14336,14337,14338,14339"),
+            longIds = ids(""),
+        ),
         TopicDef(
             number = "5.1",
             title = "Why Books Should Be Destroyed",
@@ -24700,13 +26247,54 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit5Ch5ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit5Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch5ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit5Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch5ChapterShortIds(): Set<Int> = ids("")
+
+    /** english Class 12 Chapter 6 topics, in book order. */
+    private fun eng12Ch6Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "6.1",
+            title = "The Fun They Had: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("6075,6076,6077,6078,6079,6080,6081,6082,6083,6084,6085,6086,6087,6088,6089,6090,6091,6092,6093,6094,6095,6096,6097,6098,6099,6100,6101,6102,6103,6104,6105,6106,6107,6108,6109,6110,6111,6112,6113"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("6114,6115,6116,6117,6118,6119,6120,6121,6122,6123,6124,6125,6126,6127,6128,6129,6130"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("6131,6132,6133,6134,6135,6136,6137,6138,6139,6140,6141,6142,6143,6144,6145"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14340,14341,14342,14343,14344,14345,14346,14347"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch6ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch6ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun eng12Ch6ChapterShortIds(): Set<Int> = ids("")
 
     /** english Class 12 Chapter 7 topics, in book order. */
     private fun eng12Ch7Topics(): List<TopicDef> = listOf(
@@ -24738,6 +26326,34 @@ object TopicQuestions {
             shortIds = ids(""),
             longIds = ids("5659"),
         ),
+        TopicDef(
+            number = "7.5",
+            title = "Vocabulary (Synonyms)",
+            mcqIds = ids("6146,6147,6148,6149,6150,6151,6152,6153,6154,6155,6156,6157,6158,6159,6160,6161,6162,6163"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "7.6",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("6164,6165,6166,6167,6168,6169,6170,6171,6172,6173,6174,6175"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "7.7",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("6176,6177,6178,6179,6180,6181,6182,6183"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "7.8",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14348,14349,14350,14351,14352,14353,14354,14355"),
+            longIds = ids(""),
+        ),
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
@@ -24749,8 +26365,200 @@ object TopicQuestions {
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun eng12Ch7ChapterShortIds(): Set<Int> = ids("")
 
+    /** english Class 12 Chapter 8 topics, in book order. */
+    private fun eng12Ch8Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "8.1",
+            title = "The Devoted Friend: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("6184,6185,6186,6187,6188,6189,6190,6191,6192,6193,6194,6195,6196,6197,6198,6199,6200,6201,6202,6203,6204,6205,6206,6207,6208,6209,6210,6211,6212,6213,6214,6215,6216,6217,6218,6219,6220,6221,6222,6223,6224,6225,6226,6227,6228,6229,6230,6231,6232,6233,6234,6235,6236,6237,6238,6239,6240,6241,6242,6243,6244,6245,6246,6247,6248,6249,6250,6251,6252,6253,6254,6255,6256,6257,6258,6259,6260,6261,6262,6263,6264,6265,6266,6267,6268,6269,6270,6271,6272,6273,6274,6275,6276,6277,6278,6279,6280,6281,6282,6283,6284,6285,6286"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "8.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("6287,6288,6289,6290,6291,6292,6293,6294,6295,6296,6297,6298,6299,6300,6301,6302,6303,6304,6305,6306,6307,6308,6309,6310,6311,6312,6313,6314,6315,6316,6317,6318,6319,6320,6321,6322,6323,6324,6325,6326,6327"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "8.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("6328,6329,6330,6331,6332,6333,6334,6335,6336,6337,6338,6339,6340,6341,6342,6343,6344,6345,6346,6347,6348,6349,6350,6351,6352,6353,6354,6355,6356,6357,6358"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "8.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14356,14357,14358,14359,14360,14361,14362,14363"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch8ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch8ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun eng12Ch8ChapterShortIds(): Set<Int> = ids("")
+
+    /** english Class 12 Chapter 9 topics, in book order. */
+    private fun eng12Ch9Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "9.1",
+            title = "The Doll's House: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("6359,6360,6361,6362,6363,6364,6365,6366,6367,6368,6369,6370,6371,6372,6373,6374,6375,6376,6377,6378,6379,6380,6381,6382,6383,6384,6385,6386,6387,6388,6389,6390,6391,6392,6393,6394,6395,6396,6397,6398,6399,6400,6401,6402,6403,6404,6405,6406,6407,6408,6409,6410,6411,6412,6413,6414,6415,6416,6417,6418,6419,6420,6421,6422,6423,6424,6425,6426,6427,6428,6429,6430,6431,6432,6433,6434,6435,6436,6437,6438,6439,6440"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "9.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("6441,6442,6443,6444,6445,6446,6447,6448,6449,6450,6451,6452"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "9.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("6453,6454,6455,6456,6457,6458,6459,6460,6461,6462,6463,6464,6465,6466,6467,6468,6469,6470,6471,6472,6473,6474,6475,6476,6477,6478,6479,6480,6481,6482,6483"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "9.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14364,14365,14366,14367,14368,14369,14370,14371"),
+            longIds = ids("6734"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch9ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch9ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun eng12Ch9ChapterShortIds(): Set<Int> = ids("")
+
+    /** english Class 12 Chapter 10 topics, in book order. */
+    private fun eng12Ch10Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "10.1",
+            title = "All the World's a Stage: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("6484,6485,6486,6487,6488,6489,6490,6491,6492,6493,6494,6495,6496,6497,6498,6499,6500,6501,6502,6503,6504,6505,6506,6507,6508,6509,6510,6511,6512"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "10.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("6513,6514,6515,6516,6517"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "10.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("6518,6519,6520,6521,6522,6523,6524"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "10.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14372,14373,14374,14375,14376,14377,14378,14379"),
+            longIds = ids("6733"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch10ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch10ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun eng12Ch10ChapterShortIds(): Set<Int> = ids("")
+
+    /** english Class 12 Chapter 11 topics, in book order. */
+    private fun eng12Ch11Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "11.1",
+            title = "A Letter to God: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("6525,6526,6527,6528,6529,6530,6531,6532,6533,6534,6535,6536,6537,6538,6539,6540,6541,6542,6543,6544,6545,6546,6547,6548,6549,6550,6551,6552,6553,6554,6555,6556"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "11.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("6557,6558,6559,6560,6561,6562"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "11.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("6563,6564,6565,6566,6567,6568,6569,6570,6571,6572,6573,6574"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "11.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14380,14381,14382,14383,14384,14385,14386,14387"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch11ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun eng12Ch11ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun eng12Ch11ChapterShortIds(): Set<Int> = ids("")
+
     /** english Class 12 Chapter 12 topics, in book order. */
-    private fun eng12OldUnit12Ch12Topics(): List<TopicDef> = listOf(
+    private fun eng12Ch12Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "12.1",
+            title = "A Visit to the Swat Valley: Vocabulary (Synonyms and Antonyms)",
+            mcqIds = ids("6575,6576,6577,6578,6579,6580,6581,6582,6583,6584,6585,6586,6587,6588,6589,6590,6591,6592,6593,6594,6595,6596,6597,6598,6599,6600,6601,6602,6603,6604,6605,6606,6607,6608,6609,6610,6611,6612,6613,6614,6615,6616,6617,6618,6619,6620,6621,6622,6623"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "12.2",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("6624,6625,6626,6627,6628,6629,6630,6631,6632,6633,6634,6635,6636,6637"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "12.3",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("6638,6639,6640,6641,6642,6643,6644,6645,6646,6647"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "12.4",
+            title = "Short Questions",
+            mcqIds = ids(""),
+            shortIds = ids("14388,14389,14390,14391,14392,14393,14394,14395"),
+            longIds = ids(""),
+        ),
         TopicDef(
             number = "12.1",
             title = "Professor Balanguernon and the Desert",
@@ -24789,13 +26597,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit12Ch12ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit12Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch12ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12OldUnit12Ch12ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch12ChapterShortIds(): Set<Int> = ids("")
 
     /** english Class 12 Chapter 13 topics, in book order. */
     private fun eng12Ch13Topics(): List<TopicDef> = listOf(
@@ -24865,6 +26673,69 @@ object TopicQuestions {
             mcqIds = ids("1076,1077,1078,1079,1080,1081,1082,1083,1084,1085,1086,1087,1088"),
             shortIds = ids(""),
             longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.7",
+            title = "Vocabulary: The Pearl Chapter 1 (Synonyms and Antonyms)",
+            mcqIds = ids("6648,6649,6650,6651,6652,6653,6654,6655,6656,6657,6658,6659,6660,6661,6662,6663,6664,6665,6666,6667,6668,6669,6670,6671,6672,6673,6674,6675,6676,6677,6678,6679,6680,6681,6682,6683,6684,6685,6686,6687,6688,6689,6690,6691,6692,6693,6694,6695,6696,6697,6698,6699,6700,6701,6702,6703,6704,6705,6706,6707,6708,6709,6710,6711,6712,6713,6714,6715,6716,6717,6718,6719,6720,6721,6722,6723,6724,6725,6726,6727,6728,6729,6730,6731,6732,6733,6734,6735,6736,6737,6738,6739,6740,6741,6742,6743,6744,6745,6746,6747,6748,6749,6750,6751"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.8",
+            title = "Vocabulary: The Pearl Chapter 2 (Synonyms and Antonyms)",
+            mcqIds = ids("6752,6753,6754,6755,6756,6757,6758,6759,6760,6761,6762,6763,6764,6765,6766,6767,6768,6769,6770,6771,6772,6773,6774,6775,6776,6777,6778,6779,6780,6781,6782,6783,6784,6785,6786,6787,6788,6789,6790,6791,6792,6793,6794,6795,6796,6797,6798,6799,6800,6801,6802,6803,6804,6805,6806,6807,6808,6809,6810,6811,6812,6813,6814,6815,6816,6817,6818,6819,6820,6821,6822,6823"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.9",
+            title = "Vocabulary: The Pearl Chapter 3 (Synonyms and Antonyms)",
+            mcqIds = ids("6824,6825,6826,6827,6828,6829,6830,6831,6832,6833,6834,6835,6836,6837,6838,6839,6840,6841,6842,6843,6844,6845,6846,6847,6848,6849,6850,6851,6852,6853,6854,6855,6856,6857,6858,6859,6860,6861,6862,6863,6864,6865,6866,6867,6868,6869,6870,6871,6872,6873,6874,6875,6876,6877,6878,6879,6880,6881,6882,6883,6884,6885,6886,6887,6888,6889,6890,6891,6892,6893,6894,6895,6896,6897,6898,6899,6900,6901,6902,6903,6904,6905,6906,6907,6908,6909,6910,6911,6912,6913,6914,6915,6916,6917,6918,6919,6920,6921,6922,6923,6924,6925,6926,6927,6928,6929,6930,6931,6932,6933,6934,6935,6936,6937,6938,6939,6940,6941,6942,6943,6944,6945,6946,6947,6948,6949,6950,6951,6952,6953"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.10",
+            title = "Vocabulary: The Pearl Chapter 4 (Synonyms and Antonyms)",
+            mcqIds = ids("6954,6955,6956,6957,6958,6959,6960,6961,6962,6963,6964,6965,6966,6967,6968,6969,6970,6971,6972,6973,6974,6975,6976,6977,6978,6979,6980,6981,6982,6983,6984,6985,6986,6987,6988,6989,6990,6991,6992,6993,6994,6995,6996,6997,6998,6999,7000,7001,7002,7003,7004,7005,7006,7007,7008,7009,7010,7011,7012,7013,7014,7015,7016,7017,7018,7019,7020,7021,7022,7023,7024,7025,7026,7027,7028,7029,7030,7031,7032,7033,7034,7035,7036,7037,7038,7039,7040,7041,7042,7043,7044,7045,7046,7047,7048,7049,7050,7051,7052,7053,7054,7055,7056,7057,7058"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.11",
+            title = "Vocabulary: The Pearl Chapter 5 (Synonyms and Antonyms)",
+            mcqIds = ids("7059,7060,7061,7062,7063,7064,7065,7066,7067,7068,7069,7070,7071,7072,7073,7074,7075,7076,7077,7078,7079,7080,7081,7082,7083,7084,7085,7086,7087,7088,7089,7090,7091,7092,7093,7094,7095,7096,7097"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.12",
+            title = "Vocabulary: The Pearl Chapter 6 (Synonyms and Antonyms)",
+            mcqIds = ids("7098,7099,7100,7101,7102,7103,7104,7105,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7116,7117,7118,7119,7120,7121,7122,7123,7124,7125,7126,7127,7128,7129,7130,7131,7132,7133,7134,7135,7136,7137,7138,7139"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.13",
+            title = "Grammar: Prepositions",
+            mcqIds = ids("7140,7141,7142,7143,7144,7145,7146,7147,7148,7149,7150,7151"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.14",
+            title = "Grammar: Correct Sentences",
+            mcqIds = ids("7152,7153,7154,7155,7156,7157,7158,7159,7160,7161,7162,7163,7164,7165,7166,7167,7168,7169,7170,7171"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "13.15",
+            title = "Short Questions (Whole Novel)",
+            mcqIds = ids(""),
+            shortIds = ids("14396,14397,14398,14399,14400,14401,14402,14403,14404,14405"),
+            longIds = ids("6735"),
         ),
         TopicDef(
             number = "13.1",
@@ -25212,6 +27083,361 @@ object TopicQuestions {
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math12Ch2ChapterShortIds(): Set<Int> = ids("")
 
+    /** math Class 12 Chapter 3 topics, in book order. */
+    private fun math12Ch3Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "3.1",
+            title = "Antiderivatives and the Indefinite Integral",
+            mcqIds = ids("3150,3151,3152,3153,3154"),
+            shortIds = ids("13956,13957,13958,13959,13960,13961"),
+            longIds = ids("6564,6565"),
+        ),
+        TopicDef(
+            number = "3.2",
+            title = "Method of Substitution or Change of Variable",
+            mcqIds = ids("3155,3156,3157,3158"),
+            shortIds = ids("13962,13963"),
+            longIds = ids("6566"),
+        ),
+        TopicDef(
+            number = "3.3",
+            title = "Trigonometric Substitution",
+            mcqIds = ids(""),
+            shortIds = ids("13964,13965"),
+            longIds = ids("6567"),
+        ),
+        TopicDef(
+            number = "3.4",
+            title = "Integration by Parts",
+            mcqIds = ids("3159,3160,3161,3162"),
+            shortIds = ids("13966,13967,13968,13969"),
+            longIds = ids("6568,6569"),
+        ),
+        TopicDef(
+            number = "3.5",
+            title = "Integration by Using Partial Fractions",
+            mcqIds = ids("3177,3178,3179,3180,3181,3182,3183,3184,3185,3186,3187,3188,3189,3190,3191,3192,3193,3194,3195,3196"),
+            shortIds = ids("13970,13971"),
+            longIds = ids("6570"),
+        ),
+        TopicDef(
+            number = "3.6",
+            title = "The Definite Integral",
+            mcqIds = ids("3163,3164,3165"),
+            shortIds = ids("13972,13973,13974,13975"),
+            longIds = ids("6571"),
+        ),
+        TopicDef(
+            number = "3.7",
+            title = "Application of Definite Integrals",
+            mcqIds = ids("3166,3167,3168,3169,3170,3171,3172,3173,3174,3175"),
+            shortIds = ids("13976,13977,13978"),
+            longIds = ids("6572,6573,6574"),
+        ),
+        TopicDef(
+            number = "3.8",
+            title = "Applying Concepts of Integration to Real-Life World Problems",
+            mcqIds = ids("3176"),
+            shortIds = ids("13979"),
+            longIds = ids("6575,6576"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch3ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch3ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch3ChapterShortIds(): Set<Int> = ids("")
+
+    /** math Class 12 Chapter 4 topics, in book order. */
+    private fun math12Ch4Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "4.1",
+            title = "Differential Equation: Definition, Order and Degree",
+            mcqIds = ids("3197,3198,3199,3200,3201,3202,3203,3204,3205,3206,3207,3208"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.2",
+            title = "Formation of Differential Equations from Real-Life Problems",
+            mcqIds = ids(""),
+            shortIds = ids("13980,13981,13982,13983"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.4",
+            title = "Finding General and Particular Solutions of First-Order Differential Equations",
+            mcqIds = ids("3209,3210,3211,3212,3213,3214,3215,3216,3217,3218,3219,3220"),
+            shortIds = ids("13984,13985,13986"),
+            longIds = ids("6577,6578,6579"),
+        ),
+        TopicDef(
+            number = "4.5",
+            title = "Applications of First Order Differential Equations in Real-Life Problems",
+            mcqIds = ids("3221,3222,3223"),
+            shortIds = ids(""),
+            longIds = ids("6580,6581,6582"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch4ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch4ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch4ChapterShortIds(): Set<Int> = ids("")
+
+    /** math Class 12 Chapter 5 topics, in book order. */
+    private fun math12Ch5Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "5.3",
+            title = "Equations of Medians, Altitudes and Right Bisectors",
+            mcqIds = ids("3224,3225,3226,3227,3228,3229,3230,3231,3232"),
+            shortIds = ids("13987"),
+            longIds = ids("6583,6584,6585"),
+        ),
+        TopicDef(
+            number = "5.6",
+            title = "Angle Between Two Lines",
+            mcqIds = ids("3233,3234,3235,3236,3237,3238"),
+            shortIds = ids("13988,13989,13990"),
+            longIds = ids("6586"),
+        ),
+        TopicDef(
+            number = "5.8",
+            title = "Homogeneous Equation of the Second Degree in Two Variables",
+            mcqIds = ids("3239,3240,3241,3242,3243,3244,3245,3246"),
+            shortIds = ids("13991,13992"),
+            longIds = ids("6587,6588"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch5ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch5ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch5ChapterShortIds(): Set<Int> = ids("")
+
+    /** math Class 12 Chapter 6 topics, in book order. */
+    private fun math12Ch6Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "6.1",
+            title = "Circle",
+            mcqIds = ids("3247,3248,3249,3250,3251,3252,3253,3254"),
+            shortIds = ids("13993,13994,13995,13996"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.2",
+            title = "Tangent and Normal to a Conic",
+            mcqIds = ids("3255,3256,3257,3258,3259,3260,3261"),
+            shortIds = ids(""),
+            longIds = ids("6589,6590,6591"),
+        ),
+        TopicDef(
+            number = "6.3",
+            title = "Parabola",
+            mcqIds = ids("3262,3263,3264,3265,3266,3267,3268,3269,3270"),
+            shortIds = ids("13997,13998"),
+            longIds = ids("6592,6593"),
+        ),
+        TopicDef(
+            number = "6.4",
+            title = "Ellipse",
+            mcqIds = ids("3271,3272,3273,3274,3275,3276,3277,3278,3279"),
+            shortIds = ids("13999"),
+            longIds = ids("6594,6595"),
+        ),
+        TopicDef(
+            number = "6.5",
+            title = "Hyperbola",
+            mcqIds = ids("3280,3281,3282"),
+            shortIds = ids("14000,14001,14002"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.6",
+            title = "Applying Concepts of Conics to Real Life World Problems",
+            mcqIds = ids("3283,3284,3285,3286,3287,3288,3289,3290,3291"),
+            shortIds = ids("14003"),
+            longIds = ids("6596,6597"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch6ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch6ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch6ChapterShortIds(): Set<Int> = ids("")
+
+    /** math Class 12 Chapter 7 topics, in book order. */
+    private fun math12Ch7Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "7.1",
+            title = "Kinematics",
+            mcqIds = ids("3292,3293,3294,3295,3296,3297,3298,3299,3300,3301"),
+            shortIds = ids("14004,14005,14006,14007"),
+            longIds = ids("6598,6599,6600,6601"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch7ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch7ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch7ChapterShortIds(): Set<Int> = ids("")
+
+    /** math Class 12 Chapter 8 topics, in book order. */
+    private fun math12Ch8Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "8.2",
+            title = "Graphical Method for Approximating Real Roots",
+            mcqIds = ids("3302,3303,3304,3305,3306,3307,3308,3309,3310"),
+            shortIds = ids("14008,14009"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "8.3",
+            title = "Numerical Methods for Solving Nonlinear Equations",
+            mcqIds = ids("3311,3312,3313,3314,3315,3316,3317,3318,3319,3320,3321"),
+            shortIds = ids(""),
+            longIds = ids("6602,6603"),
+        ),
+        TopicDef(
+            number = "8.4",
+            title = "Estimating the Value of a Definite Integral",
+            mcqIds = ids("3322,3323,3324,3325,3326,3327,3328,3329,3330"),
+            shortIds = ids("14010"),
+            longIds = ids("6604,6605"),
+        ),
+        TopicDef(
+            number = "8.5",
+            title = "Applications of Numerical Methods",
+            mcqIds = ids("3331,3332,3333,3334,3335,3336"),
+            shortIds = ids(""),
+            longIds = ids("6606,6607"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch8ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch8ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch8ChapterShortIds(): Set<Int> = ids("")
+
+    /** math Class 12 Chapter 9 topics, in book order. */
+    private fun math12Ch9Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "9.1",
+            title = "Inverse Trigonometric Functions and Their Graphs",
+            mcqIds = ids("3337,3338,3339,3340,3341,3342,3343,3344,3345,3346,3347"),
+            shortIds = ids("14015"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "9.2",
+            title = "Identities Involving Inverse Trigonometric Functions",
+            mcqIds = ids("3348,3349,3350,3351,3352,3353,3354,3355,3356,3357,3358,3359,3360,3361,3362,3363,3364,3365,3366,3367"),
+            shortIds = ids("14011,14012,14013,14014"),
+            longIds = ids("6608,6609,6610"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch9ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch9ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch9ChapterShortIds(): Set<Int> = ids("")
+
+    /** math Class 12 Chapter 10 topics, in book order. */
+    private fun math12Ch10Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "10.1",
+            title = "Trigonometric Equation",
+            mcqIds = ids("3368,3369,3370,3371,3372,3373,3374"),
+            shortIds = ids("14016,14017,14018"),
+            longIds = ids("6611,6612,6613"),
+        ),
+        TopicDef(
+            number = "10.2",
+            title = "Graphical Solution of Trigonometric Equation",
+            mcqIds = ids("3375,3376,3377,3378,3379,3380,3381,3382,3383,3384"),
+            shortIds = ids("14019"),
+            longIds = ids("6614"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch10ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch10ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch10ChapterShortIds(): Set<Int> = ids("")
+
+    /** math Class 12 Chapter 11 topics, in book order. */
+    private fun math12Ch11Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "11.1",
+            title = "Scalar and Vector-Valued Functions of a Single Variable",
+            mcqIds = ids("3385,3386,3387,3388,3389,3390,3391,3392,3393,3394,3395"),
+            shortIds = ids("14020,14021"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "11.2",
+            title = "Domain and Range of a Vector-Valued Function",
+            mcqIds = ids(""),
+            shortIds = ids("14022"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "11.4",
+            title = "Derivative of a Vector-Valued Function",
+            mcqIds = ids("3396,3397,3398,3399,3400,3401,3402,3403,3404,3405,3406,3407,3408,3409,3410,3411,3412,3413,3414,3415"),
+            shortIds = ids("14023"),
+            longIds = ids("6615,6616"),
+        ),
+        TopicDef(
+            number = "11.5",
+            title = "Velocity and Acceleration",
+            mcqIds = ids("3416,3417,3418,3419,3420,3421,3422,3423,3424,3425,3426,3427,3428,3429,3430,3431,3432,3433,3434,3435"),
+            shortIds = ids("14024"),
+            longIds = ids("6617,6618,6619"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun math12Ch11ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun math12Ch11ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun math12Ch11ChapterShortIds(): Set<Int> = ids("")
+
     /** pak studies Class 12 Chapter 1 topics, in book order. */
     private fun pak12Ch1Topics(): List<TopicDef> = listOf(
         TopicDef(
@@ -25511,13 +27737,172 @@ object TopicQuestions {
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun pak12Ch2ChapterShortIds(): Set<Int> = ids("")
 
+    /** pak studies Class 12 Chapter 3 topics, in book order. */
+    private fun pak12Ch3Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "3.1",
+            title = "آزاد جموں و کشمیر اور گلگت بلتستان کا انتظامی ڈھانچہ و فرائض",
+            mcqIds = ids("2656,2657,2658,2659,2660,2661,2662,2663,2664,2665,2666,2667,2668,2669,2670"),
+            shortIds = ids("13910,13911"),
+            longIds = ids("6549"),
+        ),
+        TopicDef(
+            number = "3.2",
+            title = "وفاقی اور صوبائی حکومتوں کے فرائض میں فرق",
+            mcqIds = ids("2699,2700,2701,2702,2703,2704,2705"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.3",
+            title = "1973ء کے آئین کے تحت وفاقی ڈھانچہ",
+            mcqIds = ids("2706,2707,2708,2709,2710,2711,2712,2713,2714,2715,2716,2717,2718,2719,2720,2721"),
+            shortIds = ids("13914"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.4",
+            title = "1973ء کے آئین کی روشنی میں وفاق و صوبوں کے فرائض",
+            mcqIds = ids("2722,2723,2724,2725,2726,2727,2728,2729,2730,2731,2732,2733,2734,2735,2736"),
+            shortIds = ids("13915"),
+            longIds = ids("6551"),
+        ),
+        TopicDef(
+            number = "3.5",
+            title = "مختلف سطحوں پر مقامی حکومتوں کے فرائض",
+            mcqIds = ids("2737,2738,2739,2740,2741,2742,2743,2744"),
+            shortIds = ids("13916"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.6",
+            title = "صوبائی اور مقامی حکومتوں کے باہمی تعلقات",
+            mcqIds = ids("2745,2746,2747,2748,2749,2750,2751,2752,2753,2754,2755,2756"),
+            shortIds = ids("13917"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.7",
+            title = "وفاقی اور صوبائی حکومتوں کے تعلق کی نوعیت",
+            mcqIds = ids("2757,2758,2759,2760,2761,2762,2763,2764,2765,2766,2767,2768,2769"),
+            shortIds = ids("13918,13919"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.8",
+            title = "وفاق اور صوبوں کے تعلقات",
+            mcqIds = ids("2770,2771,2772,2773,2774,2775,2776,2777,2778"),
+            shortIds = ids("13920"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "3.9",
+            title = "1973ء کے آئین کے تحت عدلیہ کا کردار",
+            mcqIds = ids("2779,2780,2781,2782,2783,2784,2785,2786,2787,2788,2789,2790,2791,2792,2793"),
+            shortIds = ids("13921"),
+            longIds = ids("6552"),
+        ),
+        TopicDef(
+            number = "3.10",
+            title = "مقامی حکومت کی مختلف سطحوں کی ساخت",
+            mcqIds = ids("2671,2672,2673,2674,2675,2676,2677,2678,2679,2680,2681,2682,2683,2684"),
+            shortIds = ids("13912"),
+            longIds = ids("6550"),
+        ),
+        TopicDef(
+            number = "3.11",
+            title = "صوبائی حکومتوں کی ساخت",
+            mcqIds = ids("2685,2686,2687,2688,2689,2690,2691,2692,2693,2694,2695,2696,2697,2698"),
+            shortIds = ids("13913"),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun pak12Ch3ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun pak12Ch3ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun pak12Ch3ChapterShortIds(): Set<Int> = ids("")
+
+    /** pak studies Class 12 Chapter 4 topics, in book order. */
+    private fun pak12Ch4Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "4.1",
+            title = "کان کنی کی صنعت کو درپیش چیلنجز",
+            mcqIds = ids("2794,2795,2796,2797,2798,2799,2800,2801"),
+            shortIds = ids("13922"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.2",
+            title = "پاکستان میں گھریلو اور چھوٹی صنعتیں",
+            mcqIds = ids("2802,2803,2804,2805,2806,2807,2808,2809,2810,2811"),
+            shortIds = ids("13923"),
+            longIds = ids("6553"),
+        ),
+        TopicDef(
+            number = "4.3",
+            title = "پاکستان میں اقتصادی ترقی اور افرادی قوت",
+            mcqIds = ids("2812,2813,2814,2815,2816,2817,2818,2819,2820,2821,2822,2823,2824,2825,2826,2827,2828,2829,2830,2831,2832,2833,2834,2835"),
+            shortIds = ids("13924,13925,13926"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.4",
+            title = "صنعتی اسٹیٹس و زونز کے حوالے سے حکومتی پالیسیاں",
+            mcqIds = ids("2836,2837,2838,2839,2840,2841,2842,2843,2844,2845"),
+            shortIds = ids("13927"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.5",
+            title = "کم روزگاری اور بے روزگاری کے اثرات",
+            mcqIds = ids("2846,2847,2848,2849,2850,2851,2852,2853"),
+            shortIds = ids("13928"),
+            longIds = ids("6554"),
+        ),
+        TopicDef(
+            number = "4.6",
+            title = "پاکستان کی اہم صنعتیں — تقسیم، اہمیت و چیلنجز",
+            mcqIds = ids("2854,2855,2856,2857,2858,2859,2860,2861,2862,2863,2864,2865,2866,2867,2868,2869,2870,2871"),
+            shortIds = ids("13929,13930"),
+            longIds = ids("6555"),
+        ),
+        TopicDef(
+            number = "4.7",
+            title = "خواندگی، مہارت و تربیت کا پاکستان کی ترقی میں کردار",
+            mcqIds = ids("2872,2873,2874,2875,2876,2877,2878,2879,2880,2881"),
+            shortIds = ids("13931"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "4.8",
+            title = "پاکستان میں دستیاب توانائی کے مختلف وسائل",
+            mcqIds = ids("2882,2883,2884,2885,2886,2887,2888,2889,2890,2891,2892,2893,2894,2895,2896,2897,2898,2899,2900,2901,2902,2903,2904,2905"),
+            shortIds = ids("13932,13933"),
+            longIds = ids("6556"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun pak12Ch4ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun pak12Ch4ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun pak12Ch4ChapterShortIds(): Set<Int> = ids("")
+
     /** pak studies Class 12 Chapter 5 topics, in book order. */
     private fun pak12Ch5Topics(): List<TopicDef> = listOf(
         TopicDef(
             number = "5.1",
             title = "تعلیم کا مفہوم اور پاکستان کے نظام تعلیم کے مقاصد",
-            mcqIds = ids(""),
-            shortIds = ids("10454"),
+            mcqIds = ids("2906,2907,2908,2909,2910,2911,2912,2913,2914,2915,2916,2917,2918"),
+            shortIds = ids("10454,13934"),
             longIds = ids("5101"),
             subtopics = listOf(
                 SubtopicDef("تعلیم کا مفہوم", ids(""), ids("10454"), ids("")),
@@ -25527,8 +27912,8 @@ object TopicQuestions {
         TopicDef(
             number = "5.2",
             title = "پاکستان کے نظام تعلیم کی اہم خصوصیات اور مدارج",
-            mcqIds = ids("1022,1023"),
-            shortIds = ids("10455"),
+            mcqIds = ids("1022,1023,2973,2974,2975,2976,2977,2978,2979,2980,2981,2982,2983,2984"),
+            shortIds = ids("10455,13935,13936"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("مدارج", ids("1022"), ids("10455"), ids("")),
@@ -25538,8 +27923,8 @@ object TopicQuestions {
         TopicDef(
             number = "5.3",
             title = "پیشہ ورانہ، تکنیکی اور فنی تعلیم — فاصلاتی و غیر رسمی تعلیم",
-            mcqIds = ids("1024"),
-            shortIds = ids("10450,10451,10452,10453"),
+            mcqIds = ids("1024,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3014,3015,3016,3019,3020,3021,3022,3023"),
+            shortIds = ids("10450,10451,10452,10453,13937"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("فاصلاتی تعلیم", ids("1024"), ids("10452"), ids("")),
@@ -25551,16 +27936,16 @@ object TopicQuestions {
         TopicDef(
             number = "5.4",
             title = "پاکستان میں تعلیم کے مسائل اور ان کا حل",
-            mcqIds = ids(""),
-            shortIds = ids(""),
-            longIds = ids(""),
+            mcqIds = ids("3002,3013,3017,3018"),
+            shortIds = ids("13938"),
+            longIds = ids("6557"),
         ),
         TopicDef(
             number = "5.5",
             title = "کھیل کی اہمیت اور عالمی کھیلوں میں پاکستان کا مقام",
-            mcqIds = ids("1025,1026"),
-            shortIds = ids("10456,10460"),
-            longIds = ids(""),
+            mcqIds = ids("1025,1026,2933,2934,2935,2936,2937,2938,2939,2940,2941,2942,2943,2944,2945,3024,3025,3026,3027,3028,3029,3030,3031,3032,3033,3034,3035,3036,3037,3038,3039,3040"),
+            shortIds = ids("10456,10460,13939,13940"),
+            longIds = ids("6558"),
             subtopics = listOf(
                 SubtopicDef("کرکٹ", ids("1025,1026"), ids(""), ids("")),
                 SubtopicDef("ہاکی", ids(""), ids("10460"), ids("")),
@@ -25570,8 +27955,8 @@ object TopicQuestions {
         TopicDef(
             number = "5.6",
             title = "پاکستان کے روایتی کھیل",
-            mcqIds = ids(""),
-            shortIds = ids("10458,10459"),
+            mcqIds = ids("2958,2959,2960,2961,2962,2963,2964,2965,2966,2967,2968,2969,2970,2971,2972"),
+            shortIds = ids("10458,10459,13941,13942"),
             longIds = ids(""),
             subtopics = listOf(
                 SubtopicDef("کبڈی", ids(""), ids("10458"), ids("")),
@@ -25581,14 +27966,21 @@ object TopicQuestions {
         TopicDef(
             number = "5.7",
             title = "سیاحت اور سیاحتی صنعت",
-            mcqIds = ids("1027"),
-            shortIds = ids("10457"),
+            mcqIds = ids("1027,2919,2920,2921,2922,2923,2924,2925,2926,2927,2928,2929,2930,2931,2932,2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001"),
+            shortIds = ids("10457,13943"),
             longIds = ids("5102"),
             subtopics = listOf(
                 SubtopicDef("سیاحتی مقامات", ids("1027"), ids(""), ids("")),
                 SubtopicDef("پی ٹی ڈی سی", ids(""), ids("10457"), ids("")),
                 SubtopicDef("مسائل و حل", ids(""), ids(""), ids("5102")),
             )
+        ),
+        TopicDef(
+            number = "5.8",
+            title = "قومی یکجہتی، یکسانیت اور فلاحی ریاست",
+            mcqIds = ids("2946,2947,2948,2949,2950,2951,2952,2953,2954,2955,2956,2957,3041,3042,3043,3044,3045,3046,3047,3048,3049,3050"),
+            shortIds = ids(""),
+            longIds = ids("6559"),
         ),
     )
 
@@ -25600,6 +27992,75 @@ object TopicQuestions {
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun pak12Ch5ChapterShortIds(): Set<Int> = ids("")
+
+    /** pak studies Class 12 Chapter 6 topics, in book order. */
+    private fun pak12Ch6Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "6.1",
+            title = "مسئلہ کشمیر",
+            mcqIds = ids("3051,3052,3053,3054,3055,3056,3057,3058,3059,3060,3061,3062,3063,3064"),
+            shortIds = ids("13944,13945"),
+            longIds = ids("6560"),
+        ),
+        TopicDef(
+            number = "6.2",
+            title = "پاکستان کی خارجہ پالیسی",
+            mcqIds = ids("3065,3066,3067,3068,3069,3070,3071,3072,3073,3074,3075,3076"),
+            shortIds = ids("13946"),
+            longIds = ids("6561"),
+        ),
+        TopicDef(
+            number = "6.3",
+            title = "ترکیہ، مشرق وسطیٰ کے ممالک اور روس سے پاکستان کے تعلقات",
+            mcqIds = ids("3077,3078,3079,3080,3081,3082,3083,3084,3085,3086,3087,3088,3089"),
+            shortIds = ids("13947"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.4",
+            title = "خارجہ پالیسی کے حوالے سے مختلف ممالک سے پاکستان کے تعلقات",
+            mcqIds = ids("3090,3091,3092,3093,3094,3095,3096,3097,3098,3099,3100,3101,3102,3103,3104,3105,3106,3107,3108"),
+            shortIds = ids("13948,13949,13950"),
+            longIds = ids("6562"),
+        ),
+        TopicDef(
+            number = "6.5",
+            title = "اقتصادی تعاون تنظیم (ECO) اور عالمی مالیاتی اداروں میں پاکستان کا کردار",
+            mcqIds = ids("3109,3110,3111,3112,3113,3114,3115,3116,3117,3118"),
+            shortIds = ids("13951"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.6",
+            title = "عالمی اہمیت کے مختلف منظرناموں میں پاکستان کی حیثیت، کردار و خدمات",
+            mcqIds = ids("3119,3120,3121,3122,3123,3124,3125,3126"),
+            shortIds = ids("13952"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.7",
+            title = "پاکستان کی بندرگاہیں",
+            mcqIds = ids("3127,3128,3129,3130,3131,3132,3133,3134,3135,3136"),
+            shortIds = ids("13953,13954"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "6.8",
+            title = "تجارت",
+            mcqIds = ids("3137,3138,3139,3140,3141,3142,3143,3144,3145,3146,3147,3148,3149"),
+            shortIds = ids("13955"),
+            longIds = ids("6563"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun pak12Ch6ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun pak12Ch6ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun pak12Ch6ChapterShortIds(): Set<Int> = ids("")
 
     /** physics Class 12 Chapter 13 topics, in book order. */
     private fun phy12Ch13Topics(): List<TopicDef> = listOf(
@@ -26121,19 +28582,247 @@ object TopicQuestions {
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy12Ch18ChapterShortIds(): Set<Int> = ids("")
 
+    /** physics Class 12 Chapter 19 topics, in book order. */
+    private fun phy12Ch19Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "19.1",
+            title = "Mass Defect and Binding Energy",
+            mcqIds = ids("3436,3437,3438,3439,3440,3441,3442,3443,3444,3445,3446,3447,3448,3449,3450"),
+            shortIds = ids("14025,14026"),
+            longIds = ids("6620,6621"),
+        ),
+        TopicDef(
+            number = "19.2",
+            title = "Nuclear Fission",
+            mcqIds = ids("3451,3452,3453,3454,3455,3456,3457,3458,3459,3460,3461,3462,3463,3464,3465,3466,3467,3468,3469,3470,3471,3472,3473"),
+            shortIds = ids("14027,14028"),
+            longIds = ids("6622"),
+        ),
+        TopicDef(
+            number = "19.3",
+            title = "Nuclear Reactor",
+            mcqIds = ids("3474,3475,3476,3477,3478,3479,3480,3481,3482,3483,3484,3485"),
+            shortIds = ids("14029,14030,14031"),
+            longIds = ids("6623"),
+        ),
+        TopicDef(
+            number = "19.4",
+            title = "Nuclear Fusion",
+            mcqIds = ids("3486,3487,3488,3489,3490,3491,3492,3493,3494,3495"),
+            shortIds = ids("14032,14033,14034,14035"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "19.5",
+            title = "Activity and Half-Life",
+            mcqIds = ids("3496,3497,3498,3499,3500,3501,3502,3503"),
+            shortIds = ids("14036,14037,14038,14039,14040,14041,14042,14043,14044"),
+            longIds = ids("6624"),
+        ),
+        TopicDef(
+            number = "19.6",
+            title = "Radioactive Tracers",
+            mcqIds = ids("3504,3505,3506,3507,3508,3509,3510,3511,3512,3513,3514,3515,3516"),
+            shortIds = ids("14045"),
+            longIds = ids("6625"),
+        ),
+        TopicDef(
+            number = "19.7",
+            title = "Annihilation Reactions",
+            mcqIds = ids("3517,3518,3519,3520,3521,3522"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun phy12Ch19ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun phy12Ch19ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun phy12Ch19ChapterShortIds(): Set<Int> = ids("")
+
+    /** physics Class 12 Chapter 20 topics, in book order. */
+    private fun phy12Ch20Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "20.1",
+            title = "Ultrasound and Piezoelectric Effect",
+            mcqIds = ids("3523,3524,3525,3526,3527,3528,3529,3530,3531,3532,3533,3534"),
+            shortIds = ids("14046"),
+            longIds = ids("6626"),
+        ),
+        TopicDef(
+            number = "20.2",
+            title = "Diagnostic Use of Ultrasound in Medical Imaging",
+            mcqIds = ids("3535,3536,3537,3538,3539,3540,3541,3542"),
+            shortIds = ids("14047,14048,14049"),
+            longIds = ids("6627"),
+        ),
+        TopicDef(
+            number = "20.3",
+            title = "X-Rays",
+            mcqIds = ids("3543,3544,3545,3546,3547,3548,3549,3550,3551,3552,3553"),
+            shortIds = ids("14050,14051,14052"),
+            longIds = ids("6628,6629"),
+        ),
+        TopicDef(
+            number = "20.4",
+            title = "Computed Tomography Scanning (CT-Scan)",
+            mcqIds = ids("3554,3555,3556,3557,3558,3559,3560,3561,3562,3563,3564"),
+            shortIds = ids("14053,14054"),
+            longIds = ids("6630"),
+        ),
+        TopicDef(
+            number = "20.5",
+            title = "Positron Emission Tomography Scanning (PET-Scan)",
+            mcqIds = ids("3565,3566,3567,3568,3569,3570,3571"),
+            shortIds = ids("14055,14056,14057,14058"),
+            longIds = ids("6631"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun phy12Ch20ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun phy12Ch20ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun phy12Ch20ChapterShortIds(): Set<Int> = ids("")
+
+    /** physics Class 12 Chapter 21 topics, in book order. */
+    private fun phy12Ch21Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "21.1",
+            title = "Luminosity of a Star",
+            mcqIds = ids("3572,3573,3574,3575,3576"),
+            shortIds = ids("14059"),
+            longIds = ids("6632"),
+        ),
+        TopicDef(
+            number = "21.2",
+            title = "Radiant Flux Intensity",
+            mcqIds = ids("3604,3605,3606,3607"),
+            shortIds = ids("14062,14063,14064"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "21.3",
+            title = "Standard Candles",
+            mcqIds = ids("3608,3609,3610,3611,3612,3613"),
+            shortIds = ids("14065,14066,14067"),
+            longIds = ids("6633"),
+        ),
+        TopicDef(
+            number = "21.4",
+            title = "Blackbody Radiation",
+            mcqIds = ids("3614,3615,3616,3617,3618,3619,3620"),
+            shortIds = ids("14068,14069,14070"),
+            longIds = ids("6634"),
+        ),
+        TopicDef(
+            number = "21.5",
+            title = "Radius of a Star",
+            mcqIds = ids("3621,3622,3623,3624"),
+            shortIds = ids("14071,14072"),
+            longIds = ids("6635"),
+        ),
+        TopicDef(
+            number = "21.6",
+            title = "Emission and Absorption Spectra from Different Stars",
+            mcqIds = ids("3625,3626,3627"),
+            shortIds = ids("14073"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "21.7",
+            title = "Cosmic Redshift: Evidence for an Expanding Universe",
+            mcqIds = ids("3628,3629,3630,3631,3632,3633,3634"),
+            shortIds = ids("14074,14075,14076"),
+            longIds = ids("6636"),
+        ),
+        TopicDef(
+            number = "21.8",
+            title = "Hubble's Law",
+            mcqIds = ids("3635,3636"),
+            shortIds = ids("14077,14078"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "21.9",
+            title = "Earth's Climate System",
+            mcqIds = ids("3637,3638,3639,3640,3641,3642"),
+            shortIds = ids("14079"),
+            longIds = ids("6637"),
+        ),
+        TopicDef(
+            number = "21.10",
+            title = "Ocean Currents and Wind Patterns",
+            mcqIds = ids("3577,3578,3579"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "21.11",
+            title = "Global Climate and Energy Transfer from the Sun",
+            mcqIds = ids("3580,3581,3582,3583"),
+            shortIds = ids("14060,14061"),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "21.12",
+            title = "Atmospheric Circulation and Atmospheric Cells",
+            mcqIds = ids("3584,3585,3586,3587,3588"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "21.13",
+            title = "Role of Salt and Density in Ocean Circulation",
+            mcqIds = ids("3589,3590,3591,3592,3593,3594"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "21.14",
+            title = "Thermohaline Circulation",
+            mcqIds = ids("3595,3596,3597,3598,3599,3600"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "21.15",
+            title = "Satellite Remote Sensing",
+            mcqIds = ids("3601,3602,3603"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun phy12Ch21ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun phy12Ch21ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun phy12Ch21ChapterShortIds(): Set<Int> = ids("")
+
     /** statistics Class 12 Chapter 10 topics, in book order. */
     private fun stat12Ch10Topics(): List<TopicDef> = listOf(
         TopicDef(
             number = "10.1",
             title = "Normal Distribution",
-            mcqIds = ids(""),
+            mcqIds = ids("7172,7173,7174,7175,7176,7177,7178,7179,7180,7181,7182,7183,7184,7185,7186,7187,7188,7189,7190,7191,7192,7193,7194,7195,7196,7197,7198,7199,7200,7201,7202,7203,7204,7205,7206,7207,7208,7209,7210,7211,7212"),
             shortIds = ids("12772,12773,12774,12775,12778,12779,12780,12781,12782,12783,12784,12785,12786,12787,12788,12789,12790,12791,12792,12793,12794,12795,12802,12803,12804,12805,12806,12807,12808,12809,12810,12811,12812,12813,12814,12815,12816,12817,12818,13104,13106,13107,13112,13113,13114,13115,13118,13119,13120,13121,13122,13123,13124,13126,13127,13128"),
             longIds = ids("5847,5883,5884,5885,5887,5888"),
         ),
         TopicDef(
             number = "10.2",
             title = "Standard Normal Random Variable",
-            mcqIds = ids(""),
+            mcqIds = ids("7213,7214,7215,7216,7217,7218,7219,7220"),
             shortIds = ids("12776,12777,12796,12797,12798,12799,12800,12801,13103,13105,13108,13109,13110,13111,13116,13117,13125"),
             longIds = ids("5848,5849,5850,5851,5852,5853,5854,5855,5856,5857,5858,5859,5860,5861,5862,5863,5864,5865,5866,5867,5868,5869,5870,5871,5872,5873,5874,5875,5876,5877,5878,5879,5880,5881,5882,5886,5889"),
             subtopics = listOf(
@@ -26159,7 +28848,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.1",
             title = "Population (or Universe)",
-            mcqIds = ids(""),
+            mcqIds = ids("7221,7222"),
             shortIds = ids("12819,12824,12825"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26170,7 +28859,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.2",
             title = "Sample",
-            mcqIds = ids(""),
+            mcqIds = ids("7281,7282,7283,7284"),
             shortIds = ids("12820,12821,12851,12853,12854,12855,13134,13135,13139,13149"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26183,7 +28872,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.3",
             title = "Sampling Design",
-            mcqIds = ids(""),
+            mcqIds = ids("7285,7286,7287"),
             shortIds = ids("12826,12852,13138"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26194,14 +28883,14 @@ object TopicQuestions {
         TopicDef(
             number = "11.4",
             title = "Non-Probability (Non-Random) Sampling",
-            mcqIds = ids(""),
+            mcqIds = ids("7288"),
             shortIds = ids("12827"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.5",
             title = "Probability (Random) Sampling",
-            mcqIds = ids(""),
+            mcqIds = ids("7289,7290,7291,7292,7293,7294,7295,7296,7297,7298,7299"),
             shortIds = ids("12828,12829,12830,12831,12832,12833,12834,12835,12836,12857,12858,12859,12860,12862,12863,12864"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26212,7 +28901,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.6",
             title = "Simple Random Sampling",
-            mcqIds = ids(""),
+            mcqIds = ids("7300"),
             shortIds = ids("12837,12847,12848,12856,12861,13137,13140,13141,13143,13145"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26222,14 +28911,14 @@ object TopicQuestions {
         TopicDef(
             number = "11.7",
             title = "Stratified Sampling",
-            mcqIds = ids(""),
+            mcqIds = ids("7301,7302"),
             shortIds = ids("13146"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.8",
             title = "Errors",
-            mcqIds = ids(""),
+            mcqIds = ids("7303,7304,7305,7306"),
             shortIds = ids("12838,12839,12840,12841,12842,12843,12865,12866,12867,13147,13150"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26248,7 +28937,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.10",
             title = "Sampling Distribution of a Statistic",
-            mcqIds = ids(""),
+            mcqIds = ids("7223,7224,7225,7226,7227,7228,7229"),
             shortIds = ids("12822,12823,12844,12845,12846,12849,12850,12868,12869,12871,13151"),
             longIds = ids("5890"),
             subtopics = listOf(
@@ -26268,7 +28957,7 @@ object TopicQuestions {
         TopicDef(
             number = "11.12",
             title = "Sampling Distribution of the Sample Mean",
-            mcqIds = ids(""),
+            mcqIds = ids("7230,7231,7232,7233,7234,7235,7236,7237,7238,7239,7240,7241,7242,7243,7244,7245,7246,7247,7248,7249,7250,7251,7252,7253,7254,7255,7256,7257,7258,7259"),
             shortIds = ids("13129,13130,13132,13136,13142"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26279,14 +28968,14 @@ object TopicQuestions {
         TopicDef(
             number = "11.13",
             title = "Sampling Distribution of the Difference Between Two Sample Means",
-            mcqIds = ids(""),
+            mcqIds = ids("7260,7261,7262,7263,7264,7265,7266,7267,7268,7269,7270,7271,7272,7273,7274,7275,7276,7277,7278,7279"),
             shortIds = ids("13133"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "11.14",
             title = "Sampling Distribution of Sample Proportion, P",
-            mcqIds = ids(""),
+            mcqIds = ids("7280"),
             shortIds = ids(""),
             longIds = ids("5891,5892,5893,5894,5895"),
         ),
@@ -26327,21 +29016,21 @@ object TopicQuestions {
         TopicDef(
             number = "12.1",
             title = "Statistical Inference",
-            mcqIds = ids(""),
+            mcqIds = ids("7307"),
             shortIds = ids("12872,12890,12897"),
             longIds = ids("5904"),
         ),
         TopicDef(
             number = "12.2",
             title = "Statistical Estimation",
-            mcqIds = ids(""),
+            mcqIds = ids("7328"),
             shortIds = ids("12873,12891"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "12.3",
             title = "Point Estimation of a Parameter",
-            mcqIds = ids(""),
+            mcqIds = ids("7329,7330,7331,7332"),
             shortIds = ids("12874,12875,12892,12893,12894"),
             longIds = ids("5906,5907,5908,5909"),
             subtopics = listOf(
@@ -26352,7 +29041,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.4",
             title = "Unbiasedness",
-            mcqIds = ids(""),
+            mcqIds = ids("7333,7334,7335,7336,7337"),
             shortIds = ids("12876,12877,12878,12879,12880"),
             longIds = ids("5910,5911,5912,5913,5914"),
             subtopics = listOf(
@@ -26377,7 +29066,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.7",
             title = "Interval Estimation",
-            mcqIds = ids(""),
+            mcqIds = ids("7338,7339,7340"),
             shortIds = ids("12881,12882,12883,12884,12885,12886,12887,12895,12896,12898,12899,12900,12901,12902,12903,12904,12905"),
             longIds = ids("5917,5918"),
             subtopics = listOf(
@@ -26387,7 +29076,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.8",
             title = "Confidence Interval for Population Mean, μ",
-            mcqIds = ids(""),
+            mcqIds = ids("7341,7342,7343,7344,7345,7346,7347,7348,7349,7350,7351,7352,7353,7354,7355,7356,7357,7358,7359,7360,7361,7362,7363,7364,7365,7366,7368,7369,7370"),
             shortIds = ids("12888,12889,12906,13153"),
             longIds = ids("5919,5920,5921,5922,5923,5924,5925,5926,5927,5928,5929,5930,5931,5932,5933,5934,5935,5936,5937,5938,5939,5940"),
             subtopics = listOf(
@@ -26402,7 +29091,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.9",
             title = "Confidence Interval for Population Proportion of Successes, π",
-            mcqIds = ids(""),
+            mcqIds = ids("7367"),
             shortIds = ids(""),
             longIds = ids("5941,5942,5943,5944,5945"),
             subtopics = listOf(
@@ -26431,7 +29120,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.12",
             title = "Confidence Interval for Difference Between Two Population Proportions, π₁−π₂",
-            mcqIds = ids(""),
+            mcqIds = ids("7308,7309,7310,7311,7312,7313,7314,7315,7316,7317,7318,7319,7320,7321,7322,7323,7324,7325,7326,7327"),
             shortIds = ids(""),
             longIds = ids("5958,5959,5960,5961,5962,5963"),
         ),
@@ -26451,7 +29140,7 @@ object TopicQuestions {
         TopicDef(
             number = "13.1",
             title = "The Elements of a Test of Hypothesis",
-            mcqIds = ids(""),
+            mcqIds = ids("7371,7372,7373,7374,7375,7376,7377,7378,7379,7380,7381,7382,7383,7384,7385,7386,7387,7388,7389,7390,7391,7392,7393,7394,7395,7396,7397,7398,7399,7400,7401,7402,7403,7404,7405,7406,7407,7408,7409,7410,7411,7412,7413"),
             shortIds = ids("12907,12908,12909,12910,12911,12912,12913,12914,12915,12916,12917,12918,12919,12920,12921,12922,12923,12924,12925,12930,12931,12932,12933,12934,12935,12936,12937,12938,12939,12940,12941,12942,12943,12944,12945,12946,12947,12948,12949,12951,12952,12953,12954,12955,12956,12957,12958,12959,12960,12961,12962,12963,12964,12965,12966,12970,13154,13155,13157,13158,13159,13161"),
             longIds = ids("5964,5965,5966,5967,5968,5969,5970,5971,5972,5973,5974"),
             subtopics = listOf(
@@ -26473,7 +29162,7 @@ object TopicQuestions {
         TopicDef(
             number = "13.2",
             title = "Test of Hypothesis about a Population Mean, μ",
-            mcqIds = ids(""),
+            mcqIds = ids("7414,7415,7416,7417,7418"),
             shortIds = ids("12926,12927,12928,12929,12950,12967,12968,12969,13156,13160"),
             longIds = ids("5975,5976,5977,5978,5979,5980,5981,5982,5983,5984,5985,5986,5987,5988,5989,5990,5991,5992,5993,5994,5995,5996,5997,5998,5999,6000,6001,6002,6003,6004,6005,6006,6007,6008,6009,6172"),
             subtopics = listOf(
@@ -26491,7 +29180,7 @@ object TopicQuestions {
         TopicDef(
             number = "13.4",
             title = "Test of Hypotheses about the Difference Between Two Population Means — Independent Samples",
-            mcqIds = ids(""),
+            mcqIds = ids("7419,7420,7421,7422,7423,7424,7425,7426,7427,7428,7429,7430,7431,7432,7433,7434,7435,7436,7437,7438,7439"),
             shortIds = ids(""),
             longIds = ids("6028,6029,6030,6031,6032,6033,6034,6035,6036,6037,6038,6039,6040,6041,6042,6043,6044,6045,6046,6047,6048,6049,6173"),
             subtopics = listOf(
@@ -26508,7 +29197,7 @@ object TopicQuestions {
         TopicDef(
             number = "13.6",
             title = "Test of Hypothesis about Difference Between Two Population Proportions, π₁−π₂",
-            mcqIds = ids(""),
+            mcqIds = ids("7440,7441,7442,7443,7444,7445,7446,7447,7448,7449,7450,7451,7452,7453,7454,7455,7456,7457,7458"),
             shortIds = ids(""),
             longIds = ids("6061,6062,6063,6064,6065,6066,6067,6068,6069,6070,6071"),
         ),
@@ -26545,7 +29234,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.3",
             title = "Curve Fitting",
-            mcqIds = ids(""),
+            mcqIds = ids("7459,7460,7461"),
             shortIds = ids("12974,12975,12984,12985,13169,13179,13180"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26556,7 +29245,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.4",
             title = "Simple Linear Regression",
-            mcqIds = ids(""),
+            mcqIds = ids("7462,7463,7464,7465,7466,7467,7468,7469,7470,7471,7472,7473,7474,7475,7476,7477,7478,7479,7480,7481,7482,7483,7484,7485,7486,7487,7488,7489,7490,7491,7492,7493,7494"),
             shortIds = ids("12981,12986,12987,13008,13013,13167,13170,13173,13176,13177"),
             longIds = ids("6092,6093,6096,6097,6098,6105,6106"),
             subtopics = listOf(
@@ -26578,7 +29267,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.6",
             title = "Simple Linear Correlation",
-            mcqIds = ids(""),
+            mcqIds = ids("7495"),
             shortIds = ids("12990,12991,12994,13003,13004,13005,13182,13183"),
             longIds = ids("6089"),
             subtopics = listOf(
@@ -26590,7 +29279,7 @@ object TopicQuestions {
         TopicDef(
             number = "14.7",
             title = "Correlation Analysis",
-            mcqIds = ids(""),
+            mcqIds = ids("7496,7497,7498,7499,7500,7501,7502,7503,7504,7505,7506,7507,7508,7509,7510,7511,7512,7513,7514,7515,7516,7517,7518"),
             shortIds = ids("12989,12992,12993,12995,12996,12997,12998,12999,13000,13001,13002,13006,13009,13010,13011,13012,13164,13165,13166,13168,13171,13174,13175,13178,13184"),
             longIds = ids("6073,6075,6076,6077,6078,6079,6080,6081,6082,6083,6084,6085,6086,6087,6088,6091,6100"),
             subtopics = listOf(
@@ -26621,7 +29310,7 @@ object TopicQuestions {
         TopicDef(
             number = "15.2",
             title = "Attribute (Qualitative Variable)",
-            mcqIds = ids(""),
+            mcqIds = ids("7519,7520,7521"),
             shortIds = ids("13014,13015,13016,13017,13035,13036,13037,13038,13188,13191,13196"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26634,14 +29323,14 @@ object TopicQuestions {
         TopicDef(
             number = "15.3",
             title = "Independence of Attributes",
-            mcqIds = ids(""),
+            mcqIds = ids("7522"),
             shortIds = ids("13020,13021,13039,13045,13189,13193"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "15.4",
             title = "Association of Attributes (Correlation of Qualitative Variables)",
-            mcqIds = ids(""),
+            mcqIds = ids("7523,7524,7525,7526,7527,7528"),
             shortIds = ids("13018,13019,13022,13023,13024,13025,13026,13027,13028,13040,13041,13042,13043,13186,13194"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26653,7 +29342,7 @@ object TopicQuestions {
         TopicDef(
             number = "15.5",
             title = "Two Dimensional Count Data: Contingency Table",
-            mcqIds = ids(""),
+            mcqIds = ids("7529,7530"),
             shortIds = ids("13029,13044,13187"),
             longIds = ids("6113"),
             subtopics = listOf(
@@ -26663,7 +29352,7 @@ object TopicQuestions {
         TopicDef(
             number = "15.6",
             title = "Test for Statistical Independence",
-            mcqIds = ids(""),
+            mcqIds = ids("7531,7532,7533,7534,7535,7536,7537,7538,7539,7540,7541,7542,7543,7544,7545,7546,7547,7548,7549,7550,7551,7552,7553,7554,7555,7556,7557,7558,7559,7560,7561,7562"),
             shortIds = ids("13030,13031,13032,13033,13034,13046,13047,13048,13049,13190,13192,13195"),
             longIds = ids("6114,6115,6116,6118,6119,6120,6121,6122,6123,6124,6125,6126"),
             subtopics = listOf(
@@ -26674,7 +29363,7 @@ object TopicQuestions {
         TopicDef(
             number = "15.7",
             title = "Rank Correlation",
-            mcqIds = ids(""),
+            mcqIds = ids("7563,7564"),
             shortIds = ids("13185"),
             longIds = ids("6107,6108,6109,6110,6111,6112,6127,6128"),
             subtopics = listOf(
@@ -26707,7 +29396,7 @@ object TopicQuestions {
         TopicDef(
             number = "16.2",
             title = "Components of a Time Series",
-            mcqIds = ids(""),
+            mcqIds = ids("7565,7566,7567,7568,7569,7570,7571,7572,7573,7574,7575,7576,7577,7578,7579,7580,7581,7582,7583"),
             shortIds = ids("13050,13051,13052,13053,13054,13055,13056,13057,13058,13059,13060,13061,13062,13063,13064,13066,13067,13068,13069,13070,13071,13072,13078,13200,13202,13206"),
             longIds = ids("6131"),
             subtopics = listOf(
@@ -26720,14 +29409,14 @@ object TopicQuestions {
         TopicDef(
             number = "16.3",
             title = "Analysis of Time Series",
-            mcqIds = ids(""),
+            mcqIds = ids("7584,7585,7586"),
             shortIds = ids("13197,13203,13204,13207"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "16.4",
             title = "Estimation of Secular Trend",
-            mcqIds = ids("1439,1440,1441,1442,1443"),
+            mcqIds = ids("1439,1440,1441,1442,1443,7587,7588,7589,7590,7591,7592,7593,7594,7595,7596,7597,7598,7599,7600,7601,7602,7603,7604,7605,7606"),
             shortIds = ids("13073,13074,13075,13076,13077,13198,13199,13201,13205,13208"),
             longIds = ids("6132,6133,6134,6135,6136,6138,6139,6140,6141,6142,6143,6144,6145,6146,6147,6148,6149,6150,6151,6152,6153,6154,6155,6156,6157"),
             subtopics = listOf(
@@ -26753,28 +29442,28 @@ object TopicQuestions {
         TopicDef(
             number = "17.1",
             title = "Introduction to Computer",
-            mcqIds = ids(""),
+            mcqIds = ids("7607,7608,7609,7610,7611,7612,7613,7614,7615,7616,7617,7618,7619,7620"),
             shortIds = ids("13213,13215,13216,13217,13218"),
             longIds = ids(""),
         ),
         TopicDef(
             number = "17.2",
             title = "History of Computer",
-            mcqIds = ids(""),
+            mcqIds = ids("7638,7639,7640,7641,7642,7643,7644,7645,7646,7647,7648,7649,7650,7651,7652,7653,7654,7655,7656,7657,7658,7659,7660,7661"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "17.3",
             title = "Types of Computers",
-            mcqIds = ids(""),
+            mcqIds = ids("7662,7663,7664,7665,7666,7667,7668"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "17.4",
             title = "Classification of Computers",
-            mcqIds = ids(""),
+            mcqIds = ids("7669,7670,7671,7672,7673,7674,7675,7676,7677"),
             shortIds = ids("13210,13212,13219,13220"),
             longIds = ids("6158"),
             subtopics = listOf(
@@ -26784,7 +29473,7 @@ object TopicQuestions {
         TopicDef(
             number = "17.5",
             title = "Hardware and Software",
-            mcqIds = ids(""),
+            mcqIds = ids("7678,7679,7680,7681,7682,7683,7684,7685"),
             shortIds = ids("13083,13093,13209,13214"),
             longIds = ids("6164"),
             subtopics = listOf(
@@ -26794,7 +29483,7 @@ object TopicQuestions {
         TopicDef(
             number = "17.6",
             title = "Hardware Components of a Personal Computer",
-            mcqIds = ids(""),
+            mcqIds = ids("7686,7687,7688,7689,7690,7691,7692,7693,7694,7695,7696,7697,7698,7699,7700,7701,7702,7703,7704,7705,7706,7707,7708,7709"),
             shortIds = ids("13082,13084,13085,13086,13087,13096,13098,13099,13100,13221"),
             longIds = ids("6159,6160,6161,6162"),
             subtopics = listOf(
@@ -26805,7 +29494,7 @@ object TopicQuestions {
         TopicDef(
             number = "17.7",
             title = "Input Devices and Output Devices",
-            mcqIds = ids(""),
+            mcqIds = ids("7710,7711,7712,7713,7714,7715,7716,7717,7718,7719,7720,7721,7722,7723"),
             shortIds = ids("13079,13081,13088,13089,13090,13092,13094"),
             longIds = ids("6163"),
             subtopics = listOf(
@@ -26816,35 +29505,35 @@ object TopicQuestions {
         TopicDef(
             number = "17.8",
             title = "System Software",
-            mcqIds = ids(""),
+            mcqIds = ids("7724"),
             shortIds = ids(""),
             longIds = ids("6165"),
         ),
         TopicDef(
             number = "17.9",
             title = "Operating System",
-            mcqIds = ids(""),
+            mcqIds = ids("7725,7726,7727,7728"),
             shortIds = ids("13095"),
             longIds = ids("6166"),
         ),
         TopicDef(
             number = "17.10",
             title = "Application Software",
-            mcqIds = ids(""),
+            mcqIds = ids("7621"),
             shortIds = ids(""),
             longIds = ids("6167"),
         ),
         TopicDef(
             number = "17.11",
             title = "Programming Languages",
-            mcqIds = ids(""),
+            mcqIds = ids("7622,7623,7624,7625"),
             shortIds = ids("13102"),
             longIds = ids("6168"),
         ),
         TopicDef(
             number = "17.12",
             title = "Language Processors and Translators",
-            mcqIds = ids(""),
+            mcqIds = ids("7626,7627,7628"),
             shortIds = ids(""),
             longIds = ids("6169,6170"),
             subtopics = listOf(
@@ -26862,7 +29551,7 @@ object TopicQuestions {
         TopicDef(
             number = "17.14",
             title = "Number System",
-            mcqIds = ids(""),
+            mcqIds = ids("7629,7630,7631,7632,7633,7634"),
             shortIds = ids("13097"),
             longIds = ids(""),
             subtopics = listOf(
@@ -26872,7 +29561,7 @@ object TopicQuestions {
         TopicDef(
             number = "17.15",
             title = "How Computers Represent Data",
-            mcqIds = ids(""),
+            mcqIds = ids("7635,7636,7637"),
             shortIds = ids("13080,13091"),
             longIds = ids(""),
         ),
@@ -27883,7 +30572,7 @@ object TopicQuestions {
         TopicDef(
             number = "1.1",
             title = "حمد — اشعار، احادیث و آیاتِ قرآنی (حوالہ جات)",
-            mcqIds = ids(""),
+            mcqIds = ids("7729,7730,7731,7732,7733,7734,7735,7736"),
             shortIds = ids("13242,13243,13244,13245,13246"),
             longIds = ids(""),
             subtopics = listOf(
@@ -27902,6 +30591,306 @@ object TopicQuestions {
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun urdu12Ch1ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 2 topics, in book order. */
+    private fun urdu12Ch2Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "2.1",
+            title = "نعت",
+            mcqIds = ids("7737,7738,7739,7740,7741,7742,7743,7744"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch2ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch2ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch2ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 3 topics, in book order. */
+    private fun urdu12Ch3Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "3.1",
+            title = "ہجرت حبشہ",
+            mcqIds = ids("1832,1833,1834,1835,1836,1837,1838,1839,1840,1841,1842,1843,1844,1845,1846,1847,1848,1849,1850,1851,1852,1853,1854,1855,1856,1857,1858,1859,1860,1861,1862,1863,1864,1865,1866,1867,1868,1869"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch3ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch3ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch3ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 4 topics, in book order. */
+    private fun urdu12Ch4Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "4.1",
+            title = "ماں جی",
+            mcqIds = ids("1870,1871,1872,1873,1874,1875,1876,1877,1878,1879,1880,1881,1882,1883,1884,1885,1886,1887,1888,1889,1890,1891,1892,1893,1894,1895,1896,1897,1898,1899,1900,1901,1902,1903,1904,1905,1906,1907,1908,1909,1910,1911,1912,1913"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch4ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch4ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch4ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 5 topics, in book order. */
+    private fun urdu12Ch5Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "5.1",
+            title = "کافی",
+            mcqIds = ids("1914,1915,1916,1917,1918,1919,1920,1921,1922,1923,1924,1925,1926,1927,1928,1929,1930,1931,1932,1933,1934,1935,1936,1937,1938,1939,1940,1941,1942,1943,1944,1945,1946,1947,1948"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch5ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch5ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch5ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 6 topics, in book order. */
+    private fun urdu12Ch6Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "6.1",
+            title = "رستم و سہراب",
+            mcqIds = ids("1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1962,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch6ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch6ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch6ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 8 topics, in book order. */
+    private fun urdu12Ch8Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "8.1",
+            title = "مینار",
+            mcqIds = ids("2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch8ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch8ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch8ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 12 topics, in book order. */
+    private fun urdu12Ch12Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "12.1",
+            title = "نظریہ پاکستان",
+            mcqIds = ids("2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2084,2085,2086,2087,2088,2089,2090"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch12ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch12ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch12ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 13 topics, in book order. */
+    private fun urdu12Ch13Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "13.1",
+            title = "انسانِ کامل کی برکات",
+            mcqIds = ids("7745,7746,7747,7748,7749,7750,7751,7752"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch13ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch13ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch13ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 14 topics, in book order. */
+    private fun urdu12Ch14Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "14.1",
+            title = "داستان تیاری میں باغ کی",
+            mcqIds = ids("7753,7754,7755,7756,7757,7758,7759,7760"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch14ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch14ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch14ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 15 topics, in book order. */
+    private fun urdu12Ch15Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "15.1",
+            title = "نثار میں تری گلیوں کے اے وطن کہ جہاں",
+            mcqIds = ids("7761,7762,7763,7764,7765,7766,7767,7768"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch15ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch15ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch15ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 17 topics, in book order. */
+    private fun urdu12Ch17Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "17.1",
+            title = "میں روزے سے ہوں",
+            mcqIds = ids("7769,7770,7771,7772,7773,7774,7775,7776"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch17ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch17ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch17ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 18 topics, in book order. */
+    private fun urdu12Ch18Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "18.1",
+            title = "خواجہ میر درد",
+            mcqIds = ids("7777,7778,7779,7780,7781,7782,7783,7784"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch18ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch18ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch18ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 19 topics, in book order. */
+    private fun urdu12Ch19Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "19.1",
+            title = "مرزا اسد اللہ خان غالب",
+            mcqIds = ids("7785,7786,7787,7788,7789,7790,7791,7792"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch19ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch19ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch19ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 20 topics, in book order. */
+    private fun urdu12Ch20Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "20.1",
+            title = "علامہ محمد اقبال",
+            mcqIds = ids("7793,7794,7795,7796,7797,7798,7799,7800"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch20ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch20ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch20ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 21 topics, in book order. */
+    private fun urdu12Ch21Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "21.1",
+            title = "ادا جعفری",
+            mcqIds = ids("7801,7802,7803,7804,7805,7806,7807,7808"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch21ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch21ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch21ChapterShortIds(): Set<Int> = ids("")
 
     /** urdu Class 12 Chapter 23 topics, in book order. */
     private fun urdu12Ch23Topics(): List<TopicDef> = listOf(
@@ -27947,6 +30936,34 @@ object TopicQuestions {
                 SubtopicDef("پاکستان میں آبادی کے مسائل", ids(""), ids(""), ids("6178")),
                 SubtopicDef("پاکستان کا قومی کھیل: ہاکی", ids(""), ids(""), ids("6176")),
             )
+        ),
+        TopicDef(
+            number = "23.3",
+            title = "مطابقت اور حروف کا درست استعمال",
+            mcqIds = ids("2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105,2106,2107,2108,2109,2110,2111,2112,2113,2114,2115,2116,2117,2118,2119,2120,2121,2122,2123,2124,2125,2126,2127,2128,2129,2130,2131,2132,2133,2134,2135,2136,2137,2138,2139,2140,2141,2142,2143,2144,2145,2146,2147,2148,2149,2150,2151,2152,2153,2154,2155,2156,2157,2158,2159,2160,2161,2162,2163,2164,2165,2166,2167,2168,2169,2170,2171,2172,2173,2174,2175,2176,2177,2178,2179,2180,2181,2182,2183,2184,2185,2186,2187,2188,2189,2190,2191,2192,2193,2194,2195,2196,2197,2198,2199,2200,2201,2202,2203,2204,2205,2206,2207,2208,2209,2210,2211,2212,2213,2214,2215,2216,2217,2218,2219,2220,2221,2222,2223,2224,2225,2226,2227,2228,2229,2230,2231,2232,2233,2234,2235,2236,2237,2238,2239"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "23.4",
+            title = "رموز اوقاف",
+            mcqIds = ids("2240,2241,2242,2243,2244,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2258,2259,2260,2261,2262,2263,2264,2265,2266,2267,2268,2269,2270,2271,2272,2273,2274,2275,2276,2277,2278,2279,2280,2281,2282,2283,2284,2285,2286,2287,2288,2289,2290,2291,2292,2293,2294,2295,2296,2297,2298,2299,2300,2301,2302,2303,2304,2305,2306,2307,2308,2309,2310,2311,2312,2313,2314,2315,2316,2317,2318,2319,2320,2321,2322,2323,2324,2325,2326,2327,2328,2329,2330,2331,2332,2333,2334,2335,2336,2337,2338,2339,2340,2341,2342,2343,2344,2345,2346,2347,2348,2349,2350,2351,2352,2353,2354,2355,2356,2357,2358,2359,2360,2361,2362,2363,2364,2365,2366,2367,2368,2369,2370,2371,2372,2373"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "23.5",
+            title = "مصادر کا بطور امدادی افعال کا استعمال",
+            mcqIds = ids("2374,2375,2376,2377,2378,2379,2380,2381,2382,2383,2384,2385,2386,2387,2388,2389,2390,2391,2392,2393,2394,2395,2396,2397,2398,2399,2400,2401,2402,2403,2404,2405,2406,2407,2408,2409,2410,2411,2412,2413,2414,2415,2416,2417,2418,2419,2420,2421,2422,2423,2424,2425,2426,2427,2428,2429,2430,2431,2432,2433,2434,2435,2436,2437,2438,2439,2440,2441,2442,2443,2444,2445,2446,2447,2448,2449,2450,2451,2452,2453,2454,2455,2456,2457,2458,2459,2460,2461,2462,2463,2464,2465,2466,2467,2468,2469,2470,2471,2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2489,2490,2491,2492,2493,2494,2495,2496,2497,2498,2499,2500,2501,2502,2503,2504,2505,2506,2507,2508,2509,2510,2511,2512,2513,2514,2515,2516,2517,2518,2519,2520,2521,2522,2523,2524,2525,2526,2527,2528,2529,2530,2531,2532,2533,2534,2535,2536,2537,2538,2539,2540,2541,2542,2543,2544,2545,2546,2547,2548,2549,2550,2551,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2568,2569,2570,2571,2572,2573,2574,2575,2576,2577,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2593,2594,2595,2596,2597,2598,2599,2600,2601,2602,2603,2604,2605,2606,2607,2608,2609,2610,2611,2612,2613,2614,2615,2616,2617,2618,2619,2620,2621,2622,2623,2624,2625,2626,2627,2628,2629,2630,2631,2632,2633,2634,2635,2636,2637,2638,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+        TopicDef(
+            number = "23.6",
+            title = "املائی اغلاط",
+            mcqIds = ids("7809,7810,7811,7812,7813,7814,7815,7816,7817,7818,7819,7820,7821,7822,7823,7824,7825,7826,7827,7828,7829,7830,7831,7832,7833,7834,7835,7836,7837,7838"),
+            shortIds = ids(""),
+            longIds = ids(""),
         ),
     )
 
@@ -28024,6 +31041,7 @@ object TopicQuestions {
                     8 -> eng9Ch8Topics()
                     9 -> eng9Ch9Topics()
                     10 -> eng9Ch10Topics()
+                    11 -> eng9Ch11Topics()
                     else -> null
                 }
                 "islamiyat" -> when (chapterNumber) {
@@ -28178,6 +31196,16 @@ object TopicQuestions {
                     11 -> gensci10Ch11Topics()
                     else -> null
                 }
+                "islamiyat" -> when (chapterNumber) {
+                    1 -> isl10Ch1Topics()
+                    2 -> isl10Ch2Topics()
+                    3 -> isl10Ch3Topics()
+                    4 -> isl10Ch4Topics()
+                    5 -> isl10Ch5Topics()
+                    6 -> isl10Ch6Topics()
+                    7 -> isl10Ch7Topics()
+                    else -> null
+                }
                 "math" -> when (chapterNumber) {
                     1 -> math10Ch1Topics()
                     2 -> math10Ch2Topics()
@@ -28253,6 +31281,7 @@ object TopicQuestions {
                     13 -> urdu10Ch13Topics()
                     14 -> urdu10Ch14Topics()
                     15 -> urdu10Ch15Topics()
+                    16 -> urdu10Ch16Topics()
                     21 -> urdu10Ch21Topics()
                     22 -> urdu10Ch22Topics()
                     23 -> urdu10Ch23Topics()
@@ -28451,22 +31480,45 @@ object TopicQuestions {
                     19 -> chem12Ch19Topics()
                     20 -> chem12Ch20Topics()
                     21 -> chem12Ch21Topics()
+                    22 -> chem12Ch22Topics()
+                    23 -> chem12Ch23Topics()
+                    24 -> chem12Ch24Topics()
+                    25 -> chem12Ch25Topics()
+                    26 -> chem12Ch26Topics()
+                    27 -> chem12Ch27Topics()
+                    28 -> chem12Ch28Topics()
+                    29 -> chem12Ch29Topics()
+                    30 -> chem12Ch30Topics()
+                    31 -> chem12Ch31Topics()
+                    32 -> chem12Ch32Topics()
+                    33 -> chem12Ch33Topics()
                     else -> null
                 }
                 "computer science" -> when (chapterNumber) {
                     1 -> cs12Ch1Topics()
                     2 -> cs12Ch2Topics()
                     3 -> cs12Ch3Topics()
+                    4 -> cs12Ch4Topics()
+                    5 -> cs12Ch5Topics()
+                    6 -> cs12Ch6Topics()
+                    7 -> cs12Ch7Topics()
+                    8 -> cs12Ch8Topics()
+                    9 -> cs12Ch9Topics()
                     else -> null
                 }
                 "english" -> when (chapterNumber) {
-                    1 -> eng12OldUnit1Ch1Topics()
-                    2 -> eng12OldUnit2Ch2Topics()
-                    3 -> eng12OldUnit3Ch3Topics()
-                    4 -> eng12OldUnit4Ch4Topics()
-                    5 -> eng12OldUnit5Ch5Topics()
+                    1 -> eng12Ch1Topics()
+                    2 -> eng12Ch2Topics()
+                    3 -> eng12Ch3Topics()
+                    4 -> eng12Ch4Topics()
+                    5 -> eng12Ch5Topics()
+                    6 -> eng12Ch6Topics()
                     7 -> eng12Ch7Topics()
-                    12 -> eng12OldUnit12Ch12Topics()
+                    8 -> eng12Ch8Topics()
+                    9 -> eng12Ch9Topics()
+                    10 -> eng12Ch10Topics()
+                    11 -> eng12Ch11Topics()
+                    12 -> eng12Ch12Topics()
                     13 -> eng12Ch13Topics()
                     14 -> eng12OldUnit14Ch14Topics()
                     15 -> eng12OldUnit15Ch15Topics()
@@ -28475,12 +31527,24 @@ object TopicQuestions {
                 "math" -> when (chapterNumber) {
                     1 -> math12Ch1Topics()
                     2 -> math12Ch2Topics()
+                    3 -> math12Ch3Topics()
+                    4 -> math12Ch4Topics()
+                    5 -> math12Ch5Topics()
+                    6 -> math12Ch6Topics()
+                    7 -> math12Ch7Topics()
+                    8 -> math12Ch8Topics()
+                    9 -> math12Ch9Topics()
+                    10 -> math12Ch10Topics()
+                    11 -> math12Ch11Topics()
                     else -> null
                 }
                 "pak studies" -> when (chapterNumber) {
                     1 -> pak12Ch1Topics()
                     2 -> pak12Ch2Topics()
+                    3 -> pak12Ch3Topics()
+                    4 -> pak12Ch4Topics()
                     5 -> pak12Ch5Topics()
+                    6 -> pak12Ch6Topics()
                     else -> null
                 }
                 "physics" -> when (chapterNumber) {
@@ -28490,6 +31554,9 @@ object TopicQuestions {
                     16 -> phy12Ch16Topics()
                     17 -> phy12Ch17Topics()
                     18 -> phy12Ch18Topics()
+                    19 -> phy12Ch19Topics()
+                    20 -> phy12Ch20Topics()
+                    21 -> phy12Ch21Topics()
                     else -> null
                 }
                 "statistics" -> when (chapterNumber) {
@@ -28525,6 +31592,21 @@ object TopicQuestions {
                 }
                 "urdu" -> when (chapterNumber) {
                     1 -> urdu12Ch1Topics()
+                    2 -> urdu12Ch2Topics()
+                    3 -> urdu12Ch3Topics()
+                    4 -> urdu12Ch4Topics()
+                    5 -> urdu12Ch5Topics()
+                    6 -> urdu12Ch6Topics()
+                    8 -> urdu12Ch8Topics()
+                    12 -> urdu12Ch12Topics()
+                    13 -> urdu12Ch13Topics()
+                    14 -> urdu12Ch14Topics()
+                    15 -> urdu12Ch15Topics()
+                    17 -> urdu12Ch17Topics()
+                    18 -> urdu12Ch18Topics()
+                    19 -> urdu12Ch19Topics()
+                    20 -> urdu12Ch20Topics()
+                    21 -> urdu12Ch21Topics()
                     23 -> urdu12Ch23Topics()
                     else -> null
                 }
@@ -28594,6 +31676,7 @@ object TopicQuestions {
                     8 -> eng9Ch8ChapterMcqIds()
                     9 -> eng9Ch9ChapterMcqIds()
                     10 -> eng9Ch10ChapterMcqIds()
+                    11 -> eng9Ch11ChapterMcqIds()
                     else -> emptySet()
                 }
                 "islamiyat" -> when (chapterNumber) {
@@ -28748,6 +31831,16 @@ object TopicQuestions {
                     11 -> gensci10Ch11ChapterMcqIds()
                     else -> emptySet()
                 }
+                "islamiyat" -> when (chapterNumber) {
+                    1 -> isl10Ch1ChapterMcqIds()
+                    2 -> isl10Ch2ChapterMcqIds()
+                    3 -> isl10Ch3ChapterMcqIds()
+                    4 -> isl10Ch4ChapterMcqIds()
+                    5 -> isl10Ch5ChapterMcqIds()
+                    6 -> isl10Ch6ChapterMcqIds()
+                    7 -> isl10Ch7ChapterMcqIds()
+                    else -> emptySet()
+                }
                 "math" -> when (chapterNumber) {
                     1 -> math10Ch1ChapterMcqIds()
                     2 -> math10Ch2ChapterMcqIds()
@@ -28823,6 +31916,7 @@ object TopicQuestions {
                     13 -> urdu10Ch13ChapterMcqIds()
                     14 -> urdu10Ch14ChapterMcqIds()
                     15 -> urdu10Ch15ChapterMcqIds()
+                    16 -> urdu10Ch16ChapterMcqIds()
                     21 -> urdu10Ch21ChapterMcqIds()
                     22 -> urdu10Ch22ChapterMcqIds()
                     23 -> urdu10Ch23ChapterMcqIds()
@@ -29021,22 +32115,45 @@ object TopicQuestions {
                     19 -> chem12Ch19ChapterMcqIds()
                     20 -> chem12Ch20ChapterMcqIds()
                     21 -> chem12Ch21ChapterMcqIds()
+                    22 -> chem12Ch22ChapterMcqIds()
+                    23 -> chem12Ch23ChapterMcqIds()
+                    24 -> chem12Ch24ChapterMcqIds()
+                    25 -> chem12Ch25ChapterMcqIds()
+                    26 -> chem12Ch26ChapterMcqIds()
+                    27 -> chem12Ch27ChapterMcqIds()
+                    28 -> chem12Ch28ChapterMcqIds()
+                    29 -> chem12Ch29ChapterMcqIds()
+                    30 -> chem12Ch30ChapterMcqIds()
+                    31 -> chem12Ch31ChapterMcqIds()
+                    32 -> chem12Ch32ChapterMcqIds()
+                    33 -> chem12Ch33ChapterMcqIds()
                     else -> emptySet()
                 }
                 "computer science" -> when (chapterNumber) {
                     1 -> cs12Ch1ChapterMcqIds()
                     2 -> cs12Ch2ChapterMcqIds()
                     3 -> cs12Ch3ChapterMcqIds()
+                    4 -> cs12Ch4ChapterMcqIds()
+                    5 -> cs12Ch5ChapterMcqIds()
+                    6 -> cs12Ch6ChapterMcqIds()
+                    7 -> cs12Ch7ChapterMcqIds()
+                    8 -> cs12Ch8ChapterMcqIds()
+                    9 -> cs12Ch9ChapterMcqIds()
                     else -> emptySet()
                 }
                 "english" -> when (chapterNumber) {
-                    1 -> eng12OldUnit1Ch1ChapterMcqIds()
-                    2 -> eng12OldUnit2Ch2ChapterMcqIds()
-                    3 -> eng12OldUnit3Ch3ChapterMcqIds()
-                    4 -> eng12OldUnit4Ch4ChapterMcqIds()
-                    5 -> eng12OldUnit5Ch5ChapterMcqIds()
+                    1 -> eng12Ch1ChapterMcqIds()
+                    2 -> eng12Ch2ChapterMcqIds()
+                    3 -> eng12Ch3ChapterMcqIds()
+                    4 -> eng12Ch4ChapterMcqIds()
+                    5 -> eng12Ch5ChapterMcqIds()
+                    6 -> eng12Ch6ChapterMcqIds()
                     7 -> eng12Ch7ChapterMcqIds()
-                    12 -> eng12OldUnit12Ch12ChapterMcqIds()
+                    8 -> eng12Ch8ChapterMcqIds()
+                    9 -> eng12Ch9ChapterMcqIds()
+                    10 -> eng12Ch10ChapterMcqIds()
+                    11 -> eng12Ch11ChapterMcqIds()
+                    12 -> eng12Ch12ChapterMcqIds()
                     13 -> eng12Ch13ChapterMcqIds()
                     14 -> eng12OldUnit14Ch14ChapterMcqIds()
                     15 -> eng12OldUnit15Ch15ChapterMcqIds()
@@ -29045,12 +32162,24 @@ object TopicQuestions {
                 "math" -> when (chapterNumber) {
                     1 -> math12Ch1ChapterMcqIds()
                     2 -> math12Ch2ChapterMcqIds()
+                    3 -> math12Ch3ChapterMcqIds()
+                    4 -> math12Ch4ChapterMcqIds()
+                    5 -> math12Ch5ChapterMcqIds()
+                    6 -> math12Ch6ChapterMcqIds()
+                    7 -> math12Ch7ChapterMcqIds()
+                    8 -> math12Ch8ChapterMcqIds()
+                    9 -> math12Ch9ChapterMcqIds()
+                    10 -> math12Ch10ChapterMcqIds()
+                    11 -> math12Ch11ChapterMcqIds()
                     else -> emptySet()
                 }
                 "pak studies" -> when (chapterNumber) {
                     1 -> pak12Ch1ChapterMcqIds()
                     2 -> pak12Ch2ChapterMcqIds()
+                    3 -> pak12Ch3ChapterMcqIds()
+                    4 -> pak12Ch4ChapterMcqIds()
                     5 -> pak12Ch5ChapterMcqIds()
+                    6 -> pak12Ch6ChapterMcqIds()
                     else -> emptySet()
                 }
                 "physics" -> when (chapterNumber) {
@@ -29060,6 +32189,9 @@ object TopicQuestions {
                     16 -> phy12Ch16ChapterMcqIds()
                     17 -> phy12Ch17ChapterMcqIds()
                     18 -> phy12Ch18ChapterMcqIds()
+                    19 -> phy12Ch19ChapterMcqIds()
+                    20 -> phy12Ch20ChapterMcqIds()
+                    21 -> phy12Ch21ChapterMcqIds()
                     else -> emptySet()
                 }
                 "statistics" -> when (chapterNumber) {
@@ -29095,6 +32227,21 @@ object TopicQuestions {
                 }
                 "urdu" -> when (chapterNumber) {
                     1 -> urdu12Ch1ChapterMcqIds()
+                    2 -> urdu12Ch2ChapterMcqIds()
+                    3 -> urdu12Ch3ChapterMcqIds()
+                    4 -> urdu12Ch4ChapterMcqIds()
+                    5 -> urdu12Ch5ChapterMcqIds()
+                    6 -> urdu12Ch6ChapterMcqIds()
+                    8 -> urdu12Ch8ChapterMcqIds()
+                    12 -> urdu12Ch12ChapterMcqIds()
+                    13 -> urdu12Ch13ChapterMcqIds()
+                    14 -> urdu12Ch14ChapterMcqIds()
+                    15 -> urdu12Ch15ChapterMcqIds()
+                    17 -> urdu12Ch17ChapterMcqIds()
+                    18 -> urdu12Ch18ChapterMcqIds()
+                    19 -> urdu12Ch19ChapterMcqIds()
+                    20 -> urdu12Ch20ChapterMcqIds()
+                    21 -> urdu12Ch21ChapterMcqIds()
                     23 -> urdu12Ch23ChapterMcqIds()
                     else -> emptySet()
                 }
@@ -29164,6 +32311,7 @@ object TopicQuestions {
                     8 -> eng9Ch8ChapterLongIds()
                     9 -> eng9Ch9ChapterLongIds()
                     10 -> eng9Ch10ChapterLongIds()
+                    11 -> eng9Ch11ChapterLongIds()
                     else -> emptySet()
                 }
                 "islamiyat" -> when (chapterNumber) {
@@ -29318,6 +32466,16 @@ object TopicQuestions {
                     11 -> gensci10Ch11ChapterLongIds()
                     else -> emptySet()
                 }
+                "islamiyat" -> when (chapterNumber) {
+                    1 -> isl10Ch1ChapterLongIds()
+                    2 -> isl10Ch2ChapterLongIds()
+                    3 -> isl10Ch3ChapterLongIds()
+                    4 -> isl10Ch4ChapterLongIds()
+                    5 -> isl10Ch5ChapterLongIds()
+                    6 -> isl10Ch6ChapterLongIds()
+                    7 -> isl10Ch7ChapterLongIds()
+                    else -> emptySet()
+                }
                 "math" -> when (chapterNumber) {
                     1 -> math10Ch1ChapterLongIds()
                     2 -> math10Ch2ChapterLongIds()
@@ -29393,6 +32551,7 @@ object TopicQuestions {
                     13 -> urdu10Ch13ChapterLongIds()
                     14 -> urdu10Ch14ChapterLongIds()
                     15 -> urdu10Ch15ChapterLongIds()
+                    16 -> urdu10Ch16ChapterLongIds()
                     21 -> urdu10Ch21ChapterLongIds()
                     22 -> urdu10Ch22ChapterLongIds()
                     23 -> urdu10Ch23ChapterLongIds()
@@ -29591,22 +32750,45 @@ object TopicQuestions {
                     19 -> chem12Ch19ChapterLongIds()
                     20 -> chem12Ch20ChapterLongIds()
                     21 -> chem12Ch21ChapterLongIds()
+                    22 -> chem12Ch22ChapterLongIds()
+                    23 -> chem12Ch23ChapterLongIds()
+                    24 -> chem12Ch24ChapterLongIds()
+                    25 -> chem12Ch25ChapterLongIds()
+                    26 -> chem12Ch26ChapterLongIds()
+                    27 -> chem12Ch27ChapterLongIds()
+                    28 -> chem12Ch28ChapterLongIds()
+                    29 -> chem12Ch29ChapterLongIds()
+                    30 -> chem12Ch30ChapterLongIds()
+                    31 -> chem12Ch31ChapterLongIds()
+                    32 -> chem12Ch32ChapterLongIds()
+                    33 -> chem12Ch33ChapterLongIds()
                     else -> emptySet()
                 }
                 "computer science" -> when (chapterNumber) {
                     1 -> cs12Ch1ChapterLongIds()
                     2 -> cs12Ch2ChapterLongIds()
                     3 -> cs12Ch3ChapterLongIds()
+                    4 -> cs12Ch4ChapterLongIds()
+                    5 -> cs12Ch5ChapterLongIds()
+                    6 -> cs12Ch6ChapterLongIds()
+                    7 -> cs12Ch7ChapterLongIds()
+                    8 -> cs12Ch8ChapterLongIds()
+                    9 -> cs12Ch9ChapterLongIds()
                     else -> emptySet()
                 }
                 "english" -> when (chapterNumber) {
-                    1 -> eng12OldUnit1Ch1ChapterLongIds()
-                    2 -> eng12OldUnit2Ch2ChapterLongIds()
-                    3 -> eng12OldUnit3Ch3ChapterLongIds()
-                    4 -> eng12OldUnit4Ch4ChapterLongIds()
-                    5 -> eng12OldUnit5Ch5ChapterLongIds()
+                    1 -> eng12Ch1ChapterLongIds()
+                    2 -> eng12Ch2ChapterLongIds()
+                    3 -> eng12Ch3ChapterLongIds()
+                    4 -> eng12Ch4ChapterLongIds()
+                    5 -> eng12Ch5ChapterLongIds()
+                    6 -> eng12Ch6ChapterLongIds()
                     7 -> eng12Ch7ChapterLongIds()
-                    12 -> eng12OldUnit12Ch12ChapterLongIds()
+                    8 -> eng12Ch8ChapterLongIds()
+                    9 -> eng12Ch9ChapterLongIds()
+                    10 -> eng12Ch10ChapterLongIds()
+                    11 -> eng12Ch11ChapterLongIds()
+                    12 -> eng12Ch12ChapterLongIds()
                     13 -> eng12Ch13ChapterLongIds()
                     14 -> eng12OldUnit14Ch14ChapterLongIds()
                     15 -> eng12OldUnit15Ch15ChapterLongIds()
@@ -29615,12 +32797,24 @@ object TopicQuestions {
                 "math" -> when (chapterNumber) {
                     1 -> math12Ch1ChapterLongIds()
                     2 -> math12Ch2ChapterLongIds()
+                    3 -> math12Ch3ChapterLongIds()
+                    4 -> math12Ch4ChapterLongIds()
+                    5 -> math12Ch5ChapterLongIds()
+                    6 -> math12Ch6ChapterLongIds()
+                    7 -> math12Ch7ChapterLongIds()
+                    8 -> math12Ch8ChapterLongIds()
+                    9 -> math12Ch9ChapterLongIds()
+                    10 -> math12Ch10ChapterLongIds()
+                    11 -> math12Ch11ChapterLongIds()
                     else -> emptySet()
                 }
                 "pak studies" -> when (chapterNumber) {
                     1 -> pak12Ch1ChapterLongIds()
                     2 -> pak12Ch2ChapterLongIds()
+                    3 -> pak12Ch3ChapterLongIds()
+                    4 -> pak12Ch4ChapterLongIds()
                     5 -> pak12Ch5ChapterLongIds()
+                    6 -> pak12Ch6ChapterLongIds()
                     else -> emptySet()
                 }
                 "physics" -> when (chapterNumber) {
@@ -29630,6 +32824,9 @@ object TopicQuestions {
                     16 -> phy12Ch16ChapterLongIds()
                     17 -> phy12Ch17ChapterLongIds()
                     18 -> phy12Ch18ChapterLongIds()
+                    19 -> phy12Ch19ChapterLongIds()
+                    20 -> phy12Ch20ChapterLongIds()
+                    21 -> phy12Ch21ChapterLongIds()
                     else -> emptySet()
                 }
                 "statistics" -> when (chapterNumber) {
@@ -29665,6 +32862,21 @@ object TopicQuestions {
                 }
                 "urdu" -> when (chapterNumber) {
                     1 -> urdu12Ch1ChapterLongIds()
+                    2 -> urdu12Ch2ChapterLongIds()
+                    3 -> urdu12Ch3ChapterLongIds()
+                    4 -> urdu12Ch4ChapterLongIds()
+                    5 -> urdu12Ch5ChapterLongIds()
+                    6 -> urdu12Ch6ChapterLongIds()
+                    8 -> urdu12Ch8ChapterLongIds()
+                    12 -> urdu12Ch12ChapterLongIds()
+                    13 -> urdu12Ch13ChapterLongIds()
+                    14 -> urdu12Ch14ChapterLongIds()
+                    15 -> urdu12Ch15ChapterLongIds()
+                    17 -> urdu12Ch17ChapterLongIds()
+                    18 -> urdu12Ch18ChapterLongIds()
+                    19 -> urdu12Ch19ChapterLongIds()
+                    20 -> urdu12Ch20ChapterLongIds()
+                    21 -> urdu12Ch21ChapterLongIds()
                     23 -> urdu12Ch23ChapterLongIds()
                     else -> emptySet()
                 }
@@ -29734,6 +32946,7 @@ object TopicQuestions {
                     8 -> eng9Ch8ChapterShortIds()
                     9 -> eng9Ch9ChapterShortIds()
                     10 -> eng9Ch10ChapterShortIds()
+                    11 -> eng9Ch11ChapterShortIds()
                     else -> emptySet()
                 }
                 "islamiyat" -> when (chapterNumber) {
@@ -29888,6 +33101,16 @@ object TopicQuestions {
                     11 -> gensci10Ch11ChapterShortIds()
                     else -> emptySet()
                 }
+                "islamiyat" -> when (chapterNumber) {
+                    1 -> isl10Ch1ChapterShortIds()
+                    2 -> isl10Ch2ChapterShortIds()
+                    3 -> isl10Ch3ChapterShortIds()
+                    4 -> isl10Ch4ChapterShortIds()
+                    5 -> isl10Ch5ChapterShortIds()
+                    6 -> isl10Ch6ChapterShortIds()
+                    7 -> isl10Ch7ChapterShortIds()
+                    else -> emptySet()
+                }
                 "math" -> when (chapterNumber) {
                     1 -> math10Ch1ChapterShortIds()
                     2 -> math10Ch2ChapterShortIds()
@@ -29963,6 +33186,7 @@ object TopicQuestions {
                     13 -> urdu10Ch13ChapterShortIds()
                     14 -> urdu10Ch14ChapterShortIds()
                     15 -> urdu10Ch15ChapterShortIds()
+                    16 -> urdu10Ch16ChapterShortIds()
                     21 -> urdu10Ch21ChapterShortIds()
                     22 -> urdu10Ch22ChapterShortIds()
                     23 -> urdu10Ch23ChapterShortIds()
@@ -30161,22 +33385,45 @@ object TopicQuestions {
                     19 -> chem12Ch19ChapterShortIds()
                     20 -> chem12Ch20ChapterShortIds()
                     21 -> chem12Ch21ChapterShortIds()
+                    22 -> chem12Ch22ChapterShortIds()
+                    23 -> chem12Ch23ChapterShortIds()
+                    24 -> chem12Ch24ChapterShortIds()
+                    25 -> chem12Ch25ChapterShortIds()
+                    26 -> chem12Ch26ChapterShortIds()
+                    27 -> chem12Ch27ChapterShortIds()
+                    28 -> chem12Ch28ChapterShortIds()
+                    29 -> chem12Ch29ChapterShortIds()
+                    30 -> chem12Ch30ChapterShortIds()
+                    31 -> chem12Ch31ChapterShortIds()
+                    32 -> chem12Ch32ChapterShortIds()
+                    33 -> chem12Ch33ChapterShortIds()
                     else -> emptySet()
                 }
                 "computer science" -> when (chapterNumber) {
                     1 -> cs12Ch1ChapterShortIds()
                     2 -> cs12Ch2ChapterShortIds()
                     3 -> cs12Ch3ChapterShortIds()
+                    4 -> cs12Ch4ChapterShortIds()
+                    5 -> cs12Ch5ChapterShortIds()
+                    6 -> cs12Ch6ChapterShortIds()
+                    7 -> cs12Ch7ChapterShortIds()
+                    8 -> cs12Ch8ChapterShortIds()
+                    9 -> cs12Ch9ChapterShortIds()
                     else -> emptySet()
                 }
                 "english" -> when (chapterNumber) {
-                    1 -> eng12OldUnit1Ch1ChapterShortIds()
-                    2 -> eng12OldUnit2Ch2ChapterShortIds()
-                    3 -> eng12OldUnit3Ch3ChapterShortIds()
-                    4 -> eng12OldUnit4Ch4ChapterShortIds()
-                    5 -> eng12OldUnit5Ch5ChapterShortIds()
+                    1 -> eng12Ch1ChapterShortIds()
+                    2 -> eng12Ch2ChapterShortIds()
+                    3 -> eng12Ch3ChapterShortIds()
+                    4 -> eng12Ch4ChapterShortIds()
+                    5 -> eng12Ch5ChapterShortIds()
+                    6 -> eng12Ch6ChapterShortIds()
                     7 -> eng12Ch7ChapterShortIds()
-                    12 -> eng12OldUnit12Ch12ChapterShortIds()
+                    8 -> eng12Ch8ChapterShortIds()
+                    9 -> eng12Ch9ChapterShortIds()
+                    10 -> eng12Ch10ChapterShortIds()
+                    11 -> eng12Ch11ChapterShortIds()
+                    12 -> eng12Ch12ChapterShortIds()
                     13 -> eng12Ch13ChapterShortIds()
                     14 -> eng12OldUnit14Ch14ChapterShortIds()
                     15 -> eng12OldUnit15Ch15ChapterShortIds()
@@ -30185,12 +33432,24 @@ object TopicQuestions {
                 "math" -> when (chapterNumber) {
                     1 -> math12Ch1ChapterShortIds()
                     2 -> math12Ch2ChapterShortIds()
+                    3 -> math12Ch3ChapterShortIds()
+                    4 -> math12Ch4ChapterShortIds()
+                    5 -> math12Ch5ChapterShortIds()
+                    6 -> math12Ch6ChapterShortIds()
+                    7 -> math12Ch7ChapterShortIds()
+                    8 -> math12Ch8ChapterShortIds()
+                    9 -> math12Ch9ChapterShortIds()
+                    10 -> math12Ch10ChapterShortIds()
+                    11 -> math12Ch11ChapterShortIds()
                     else -> emptySet()
                 }
                 "pak studies" -> when (chapterNumber) {
                     1 -> pak12Ch1ChapterShortIds()
                     2 -> pak12Ch2ChapterShortIds()
+                    3 -> pak12Ch3ChapterShortIds()
+                    4 -> pak12Ch4ChapterShortIds()
                     5 -> pak12Ch5ChapterShortIds()
+                    6 -> pak12Ch6ChapterShortIds()
                     else -> emptySet()
                 }
                 "physics" -> when (chapterNumber) {
@@ -30200,6 +33459,9 @@ object TopicQuestions {
                     16 -> phy12Ch16ChapterShortIds()
                     17 -> phy12Ch17ChapterShortIds()
                     18 -> phy12Ch18ChapterShortIds()
+                    19 -> phy12Ch19ChapterShortIds()
+                    20 -> phy12Ch20ChapterShortIds()
+                    21 -> phy12Ch21ChapterShortIds()
                     else -> emptySet()
                 }
                 "statistics" -> when (chapterNumber) {
@@ -30235,6 +33497,21 @@ object TopicQuestions {
                 }
                 "urdu" -> when (chapterNumber) {
                     1 -> urdu12Ch1ChapterShortIds()
+                    2 -> urdu12Ch2ChapterShortIds()
+                    3 -> urdu12Ch3ChapterShortIds()
+                    4 -> urdu12Ch4ChapterShortIds()
+                    5 -> urdu12Ch5ChapterShortIds()
+                    6 -> urdu12Ch6ChapterShortIds()
+                    8 -> urdu12Ch8ChapterShortIds()
+                    12 -> urdu12Ch12ChapterShortIds()
+                    13 -> urdu12Ch13ChapterShortIds()
+                    14 -> urdu12Ch14ChapterShortIds()
+                    15 -> urdu12Ch15ChapterShortIds()
+                    17 -> urdu12Ch17ChapterShortIds()
+                    18 -> urdu12Ch18ChapterShortIds()
+                    19 -> urdu12Ch19ChapterShortIds()
+                    20 -> urdu12Ch20ChapterShortIds()
+                    21 -> urdu12Ch21ChapterShortIds()
                     23 -> urdu12Ch23ChapterShortIds()
                     else -> emptySet()
                 }
