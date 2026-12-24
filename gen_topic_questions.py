@@ -366,9 +366,9 @@ assert tot_files == 506  # +isl10 7 maps (22 Dec 2026), tot_files  # +urdu12 poe
 assert tot_topics == 2868  # +isl10 26 topics (22 Dec 2026), tot_topics  # +9 urdu12 poetry topics +23.6
 assert (tot_mcq + tot_amb_mcq,
         tot_short + tot_amb_short,
-        tot_long + tot_amb_long) == (28240, 14188, 6469), (  # +tarjuma10 MCQ top-up 45 (22 Dec 2026)  # +chem11 top-up 589 MCQ (22 Dec 2026)  # +isl10 +302 MCQ/143 Short/12 Long (22 Dec 2026)  # +urdu12 poetry/imlai 110 MCQ (22 Dec 2026)  # +urdu11 top-up 118 MCQ/5 Short/9 Long (22 Dec 2026)
+        tot_long + tot_amb_long) == (28514, 14188, 6496), (  # +tarjuma10 MCQ top-up 45 (22 Dec 2026)  # +chem11 top-up 589 MCQ (22 Dec 2026)  # +isl10 +302 MCQ/143 Short/12 Long (22 Dec 2026)  # +urdu12 poetry/imlai 110 MCQ (22 Dec 2026)  # +urdu11 top-up 118 MCQ/5 Short/9 Long (22 Dec 2026)
     tot_mcq + tot_amb_mcq, tot_short + tot_amb_short, tot_long + tot_amb_long)
-assert (tot_amb_mcq, tot_amb_short, tot_amb_long) == (283, 220, 161), (  # +1 math11 inverse-function ambiguous
+assert (tot_amb_mcq, tot_amb_short, tot_amb_long) == (283, 220, 175), (  # +1 math11 inverse-function ambiguous
     tot_amb_mcq, tot_amb_short, tot_amb_long)
 
 

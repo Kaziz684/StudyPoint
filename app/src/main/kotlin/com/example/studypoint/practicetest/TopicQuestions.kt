@@ -8200,7 +8200,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.1",
             title = "AI, ML and Overview",
-            mcqIds = ids("3056,3058"),
+            mcqIds = ids("3056,3058,5991,5992,5993,5994,5995,5996,5997,5998,5999,6000"),
             shortIds = ids("2528,2529,2544,9350"),
             longIds = ids("2218"),
             subtopics = listOf(
@@ -8212,7 +8212,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.2",
             title = "Machine Learning Types",
-            mcqIds = ids(""),
+            mcqIds = ids("6001,6002,6003,6004,6005,6006"),
             shortIds = ids("2530,2531,2532,2546,2550"),
             longIds = ids("2219"),
             subtopics = listOf(
@@ -8224,7 +8224,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.3",
             title = "Practical Applications of AI/ML",
-            mcqIds = ids("4836,4846,4857,4860"),
+            mcqIds = ids("4836,4846,4857,4860,6007,6008,6009,6010,6011,6012,6013,6014,6015,6016,6017"),
             shortIds = ids("2533,2534,2535,2536,2537,2538,2539,2540,2545,2548,2549,9349,9351,9352,9353,9354"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8236,7 +8236,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.4",
             title = "Supervised and Unsupervised Algorithms",
-            mcqIds = ids(""),
+            mcqIds = ids("6018,6019,6020,6021,6022,6023,6024"),
             shortIds = ids("2541,2542"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8248,7 +8248,7 @@ object TopicQuestions {
         TopicDef(
             number = "6.5",
             title = "Evaluating Model Performance",
-            mcqIds = ids(""),
+            mcqIds = ids("6025,6026,6027,6028,6029"),
             shortIds = ids("2543,2547"),
             longIds = ids("2220,2221,2222"),
             subtopics = listOf(
@@ -8272,7 +8272,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.1",
             title = "Introduction to Artificial Intelligence (AI)",
-            mcqIds = ids("4852,4867"),
+            mcqIds = ids("4852,4867,6030,6031,6032,6033,6034,6035"),
             shortIds = ids("2551,2552,2565,2566"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8282,7 +8282,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.2",
             title = "Data and AI",
-            mcqIds = ids(""),
+            mcqIds = ids("6036,6037,6038,6039,6040,6041,6042"),
             shortIds = ids("2553,2554,2555,2556,2567"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8293,7 +8293,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.3",
             title = "Real-World Applications of AI",
-            mcqIds = ids("3057,3059,3060,4844,4864"),
+            mcqIds = ids("3057,3059,3060,4844,4864,6043,6044,6045,6046,6047,6048,6049,6050"),
             shortIds = ids("2557,2568,2569,2570,2571"),
             longIds = ids("2223,4295"),
             subtopics = listOf(
@@ -8307,7 +8307,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.4",
             title = "Benefits and Challenges of AI Applications",
-            mcqIds = ids(""),
+            mcqIds = ids("6051,6052,6053,6054,6055,6056,6057,6058"),
             shortIds = ids("2558,2559"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8317,7 +8317,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.5",
             title = "Ethics, Fairness, and Social Impact of AI",
-            mcqIds = ids(""),
+            mcqIds = ids("6059,6060,6061,6062,6063,6064,6065,6066,6067,6068,6069,6070,6071,6072,6073"),
             shortIds = ids("2560,2561,2562,2563,2572,2573"),
             longIds = ids("2224"),
             subtopics = listOf(
@@ -8330,7 +8330,7 @@ object TopicQuestions {
         TopicDef(
             number = "7.6",
             title = "Responsibility of AI Designers",
-            mcqIds = ids(""),
+            mcqIds = ids("6074,6075,6076,6077,6078,6079,6080,6081,6082"),
             shortIds = ids("2564"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8353,14 +8353,14 @@ object TopicQuestions {
         TopicDef(
             number = "8.1",
             title = "From Basics to Advanced Entrepreneurship",
-            mcqIds = ids(""),
+            mcqIds = ids("6083"),
             shortIds = ids(""),
             longIds = ids(""),
         ),
         TopicDef(
             number = "8.2",
             title = "Problem-Solving & Adaptability",
-            mcqIds = ids(""),
+            mcqIds = ids("6084,6085,6086,6087,6088,6089,6090,6091,6092,6093"),
             shortIds = ids("2574,2575,2576,2577,2578,2579,2580,2609"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8374,7 +8374,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.3",
             title = "Ethical Business Practices & Digital Ethics",
-            mcqIds = ids(""),
+            mcqIds = ids("6094,6095,6096,6097,6098,6099,6100,6101,6102,6103,6104,6105,6106,6107,6108,6109,6110,6111"),
             shortIds = ids("2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2605,2606,2607"),
             longIds = ids(""),
             subtopics = listOf(
@@ -8386,7 +8386,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.4",
             title = "Legal Framework & Compliance",
-            mcqIds = ids(""),
+            mcqIds = ids("6112,6113,6114,6115,6116,6117,6118,6119,6120,6121,6122,6123,6124,6125,6126,6127,6128,6129,6130,6131,6132,6133,6134"),
             shortIds = ids("2591,2592,2593,2594,2595,2596,2597,2598,2599,2603,2604"),
             longIds = ids("2225,2226,2227,2228,2229,2230,2231"),
             subtopics = listOf(
@@ -8398,7 +8398,7 @@ object TopicQuestions {
         TopicDef(
             number = "8.5",
             title = "Strategic Marketing & Branding",
-            mcqIds = ids("3055"),
+            mcqIds = ids("3055,6135,6136,6137,6138,6139,6140,6141,6142,6143,6144,6145,6146,6147,6148,6149,6150,6151"),
             shortIds = ids("2600,2601,2602,2608,2610"),
             longIds = ids("2232,2233,2234,2235"),
             subtopics = listOf(
@@ -9769,14 +9769,14 @@ object TopicQuestions {
             title = "اسماء الحسنیٰ — معانی",
             mcqIds = ids("5780,5781,5782,5783,5784"),
             shortIds = ids(""),
-            longIds = ids(""),
+            longIds = ids("6752"),
         ),
         TopicDef(
             number = "1.2",
             title = "حفاظت و تدوین حدیث",
             mcqIds = ids("5198,5199,5200,5201,5202,5785,5786,5787,5788"),
             shortIds = ids("13533,13534,13535,13536,13537"),
-            longIds = ids("6309,6310,6311,6312,6313,6314,6315,6316,6317,6318"),
+            longIds = ids("6309,6310,6311,6312,6313,6314,6315,6316,6317,6318,6749,6750"),
         ),
     )
 
@@ -9784,7 +9784,7 @@ object TopicQuestions {
     private fun isl10Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl10Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun isl10Ch1ChapterLongIds(): Set<Int> = ids("6751")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun isl10Ch1ChapterShortIds(): Set<Int> = ids("")
@@ -9810,14 +9810,14 @@ object TopicQuestions {
             title = "عقیدہ آخرت",
             mcqIds = ids("5213,5214,5215,5216,5811,5812,5813,5814,5815,5816,5817,5818"),
             shortIds = ids("13548,13549,13550,13551,13552"),
-            longIds = ids(""),
+            longIds = ids("6756"),
         ),
         TopicDef(
             number = "2.4",
             title = "زکوٰۃ و عشر",
             mcqIds = ids("5218,5219,5220,5221,5222,5801,5802,5803,5804,5805,5806,5807,5808,5809,5810"),
             shortIds = ids("13553,13554,13555,13556,13557"),
-            longIds = ids(""),
+            longIds = ids("6754"),
         ),
         TopicDef(
             number = "2.5",
@@ -9832,7 +9832,7 @@ object TopicQuestions {
     private fun isl10Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl10Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun isl10Ch2ChapterLongIds(): Set<Int> = ids("6753,6755")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun isl10Ch2ChapterShortIds(): Set<Int> = ids("")
@@ -9851,7 +9851,7 @@ object TopicQuestions {
             title = "حجۃ الوداع",
             mcqIds = ids("5233,5234,5235,5236,5237,5838,5839,5840,5841,5842,5843,5844,5845,5846"),
             shortIds = ids("13568,13569,13571,13572"),
-            longIds = ids(""),
+            longIds = ids("6758"),
         ),
         TopicDef(
             number = "3.3",
@@ -9879,7 +9879,7 @@ object TopicQuestions {
             title = "انداز تربیت",
             mcqIds = ids("5248,5249,5250,5251,5332,5825,5826,5827,5828,5829,5830,5832"),
             shortIds = ids("13564,13570,13587,13588,13589,13590,13591"),
-            longIds = ids("6319"),
+            longIds = ids("6319,6760"),
         ),
     )
 
@@ -9887,7 +9887,7 @@ object TopicQuestions {
     private fun isl10Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl10Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun isl10Ch3ChapterLongIds(): Set<Int> = ids("6757,6759")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun isl10Ch3ChapterShortIds(): Set<Int> = ids("")
@@ -9913,7 +9913,7 @@ object TopicQuestions {
             title = "جھوٹ",
             mcqIds = ids("5262,5263,5264,5265,5266,5868,5873,5874,5875,5876,5877,5878,5879,5880,5881,5882,5883,5884"),
             shortIds = ids("13602,13603,13604,13605,13606"),
-            longIds = ids(""),
+            longIds = ids("6762"),
         ),
         TopicDef(
             number = "4.4",
@@ -9935,7 +9935,7 @@ object TopicQuestions {
     private fun isl10Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl10Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun isl10Ch4ChapterLongIds(): Set<Int> = ids("6761,6763,6764")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun isl10Ch4ChapterShortIds(): Set<Int> = ids("")
@@ -9954,14 +9954,14 @@ object TopicQuestions {
             title = "اسلامی ریاست",
             mcqIds = ids("5282,5283,5284,5285,5893,5900,5901,5902,5903,5904,5905,5906,5907"),
             shortIds = ids("13622,13623,13624,13625,13626"),
-            longIds = ids(""),
+            longIds = ids("6766"),
         ),
         TopicDef(
             number = "5.3",
             title = "جہاد فی سبیل اللہ",
             mcqIds = ids("5286,5287,5288,5289,5290,5894,5895,5896,5897,5898,5899"),
             shortIds = ids("13627,13628,13629,13630,13631"),
-            longIds = ids(""),
+            longIds = ids("6765,6767"),
         ),
     )
 
@@ -9969,7 +9969,7 @@ object TopicQuestions {
     private fun isl10Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl10Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun isl10Ch5ChapterLongIds(): Set<Int> = ids("6768")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun isl10Ch5ChapterShortIds(): Set<Int> = ids("")
@@ -9995,7 +9995,7 @@ object TopicQuestions {
             title = "صوفیاء کرام اور علماء و مفکرین",
             mcqIds = ids("5312,5313,5314,5315,5316,5317,5318,5319,5320,5321,5333,5915,5916,5917,5918,5919,5920,5921,5922,5924,5933"),
             shortIds = ids("13656,13657,13658,13659,13660,13661,13662,13663,13664,13665"),
-            longIds = ids(""),
+            longIds = ids("6772"),
         ),
     )
 
@@ -10003,7 +10003,7 @@ object TopicQuestions {
     private fun isl10Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl10Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun isl10Ch6ChapterLongIds(): Set<Int> = ids("6769,6770,6771")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun isl10Ch6ChapterShortIds(): Set<Int> = ids("")
@@ -10015,7 +10015,7 @@ object TopicQuestions {
             title = "اسلام میں مستقبل کی منصوبہ بندی",
             mcqIds = ids("5322,5323,5324,5325,5941,5942,5943,5944,5945"),
             shortIds = ids("13666,13667,13668,13670"),
-            longIds = ids(""),
+            longIds = ids("6775"),
         ),
         TopicDef(
             number = "7.2",
@@ -10030,7 +10030,7 @@ object TopicQuestions {
     private fun isl10Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl10Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun isl10Ch7ChapterLongIds(): Set<Int> = ids("6773,6774")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun isl10Ch7ChapterShortIds(): Set<Int> = ids("")
@@ -20462,7 +20462,7 @@ object TopicQuestions {
         TopicDef(
             number = "5.1",
             title = "Rational Fraction",
-            mcqIds = ids("3665,3666,3667,3668,3669,3670,3671,4669,5941,5942,5943,5944"),
+            mcqIds = ids("3665,3666,3667,3668,3669,3670,3671,4669,5941,5942,5943,5944,8067,8068,8069,8070,8071,8072,8073,8074,8075,8076,8077,8078,8079,8080,8081,8082,8083,8084,8085,8086,8087,8088,8089,8090,8091,8092,8093,8094,8095,8096,8097,8098,8099,8100,8101,8102,8103,8104,8105,8106,8107"),
             shortIds = ids("10783,10817"),
             longIds = ids("5170,5354,5355,5356,5357,5358,5359,5360,5361,5362,5363,5364,5365,5366,5367,5368,5369,5370,5371,5372,5373,5374"),
             subtopics = listOf(
@@ -20863,7 +20863,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.1",
             title = "Limit of a Function",
-            mcqIds = ids(""),
+            mcqIds = ids("8108,8109,8110,8111,8112,8113,8114,8115,8116,8117,8118,8119,8120,8121,8122,8123,8124,8125,8126,8127,8128,8129,8130,8131,8132,8133,8134,8135,8136,8137,8138,8139,8140,8141,8142,8143,8144,8145,8146,8147,8148,8149,8150,8151,8152,8153,8154,8155,8156,8157"),
             shortIds = ids("10759,10764"),
             longIds = ids("5187"),
             subtopics = listOf(
@@ -20878,7 +20878,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.2",
             title = "Limits of Important Functions",
-            mcqIds = ids("4626,4627,4629,4631,4632"),
+            mcqIds = ids("4626,4627,4629,4631,4632,8158,8159,8160,8161,8162,8163,8164,8165,8166,8167,8168,8169,8170"),
             shortIds = ids("10752,10753,10754,10755,10756,10757,10760,10836"),
             longIds = ids("5186"),
             subtopics = listOf(
@@ -20896,7 +20896,7 @@ object TopicQuestions {
         TopicDef(
             number = "12.3",
             title = "Continuity and Discontinuity of Functions",
-            mcqIds = ids("4628,4630"),
+            mcqIds = ids("4628,4630,8171,8172,8173,8174,8175,8176,8177,8178,8179"),
             shortIds = ids("10758"),
             longIds = ids("5162"),
             subtopics = listOf(
