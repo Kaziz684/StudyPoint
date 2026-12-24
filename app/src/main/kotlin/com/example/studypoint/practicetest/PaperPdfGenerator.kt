@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.pdf.PdfDocument
@@ -63,6 +64,11 @@ object PaperPdfGenerator {
     // exactly like real board papers. Set per generate() call.
     @Volatile private var rtlMode = false
     private var urduTypeface: Typeface? = null
+
+    // App context for diagram assets (Diagrams.kt). Set by
+    // schoolHeaderBlocks(), which every generator calls before any
+    // question block is built.
+    private var diagramContext: Context? = null
 
     private fun beginPaper(subject: String) {
         rtlMode = PaperSections.isRtlSubject(subject)
@@ -162,6 +168,7 @@ object PaperPdfGenerator {
         totalMarksText: String,
         chaptersLabel: String? = null
     ): List<Block> {
+        diagramContext = context.applicationContext
         val out = mutableListOf<Block>()
         val logo = headerLogo(context, header)
         val textW = CONTENT_W - 76
@@ -338,6 +345,51 @@ object PaperPdfGenerator {
         return sb
     }
 
+    // ---------- Question diagrams (Diagrams.kt manifest) ----------
+    // Stem figures print under the question; answer figures ONLY in the
+    // Solved key/solution sections. Missing manifest/PNG = no block,
+    // paper prints exactly as before.
+
+    /** Centred diagram image block, scaled to fit [maxW]x[maxH] pt. */
+    private fun diagramBlock(
+        key: String?, place: String, maxW: Int = 260, maxH: Int = 170
+    ): Block? {
+        val bmp = Diagrams.bitmap(diagramContext, key, place) ?: return null
+        if (bmp.width <= 0 || bmp.height <= 0) return null
+        val scale = minOf(maxW.toFloat() / bmp.width, maxH.toFloat() / bmp.height)
+        val dw = (bmp.width * scale).toInt().coerceAtLeast(1)
+        val dh = (bmp.height * scale).toInt().coerceAtLeast(1)
+        return Block(dh + 12) { c, x, y ->
+            val dx = x + (CONTENT_W - dw) / 2
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+            c.drawBitmap(
+                bmp, null,
+                RectF(dx.toFloat(), (y + 4).toFloat(), (dx + dw).toFloat(), (y + 4 + dh).toFloat()),
+                paint
+            )
+        }
+    }
+
+    private fun addDiagram(
+        blocks: MutableList<Block>, key: String?, place: String,
+        maxW: Int = 260, maxH: Int = 170
+    ) {
+        diagramBlock(key, place, maxW, maxH)?.let { blocks += it }
+    }
+
+    /** Answer-place MCQ diagrams under the compact key grid (Solved only;
+     *  callers invoke this inside their includeAnswers branch). */
+    private fun addMcqAnswerDiagrams(blocks: MutableList<Block>, mcqs: List<Question>) {
+        mcqs.forEachIndexed { idx, q ->
+            val key = Diagrams.keyForMcq(q)
+            if (Diagrams.entry(diagramContext, key, Diagrams.PLACE_ANSWER) != null) {
+                val label = layoutOf("${idx + 1}.", paint(11.5f, bold = true, color = NAVY))
+                blocks += Block(label.height + 2, draw = stackDraw(listOf(label)))
+                addDiagram(blocks, key, Diagrams.PLACE_ANSWER, maxW = 200, maxH = 120)
+            }
+        }
+    }
+
     // ---------- MCQ table (rows & columns, light-blue design) ----------
     private val TBL_HEAD_BG = Color.rgb(219, 234, 248)
     private val TBL_NUM_BG = Color.rgb(235, 243, 251)
@@ -382,15 +434,29 @@ object PaperPdfGenerator {
         val numLayout: StaticLayout,
         val qLayout: StaticLayout,
         val optLayouts: List<StaticLayout>,
-        val height: Int
+        val height: Int,
+        val diagram: Bitmap? = null,
+        val diagramW: Int = 0,
+        val diagramH: Int = 0
     )
 
     private fun mcqRow(q: Question, index: Int): McqRow {
         val numLayout = centeredLayout("${index + 1}", paint(11.5f, bold = true, color = NAVY), TBL_NUM_W - 8)
         val qLayout = layoutOf(MathText.render(q.questionText), paint(11f), TBL_Q_W - 12)
         val optLayouts = q.options.map { layoutOf(MathText.render(it), paint(10.5f), TBL_OPT_W - 24) }
-        val h = maxOf(numLayout.height, qLayout.height, optLayouts.maxOfOrNull { it.height } ?: 0) + 14
-        return McqRow(numLayout, qLayout, optLayouts, h)
+        // Stem figure under the question text, max 200x120pt in the
+        // question column; the row grows via normal Block pagination.
+        val bmp = Diagrams.bitmap(diagramContext, Diagrams.keyForMcq(q), Diagrams.PLACE_STEM)
+        var dw = 0
+        var dh = 0
+        if (bmp != null && bmp.width > 0 && bmp.height > 0) {
+            val scale = minOf(200f / bmp.width, 120f / bmp.height)
+            dw = (bmp.width * scale).toInt().coerceAtLeast(1)
+            dh = (bmp.height * scale).toInt().coerceAtLeast(1)
+        }
+        val qContentH = qLayout.height + if (dh > 0) dh + 6 else 0
+        val h = maxOf(numLayout.height, qContentH, optLayouts.maxOfOrNull { it.height } ?: 0) + 14
+        return McqRow(numLayout, qLayout, optLayouts, h, if (dh > 0) bmp else null, dw, dh)
     }
 
     /** X offset of each logical MCQ-table column (0 = Q. No, 1 = Question,
@@ -449,10 +515,22 @@ object PaperPdfGenerator {
         c.translate((pos[0] + 4).toFloat(), (y + (h - row.numLayout.height) / 2).toFloat())
         row.numLayout.draw(c)
         c.restore()
+        val qContentH = row.qLayout.height + if (row.diagramH > 0) row.diagramH + 6 else 0
+        val qTop = y + (h - qContentH) / 2
         c.save()
-        c.translate((pos[1] + 6).toFloat(), (y + (h - row.qLayout.height) / 2).toFloat())
+        c.translate((pos[1] + 6).toFloat(), qTop.toFloat())
         row.qLayout.draw(c)
         c.restore()
+        if (row.diagram != null && row.diagramH > 0) {
+            val dx = pos[1] + (TBL_Q_W - row.diagramW) / 2
+            val dy = qTop + row.qLayout.height + 6
+            val bmpPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+            c.drawBitmap(
+                row.diagram, null,
+                RectF(dx.toFloat(), dy.toFloat(), (dx + row.diagramW).toFloat(), (dy + row.diagramH).toFloat()),
+                bmpPaint
+            )
+        }
         val circle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(71, 85, 105); style = Paint.Style.STROKE; strokeWidth = 1.1f
         }
@@ -495,7 +573,16 @@ object PaperPdfGenerator {
                 val oL = q.options.mapIndexed { oi, opt ->
                     layoutOf(MathText.render("        ${'A' + oi})   $opt"), paint(11f))
                 }
-                blocks += blocksFor(listOf(qL) + oL)
+                val stemDiagram = diagramBlock(
+                    Diagrams.keyForMcq(q), Diagrams.PLACE_STEM, maxW = 200, maxH = 120
+                )
+                if (stemDiagram == null) {
+                    blocks += blocksFor(listOf(qL) + oL)
+                } else {
+                    blocks += blocksFor(listOf(qL))
+                    blocks += stemDiagram
+                    blocks += blocksFor(oL)
+                }
                 end = simulateEnd(blocks)
                 page = end.first
                 y = end.second
@@ -579,6 +666,11 @@ object PaperPdfGenerator {
                 val marksSuffix = if (wq.marks.isNotBlank()) "   (Marks: ${wq.marks})" else ""
                 val qLayout = layoutOf(boldPrefix("${roman(idx)}  ", MathText.render(wq.question + marksSuffix)), qPaintW)
                 blocks += blocksFor(listOf(qLayout))
+                addDiagram(
+                    blocks,
+                    Diagrams.keyForWritten(if (isShort) "Shorts" else "Longs", wq),
+                    Diagrams.PLACE_STEM
+                )
             }
         }
         writtenSection(data.shorts, "Write short answers to the following questions:", true)
@@ -598,6 +690,7 @@ object PaperPdfGenerator {
                 qPaintW
             )
             blocks += blocksFor(listOf(qLayout))
+            addDiagram(blocks, Diagrams.keyForWritten("Longs", wq), Diagrams.PLACE_STEM)
             qCounter to wq
         }
 
@@ -632,7 +725,8 @@ object PaperPdfGenerator {
                     }
                 }
             }
-            fun solutionSection(questions: List<WrittenQuestion>, title: String) {
+            addMcqAnswerDiagrams(blocks, data.mcqs)
+            fun solutionSection(questions: List<WrittenQuestion>, title: String, tab: String) {
                 if (questions.isEmpty()) return
                 solHeading(title)
                 questions.forEachIndexed { idx, wq ->
@@ -641,10 +735,11 @@ object PaperPdfGenerator {
                     } else {
                         blocks += blocksFor(listOf(layoutOf("${roman(idx)}  (Answer not available in the source data)", missPaint)))
                     }
+                    addDiagram(blocks, Diagrams.keyForWritten(tab, wq), Diagrams.PLACE_ANSWER)
                 }
             }
-            solutionSection(data.shorts, "Q.$shortQ  Short Questions \u2014 Answers")
-            solutionSection(otherLongs, "Q.$longQ  Long Questions \u2014 Solutions")
+            solutionSection(data.shorts, "Q.$shortQ  Short Questions \u2014 Answers", "Shorts")
+            solutionSection(otherLongs, "Q.$longQ  Long Questions \u2014 Solutions", "Longs")
             // Solutions for the standalone writing questions, under their own numbers.
             writingQs.forEach { (qn, wq) ->
                 solHeading("Q.$qn  Solution")
@@ -653,6 +748,7 @@ object PaperPdfGenerator {
                 } else {
                     blocks += blocksFor(listOf(layoutOf("(Answer not available in the source data)", missPaint)))
                 }
+                addDiagram(blocks, Diagrams.keyForWritten("Longs", wq), Diagrams.PLACE_ANSWER)
             }
         }
 
@@ -2781,7 +2877,9 @@ object PaperPdfGenerator {
         fun partQuestion(num: Int, pair: Pair<WrittenQuestion, WrittenQuestion>) {
             qHeading("Q.$num")
             blocks += blocksFor(listOf(layoutOf(boldPrefix("(a)  ", pair.first.question), paint(11.5f))), gapAfter = 6)
+            addDiagram(blocks, Diagrams.keyForWritten("Longs", pair.first), Diagrams.PLACE_STEM)
             blocks += blocksFor(listOf(layoutOf(boldPrefix("(b)  ", pair.second.question), paint(11.5f))), gapAfter = 8)
+            addDiagram(blocks, Diagrams.keyForWritten("Longs", pair.second), Diagrams.PLACE_STEM)
         }
 
         partBanner("OBJECTIVE TYPE")
@@ -2793,11 +2891,20 @@ object PaperPdfGenerator {
         body("Time Allowed: 2 Hours 10 Minutes   ·   Max. Marks: 60", paint(11f, bold = true, color = NAVY))
         body("(Part-I)", paint(11.5f, bold = true, color = NAVY))
         qHeading("Q.2  Write short answers to any SIX (06) questions.   (2 x 6 = 12)      [Chapters 1, 2, 3, 4]")
-        data.q2Shorts.forEachIndexed { i, wq -> body("${roman(i)}  ${wq.question}") }
+        data.q2Shorts.forEachIndexed { i, wq ->
+            body("${roman(i)}  ${wq.question}")
+            addDiagram(blocks, Diagrams.keyForWritten("Shorts", wq), Diagrams.PLACE_STEM)
+        }
         qHeading("Q.3  Write short answers to any SIX (06) questions.   (2 x 6 = 12)      [Chapters 5, 6, 7, 8]")
-        data.q3Shorts.forEachIndexed { i, wq -> body("${roman(i)}  ${wq.question}") }
+        data.q3Shorts.forEachIndexed { i, wq ->
+            body("${roman(i)}  ${wq.question}")
+            addDiagram(blocks, Diagrams.keyForWritten("Shorts", wq), Diagrams.PLACE_STEM)
+        }
         qHeading("Q.4  Write short answers to any SIX (06) questions.   (2 x 6 = 12)      [Chapters 9, 10, 11, 12]")
-        data.q4Shorts.forEachIndexed { i, wq -> body("${roman(i)}  ${wq.question}") }
+        data.q4Shorts.forEachIndexed { i, wq ->
+            body("${roman(i)}  ${wq.question}")
+            addDiagram(blocks, Diagrams.keyForWritten("Shorts", wq), Diagrams.PLACE_STEM)
+        }
 
         body("(Part-II)", paint(11.5f, bold = true, color = NAVY))
         body("Note: Attempt any TWO (02) questions. Each question has two parts (a) and (b), carrying 4 marks each.   (2 x 8 = 16)")
@@ -2833,6 +2940,7 @@ object PaperPdfGenerator {
                     }
                 }
             }
+            addMcqAnswerDiagrams(blocks, data.mcqs)
             blocks += Block(10) { _, _, _ -> }
             fun keyShorts(heading: String, list: List<WrittenQuestion>) {
                 qHeading(heading)
@@ -2843,6 +2951,7 @@ object PaperPdfGenerator {
                     } else {
                         blocks += blocksFor(listOf(layoutOf("$r  (Answer not available in the source data)", missPaint)), gapAfter = 6)
                     }
+                    addDiagram(blocks, Diagrams.keyForWritten("Shorts", wq), Diagrams.PLACE_ANSWER)
                 }
             }
             keyShorts("Q.2  (Short Answers)", data.q2Shorts)
@@ -2856,6 +2965,7 @@ object PaperPdfGenerator {
                     } else {
                         blocks += blocksFor(listOf(layoutOf("$label(Answer not available in the source data)", missPaint)), gapAfter = 6)
                     }
+                    addDiagram(blocks, Diagrams.keyForWritten("Longs", wq), Diagrams.PLACE_ANSWER)
                 }
             }
             data.partII.forEachIndexed { i, pair -> keyPair("Q.${i + 5}  (Long Question)", pair) }

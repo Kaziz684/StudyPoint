@@ -39,6 +39,17 @@ object PaperDocxGenerator {
     // reset by writeDocx.
     private var docxRtlSubject = false
 
+    // Question diagrams (Diagrams.kt): PNGs embedded in THIS document,
+    // keyed by manifest file name so a shared figure is embedded once.
+    // Reset by logoPng(), which every generator calls first; consumed
+    // and cleared by writeDocx(). Stem figures go under the question,
+    // answer figures only in Solved key/solution sections.
+    private class DiagramImage(
+        val relId: String, val file: String, val bytes: ByteArray, val docPrId: Int
+    )
+    private val docxDiagrams = LinkedHashMap<String, DiagramImage>()
+    private var docxContext: Context? = null
+
     private fun scriptRtl(text: String): Boolean =
         docxRtlSubject && text.any { it in '\u0600'..'\u06FF' }
 
@@ -149,17 +160,50 @@ object PaperDocxGenerator {
     private fun tabRun(): String = "<w:r><w:tab/></w:r>"
 
     private fun imageRun(relId: String, emu: Long): String =
+        imageRun(relId, emu, emu, "logo.png", 1)
+
+    private fun imageRun(relId: String, emuW: Long, emuH: Long, name: String, docPrId: Int): String =
         "<w:r><w:drawing><wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\">" +
-            "<wp:extent cx=\"" + emu + "\" cy=\"" + emu + "\"/>" +
+            "<wp:extent cx=\"" + emuW + "\" cy=\"" + emuH + "\"/>" +
             "<wp:effectExtent l=\"0\" t=\"0\" r=\"0\" b=\"0\"/>" +
-            "<wp:docPr id=\"1\" name=\"School Logo\"/>" +
+            "<wp:docPr id=\"" + docPrId + "\" name=\"" + esc(name) + "\"/>" +
             "<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=\"1\"/></wp:cNvGraphicFramePr>" +
             "<a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">" +
-            "<pic:pic><pic:nvPicPr><pic:cNvPr id=\"0\" name=\"logo.png\"/><pic:cNvPicPr/></pic:nvPicPr>" +
+            "<pic:pic><pic:nvPicPr><pic:cNvPr id=\"0\" name=\"" + esc(name) + "\"/><pic:cNvPicPr/></pic:nvPicPr>" +
             "<pic:blipFill><a:blip r:embed=\"" + relId + "\"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>" +
-            "<pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"" + emu + "\" cy=\"" + emu + "\"/></a:xfrm>" +
+            "<pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"" + emuW + "\" cy=\"" + emuH + "\"/></a:xfrm>" +
             "<a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>" +
             "</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>"
+
+    /** Centred diagram paragraph for [key] at [place], scaled to fit
+     *  [maxW]x[maxH] pt, or "" when no such diagram is bundled. Registers
+     *  the PNG for embedding by writeDocx() (once per file). */
+    private fun diagramPara(key: String?, place: String, maxW: Int = 260, maxH: Int = 170): String {
+        val ctx = docxContext ?: return ""
+        val entry = Diagrams.entry(ctx, key, place) ?: return ""
+        val png = Diagrams.png(ctx, key, place) ?: return ""
+        val img = docxDiagrams.getOrPut(entry.file) {
+            val n = 10 + docxDiagrams.size
+            DiagramImage("rId$n", entry.file, png.first, n)
+        }
+        val scale = minOf(maxW.toFloat() / png.second, maxH.toFloat() / png.third)
+        val emuW = (png.second * scale * 12700f).toLong().coerceAtLeast(1L)
+        val emuH = (png.third * scale * 12700f).toLong().coerceAtLeast(1L)
+        return para(imageRun(img.relId, emuW, emuH, img.file, img.docPrId), align = "center", after = 100)
+    }
+
+    /** Answer-place MCQ diagrams under the compact key (Solved only). */
+    private fun mcqAnswerDiagramsXml(mcqs: List<Question>): String {
+        val sb = StringBuilder()
+        mcqs.forEachIndexed { idx, q ->
+            val d = diagramPara(Diagrams.keyForMcq(q), Diagrams.PLACE_ANSWER, maxW = 200, maxH = 120)
+            if (d.isNotEmpty()) {
+                sb.append(pText((idx + 1).toString() + ".", bold = true, size = 22, color = NAVY, after = 40))
+                sb.append(d)
+            }
+        }
+        return sb.toString()
+    }
 
     // ---------------- Tables ----------------
 
@@ -222,6 +266,8 @@ object PaperDocxGenerator {
     // ---------------- Shared paper pieces ----------------
 
     private fun logoPng(context: Context, header: PaperPdfGenerator.SchoolHeader): ByteArray? {
+        docxContext = context.applicationContext
+        docxDiagrams.clear()
         if (header.logoPath.isNotBlank()) {
             try {
                 val bmp = BitmapFactory.decodeFile(header.logoPath)
@@ -348,9 +394,17 @@ object PaperDocxGenerator {
             textCell("D", bold = true, size = 21, shade = HEAD_SHADE, width = widths[5])
         )
         mcqs.forEachIndexed { i, q ->
+            val qRtl = scriptRtl(q.questionText)
+            val qParas = mutableListOf(
+                para(run(q.questionText, size = 21, rtl = qRtl), after = 40, rtl = qRtl)
+            )
+            val qDiagram = diagramPara(
+                Diagrams.keyForMcq(q), Diagrams.PLACE_STEM, maxW = 200, maxH = 120
+            )
+            if (qDiagram.isNotEmpty()) qParas += qDiagram
             rows += listOf(
                 textCell((startIndex + i + 1).toString(), size = 21, width = widths[0]),
-                textCell(q.questionText, size = 21, width = widths[1]),
+                Cell(qParas, width = widths[1]),
                 textCell(q.options.getOrElse(0) { "" }, size = 21, width = widths[2]),
                 textCell(q.options.getOrElse(1) { "" }, size = 21, width = widths[3]),
                 textCell(q.options.getOrElse(2) { "" }, size = 21, width = widths[4]),
@@ -377,6 +431,7 @@ object PaperDocxGenerator {
             } else {
                 val q = mcqs[i]
                 sb.append(pText((i + 1).toString() + ".  " + q.questionText, size = 23, after = 40))
+                sb.append(diagramPara(Diagrams.keyForMcq(q), Diagrams.PLACE_STEM, maxW = 200, maxH = 120))
                 q.options.forEachIndexed { oi, opt ->
                     sb.append(pText("        " + ('A' + oi) + ")   " + opt, size = 22, after = 40))
                 }
@@ -463,6 +518,12 @@ object PaperDocxGenerator {
                         after = 130
                     )
                 )
+                sb.append(
+                    diagramPara(
+                        Diagrams.keyForWritten(if (isShort) "Shorts" else "Longs", wq),
+                        Diagrams.PLACE_STEM
+                    )
+                )
             }
         }
         writtenSection(data.shorts, "Write short answers to the following questions:", true)
@@ -479,6 +540,7 @@ object PaperDocxGenerator {
             qCounter++
             val marksSuffix = if (wq.marks.isNotBlank()) "   (Marks: " + wq.marks + ")" else ""
             sb.append(pBoldPrefix("Q." + qCounter + "  ", PaperSections.writingQuestionText(wq) + marksSuffix, after = 130))
+            sb.append(diagramPara(Diagrams.keyForWritten("Longs", wq), Diagrams.PLACE_STEM))
             writingQs += qCounter to wq
         }
 
@@ -487,8 +549,9 @@ object PaperDocxGenerator {
             if (data.mcqs.isNotEmpty()) {
                 sb.append(pText("Q." + mcqQ + "  MCQs \u2014 Answer Key", bold = true, size = 26, color = NAVY, after = 120))
                 sb.append(keyEntriesXml(data.mcqs))
+                sb.append(mcqAnswerDiagramsXml(data.mcqs))
             }
-            fun solutionSection(questions: List<WrittenQuestion>, title: String) {
+            fun solutionSection(questions: List<WrittenQuestion>, title: String, tab: String) {
                 if (questions.isEmpty()) return
                 sb.append(pText(title, bold = true, size = 26, color = NAVY, after = 120))
                 questions.forEachIndexed { idx, wq ->
@@ -497,10 +560,11 @@ object PaperDocxGenerator {
                     } else {
                         sb.append(pText(roman(idx) + "  (Answer not available in the source data)", size = 21, color = MUTED, after = 130))
                     }
+                    sb.append(diagramPara(Diagrams.keyForWritten(tab, wq), Diagrams.PLACE_ANSWER))
                 }
             }
-            solutionSection(data.shorts, "Q." + shortQ + "  Short Questions \u2014 Answers")
-            solutionSection(otherLongs, "Q." + longQ + "  Long Questions \u2014 Solutions")
+            solutionSection(data.shorts, "Q." + shortQ + "  Short Questions \u2014 Answers", "Shorts")
+            solutionSection(otherLongs, "Q." + longQ + "  Long Questions \u2014 Solutions", "Longs")
             // Solutions for the standalone writing questions, under their own numbers.
             writingQs.forEach { (qn, wq) ->
                 sb.append(pText("Q." + qn + "  Solution", bold = true, size = 26, color = NAVY, after = 120))
@@ -509,6 +573,7 @@ object PaperDocxGenerator {
                 } else {
                     sb.append(pText("(Answer not available in the source data)", size = 21, color = MUTED, after = 130))
                 }
+                sb.append(diagramPara(Diagrams.keyForWritten("Longs", wq), Diagrams.PLACE_ANSWER))
             }
         }
         return writeDocx(sb.toString(), data.testTitle, logo, outFile)
@@ -1411,14 +1476,17 @@ object PaperDocxGenerator {
         sb.append(qHeadingXml("Q.2  Write short answers to any SIX (06) questions.   (2 x 6 = 12)      [Chapters 1, 2, 3, 4]"))
         data.q2Shorts.forEachIndexed { i, wq ->
             sb.append(pText(roman(i) + "  " + wq.question, after = 100))
+            sb.append(diagramPara(Diagrams.keyForWritten("Shorts", wq), Diagrams.PLACE_STEM))
         }
         sb.append(qHeadingXml("Q.3  Write short answers to any SIX (06) questions.   (2 x 6 = 12)      [Chapters 5, 6, 7, 8]"))
         data.q3Shorts.forEachIndexed { i, wq ->
             sb.append(pText(roman(i) + "  " + wq.question, after = 100))
+            sb.append(diagramPara(Diagrams.keyForWritten("Shorts", wq), Diagrams.PLACE_STEM))
         }
         sb.append(qHeadingXml("Q.4  Write short answers to any SIX (06) questions.   (2 x 6 = 12)      [Chapters 9, 10, 11, 12]"))
         data.q4Shorts.forEachIndexed { i, wq ->
             sb.append(pText(roman(i) + "  " + wq.question, after = 100))
+            sb.append(diagramPara(Diagrams.keyForWritten("Shorts", wq), Diagrams.PLACE_STEM))
         }
 
         sb.append(pText("(Part-II)", bold = true, size = 23, color = NAVY, after = 120))
@@ -1426,7 +1494,9 @@ object PaperDocxGenerator {
         data.partII.forEachIndexed { i, pair ->
             sb.append(qHeadingXml("Q." + (i + 5)))
             sb.append(pBoldPrefix("(a)  ", pair.first.question, after = 90))
+            sb.append(diagramPara(Diagrams.keyForWritten("Longs", pair.first), Diagrams.PLACE_STEM))
             sb.append(pBoldPrefix("(b)  ", pair.second.question, after = 110))
+            sb.append(diagramPara(Diagrams.keyForWritten("Longs", pair.second), Diagrams.PLACE_STEM))
         }
 
         sb.append(pText("(Part-III)", bold = true, size = 23, color = NAVY, after = 120))
@@ -1434,13 +1504,16 @@ object PaperDocxGenerator {
         data.partIII.forEachIndexed { i, pair ->
             sb.append(qHeadingXml("Q." + (i + 8)))
             sb.append(pBoldPrefix("(a)  ", pair.first.question, after = 90))
+            sb.append(diagramPara(Diagrams.keyForWritten("Longs", pair.first), Diagrams.PLACE_STEM))
             sb.append(pBoldPrefix("(b)  ", pair.second.question, after = 110))
+            sb.append(diagramPara(Diagrams.keyForWritten("Longs", pair.second), Diagrams.PLACE_STEM))
         }
 
         if (data.includeAnswers) {
             sb.append(keyTitleXml("ANSWER KEY"))
             sb.append(qHeadingXml("Q.1  (MCQs)"))
             sb.append(keyEntriesXml(data.mcqs))
+            sb.append(mcqAnswerDiagramsXml(data.mcqs))
             sb.append(pText("", size = 10, after = 80))
 
             fun keyShorts(heading: String, list: List<WrittenQuestion>) {
@@ -1452,6 +1525,7 @@ object PaperDocxGenerator {
                     } else {
                         sb.append(pText(r + "  (Answer not available in the source data)", size = 21, color = MUTED, after = 90))
                     }
+                    sb.append(diagramPara(Diagrams.keyForWritten("Shorts", wq), Diagrams.PLACE_ANSWER))
                 }
             }
             keyShorts("Q.2  (Short Answers)", data.q2Shorts)
@@ -1466,6 +1540,7 @@ object PaperDocxGenerator {
                     } else {
                         sb.append(pText(label + "(Answer not available in the source data)", size = 21, color = MUTED, after = 90))
                     }
+                    sb.append(diagramPara(Diagrams.keyForWritten("Longs", wq), Diagrams.PLACE_ANSWER))
                 }
             }
             data.partII.forEachIndexed { i, pair -> keyPair("Q." + (i + 5) + "  (Long Question)", pair) }
@@ -1479,6 +1554,8 @@ object PaperDocxGenerator {
     private fun writeDocx(bodyXml: String, paperTitle: String, logo: ByteArray?, outFile: File): File {
         docxRtlSubject = false
         val hasLogo = logo != null
+        val diagrams = docxDiagrams.values.toList()
+        docxDiagrams.clear()
         val documentXml = StringBuilder()
         documentXml.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")
         documentXml.append(
@@ -1505,7 +1582,7 @@ object PaperDocxGenerator {
         contentTypes.append("<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">")
         contentTypes.append("<Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>")
         contentTypes.append("<Default Extension=\"xml\" ContentType=\"application/xml\"/>")
-        if (hasLogo) {
+        if (hasLogo || diagrams.isNotEmpty()) {
             contentTypes.append("<Default Extension=\"png\" ContentType=\"image/png\"/>")
         }
         contentTypes.append("<Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/>")
@@ -1525,6 +1602,13 @@ object PaperDocxGenerator {
         docRels.append("<Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>")
         if (hasLogo) {
             docRels.append("<Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/logo.png\"/>")
+        }
+        for (img in diagrams) {
+            docRels.append(
+                "<Relationship Id=\"" + img.relId +
+                    "\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/diagram_" +
+                    esc(img.file) + "\"/>"
+            )
         }
         docRels.append("</Relationships>")
 
@@ -1567,6 +1651,7 @@ object PaperDocxGenerator {
             add("word/footer1.xml", footer.toString().toByteArray(Charsets.UTF_8))
             add("word/_rels/document.xml.rels", docRels.toString().toByteArray(Charsets.UTF_8))
             if (logo != null) add("word/media/logo.png", logo)
+            for (img in diagrams) add("word/media/diagram_" + img.file, img.bytes)
         }
         return outFile
     }

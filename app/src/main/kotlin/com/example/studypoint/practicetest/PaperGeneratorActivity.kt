@@ -567,7 +567,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
     // Explicit subject pick. The hidden subject Spinner only applies a
     // setSelection() on the next layout pass, so reading selectedItem right
     // after setSelection() returns the PREVIOUS subject — Step 4 once loaded
-    // Islamiyat for Class 10th (0 questions) after the teacher tapped Pak
+    // a stale subject for Class 10th (0 questions) after the teacher tapped Pak
     // Studies. This field is the single source of truth for the subject
     // and is kept in sync in rebuildSubjects(), onSubjectRowSelected()
     // and the Spinner's own listener.
@@ -867,8 +867,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
         // Urdu pick (real: 367 / 472 / 138). loadData() clears the
         // stale list, shows Loading, then rebuilds it fresh.
         // Guard: never open Step 4 with a subject that does not belong
-        // to the selected class. A stale pick (e.g. Islamiyat, which
-        // Class 10th does not have) used to survive a class change and
+        // to the selected class. A stale pick (e.g. Statistics, which the
+        // selected class does not have) used to survive a class change and
         // load 0 questions — "No questions found" — after the teacher
         // had tapped Pak Studies. Fall back to the class's first subject.
         val subjects = subjectsFor(currentSheet())
@@ -978,9 +978,12 @@ class PaperGeneratorActivity : AppCompatActivity() {
             "Computer Science", "Statistics", "Pak Studies", "Tarjuma-tul-Quran"
         )
 
+        // Class 10th (else): Islamiyat has a full sheet bank (302 MCQ /
+        // 143 Short / 39 Long) and belongs in the list. General
+        // Science-10 is deliberately absent — decision still pending.
         else -> listOf(
             "English", "Urdu", "Mathematics", "Physics", "Chemistry", "Biology",
-            "Computer Science", "Pak Studies", "Tarjuma-tul-Quran"
+            "Computer Science", "Islamiyat", "Pak Studies", "Tarjuma-tul-Quran"
         )
     }
 
@@ -991,7 +994,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
         val idx = subjects.indexOfFirst { it.equals(incomingSubject, ignoreCase = true) }
         // Always land on a real subject of THIS class. setAdapter() resets
         // the position only implicitly, and a stale pick from the previous
-        // class (e.g. Islamiyat, which Class 10th does not have) could
+        // class (e.g. Statistics, which Class 10th does not have) could
         // otherwise survive into the next load. Set the explicit pick here
         // so currentSubject() is correct even before the layout pass.
         val pick = if (idx >= 0) idx else 0
@@ -1062,7 +1065,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
      * that is not this exact label shape (e.g. "Exercise..... man happy…") is left untouched.
      */
     private val bookLabelRegex =
-        Regex("""^\s*(?:Review\s+)?Exercise(?:\s+Review)?(?:\s+Exercise)?\s*[\d.]*\s*(?:\([^)]*\)\s*)?Q\s*R?\s*\d*\s*(?:\((?:[ivxlcdm]+|[a-z])\)\s*)*[:.\-]?\s*""", RegexOption.IGNORE_CASE)
+        Regex("""^\s*(?:Review\s+)?Exercise(?:\s+Review)?(?:\s+Exercise)?(?:\s+Bab\s+[\d.]+\s*[A-Za-z]?\d*|\s*[\d.]*(?:\s+Section\s+[IVXivx]+)?)\s*(?:\([^)]*\)\s*)?Q\s*R?\s*\d*\s*(?:\((?:[ivxlcdm]+|[a-z])\)\s*)*[:.\-]?\s*""", RegexOption.IGNORE_CASE)
     private val bareExerciseRegex =
         Regex("""^\s*Exercise\s*:\s*""", RegexOption.IGNORE_CASE)
 
@@ -1631,6 +1634,28 @@ class PaperGeneratorActivity : AppCompatActivity() {
         return longAll.filter { wq -> sel.any { writtenInChapter(wq, it) } }.sortedBy { it.id }
     }
 
+    /** Eligible pools after the ALP / Exercise / Mixed mode filter
+     *  (questionMode 1 = ALP, 2 = Exercise, else Mixed = everything).
+     *  Tab counts and "Selected: x of y" counters use these so the numbers
+     *  always match the list actually shown for the selected mode. */
+    private fun modeMcqs(): List<Question> = when (questionMode) {
+        1 -> eligibleMcqs().filter { AlpQuestions.isAlp(it) }
+        2 -> eligibleMcqs().filter { AlpQuestions.isExerciseMcq(it) }
+        else -> eligibleMcqs()
+    }
+
+    private fun modeShorts(): List<WrittenQuestion> = when (questionMode) {
+        1 -> eligibleShorts().filter { AlpQuestions.isAlpShort(it) }
+        2 -> eligibleShorts().filter { AlpQuestions.isExerciseShort(it) }
+        else -> eligibleShorts()
+    }
+
+    private fun modeLongs(): List<WrittenQuestion> = when (questionMode) {
+        1 -> eligibleLongs().filter { AlpQuestions.isAlpLong(it) }
+        2 -> eligibleLongs().filter { AlpQuestions.isExerciseLong(it) }
+        else -> eligibleLongs()
+    }
+
     /** Selection colours (user-requested): green when an item is selected,
      *  red when it is not - one glance shows what is picked. */
     private fun selectColors(): android.content.res.ColorStateList =
@@ -1702,6 +1727,23 @@ class PaperGeneratorActivity : AppCompatActivity() {
      *  top-left, checkbox top-right, question text, options A–D, and the
      *  correct answer shown in green when the paper is Solved. Tapping
      *  anywhere on the card toggles the checkbox. */
+    /** Stem-figure thumbnail for a picker card, or null when the question
+     *  has no bundled stem diagram. Answer-place figures are NEVER shown
+     *  in the picker (they would give the answer away while selecting). */
+    private fun diagramThumb(key: String?): ImageView? {
+        val bmp = Diagrams.bitmap(this, key, Diagrams.PLACE_STEM) ?: return null
+        return ImageView(this).apply {
+            setImageBitmap(bmp)
+            adjustViewBounds = true
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            maxHeight = dp(220)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, dp(6), 0, 0) }
+        }
+    }
+
     private fun mcqRow(q: Question): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -1744,6 +1786,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             setTextColor(Color.parseColor("#0F172A"))
             setPadding(0, dp(6), 0, 0)
         })
+        diagramThumb(Diagrams.keyForMcq(q))?.let { card.addView(it) }
         card.addView(TextView(this).apply {
             text = MathText.render(q.options.mapIndexed { i, o -> "${'A' + i}) $o" }.joinToString("\n"))
             textSize = 12.5f
@@ -1818,6 +1861,9 @@ class PaperGeneratorActivity : AppCompatActivity() {
             setTextColor(Color.parseColor("#0F172A"))
             setPadding(0, dp(6), 0, 0)
         })
+        diagramThumb(
+            Diagrams.keyForWritten(if (isLong) "Longs" else "Shorts", q)
+        )?.let { card.addView(it) }
         if (radioSolved.isChecked) {
             val answerView = TextView(this).apply {
                 text = if (q.answer.isNotBlank()) MathText.render("Answer: ${q.answer}")
@@ -1854,15 +1900,15 @@ class PaperGeneratorActivity : AppCompatActivity() {
     private fun updateCounters() {
         val type = currentType()
         if (type == PaperType.MCQS || type == PaperType.COMBINED) {
-            val e = eligibleMcqs()
+            val e = modeMcqs()
             tvMcqCounter?.text = "Selected: ${e.count { it.id in selectedMcqIds }} of ${e.size} MCQs"
         }
         if (type == PaperType.SHORT || type == PaperType.COMBINED) {
-            val e = eligibleShorts()
+            val e = modeShorts()
             tvShortCounter?.text = "Selected: ${e.count { it.id in selectedShortIds }} of ${e.size} Short Questions"
         }
         if (type == PaperType.LONG || type == PaperType.COMBINED) {
-            val e = eligibleLongs()
+            val e = modeLongs()
             tvLongCounter?.text = "Selected: ${e.count { it.id in selectedLongIds }} of ${e.size} Long Questions"
         }
         updateCountBar()
@@ -1965,13 +2011,13 @@ class PaperGeneratorActivity : AppCompatActivity() {
         }
         val kinds = mutableListOf<Triple<Int, String, Int>>()
         if (type == PaperType.MCQS || type == PaperType.COMBINED) {
-            kinds += Triple(0, "MCQs", eligibleMcqs().size)
+            kinds += Triple(0, "MCQs", modeMcqs().size)
         }
         if (type == PaperType.SHORT || type == PaperType.COMBINED) {
-            kinds += Triple(1, "Short", eligibleShorts().size)
+            kinds += Triple(1, "Short", modeShorts().size)
         }
         if (type == PaperType.LONG || type == PaperType.COMBINED) {
-            kinds += Triple(2, "Long", eligibleLongs().size)
+            kinds += Triple(2, "Long", modeLongs().size)
         }
         // Keep the active tab on a visible kind (e.g. after a type change).
         if (kinds.none { it.first == manualTab }) manualTab = kinds.firstOrNull()?.first ?: 0

@@ -133,10 +133,10 @@ object TopicQuestions {
     private fun bio9Ch1ChapterMcqIds(): Set<Int> = ids("2732,4573,4593")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun bio9Ch1ChapterLongIds(): Set<Int> = ids("6776,6777,6778,6779,6780,6781,6782")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio9Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun bio9Ch1ChapterShortIds(): Set<Int> = ids("14426,14427,14428,14429,14430")
 
     /** biology Class 9 Chapter 2 topics, in book order. */
     private fun bio9Ch2Topics(): List<TopicDef> = listOf(
@@ -219,7 +219,7 @@ object TopicQuestions {
     private fun bio9Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun bio9Ch2ChapterLongIds(): Set<Int> = ids("6783,6784,6785,6786,6787")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio9Ch2ChapterShortIds(): Set<Int> = ids("")
@@ -281,7 +281,7 @@ object TopicQuestions {
     private fun bio9Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun bio9Ch3ChapterLongIds(): Set<Int> = ids("6788,6789,6790,6791,6792,6793,6794,6795,6796")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio9Ch3ChapterShortIds(): Set<Int> = ids("")
@@ -338,10 +338,10 @@ object TopicQuestions {
     private fun bio9Ch4ChapterMcqIds(): Set<Int> = ids("2970,2971,2972,2973,2974,2976")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun bio9Ch4ChapterLongIds(): Set<Int> = ids("6797,6798,6799,6800")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio9Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun bio9Ch4ChapterShortIds(): Set<Int> = ids("14431")
 
     /** biology Class 9 Chapter 5 topics, in book order. */
     private fun bio9Ch5Topics(): List<TopicDef> = listOf(
@@ -394,7 +394,7 @@ object TopicQuestions {
     private fun bio9Ch5ChapterMcqIds(): Set<Int> = ids("348,3032")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun bio9Ch5ChapterLongIds(): Set<Int> = ids("6801,6802,6803,6804,6805,6806")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio9Ch5ChapterShortIds(): Set<Int> = ids("382,384")
@@ -466,7 +466,7 @@ object TopicQuestions {
     private fun bio9Ch6ChapterMcqIds(): Set<Int> = ids("394,3062,3067,3075,3099,3124,3205")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch6ChapterLongIds(): Set<Int> = ids("184,185")
+    private fun bio9Ch6ChapterLongIds(): Set<Int> = ids("184,185,6807,6808,6809,6810,6811,6812")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio9Ch6ChapterShortIds(): Set<Int> = ids("424,428,429,9518")
@@ -528,10 +528,10 @@ object TopicQuestions {
     private fun bio9Ch7ChapterMcqIds(): Set<Int> = ids("429,3196")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun bio9Ch7ChapterLongIds(): Set<Int> = ids("6813,6814,6815,6816")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio9Ch7ChapterShortIds(): Set<Int> = ids("")
+    private fun bio9Ch7ChapterShortIds(): Set<Int> = ids("14432")
 
     /** biology Class 9 Chapter 8 topics, in book order. */
     private fun bio9Ch8Topics(): List<TopicDef> = listOf(
@@ -577,7 +577,7 @@ object TopicQuestions {
     private fun bio9Ch8ChapterMcqIds(): Set<Int> = ids("3288,3289,3290,3291,3292,3293,3294,3295,3296,3297,3298,3299,3300,3301,3303,3304,3305,3306")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun bio9Ch8ChapterLongIds(): Set<Int> = ids("6817,6818,6819,6820,6821")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio9Ch8ChapterShortIds(): Set<Int> = ids("")
@@ -662,7 +662,7 @@ object TopicQuestions {
     private fun bio9Ch9ChapterMcqIds(): Set<Int> = ids("3362,3363,3364,3365,3366")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch9ChapterLongIds(): Set<Int> = ids("188")
+    private fun bio9Ch9ChapterLongIds(): Set<Int> = ids("188,6822,6823,6824,6825,6826,6827,6828,6829,6830")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio9Ch9ChapterShortIds(): Set<Int> = ids("534,11642")
@@ -708,7 +708,7 @@ object TopicQuestions {
     private fun bio9Ch10ChapterMcqIds(): Set<Int> = ids("570")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch10ChapterLongIds(): Set<Int> = ids("191,193")
+    private fun bio9Ch10ChapterLongIds(): Set<Int> = ids("191,193,6831,6832,6833,6834,6835,6836")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio9Ch10ChapterShortIds(): Set<Int> = ids("577")
@@ -747,7 +747,7 @@ object TopicQuestions {
     private fun bio9Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio9Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun bio9Ch11ChapterLongIds(): Set<Int> = ids("6837")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio9Ch11ChapterShortIds(): Set<Int> = ids("")
@@ -846,7 +846,7 @@ object TopicQuestions {
     private fun chem9Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch1ChapterLongIds(): Set<Int> = ids("2436,5389")
+    private fun chem9Ch1ChapterLongIds(): Set<Int> = ids("2436,5389,6838,6839,6840,6841,6842,6843,6844,6845,6846")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem9Ch1ChapterShortIds(): Set<Int> = ids("")
@@ -904,7 +904,7 @@ object TopicQuestions {
     private fun chem9Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch2ChapterLongIds(): Set<Int> = ids("6847,6848,6849,6850,6851,6852,6853")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem9Ch2ChapterShortIds(): Set<Int> = ids("")
@@ -982,7 +982,7 @@ object TopicQuestions {
     private fun chem9Ch3ChapterMcqIds(): Set<Int> = ids("3523")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch3ChapterLongIds(): Set<Int> = ids("2455")
+    private fun chem9Ch3ChapterLongIds(): Set<Int> = ids("2455,6854,6855,6856,6857,6858,6859,6860,6861")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem9Ch3ChapterShortIds(): Set<Int> = ids("3829,3843,13745")
@@ -1062,7 +1062,7 @@ object TopicQuestions {
     private fun chem9Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch4ChapterLongIds(): Set<Int> = ids("2463")
+    private fun chem9Ch4ChapterLongIds(): Set<Int> = ids("2463,6862,6863,6864,6865,6866,6867,6868,6869,6870,6871,6872")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem9Ch4ChapterShortIds(): Set<Int> = ids("3850,3860,13750")
@@ -1120,10 +1120,10 @@ object TopicQuestions {
     private fun chem9Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch5ChapterLongIds(): Set<Int> = ids("6873,6874,6875,6876,6877,6878")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem9Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun chem9Ch5ChapterShortIds(): Set<Int> = ids("14433")
 
     /** chemistry Class 9 Chapter 6 topics, in book order. */
     private fun chem9Ch6Topics(): List<TopicDef> = listOf(
@@ -1160,7 +1160,7 @@ object TopicQuestions {
     private fun chem9Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch6ChapterLongIds(): Set<Int> = ids("6879,6880,6881,6882")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem9Ch6ChapterShortIds(): Set<Int> = ids("")
@@ -1217,7 +1217,7 @@ object TopicQuestions {
     private fun chem9Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch7ChapterLongIds(): Set<Int> = ids("6883,6884,6885,6886,6887,6888,6889,6890,6891,6892,6893")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem9Ch7ChapterShortIds(): Set<Int> = ids("")
@@ -1280,10 +1280,10 @@ object TopicQuestions {
     private fun chem9Ch8ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch8ChapterLongIds(): Set<Int> = ids("6894,6895,6896,6897,6898,6899,6900,6901,6902,6903")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem9Ch8ChapterShortIds(): Set<Int> = ids("3932,3937")
+    private fun chem9Ch8ChapterShortIds(): Set<Int> = ids("3932,3937,14434")
 
     /** chemistry Class 9 Chapter 9 topics, in book order. */
     private fun chem9Ch9Topics(): List<TopicDef> = listOf(
@@ -1335,7 +1335,7 @@ object TopicQuestions {
     private fun chem9Ch9ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch9ChapterLongIds(): Set<Int> = ids("6904,6905,6906,6907,6908,6909,6910,6911")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem9Ch9ChapterShortIds(): Set<Int> = ids("11393")
@@ -1400,10 +1400,10 @@ object TopicQuestions {
     private fun chem9Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch10ChapterLongIds(): Set<Int> = ids("6912,6913,6914,6915,6916,6917,6918,6919")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem9Ch10ChapterShortIds(): Set<Int> = ids("11394")
+    private fun chem9Ch10ChapterShortIds(): Set<Int> = ids("11394,14435,14436,14437")
 
     /** chemistry Class 9 Chapter 11 topics, in book order. */
     private fun chem9Ch11Topics(): List<TopicDef> = listOf(
@@ -1463,10 +1463,10 @@ object TopicQuestions {
     private fun chem9Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch11ChapterLongIds(): Set<Int> = ids("6920,6921,6922,6923,6924")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem9Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun chem9Ch11ChapterShortIds(): Set<Int> = ids("14438")
 
     /** chemistry Class 9 Chapter 12 topics, in book order. */
     private fun chem9Ch12Topics(): List<TopicDef> = listOf(
@@ -1507,10 +1507,10 @@ object TopicQuestions {
     private fun chem9Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch12ChapterLongIds(): Set<Int> = ids("6925,6926,6927,6928,6929,6930,6931,6932,6933,6934,6935")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem9Ch12ChapterShortIds(): Set<Int> = ids("")
+    private fun chem9Ch12ChapterShortIds(): Set<Int> = ids("14439,14440,14441")
 
     /** chemistry Class 9 Chapter 13 topics, in book order. */
     private fun chem9Ch13Topics(): List<TopicDef> = listOf(
@@ -1563,7 +1563,7 @@ object TopicQuestions {
     private fun chem9Ch13ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem9Ch13ChapterLongIds(): Set<Int> = ids("")
+    private fun chem9Ch13ChapterLongIds(): Set<Int> = ids("6936,6937,6938")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem9Ch13ChapterShortIds(): Set<Int> = ids("")
@@ -1640,10 +1640,10 @@ object TopicQuestions {
     private fun cs9Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch1ChapterLongIds(): Set<Int> = ids("6939,6940,6941,6942,6943,6944,6945")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch1ChapterShortIds(): Set<Int> = ids("14442,14443,14444,14445,14446")
 
     /** computer science Class 9 Chapter 2 topics, in book order. */
     private fun cs9Ch2Topics(): List<TopicDef> = listOf(
@@ -1724,10 +1724,10 @@ object TopicQuestions {
     private fun cs9Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch2ChapterLongIds(): Set<Int> = ids("6946,6947,6948,6949,6950,6951,6952")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch2ChapterShortIds(): Set<Int> = ids("14447,14448,14449,14450,14451")
 
     /** computer science Class 9 Chapter 3 topics, in book order. */
     private fun cs9Ch3Topics(): List<TopicDef> = listOf(
@@ -1784,10 +1784,10 @@ object TopicQuestions {
     private fun cs9Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch3ChapterLongIds(): Set<Int> = ids("6953,6954,6955,6956,6957,6958,6959,6960")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch3ChapterShortIds(): Set<Int> = ids("14452")
 
     /** computer science Class 9 Chapter 4 topics, in book order. */
     private fun cs9Ch4Topics(): List<TopicDef> = listOf(
@@ -1822,7 +1822,7 @@ object TopicQuestions {
     private fun cs9Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch4ChapterLongIds(): Set<Int> = ids("6961,6962,6963,6964,6965,6966,6967,6968,6969")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs9Ch4ChapterShortIds(): Set<Int> = ids("")
@@ -1867,10 +1867,10 @@ object TopicQuestions {
     private fun cs9Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch5ChapterLongIds(): Set<Int> = ids("6970,6971,6972,6973,6974")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch5ChapterShortIds(): Set<Int> = ids("14453,14454,14455,14456,14457,14458")
 
     /** computer science Class 9 Chapter 6 topics, in book order. */
     private fun cs9Ch6Topics(): List<TopicDef> = listOf(
@@ -2019,10 +2019,10 @@ object TopicQuestions {
     private fun cs9Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch6ChapterLongIds(): Set<Int> = ids("5407")
+    private fun cs9Ch6ChapterLongIds(): Set<Int> = ids("5407,6975,6976,6977,6978,6979,6980")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch6ChapterShortIds(): Set<Int> = ids("14459")
 
     /** computer science Class 9 Chapter 7 topics, in book order. */
     private fun cs9Ch7Topics(): List<TopicDef> = listOf(
@@ -2113,10 +2113,10 @@ object TopicQuestions {
     private fun cs9Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch7ChapterLongIds(): Set<Int> = ids("6981,6982,6983,6984,6985,6986,6987,6988,6989,6990,6991")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch7ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch7ChapterShortIds(): Set<Int> = ids("14460")
 
     /** computer science Class 9 Chapter 8 topics, in book order. */
     private fun cs9Ch8Topics(): List<TopicDef> = listOf(
@@ -2210,13 +2210,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch8ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs9Ch8ChapterMcqIds(): Set<Int> = ids("6773")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch8ChapterLongIds(): Set<Int> = ids("6992,6993,6994,6995,6996,6997,6998,6999")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch8ChapterShortIds(): Set<Int> = ids("14461,14462")
 
     /** computer science Class 9 Chapter 9 topics, in book order. */
     private fun cs9Ch9Topics(): List<TopicDef> = listOf(
@@ -2327,13 +2327,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch9ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs9Ch9ChapterMcqIds(): Set<Int> = ids("6774,6775,6776,6777,6778,6779,6780")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch9ChapterLongIds(): Set<Int> = ids("7000,7001,7002,7003,7004,7005,7006,7007,7008,7009")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch9ChapterShortIds(): Set<Int> = ids("14463,14464,14465,14466,14467")
 
     /** computer science Class 9 Chapter 10 topics, in book order. */
     private fun cs9Ch10Topics(): List<TopicDef> = listOf(
@@ -2383,13 +2383,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch10ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs9Ch10ChapterMcqIds(): Set<Int> = ids("6781,6782,6783")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch10ChapterLongIds(): Set<Int> = ids("7010,7011,7012,7013,7014,7015,7016,7017")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch10ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch10ChapterShortIds(): Set<Int> = ids("14468")
 
     /** computer science Class 9 Chapter 11 topics, in book order. */
     private fun cs9Ch11Topics(): List<TopicDef> = listOf(
@@ -2467,10 +2467,10 @@ object TopicQuestions {
     private fun cs9Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch11ChapterLongIds(): Set<Int> = ids("7018,7019,7020,7021,7022,7023,7024,7025")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs9Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun cs9Ch11ChapterShortIds(): Set<Int> = ids("14469,14470,14471,14472,14473,14474,14475,14476,14477,14478,14479")
 
     /** computer science Class 9 Chapter 12 topics, in book order. */
     private fun cs9Ch12Topics(): List<TopicDef> = listOf(
@@ -2549,7 +2549,7 @@ object TopicQuestions {
     private fun cs9Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs9Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun cs9Ch12ChapterLongIds(): Set<Int> = ids("7026,7027,7028,7029,7030")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs9Ch12ChapterShortIds(): Set<Int> = ids("")
@@ -2601,10 +2601,10 @@ object TopicQuestions {
     private fun eng9Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch1ChapterLongIds(): Set<Int> = ids("7031,7032")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch1ChapterShortIds(): Set<Int> = ids("14480,14481,14482,14483,14484,14485")
 
     /** english Class 9 Chapter 2 topics, in book order. */
     private fun eng9Ch2Topics(): List<TopicDef> = listOf(
@@ -2658,10 +2658,10 @@ object TopicQuestions {
     private fun eng9Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch2ChapterLongIds(): Set<Int> = ids("7033,7034")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch2ChapterShortIds(): Set<Int> = ids("14486,14487,14488,14489,14490,14491,14492,14493,14494")
 
     /** english Class 9 Chapter 3 topics, in book order. */
     private fun eng9Ch3Topics(): List<TopicDef> = listOf(
@@ -2731,7 +2731,7 @@ object TopicQuestions {
     private fun eng9Ch3ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch3ChapterShortIds(): Set<Int> = ids("14495,14496,14497,14498,14499,14500,14501,14502,14503")
 
     /** english Class 9 Chapter 4 topics, in book order. */
     private fun eng9Ch4Topics(): List<TopicDef> = listOf(
@@ -2780,10 +2780,10 @@ object TopicQuestions {
     private fun eng9Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch4ChapterLongIds(): Set<Int> = ids("7035,7036")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch4ChapterShortIds(): Set<Int> = ids("14504,14505,14506,14507,14508,14509")
 
     /** english Class 9 Chapter 5 topics, in book order. */
     private fun eng9Ch5Topics(): List<TopicDef> = listOf(
@@ -2825,10 +2825,10 @@ object TopicQuestions {
     private fun eng9Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch5ChapterLongIds(): Set<Int> = ids("7037,7038,7039")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch5ChapterShortIds(): Set<Int> = ids("14510,14511,14512,14513")
 
     /** english Class 9 Chapter 6 topics, in book order. */
     private fun eng9Ch6Topics(): List<TopicDef> = listOf(
@@ -2867,10 +2867,10 @@ object TopicQuestions {
     private fun eng9Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch6ChapterLongIds(): Set<Int> = ids("7040,7041")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch6ChapterShortIds(): Set<Int> = ids("14514,14515,14516,14517,14518,14519")
 
     /** english Class 9 Chapter 7 topics, in book order. */
     private fun eng9Ch7Topics(): List<TopicDef> = listOf(
@@ -2932,7 +2932,7 @@ object TopicQuestions {
     private fun eng9Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch7ChapterLongIds(): Set<Int> = ids("7042")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun eng9Ch7ChapterShortIds(): Set<Int> = ids("")
@@ -2973,10 +2973,10 @@ object TopicQuestions {
     private fun eng9Ch8ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch8ChapterLongIds(): Set<Int> = ids("7043")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch8ChapterShortIds(): Set<Int> = ids("14520,14521,14522,14523,14524")
 
     /** english Class 9 Chapter 9 topics, in book order. */
     private fun eng9Ch9Topics(): List<TopicDef> = listOf(
@@ -3018,10 +3018,10 @@ object TopicQuestions {
     private fun eng9Ch9ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch9ChapterLongIds(): Set<Int> = ids("7044")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch9ChapterShortIds(): Set<Int> = ids("14525,14526")
 
     /** english Class 9 Chapter 10 topics, in book order. */
     private fun eng9Ch10Topics(): List<TopicDef> = listOf(
@@ -3062,10 +3062,10 @@ object TopicQuestions {
     private fun eng9Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng9Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun eng9Ch10ChapterLongIds(): Set<Int> = ids("7045")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch10ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch10ChapterShortIds(): Set<Int> = ids("14527,14528,14529,14530,14531,14532")
 
     /** english Class 9 Chapter 11 topics, in book order. */
     private fun eng9Ch11Topics(): List<TopicDef> = listOf(
@@ -3121,7 +3121,7 @@ object TopicQuestions {
     private fun eng9Ch11ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng9Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun eng9Ch11ChapterShortIds(): Set<Int> = ids("14533,14534")
 
     /** islamiyat Class 9 Chapter 1 topics, in book order. */
     private fun isl9Ch1Topics(): List<TopicDef> = listOf(
@@ -3256,7 +3256,7 @@ object TopicQuestions {
     private fun isl9Ch2ChapterMcqIds(): Set<Int> = ids("3670,3825,3826,3827,3828,3829,3830")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl9Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun isl9Ch2ChapterLongIds(): Set<Int> = ids("7046")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun isl9Ch2ChapterShortIds(): Set<Int> = ids("")
@@ -3360,10 +3360,10 @@ object TopicQuestions {
     private fun isl9Ch3ChapterMcqIds(): Set<Int> = ids("3833,3836,3874,3916,3931,3953,3966,4025,4037,4041,4042,4044,4045,4051,4052")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun isl9Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun isl9Ch3ChapterLongIds(): Set<Int> = ids("7047,7048,7049,7050")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun isl9Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun isl9Ch3ChapterShortIds(): Set<Int> = ids("14535")
 
     /** islamiyat Class 9 Chapter 4 topics, in book order. */
     private fun isl9Ch4Topics(): List<TopicDef> = listOf(
@@ -3653,7 +3653,7 @@ object TopicQuestions {
     private fun math9Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math9Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun math9Ch1ChapterLongIds(): Set<Int> = ids("7051,7052,7053,7054,7055,7056")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math9Ch1ChapterShortIds(): Set<Int> = ids("")
@@ -3746,7 +3746,7 @@ object TopicQuestions {
     private fun math9Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math9Ch3ChapterLongIds(): Set<Int> = ids("2846")
+    private fun math9Ch3ChapterLongIds(): Set<Int> = ids("2846,7057,7058,7059,7060")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math9Ch3ChapterShortIds(): Set<Int> = ids("")
@@ -3821,7 +3821,7 @@ object TopicQuestions {
     private fun math9Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math9Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun math9Ch5ChapterLongIds(): Set<Int> = ids("7061,7062,7063,7064,7065,7066,7067,7068,7069,7070,7071,7072,7073,7074")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math9Ch5ChapterShortIds(): Set<Int> = ids("")
@@ -4023,7 +4023,7 @@ object TopicQuestions {
     private fun math9Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math9Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun math9Ch10ChapterLongIds(): Set<Int> = ids("7075,7076,7077,7078,7079,7080,7081,7082,7083,7084,7085,7086,7087,7088,7089,7090,7091,7092,7093,7094,7095,7096,7097,7098")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math9Ch10ChapterShortIds(): Set<Int> = ids("")
@@ -4082,7 +4082,7 @@ object TopicQuestions {
     private fun math9Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math9Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun math9Ch11ChapterLongIds(): Set<Int> = ids("7099,7100,7101,7102,7103,7104,7105,7106,7107,7108")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math9Ch11ChapterShortIds(): Set<Int> = ids("")
@@ -4120,7 +4120,7 @@ object TopicQuestions {
     private fun math9Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math9Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun math9Ch12ChapterLongIds(): Set<Int> = ids("7109,7110,7111,7112,7113,7114,7115")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math9Ch12ChapterShortIds(): Set<Int> = ids("")
@@ -4292,10 +4292,10 @@ object TopicQuestions {
     private fun phy9Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy9Ch1ChapterLongIds(): Set<Int> = ids("2237,6246")
+    private fun phy9Ch1ChapterLongIds(): Set<Int> = ids("2237,6246,7116")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun phy9Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun phy9Ch1ChapterShortIds(): Set<Int> = ids("14536")
 
     /** physics Class 9 Chapter 2 topics, in book order. */
     private fun phy9Ch2Topics(): List<TopicDef> = listOf(
@@ -4401,7 +4401,7 @@ object TopicQuestions {
     private fun phy9Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy9Ch2ChapterLongIds(): Set<Int> = ids("6261,6264")
+    private fun phy9Ch2ChapterLongIds(): Set<Int> = ids("6261,6264,7117,7118")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy9Ch2ChapterShortIds(): Set<Int> = ids("3088,3089,3090,3120,3121,3146")
@@ -4608,7 +4608,7 @@ object TopicQuestions {
     private fun phy9Ch4ChapterLongIds(): Set<Int> = ids("40")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun phy9Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun phy9Ch4ChapterShortIds(): Set<Int> = ids("14537")
 
     /** physics Class 9 Chapter 5 topics, in book order. */
     private fun phy9Ch5Topics(): List<TopicDef> = listOf(
@@ -4692,7 +4692,7 @@ object TopicQuestions {
     private fun phy9Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy9Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun phy9Ch5ChapterLongIds(): Set<Int> = ids("7119")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy9Ch5ChapterShortIds(): Set<Int> = ids("")
@@ -4788,7 +4788,7 @@ object TopicQuestions {
     private fun phy9Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy9Ch6ChapterLongIds(): Set<Int> = ids("6287")
+    private fun phy9Ch6ChapterLongIds(): Set<Int> = ids("6287,7120")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy9Ch6ChapterShortIds(): Set<Int> = ids("")
@@ -4976,10 +4976,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun phy9Ch8ChapterMcqIds(): Set<Int> = ids("")
+    private fun phy9Ch8ChapterMcqIds(): Set<Int> = ids("6784,6785")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy9Ch8ChapterLongIds(): Set<Int> = ids("6430")
+    private fun phy9Ch8ChapterLongIds(): Set<Int> = ids("6430,7121,7122")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy9Ch8ChapterShortIds(): Set<Int> = ids("152")
@@ -5065,7 +5065,7 @@ object TopicQuestions {
     private fun phy9Ch9ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy9Ch9ChapterLongIds(): Set<Int> = ids("6307")
+    private fun phy9Ch9ChapterLongIds(): Set<Int> = ids("6307,7123")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy9Ch9ChapterShortIds(): Set<Int> = ids("")
@@ -5168,10 +5168,10 @@ object TopicQuestions {
     private fun tarj9Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch1ChapterLongIds(): Set<Int> = ids("7124")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj9Ch1ChapterShortIds(): Set<Int> = ids("14538,14539")
 
     /** tarjuma-tul-quran Class 9 Chapter 2 topics, in book order. */
     private fun tarj9Ch2Topics(): List<TopicDef> = listOf(
@@ -5216,10 +5216,10 @@ object TopicQuestions {
     private fun tarj9Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch2ChapterLongIds(): Set<Int> = ids("7125")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch2ChapterShortIds(): Set<Int> = ids("4047")
+    private fun tarj9Ch2ChapterShortIds(): Set<Int> = ids("4047,14540")
 
     /** tarjuma-tul-quran Class 9 Chapter 3 topics, in book order. */
     private fun tarj9Ch3Topics(): List<TopicDef> = listOf(
@@ -5264,10 +5264,10 @@ object TopicQuestions {
     private fun tarj9Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch3ChapterLongIds(): Set<Int> = ids("2606")
+    private fun tarj9Ch3ChapterLongIds(): Set<Int> = ids("2606,7126")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj9Ch3ChapterShortIds(): Set<Int> = ids("14541")
 
     /** tarjuma-tul-quran Class 9 Chapter 4 topics, in book order. */
     private fun tarj9Ch4Topics(): List<TopicDef> = listOf(
@@ -5312,10 +5312,10 @@ object TopicQuestions {
     private fun tarj9Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch4ChapterLongIds(): Set<Int> = ids("7127")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj9Ch4ChapterShortIds(): Set<Int> = ids("14542")
 
     /** tarjuma-tul-quran Class 9 Chapter 5 topics, in book order. */
     private fun tarj9Ch5Topics(): List<TopicDef> = listOf(
@@ -5353,10 +5353,10 @@ object TopicQuestions {
     private fun tarj9Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch5ChapterLongIds(): Set<Int> = ids("7128")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj9Ch5ChapterShortIds(): Set<Int> = ids("14543")
 
     /** tarjuma-tul-quran Class 9 Chapter 6 topics, in book order. */
     private fun tarj9Ch6Topics(): List<TopicDef> = listOf(
@@ -5387,7 +5387,7 @@ object TopicQuestions {
     private fun tarj9Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch6ChapterLongIds(): Set<Int> = ids("2651,2653")
+    private fun tarj9Ch6ChapterLongIds(): Set<Int> = ids("2651,2653,7129")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch6ChapterShortIds(): Set<Int> = ids("")
@@ -5428,7 +5428,7 @@ object TopicQuestions {
     private fun tarj9Ch7ChapterMcqIds(): Set<Int> = ids("2336,2337,2338")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch7ChapterLongIds(): Set<Int> = ids("7130")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch7ChapterShortIds(): Set<Int> = ids("9387,9388,9389")
@@ -5469,7 +5469,7 @@ object TopicQuestions {
     private fun tarj9Ch8ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch8ChapterLongIds(): Set<Int> = ids("7131")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch8ChapterShortIds(): Set<Int> = ids("")
@@ -5517,7 +5517,7 @@ object TopicQuestions {
     private fun tarj9Ch9ChapterMcqIds(): Set<Int> = ids("643")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch9ChapterLongIds(): Set<Int> = ids("7132")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch9ChapterShortIds(): Set<Int> = ids("")
@@ -5558,7 +5558,7 @@ object TopicQuestions {
     private fun tarj9Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch10ChapterLongIds(): Set<Int> = ids("7133")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch10ChapterShortIds(): Set<Int> = ids("")
@@ -5592,7 +5592,7 @@ object TopicQuestions {
     private fun tarj9Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch11ChapterLongIds(): Set<Int> = ids("7134")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch11ChapterShortIds(): Set<Int> = ids("")
@@ -5633,7 +5633,7 @@ object TopicQuestions {
     private fun tarj9Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch12ChapterLongIds(): Set<Int> = ids("7135")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch12ChapterShortIds(): Set<Int> = ids("")
@@ -5681,7 +5681,7 @@ object TopicQuestions {
     private fun tarj9Ch13ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch13ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch13ChapterLongIds(): Set<Int> = ids("7136")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch13ChapterShortIds(): Set<Int> = ids("")
@@ -5729,7 +5729,7 @@ object TopicQuestions {
     private fun tarj9Ch14ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch14ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch14ChapterLongIds(): Set<Int> = ids("7137")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch14ChapterShortIds(): Set<Int> = ids("")
@@ -5777,7 +5777,7 @@ object TopicQuestions {
     private fun tarj9Ch15ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch15ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch15ChapterLongIds(): Set<Int> = ids("7138")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun tarj9Ch15ChapterShortIds(): Set<Int> = ids("")
@@ -5811,10 +5811,10 @@ object TopicQuestions {
     private fun tarj9Ch16ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch16ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch16ChapterLongIds(): Set<Int> = ids("7139")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch16ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj9Ch16ChapterShortIds(): Set<Int> = ids("4197,4198,4199,4200,4201,4202,4203,4204,4205")
 
     /** tarjuma-tul-quran Class 9 Chapter 17 topics, in book order. */
     private fun tarj9Ch17Topics(): List<TopicDef> = listOf(
@@ -5836,7 +5836,7 @@ object TopicQuestions {
             number = "17.3",
             title = "Dawud, Sulayman aur Ayyub (Ayat 17-48)",
             mcqIds = ids(""),
-            shortIds = ids("4197,4213"),
+            shortIds = ids("4213"),
             longIds = ids(""),
         ),
         TopicDef(
@@ -5859,10 +5859,10 @@ object TopicQuestions {
     private fun tarj9Ch17ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch17ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch17ChapterLongIds(): Set<Int> = ids("7140")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch17ChapterShortIds(): Set<Int> = ids("4198,4199,4200,4201,4202,4203,4204,4205")
+    private fun tarj9Ch17ChapterShortIds(): Set<Int> = ids("")
 
     /** tarjuma-tul-quran Class 9 Chapter 18 topics, in book order. */
     private fun tarj9Ch18Topics(): List<TopicDef> = listOf(
@@ -5907,10 +5907,10 @@ object TopicQuestions {
     private fun tarj9Ch18ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch18ChapterLongIds(): Set<Int> = ids("")
+    private fun tarj9Ch18ChapterLongIds(): Set<Int> = ids("7141")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj9Ch18ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj9Ch18ChapterShortIds(): Set<Int> = ids("14544")
 
     /** urdu Class 9 Chapter 1 topics, in book order. */
     private fun urdu9Ch1Topics(): List<TopicDef> = listOf(
@@ -5975,10 +5975,10 @@ object TopicQuestions {
     private fun urdu9Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu9Ch1ChapterLongIds(): Set<Int> = ids("7142,7143")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu9Ch1ChapterShortIds(): Set<Int> = ids("14545,14546,14547,14548,14549,14550,14551,14552")
 
     /** urdu Class 9 Chapter 2 topics, in book order. */
     private fun urdu9Ch2Topics(): List<TopicDef> = listOf(
@@ -6044,7 +6044,7 @@ object TopicQuestions {
     private fun urdu9Ch2ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu9Ch2ChapterShortIds(): Set<Int> = ids("14553,14554,14555,14556,14557,14558,14559,14642,14643,14644,14645,14646,14647")
 
     /** urdu Class 9 Chapter 3 topics, in book order. */
     private fun urdu9Ch3Topics(): List<TopicDef> = listOf(
@@ -6111,7 +6111,7 @@ object TopicQuestions {
     private fun urdu9Ch3ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu9Ch3ChapterShortIds(): Set<Int> = ids("14560,14561,14562,14563,14564,14565,14566,14567,14568,14569,14570,14571,14572,14573,14574,14575,14576,14623,14624,14625,14626,14627,14628,14629")
 
     /** urdu Class 9 Chapter 4 topics, in book order. */
     private fun urdu9Ch4Topics(): List<TopicDef> = listOf(
@@ -6174,10 +6174,10 @@ object TopicQuestions {
     private fun urdu9Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu9Ch4ChapterLongIds(): Set<Int> = ids("7144,7145,7148")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu9Ch4ChapterShortIds(): Set<Int> = ids("14577,14578,14579,14580,14581,14582,14630,14631,14632,14633,14634,14635")
 
     /** urdu Class 9 Chapter 5 topics, in book order. */
     private fun urdu9Ch5Topics(): List<TopicDef> = listOf(
@@ -6226,13 +6226,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch5ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu9Ch5ChapterMcqIds(): Set<Int> = ids("6786")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu9Ch5ChapterLongIds(): Set<Int> = ids("7146")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu9Ch5ChapterShortIds(): Set<Int> = ids("14636,14637")
 
     /** urdu Class 9 Chapter 6 topics, in book order. */
     private fun urdu9Ch6Topics(): List<TopicDef> = listOf(
@@ -6282,10 +6282,10 @@ object TopicQuestions {
     private fun urdu9Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu9Ch6ChapterLongIds(): Set<Int> = ids("7147")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu9Ch6ChapterShortIds(): Set<Int> = ids("14583,14584,14585,14586,14587,14588,14589,14590,14591,14592,14593,14594,14595,14596,14597,14598,14599,14600,14601,14602,14603,14604,14605,14606,14607,14608,14638,14639,14640,14641")
 
     /** urdu Class 9 Chapter 7 topics, in book order. */
     private fun urdu9Ch7Topics(): List<TopicDef> = listOf(
@@ -6326,7 +6326,7 @@ object TopicQuestions {
     private fun urdu9Ch7ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch7ChapterShortIds(): Set<Int> = ids("4847")
+    private fun urdu9Ch7ChapterShortIds(): Set<Int> = ids("4847,14609,14610,14611,14612,14613,14614")
 
     /** urdu Class 9 Chapter 8 topics, in book order. */
     private fun urdu9Ch8Topics(): List<TopicDef> = listOf(
@@ -6364,7 +6364,7 @@ object TopicQuestions {
     private fun urdu9Ch8ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu9Ch8ChapterShortIds(): Set<Int> = ids("14615,14616,14617,14618")
 
     /** urdu Class 9 Chapter 9 topics, in book order. */
     private fun urdu9Ch9Topics(): List<TopicDef> = listOf(
@@ -6391,7 +6391,7 @@ object TopicQuestions {
     private fun urdu9Ch9ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu9Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu9Ch9ChapterShortIds(): Set<Int> = ids("14619,14620,14621,14622")
 
     /** urdu Class 9 Chapter 21 topics, in book order. */
     private fun urdu9Ch21Topics(): List<TopicDef> = listOf(
@@ -6451,7 +6451,7 @@ object TopicQuestions {
     private fun bio10Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio10Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun bio10Ch1ChapterLongIds(): Set<Int> = ids("7149")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio10Ch1ChapterShortIds(): Set<Int> = ids("")
@@ -6533,7 +6533,7 @@ object TopicQuestions {
     private fun bio10Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio10Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun bio10Ch3ChapterLongIds(): Set<Int> = ids("7150,7151,7152,7153")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio10Ch3ChapterShortIds(): Set<Int> = ids("")
@@ -6570,7 +6570,7 @@ object TopicQuestions {
     private fun bio10Ch4ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio10Ch4ChapterShortIds(): Set<Int> = ids("655")
+    private fun bio10Ch4ChapterShortIds(): Set<Int> = ids("655,14648")
 
     /** biology Class 10 Chapter 5 topics, in book order. */
     private fun bio10Ch5Topics(): List<TopicDef> = listOf(
@@ -6609,7 +6609,7 @@ object TopicQuestions {
     private fun bio10Ch5ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio10Ch5ChapterShortIds(): Set<Int> = ids("673,11686")
+    private fun bio10Ch5ChapterShortIds(): Set<Int> = ids("673,11686,14649,14650")
 
     /** biology Class 10 Chapter 6 topics, in book order. */
     private fun bio10Ch6Topics(): List<TopicDef> = listOf(
@@ -6688,7 +6688,7 @@ object TopicQuestions {
     private fun bio10Ch7ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio10Ch7ChapterShortIds(): Set<Int> = ids("724,725,726,11693")
+    private fun bio10Ch7ChapterShortIds(): Set<Int> = ids("724,725,726,11693,14651")
 
     /** biology Class 10 Chapter 8 topics, in book order. */
     private fun bio10Ch8Topics(): List<TopicDef> = listOf(
@@ -6729,7 +6729,7 @@ object TopicQuestions {
     private fun bio10Ch8ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio10Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun bio10Ch8ChapterShortIds(): Set<Int> = ids("14652")
 
     /** biology Class 10 Chapter 9 topics, in book order. */
     private fun bio10Ch9Topics(): List<TopicDef> = listOf(
@@ -6926,7 +6926,7 @@ object TopicQuestions {
     private fun chem10Ch14ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch14ChapterLongIds(): Set<Int> = ids("")
+    private fun chem10Ch14ChapterLongIds(): Set<Int> = ids("7154,7155,7156,7157")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem10Ch14ChapterShortIds(): Set<Int> = ids("")
@@ -7159,7 +7159,7 @@ object TopicQuestions {
     private fun chem10Ch16ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch16ChapterLongIds(): Set<Int> = ids("")
+    private fun chem10Ch16ChapterLongIds(): Set<Int> = ids("7158")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem10Ch16ChapterShortIds(): Set<Int> = ids("")
@@ -7219,10 +7219,10 @@ object TopicQuestions {
     private fun chem10Ch17ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch17ChapterLongIds(): Set<Int> = ids("")
+    private fun chem10Ch17ChapterLongIds(): Set<Int> = ids("7159,7160,7161,7162,7163,7164")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem10Ch17ChapterShortIds(): Set<Int> = ids("")
+    private fun chem10Ch17ChapterShortIds(): Set<Int> = ids("14653,14654,14655,14656,14657")
 
     /** chemistry Class 10 Chapter 18 topics, in book order. */
     private fun chem10Ch18Topics(): List<TopicDef> = listOf(
@@ -7271,7 +7271,7 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch18ChapterMcqIds(): Set<Int> = ids("")
+    private fun chem10Ch18ChapterMcqIds(): Set<Int> = ids("6152,6153,6154,6155")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun chem10Ch18ChapterLongIds(): Set<Int> = ids("")
@@ -7437,10 +7437,10 @@ object TopicQuestions {
     private fun chem10Ch20ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch20ChapterLongIds(): Set<Int> = ids("")
+    private fun chem10Ch20ChapterLongIds(): Set<Int> = ids("7165,7166,7167,7168")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem10Ch20ChapterShortIds(): Set<Int> = ids("")
+    private fun chem10Ch20ChapterShortIds(): Set<Int> = ids("14658,14659,14660,14661,14662,14663")
 
     /** chemistry Class 10 Chapter 21 topics, in book order. */
     private fun chem10Ch21Topics(): List<TopicDef> = listOf(
@@ -7635,13 +7635,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch23ChapterMcqIds(): Set<Int> = ids("4807")
+    private fun chem10Ch23ChapterMcqIds(): Set<Int> = ids("4807,6156,6157,6158,6159,6160,6161,6162,6163")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch23ChapterLongIds(): Set<Int> = ids("")
+    private fun chem10Ch23ChapterLongIds(): Set<Int> = ids("7169,7170")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem10Ch23ChapterShortIds(): Set<Int> = ids("")
+    private fun chem10Ch23ChapterShortIds(): Set<Int> = ids("14664")
 
     /** chemistry Class 10 Chapter 24 topics, in book order. */
     private fun chem10Ch24Topics(): List<TopicDef> = listOf(
@@ -7737,13 +7737,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch25ChapterMcqIds(): Set<Int> = ids("")
+    private fun chem10Ch25ChapterMcqIds(): Set<Int> = ids("6164,6165,6166,6167,6168,6169")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem10Ch25ChapterLongIds(): Set<Int> = ids("6442")
+    private fun chem10Ch25ChapterLongIds(): Set<Int> = ids("6442,7171,7172,7173,7174,7175,7176,7177")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem10Ch25ChapterShortIds(): Set<Int> = ids("")
+    private fun chem10Ch25ChapterShortIds(): Set<Int> = ids("14665,14666,14667,14668,14669,14670")
 
     /** chemistry Class 10 Chapter 26 topics, in book order. */
     private fun chem10Ch26Topics(): List<TopicDef> = listOf(
@@ -7800,7 +7800,7 @@ object TopicQuestions {
     private fun chem10Ch26ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem10Ch26ChapterShortIds(): Set<Int> = ids("")
+    private fun chem10Ch26ChapterShortIds(): Set<Int> = ids("14671,14672")
 
     /** computer science Class 10 Chapter 1 topics, in book order. */
     private fun cs10Ch1Topics(): List<TopicDef> = listOf(
@@ -7906,7 +7906,7 @@ object TopicQuestions {
     private fun cs10Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun cs10Ch1ChapterLongIds(): Set<Int> = ids("7178,7179,7180,7181")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs10Ch1ChapterShortIds(): Set<Int> = ids("")
@@ -8001,7 +8001,7 @@ object TopicQuestions {
     private fun cs10Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun cs10Ch2ChapterLongIds(): Set<Int> = ids("7182,7183,7184,7185,7186")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs10Ch2ChapterShortIds(): Set<Int> = ids("")
@@ -8054,10 +8054,10 @@ object TopicQuestions {
     private fun cs10Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun cs10Ch3ChapterLongIds(): Set<Int> = ids("7187,7188,7189,7190,7191,7192,7193,7194")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs10Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun cs10Ch3ChapterShortIds(): Set<Int> = ids("14673")
 
     /** computer science Class 10 Chapter 4 topics, in book order. */
     private fun cs10Ch4Topics(): List<TopicDef> = listOf(
@@ -8126,7 +8126,7 @@ object TopicQuestions {
     private fun cs10Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun cs10Ch4ChapterLongIds(): Set<Int> = ids("7195,7196,7197,7198,7199,7200,7201,7202,7203,7204")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs10Ch4ChapterShortIds(): Set<Int> = ids("")
@@ -8187,10 +8187,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch5ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs10Ch5ChapterMcqIds(): Set<Int> = ids("6170")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun cs10Ch5ChapterLongIds(): Set<Int> = ids("7205,7206,7207,7208")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs10Ch5ChapterShortIds(): Set<Int> = ids("")
@@ -8262,7 +8262,7 @@ object TopicQuestions {
     private fun cs10Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun cs10Ch6ChapterLongIds(): Set<Int> = ids("7209")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs10Ch6ChapterShortIds(): Set<Int> = ids("")
@@ -8343,7 +8343,7 @@ object TopicQuestions {
     private fun cs10Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun cs10Ch7ChapterLongIds(): Set<Int> = ids("7210,7211,7212")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs10Ch7ChapterShortIds(): Set<Int> = ids("")
@@ -8410,10 +8410,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch8ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs10Ch8ChapterMcqIds(): Set<Int> = ids("6171")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs10Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun cs10Ch8ChapterLongIds(): Set<Int> = ids("7213,7214,7215")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs10Ch8ChapterShortIds(): Set<Int> = ids("")
@@ -8459,10 +8459,10 @@ object TopicQuestions {
     private fun eng10Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch1ChapterLongIds(): Set<Int> = ids("7216,7217")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch1ChapterShortIds(): Set<Int> = ids("14674,14675,14676,14677,14678,14679")
 
     /** english Class 10 Chapter 2 topics, in book order. */
     private fun eng10Ch2Topics(): List<TopicDef> = listOf(
@@ -8516,10 +8516,10 @@ object TopicQuestions {
     private fun eng10Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch2ChapterLongIds(): Set<Int> = ids("7218,7219")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch2ChapterShortIds(): Set<Int> = ids("14680,14681,14682,14683,14684,14685,14686,14687,14688,14689,14690,14691,14692,14693,14694,14695")
 
     /** english Class 10 Chapter 3 topics, in book order. */
     private fun eng10Ch3Topics(): List<TopicDef> = listOf(
@@ -8536,10 +8536,10 @@ object TopicQuestions {
     private fun eng10Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch3ChapterLongIds(): Set<Int> = ids("7220")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch3ChapterShortIds(): Set<Int> = ids("14696,14697,14698")
 
     /** english Class 10 Chapter 4 topics, in book order. */
     private fun eng10Ch4Topics(): List<TopicDef> = listOf(
@@ -8581,10 +8581,10 @@ object TopicQuestions {
     private fun eng10Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch4ChapterLongIds(): Set<Int> = ids("7221,7222")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch4ChapterShortIds(): Set<Int> = ids("14699,14700,14701,14702,14703,14704")
 
     /** english Class 10 Chapter 5 topics, in book order. */
     private fun eng10Ch5Topics(): List<TopicDef> = listOf(
@@ -8629,10 +8629,10 @@ object TopicQuestions {
     private fun eng10Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch5ChapterLongIds(): Set<Int> = ids("7223")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch5ChapterShortIds(): Set<Int> = ids("9356")
+    private fun eng10Ch5ChapterShortIds(): Set<Int> = ids("9356,14705,14706,14707,14708,14709")
 
     /** english Class 10 Chapter 6 topics, in book order. */
     private fun eng10Ch6Topics(): List<TopicDef> = listOf(
@@ -8671,13 +8671,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch6ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng10Ch6ChapterMcqIds(): Set<Int> = ids("6172,6173,6174")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch6ChapterLongIds(): Set<Int> = ids("7224,7225")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch6ChapterShortIds(): Set<Int> = ids("14710,14711,14712,14713,14714,14715")
 
     /** english Class 10 Chapter 7 topics, in book order. */
     private fun eng10Ch7Topics(): List<TopicDef> = listOf(
@@ -8735,10 +8735,10 @@ object TopicQuestions {
     private fun eng10Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch7ChapterLongIds(): Set<Int> = ids("7226,7227")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch7ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch7ChapterShortIds(): Set<Int> = ids("14716,14717,14718,14719,14720,14721,14722,14723")
 
     /** english Class 10 Chapter 8 topics, in book order. */
     private fun eng10Ch8Topics(): List<TopicDef> = listOf(
@@ -8788,7 +8788,7 @@ object TopicQuestions {
     private fun eng10Ch8ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch8ChapterShortIds(): Set<Int> = ids("14724,14725,14726,14727,14728,14729,14730,14731,14732,14733")
 
     /** english Class 10 Chapter 9 topics, in book order. */
     private fun eng10Ch9Topics(): List<TopicDef> = listOf(
@@ -8829,10 +8829,10 @@ object TopicQuestions {
     private fun eng10Ch9ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch9ChapterLongIds(): Set<Int> = ids("7228,7229")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch9ChapterShortIds(): Set<Int> = ids("14734,14735,14736,14737,14738,14739,14740,14741,14742,14743,14744,14745,14746,14747,14748,14749,14750,14751,14752,14753,14754,14755,14756,14757,14758,14759,14760,14761,14762,14763,14764,14765,14766,14767,14768,14769,14770")
 
     /** english Class 10 Chapter 10 topics, in book order. */
     private fun eng10Ch10Topics(): List<TopicDef> = listOf(
@@ -8874,10 +8874,10 @@ object TopicQuestions {
     private fun eng10Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng10Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun eng10Ch10ChapterLongIds(): Set<Int> = ids("7230")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng10Ch10ChapterShortIds(): Set<Int> = ids("")
+    private fun eng10Ch10ChapterShortIds(): Set<Int> = ids("14771,14772,14773,14774,14775,14776,14777,14778,14779,14780,14781,14782,14783,14784")
 
     /** english Class 10 Chapter 11 topics, in book order. */
     private fun eng10GrammarActivePassiveVoiceCh11Topics(): List<TopicDef> = listOf(
@@ -9498,13 +9498,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch7ChapterMcqIds(): Set<Int> = ids("")
+    private fun gensci10Ch7ChapterMcqIds(): Set<Int> = ids("6177,6178,6179")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun gensci10Ch7ChapterLongIds(): Set<Int> = ids("7277,7278,7279,7280,7281,7282,7283,7284,7285")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch7ChapterShortIds(): Set<Int> = ids("")
+    private fun gensci10Ch7ChapterShortIds(): Set<Int> = ids("14816,14817,14818,14819,14820,14821,14822,14823,14824,14825,14826,14827,14828,14829,14830,14831,14832")
 
     /** general science Class 10 Chapter 8 topics, in book order. */
     private fun gensci10Ch8Topics(): List<TopicDef> = listOf(
@@ -9620,13 +9620,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch8ChapterMcqIds(): Set<Int> = ids("")
+    private fun gensci10Ch8ChapterMcqIds(): Set<Int> = ids("6180,6181")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun gensci10Ch8ChapterLongIds(): Set<Int> = ids("7286,7287,7288,7289,7290,7291,7292")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun gensci10Ch8ChapterShortIds(): Set<Int> = ids("14833,14834,14835,14836,14837,14838,14839,14840,14841,14842,14843,14844,14845,14846,14847,14848,14849,14850,14851,14852")
 
     /** general science Class 10 Chapter 9 topics, in book order. */
     private fun gensci10Ch9Topics(): List<TopicDef> = listOf(
@@ -9707,13 +9707,33 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch9ChapterMcqIds(): Set<Int> = ids("")
+    private fun gensci10Ch9ChapterMcqIds(): Set<Int> = ids("6182,6183,6184,6185")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun gensci10Ch9ChapterLongIds(): Set<Int> = ids("7293,7294,7295,7296,7297,7298,7299")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun gensci10Ch9ChapterShortIds(): Set<Int> = ids("14853,14854,14855,14856,14857,14858,14859,14860,14861,14862")
+
+    /** general science Class 10 Chapter 10 topics, in book order. */
+    private fun gensci10Ch10Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "10.1",
+            title = "Science and Technology",
+            mcqIds = ids("6186,6187,6188,6189"),
+            shortIds = ids(""),
+            longIds = ids(""),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun gensci10Ch10ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun gensci10Ch10ChapterLongIds(): Set<Int> = ids("7300,7301,7302,7303,7304,7305,7306,7307,7308,7309,7310,7311,7312,7313")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun gensci10Ch10ChapterShortIds(): Set<Int> = ids("14863,14864,14865,14866,14867,14868,14869,14870,14871,14872,14873,14874,14875,14876,14877")
 
     /** general science Class 10 Chapter 11 topics, in book order. */
     private fun gensci10Ch11Topics(): List<TopicDef> = listOf(
@@ -9754,13 +9774,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch11ChapterMcqIds(): Set<Int> = ids("5049")
+    private fun gensci10Ch11ChapterMcqIds(): Set<Int> = ids("5049,6190,6191")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun gensci10Ch11ChapterLongIds(): Set<Int> = ids("7314,7315,7316")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun gensci10Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun gensci10Ch11ChapterShortIds(): Set<Int> = ids("14878,14879,14880,14881,14882,14883,14884,14885,14886,14887,14888,14889,14890,14891,14892")
 
     /** islamiyat Class 10 Chapter 1 topics, in book order. */
     private fun isl10Ch1Topics(): List<TopicDef> = listOf(
@@ -10006,7 +10026,7 @@ object TopicQuestions {
     private fun isl10Ch6ChapterLongIds(): Set<Int> = ids("6769,6770,6771")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun isl10Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun isl10Ch6ChapterShortIds(): Set<Int> = ids("14785")
 
     /** islamiyat Class 10 Chapter 7 topics, in book order. */
     private fun isl10Ch7Topics(): List<TopicDef> = listOf(
@@ -10378,7 +10398,7 @@ object TopicQuestions {
     private fun math10Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math10Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun math10Ch6ChapterLongIds(): Set<Int> = ids("7231,7232,7233,7234,7235,7236,7237")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math10Ch6ChapterShortIds(): Set<Int> = ids("")
@@ -10541,7 +10561,7 @@ object TopicQuestions {
     private fun math10Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math10Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun math10Ch11ChapterLongIds(): Set<Int> = ids("7238,7239")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math10Ch11ChapterShortIds(): Set<Int> = ids("")
@@ -11960,7 +11980,7 @@ object TopicQuestions {
     private fun phy10Ch10ChapterMcqIds(): Set<Int> = ids("5616")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy10Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun phy10Ch10ChapterLongIds(): Set<Int> = ids("7240,7241,7242")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy10Ch10ChapterShortIds(): Set<Int> = ids("11411")
@@ -12246,7 +12266,7 @@ object TopicQuestions {
     private fun phy10Ch14ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy10Ch14ChapterLongIds(): Set<Int> = ids("120")
+    private fun phy10Ch14ChapterLongIds(): Set<Int> = ids("120,7243,7244,7245,7246,7247")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy10Ch14ChapterShortIds(): Set<Int> = ids("")
@@ -12558,7 +12578,7 @@ object TopicQuestions {
     private fun phy10Ch18ChapterMcqIds(): Set<Int> = ids("4603")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy10Ch18ChapterLongIds(): Set<Int> = ids("")
+    private fun phy10Ch18ChapterLongIds(): Set<Int> = ids("7248")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy10Ch18ChapterShortIds(): Set<Int> = ids("")
@@ -12698,10 +12718,10 @@ object TopicQuestions {
     private fun phy10Ch20ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy10Ch20ChapterLongIds(): Set<Int> = ids("")
+    private fun phy10Ch20ChapterLongIds(): Set<Int> = ids("7249,7250,7251,7252,7253,7254,7255,7256,7257,7258,7259,7260,7261,7262,7263,7264,7265")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun phy10Ch20ChapterShortIds(): Set<Int> = ids("10377")
+    private fun phy10Ch20ChapterShortIds(): Set<Int> = ids("10377,14786,14787,14788,14789,14790,14791,14792,14793")
 
     /** physics Class 10 Chapter 21 topics, in book order. */
     private fun phy10Ch21Topics(): List<TopicDef> = listOf(
@@ -12740,10 +12760,10 @@ object TopicQuestions {
     private fun phy10Ch21ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy10Ch21ChapterLongIds(): Set<Int> = ids("")
+    private fun phy10Ch21ChapterLongIds(): Set<Int> = ids("7266,7267,7268,7269,7270,7271,7272,7273,7274,7275")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun phy10Ch21ChapterShortIds(): Set<Int> = ids("")
+    private fun phy10Ch21ChapterShortIds(): Set<Int> = ids("14794,14795,14796,14797,14798,14799,14800,14801")
 
     /** tarjuma-tul-quran Class 10 Chapter 1 topics, in book order. */
     private fun tarj10Ch1Topics(): List<TopicDef> = listOf(
@@ -12903,7 +12923,7 @@ object TopicQuestions {
     private fun tarj10Ch1ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj10Ch1ChapterShortIds(): Set<Int> = ids("14802")
 
     /** tarjuma-tul-quran Class 10 Chapter 2 topics, in book order. */
     private fun tarj10Ch2Topics(): List<TopicDef> = listOf(
@@ -13603,7 +13623,7 @@ object TopicQuestions {
     private fun tarj10Ch8ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj10Ch8ChapterShortIds(): Set<Int> = ids("14803")
 
     /** tarjuma-tul-quran Class 10 Chapter 9 topics, in book order. */
     private fun tarj10Ch9Topics(): List<TopicDef> = listOf(
@@ -13701,13 +13721,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch9ChapterMcqIds(): Set<Int> = ids("")
+    private fun tarj10Ch9ChapterMcqIds(): Set<Int> = ids("6175,6176")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch9ChapterLongIds(): Set<Int> = ids("3165")
+    private fun tarj10Ch9ChapterLongIds(): Set<Int> = ids("3165,7276")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj10Ch9ChapterShortIds(): Set<Int> = ids("14804")
 
     /** tarjuma-tul-quran Class 10 Chapter 10 topics, in book order. */
     private fun tarj10Ch10Topics(): List<TopicDef> = listOf(
@@ -13811,7 +13831,7 @@ object TopicQuestions {
     private fun tarj10Ch10ChapterLongIds(): Set<Int> = ids("3166")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch10ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj10Ch10ChapterShortIds(): Set<Int> = ids("14805")
 
     /** tarjuma-tul-quran Class 10 Chapter 11 topics, in book order. */
     private fun tarj10Ch11Topics(): List<TopicDef> = listOf(
@@ -13873,7 +13893,7 @@ object TopicQuestions {
     private fun tarj10Ch11ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj10Ch11ChapterShortIds(): Set<Int> = ids("14806")
 
     /** tarjuma-tul-quran Class 10 Chapter 12 topics, in book order. */
     private fun tarj10Ch12Topics(): List<TopicDef> = listOf(
@@ -13949,7 +13969,7 @@ object TopicQuestions {
     private fun tarj10Ch12ChapterLongIds(): Set<Int> = ids("3168")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch12ChapterShortIds(): Set<Int> = ids("1970,1971")
+    private fun tarj10Ch12ChapterShortIds(): Set<Int> = ids("1970,1971,14807")
 
     /** tarjuma-tul-quran Class 10 Chapter 13 topics, in book order. */
     private fun tarj10Ch13Topics(): List<TopicDef> = listOf(
@@ -14149,7 +14169,7 @@ object TopicQuestions {
     private fun tarj10Ch15ChapterLongIds(): Set<Int> = ids("3169")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj10Ch15ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj10Ch15ChapterShortIds(): Set<Int> = ids("14808")
 
     /** urdu Class 10 Chapter 1 topics, in book order. */
     private fun urdu10Ch1Topics(): List<TopicDef> = listOf(
@@ -14288,7 +14308,7 @@ object TopicQuestions {
     private fun urdu10Ch5ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu10Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu10Ch5ChapterShortIds(): Set<Int> = ids("14809,14810,14811,14812,14813")
 
     /** urdu Class 10 Chapter 6 topics, in book order. */
     private fun urdu10Ch6Topics(): List<TopicDef> = listOf(
@@ -14402,7 +14422,7 @@ object TopicQuestions {
     private fun urdu10Ch9ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu10Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu10Ch9ChapterShortIds(): Set<Int> = ids("14814,14815")
 
     /** urdu Class 10 Chapter 10 topics, in book order. */
     private fun urdu10Ch10Topics(): List<TopicDef> = listOf(
@@ -14932,7 +14952,7 @@ object TopicQuestions {
     private fun bio11Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio11Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun bio11Ch2ChapterLongIds(): Set<Int> = ids("7317,7318")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio11Ch2ChapterShortIds(): Set<Int> = ids("6513,10595")
@@ -14998,13 +15018,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio11Ch3ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio11Ch3ChapterMcqIds(): Set<Int> = ids("8180")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio11Ch3ChapterLongIds(): Set<Int> = ids("4707")
+    private fun bio11Ch3ChapterLongIds(): Set<Int> = ids("4707,7319")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio11Ch3ChapterShortIds(): Set<Int> = ids("9678")
+    private fun bio11Ch3ChapterShortIds(): Set<Int> = ids("9678,14893,14894")
 
     /** biology Class 11 Chapter 4 topics, in book order. */
     private fun bio11Ch4Topics(): List<TopicDef> = listOf(
@@ -15132,7 +15152,7 @@ object TopicQuestions {
     private fun bio11Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio11Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun bio11Ch5ChapterLongIds(): Set<Int> = ids("7320,7321,7322")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio11Ch5ChapterShortIds(): Set<Int> = ids("9692")
@@ -15207,7 +15227,7 @@ object TopicQuestions {
     private fun bio11Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio11Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun bio11Ch7ChapterLongIds(): Set<Int> = ids("7323,7324")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio11Ch7ChapterShortIds(): Set<Int> = ids("")
@@ -15307,7 +15327,7 @@ object TopicQuestions {
     private fun bio11Ch8ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio11Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun bio11Ch8ChapterLongIds(): Set<Int> = ids("7325,7326")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio11Ch8ChapterShortIds(): Set<Int> = ids("7161,7163,9712")
@@ -15362,7 +15382,7 @@ object TopicQuestions {
     private fun bio11Ch9ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio11Ch9ChapterLongIds(): Set<Int> = ids("4774,4776")
+    private fun bio11Ch9ChapterLongIds(): Set<Int> = ids("4774,4776,7327,7328,7329,7330,7331")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio11Ch9ChapterShortIds(): Set<Int> = ids("")
@@ -15467,7 +15487,7 @@ object TopicQuestions {
     private fun bio11Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio11Ch11ChapterLongIds(): Set<Int> = ids("3577,4798")
+    private fun bio11Ch11ChapterLongIds(): Set<Int> = ids("3577,4798,7332,7333,7334,7335")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio11Ch11ChapterShortIds(): Set<Int> = ids("10603")
@@ -15789,7 +15809,7 @@ object TopicQuestions {
     private fun chem11Ch3ChapterLongIds(): Set<Int> = ids("4824")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem11Ch3ChapterShortIds(): Set<Int> = ids("9778,9782,10673")
+    private fun chem11Ch3ChapterShortIds(): Set<Int> = ids("9778,9782,10673,14895")
 
     /** chemistry Class 11 Chapter 4 topics, in book order. */
     private fun chem11Ch4Topics(): List<TopicDef> = listOf(
@@ -15862,7 +15882,7 @@ object TopicQuestions {
     private fun chem11Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem11Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun chem11Ch4ChapterLongIds(): Set<Int> = ids("7336,7337,7338,7339")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem11Ch4ChapterShortIds(): Set<Int> = ids("9795")
@@ -15970,7 +15990,7 @@ object TopicQuestions {
     private fun chem11Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem11Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun chem11Ch5ChapterLongIds(): Set<Int> = ids("7340,7341")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem11Ch5ChapterShortIds(): Set<Int> = ids("10631,11866,11868")
@@ -16078,7 +16098,7 @@ object TopicQuestions {
     private fun chem11Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem11Ch6ChapterLongIds(): Set<Int> = ids("4833")
+    private fun chem11Ch6ChapterLongIds(): Set<Int> = ids("4833,7342,7343,7344,7345,7346,7347")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem11Ch6ChapterShortIds(): Set<Int> = ids("9819,9821")
@@ -16138,7 +16158,7 @@ object TopicQuestions {
     private fun chem11Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem11Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun chem11Ch7ChapterLongIds(): Set<Int> = ids("7348,7349,7350")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem11Ch7ChapterShortIds(): Set<Int> = ids("9830,11886")
@@ -16526,10 +16546,10 @@ object TopicQuestions {
     private fun chem11Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem11Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun chem11Ch10ChapterLongIds(): Set<Int> = ids("7351,7352,7353")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem11Ch10ChapterShortIds(): Set<Int> = ids("11905,11909")
+    private fun chem11Ch10ChapterShortIds(): Set<Int> = ids("11905,11909,14896")
 
     /** chemistry Class 11 Chapter 11 topics, in book order. */
     private fun chem11Ch11Topics(): List<TopicDef> = listOf(
@@ -16623,7 +16643,7 @@ object TopicQuestions {
     private fun chem11Ch11ChapterLongIds(): Set<Int> = ids("5533")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem11Ch11ChapterShortIds(): Set<Int> = ids("9876,9877,11917,11919")
+    private fun chem11Ch11ChapterShortIds(): Set<Int> = ids("9876,9877,11917,11919,14897")
 
     /** chemistry Class 11 Chapter 12 topics, in book order. */
     private fun chem11Ch12Topics(): List<TopicDef> = listOf(
@@ -16725,7 +16745,7 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun chem11Ch12ChapterMcqIds(): Set<Int> = ids("")
+    private fun chem11Ch12ChapterMcqIds(): Set<Int> = ids("8181")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun chem11Ch12ChapterLongIds(): Set<Int> = ids("5534,5537")
@@ -17334,7 +17354,7 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch3ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs11Ch3ChapterMcqIds(): Set<Int> = ids("8182")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun cs11Ch3ChapterLongIds(): Set<Int> = ids("4935,5109")
@@ -17382,10 +17402,10 @@ object TopicQuestions {
     private fun cs11Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun cs11Ch4ChapterLongIds(): Set<Int> = ids("7354,7355")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs11Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun cs11Ch4ChapterShortIds(): Set<Int> = ids("14898,14899,14900")
 
     /** computer science Class 11 Chapter 5 topics, in book order. */
     private fun cs11Ch5Topics(): List<TopicDef> = listOf(
@@ -17445,7 +17465,7 @@ object TopicQuestions {
     private fun cs11Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun cs11Ch5ChapterLongIds(): Set<Int> = ids("7356,7357")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun cs11Ch5ChapterShortIds(): Set<Int> = ids("10399")
@@ -17494,13 +17514,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch6ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs11Ch6ChapterMcqIds(): Set<Int> = ids("8183,8184,8185,8186,8187,8188")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun cs11Ch6ChapterLongIds(): Set<Int> = ids("7358,7359,7360,7361,7362")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs11Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun cs11Ch6ChapterShortIds(): Set<Int> = ids("14901,14902,14903,14904")
 
     /** computer science Class 11 Chapter 7 topics, in book order. */
     private fun cs11Ch7Topics(): List<TopicDef> = listOf(
@@ -17542,13 +17562,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch7ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs11Ch7ChapterMcqIds(): Set<Int> = ids("8189,8190,8191,8192,8193,8194,8195")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun cs11Ch7ChapterLongIds(): Set<Int> = ids("7363,7364,7365,7366")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs11Ch7ChapterShortIds(): Set<Int> = ids("")
+    private fun cs11Ch7ChapterShortIds(): Set<Int> = ids("14905,14906,14907")
 
     /** computer science Class 11 Chapter 8 topics, in book order. */
     private fun cs11Ch8Topics(): List<TopicDef> = listOf(
@@ -17583,13 +17603,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch8ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs11Ch8ChapterMcqIds(): Set<Int> = ids("8196,8197,8198,8199,8200,8201,8202,8203,8204")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun cs11Ch8ChapterLongIds(): Set<Int> = ids("7367,7368,7369,7370,7371")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs11Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun cs11Ch8ChapterShortIds(): Set<Int> = ids("14908,14909")
 
     /** computer science Class 11 Chapter 9 topics, in book order. */
     private fun cs11Ch9Topics(): List<TopicDef> = listOf(
@@ -17631,13 +17651,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch9ChapterMcqIds(): Set<Int> = ids("")
+    private fun cs11Ch9ChapterMcqIds(): Set<Int> = ids("8205,8206,8207,8208,8209")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun cs11Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun cs11Ch9ChapterLongIds(): Set<Int> = ids("7372,7373,7374,7375,7376")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun cs11Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun cs11Ch9ChapterShortIds(): Set<Int> = ids("14910,14911,14912")
 
     /** english Class 11 Chapter 1 topics, in book order. */
     private fun eng11Ch1Topics(): List<TopicDef> = listOf(
@@ -17685,10 +17705,10 @@ object TopicQuestions {
     private fun eng11Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch1ChapterLongIds(): Set<Int> = ids("7377,7378")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch1ChapterShortIds(): Set<Int> = ids("14913,14914,14915,14916,14917,14918,14919,14920,14921,14922,14923,14924,14925,14926,14927,14928,14929,14930,14931,14932,14933,14934,14935,14936,14937,14938,14939,14940,14941,14942,14943,14944,14945,14946,14947,14948,14949,14950,14951,14952,14953,14954,14955,14956,14957,14958,14959,14960,14961,14962,14963")
 
     /** english Class 11 Chapter 2 topics, in book order. */
     private fun eng11Ch2Topics(): List<TopicDef> = listOf(
@@ -17746,10 +17766,10 @@ object TopicQuestions {
     private fun eng11Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch2ChapterLongIds(): Set<Int> = ids("7379")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch2ChapterShortIds(): Set<Int> = ids("14964,14965,14966,14967")
 
     /** english Class 11 Chapter 3 topics, in book order. */
     private fun eng11Ch3Topics(): List<TopicDef> = listOf(
@@ -17813,13 +17833,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch3ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng11Ch3ChapterMcqIds(): Set<Int> = ids("8210")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch3ChapterLongIds(): Set<Int> = ids("7403")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch3ChapterShortIds(): Set<Int> = ids("14982,14983,14984,14985,14986,14987,14988,14989,14990,14991,14992,14993,14994,14995,14996,14997,14998,14999,15000,15001,15002,15003,15004,15005,15006,15007,15008,15009,15010,15011,15012,15013,15014,15015,15016,15017,15018,15019,15020")
 
     /** english Class 11 Chapter 4 topics, in book order. */
     private fun eng11Ch4Topics(): List<TopicDef> = listOf(
@@ -17875,10 +17895,10 @@ object TopicQuestions {
     private fun eng11Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch4ChapterLongIds(): Set<Int> = ids("7381,7382,7383,7384,7385,7386,7387,7388,7389,7390,7391,7392,7393,7394,7395,7396,7397,7398,7399,7400,7401,7402")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch4ChapterShortIds(): Set<Int> = ids("14974,14975,14976,14977,14978,14979,14980,14981")
 
     /** english Class 11 Chapter 5 topics, in book order. */
     private fun eng11Ch5Topics(): List<TopicDef> = listOf(
@@ -17935,10 +17955,10 @@ object TopicQuestions {
     private fun eng11Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch5ChapterLongIds(): Set<Int> = ids("7404,7405")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch5ChapterShortIds(): Set<Int> = ids("15021,15022,15023,15024,15025,15026,15027,15028,15029,15030,15031,15032,15033,15034,15035,15036,15037,15038,15039,15040,15041,15042,15043,15044,15045,15046,15047,15048,15049,15050,15051,15052")
 
     /** english Class 11 Chapter 6 topics, in book order. */
     private fun eng11Ch6Topics(): List<TopicDef> = listOf(
@@ -18011,10 +18031,10 @@ object TopicQuestions {
     private fun eng11Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch6ChapterLongIds(): Set<Int> = ids("7380")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch6ChapterShortIds(): Set<Int> = ids("14968,14969,14970,14971,14972,14973")
 
     /** english Class 11 Chapter 7 topics, in book order. */
     private fun eng11Ch7Topics(): List<TopicDef> = listOf(
@@ -18118,13 +18138,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch8ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng11Ch8ChapterMcqIds(): Set<Int> = ids("8211,8212")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch8ChapterLongIds(): Set<Int> = ids("7408,7409,7410")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch8ChapterShortIds(): Set<Int> = ids("15055,15056,15057,15058,15059,15060,15061,15062,15063,15064,15065,15066,15067,15068,15069,15070")
 
     /** english Class 11 Chapter 9 topics, in book order. */
     private fun eng11Ch9Topics(): List<TopicDef> = listOf(
@@ -18247,10 +18267,10 @@ object TopicQuestions {
     private fun eng11Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch10ChapterLongIds(): Set<Int> = ids("7411,7412,7413,7414,7415,7416,7417,7418,7419")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch10ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch10ChapterShortIds(): Set<Int> = ids("15071,15072,15073,15074,15075,15076,15077,15078,15079,15080")
 
     /** english Class 11 Chapter 11 topics, in book order. */
     private fun eng11Ch11Topics(): List<TopicDef> = listOf(
@@ -18320,10 +18340,10 @@ object TopicQuestions {
     private fun eng11Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch11ChapterLongIds(): Set<Int> = ids("7420")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch11ChapterShortIds(): Set<Int> = ids("15081,15082,15083")
 
     /** english Class 11 Chapter 12 topics, in book order. */
     private fun eng11Ch12Topics(): List<TopicDef> = listOf(
@@ -18360,10 +18380,10 @@ object TopicQuestions {
     private fun eng11Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch12ChapterLongIds(): Set<Int> = ids("7421,7422,7423")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch12ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch12ChapterShortIds(): Set<Int> = ids("15084,15085,15086,15087,15088,15089,15090,15091,15092,15093,15094,15095,15096,15097")
 
     /** english Class 11 Chapter 13 topics, in book order. */
     private fun eng11Ch13Topics(): List<TopicDef> = listOf(
@@ -18475,7 +18495,7 @@ object TopicQuestions {
     private fun eng11Ch14ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch14ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch14ChapterLongIds(): Set<Int> = ids("7429")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun eng11Ch14ChapterShortIds(): Set<Int> = ids("")
@@ -18512,10 +18532,10 @@ object TopicQuestions {
     private fun eng11Ch15ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch15ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch15ChapterLongIds(): Set<Int> = ids("7406,7407")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch15ChapterShortIds(): Set<Int> = ids("")
+    private fun eng11Ch15ChapterShortIds(): Set<Int> = ids("15053,15054")
 
     /** english Class 11 Chapter 16 topics, in book order. */
     private fun eng11Ch16Topics(): List<TopicDef> = listOf(
@@ -18570,10 +18590,10 @@ object TopicQuestions {
     private fun eng11Ch16ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng11Ch16ChapterLongIds(): Set<Int> = ids("")
+    private fun eng11Ch16ChapterLongIds(): Set<Int> = ids("7424,7425,7426,7427,7428")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng11Ch16ChapterShortIds(): Set<Int> = ids("9633")
+    private fun eng11Ch16ChapterShortIds(): Set<Int> = ids("9633,15098,15099,15100")
 
     /** english Class 11 Chapter 17 topics, in book order. */
     private fun eng11GrammarCorrectUseOfVerbCh17Topics(): List<TopicDef> = listOf(
@@ -20232,10 +20252,10 @@ object TopicQuestions {
     private fun math11Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch1ChapterLongIds(): Set<Int> = ids("7430,7431,7432,7470,7471,7472,7473,7474,7475,7476,7477,7478,7479,7480")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch1ChapterShortIds(): Set<Int> = ids("15101,15102,15103,15104,15105,15106,15107,15108,15109,15194,15195,15196,15197,15198,15199,15200,15201")
 
     /** math Class 11 Chapter 2 topics, in book order. */
     private fun math11Ch2Topics(): List<TopicDef> = listOf(
@@ -20291,10 +20311,10 @@ object TopicQuestions {
     private fun math11Ch2ChapterMcqIds(): Set<Int> = ids("3674,4679,7098")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch2ChapterLongIds(): Set<Int> = ids("7433,7434,7481,7482,7483,7484,7485,7486,7487,7488,7489,7490")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch2ChapterShortIds(): Set<Int> = ids("15110,15111,15112,15113,15114,15115,15202,15203,15204,15205")
 
     /** math Class 11 Chapter 3 topics, in book order. */
     private fun math11Ch3Topics(): List<TopicDef> = listOf(
@@ -20351,10 +20371,10 @@ object TopicQuestions {
     private fun math11Ch3ChapterMcqIds(): Set<Int> = ids("3680")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch3ChapterLongIds(): Set<Int> = ids("7435,7436,7437,7438,7491,7492,7493,7494,7495,7496,7497,7498,7499,7500,7501")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch3ChapterShortIds(): Set<Int> = ids("15116,15117,15118,15119,15120,15121,15122,15123,15124,15125,15126")
 
     /** math Class 11 Chapter 4 topics, in book order. */
     private fun math11Ch4Topics(): List<TopicDef> = listOf(
@@ -20452,10 +20472,10 @@ object TopicQuestions {
     private fun math11Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch4ChapterLongIds(): Set<Int> = ids("7439,7440,7441,7442,7502,7503,7504,7505,7506,7507,7508,7509,7510,7511,7512,7513,7514,7515,7516,7517,7518,7519,7520,7521,7522,7523,7524,7525,7526,7527,7528,7529")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch4ChapterShortIds(): Set<Int> = ids("15127,15128,15129,15130,15131,15132,15133,15206,15207")
 
     /** math Class 11 Chapter 5 topics, in book order. */
     private fun math11Ch5Topics(): List<TopicDef> = listOf(
@@ -20588,10 +20608,10 @@ object TopicQuestions {
     private fun math11Ch6ChapterMcqIds(): Set<Int> = ids("4670")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch6ChapterLongIds(): Set<Int> = ids("5172")
+    private fun math11Ch6ChapterLongIds(): Set<Int> = ids("5172,7443,7444,7445,7530,7531,7532,7533,7534,7535,7536,7537,7538,7539,7540,7541,7542,7543,7544,7545,7546")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch6ChapterShortIds(): Set<Int> = ids("10822")
+    private fun math11Ch6ChapterShortIds(): Set<Int> = ids("10822,15134,15135,15136,15137,15138,15139,15140,15141,15142")
 
     /** math Class 11 Chapter 7 topics, in book order. */
     private fun math11Ch7Topics(): List<TopicDef> = listOf(
@@ -20632,10 +20652,10 @@ object TopicQuestions {
     private fun math11Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch7ChapterLongIds(): Set<Int> = ids("7446,7447,7547,7548,7549,7550,7551,7552,7553,7554")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch7ChapterShortIds(): Set<Int> = ids("10791,10827")
+    private fun math11Ch7ChapterShortIds(): Set<Int> = ids("10791,10827,15143,15144,15145,15146,15147,15148,15149,15150,15151")
 
     /** math Class 11 Chapter 8 topics, in book order. */
     private fun math11Ch8Topics(): List<TopicDef> = listOf(
@@ -20693,10 +20713,10 @@ object TopicQuestions {
     private fun math11Ch8ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch8ChapterLongIds(): Set<Int> = ids("7448,7449,7450,7555,7556,7557,7558,7559,7560,7561,7562,7563")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch8ChapterShortIds(): Set<Int> = ids("15152,15153,15154,15155,15156,15157,15158,15159")
 
     /** math Class 11 Chapter 9 topics, in book order. */
     private fun math11Ch9Topics(): List<TopicDef> = listOf(
@@ -20725,10 +20745,10 @@ object TopicQuestions {
     private fun math11Ch9ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch9ChapterLongIds(): Set<Int> = ids("7451,7452,7453,7564,7565,7566,7567")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch9ChapterShortIds(): Set<Int> = ids("15160,15161,15162,15163,15164,15165")
 
     /** math Class 11 Chapter 10 topics, in book order. */
     private fun math11Ch10Topics(): List<TopicDef> = listOf(
@@ -20791,10 +20811,10 @@ object TopicQuestions {
     private fun math11Ch10ChapterMcqIds(): Set<Int> = ids("4656,4657")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch10ChapterLongIds(): Set<Int> = ids("5174")
+    private fun math11Ch10ChapterLongIds(): Set<Int> = ids("5174,7454,7455,7456,7568,7569,7570,7571,7572,7573,7574,7575,7576")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch10ChapterShortIds(): Set<Int> = ids("10792,10793,10797,10798,10799")
+    private fun math11Ch10ChapterShortIds(): Set<Int> = ids("10792,10793,10797,10798,10799,15166,15167,15168,15169,15170,15171,15172,15173")
 
     /** math Class 11 Chapter 11 topics, in book order. */
     private fun math11Ch11Topics(): List<TopicDef> = listOf(
@@ -20853,10 +20873,10 @@ object TopicQuestions {
     private fun math11Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch11ChapterLongIds(): Set<Int> = ids("7457,7458,7459,7577,7578,7579,7580")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch11ChapterShortIds(): Set<Int> = ids("15174,15175,15176,15177,15178")
 
     /** math Class 11 Chapter 12 topics, in book order. */
     private fun math11Ch12Topics(): List<TopicDef> = listOf(
@@ -20918,7 +20938,7 @@ object TopicQuestions {
     private fun math11Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch12ChapterLongIds(): Set<Int> = ids("7581,7582,7583,7584,7585,7586")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math11Ch12ChapterShortIds(): Set<Int> = ids("")
@@ -20987,10 +21007,10 @@ object TopicQuestions {
     private fun math11Ch13ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch13ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch13ChapterLongIds(): Set<Int> = ids("7460,7461,7462,7463,7464,7587,7588,7589,7590,7591")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch13ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch13ChapterShortIds(): Set<Int> = ids("15179,15180,15181,15182,15183,15184,15185")
 
     /** math Class 11 Chapter 14 topics, in book order. */
     private fun math11Ch14Topics(): List<TopicDef> = listOf(
@@ -21063,10 +21083,10 @@ object TopicQuestions {
     private fun math11Ch14ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math11Ch14ChapterLongIds(): Set<Int> = ids("")
+    private fun math11Ch14ChapterLongIds(): Set<Int> = ids("7465,7466,7467,7468,7469,7592,7593,7594,7595,7596,7597,7598,7599,7600,7601,7602,7603")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math11Ch14ChapterShortIds(): Set<Int> = ids("")
+    private fun math11Ch14ChapterShortIds(): Set<Int> = ids("15186,15187,15188,15189,15190,15191,15192,15193")
 
     /** physics Class 11 Chapter 1 topics, in book order. */
     private fun phy11Ch1Topics(): List<TopicDef> = listOf(
@@ -21135,7 +21155,7 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch1ChapterMcqIds(): Set<Int> = ids("")
+    private fun phy11Ch1ChapterMcqIds(): Set<Int> = ids("8213")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun phy11Ch1ChapterLongIds(): Set<Int> = ids("3259,3261")
@@ -21258,7 +21278,7 @@ object TopicQuestions {
     private fun phy11Ch2ChapterMcqIds(): Set<Int> = ids("5160,5170,5181,5191,5194,5195,5650,5681,5690,5691")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch2ChapterLongIds(): Set<Int> = ids("3306")
+    private fun phy11Ch2ChapterLongIds(): Set<Int> = ids("3306,7604")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy11Ch2ChapterShortIds(): Set<Int> = ids("6210,6213,10879,10880,10946,10948,10956,10957,10963,10964,11063,11064")
@@ -21417,10 +21437,10 @@ object TopicQuestions {
     private fun phy11Ch4ChapterMcqIds(): Set<Int> = ids("90,92,4321,5269,5279,5280,5281,5282,5283,5284,5285,5286,5287,5288,5289,5626,5718,5719,5720,5727,5729,5730")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch4ChapterLongIds(): Set<Int> = ids("3351,3355,3356,5199,5238,5333")
+    private fun phy11Ch4ChapterLongIds(): Set<Int> = ids("3351,3355,3356,5199,5238,5333,7605,7606")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun phy11Ch4ChapterShortIds(): Set<Int> = ids("6249,10327,10971,11170")
+    private fun phy11Ch4ChapterShortIds(): Set<Int> = ids("6249,10327,10971,11170,15208")
 
     /** physics Class 11 Chapter 5 topics, in book order. */
     private fun phy11Ch5Topics(): List<TopicDef> = listOf(
@@ -21675,7 +21695,7 @@ object TopicQuestions {
     private fun phy11Ch6ChapterMcqIds(): Set<Int> = ids("163,169,5555,5605,6184")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch6ChapterLongIds(): Set<Int> = ids("5015,5211")
+    private fun phy11Ch6ChapterLongIds(): Set<Int> = ids("5015,5211,7607,7608")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy11Ch6ChapterShortIds(): Set<Int> = ids("6280,10926,11024,11031,11229")
@@ -21803,7 +21823,7 @@ object TopicQuestions {
     private fun phy11Ch7ChapterMcqIds(): Set<Int> = ids("5439,5443,5444,5445,5450,5767,5790")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch7ChapterLongIds(): Set<Int> = ids("3438,5268")
+    private fun phy11Ch7ChapterLongIds(): Set<Int> = ids("3438,5268,7609,7610,7611,7612,7613")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy11Ch7ChapterShortIds(): Set<Int> = ids("10910,11107,11111,11208")
@@ -21885,10 +21905,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch8ChapterMcqIds(): Set<Int> = ids("5530,6724")
+    private fun phy11Ch8ChapterMcqIds(): Set<Int> = ids("5530,6724,8214")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch8ChapterLongIds(): Set<Int> = ids("3445,3457,5039,5042")
+    private fun phy11Ch8ChapterLongIds(): Set<Int> = ids("3445,3457,5039,5042,7614,7615,7616,7617")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy11Ch8ChapterShortIds(): Set<Int> = ids("6319,11116")
@@ -22170,7 +22190,7 @@ object TopicQuestions {
     private fun phy11Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch10ChapterLongIds(): Set<Int> = ids("3517,3535,5065")
+    private fun phy11Ch10ChapterLongIds(): Set<Int> = ids("3517,3535,5065,7618")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy11Ch10ChapterShortIds(): Set<Int> = ids("6354")
@@ -22228,7 +22248,7 @@ object TopicQuestions {
     private fun phy11Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch11ChapterLongIds(): Set<Int> = ids("5070")
+    private fun phy11Ch11ChapterLongIds(): Set<Int> = ids("5070,7619,7620,7621,7622,7623,7624,7625")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun phy11Ch11ChapterShortIds(): Set<Int> = ids("")
@@ -22353,10 +22373,10 @@ object TopicQuestions {
     private fun phy11Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun phy11Ch12ChapterLongIds(): Set<Int> = ids("5085")
+    private fun phy11Ch12ChapterLongIds(): Set<Int> = ids("5085,7626,7627,7628,7629")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun phy11Ch12ChapterShortIds(): Set<Int> = ids("6377")
+    private fun phy11Ch12ChapterShortIds(): Set<Int> = ids("6377,15209")
 
     /** tarjuma-tul-quran Class 11 Chapter 1 topics, in book order. */
     private fun tarj11Ch1Topics(): List<TopicDef> = listOf(
@@ -22460,7 +22480,7 @@ object TopicQuestions {
     private fun tarj11Ch1ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun tarj11Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun tarj11Ch1ChapterShortIds(): Set<Int> = ids("15210,15211,15212")
 
     /** tarjuma-tul-quran Class 11 Chapter 2 topics, in book order. */
     private fun tarj11Ch2Topics(): List<TopicDef> = listOf(
@@ -22682,7 +22702,7 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun tarj11Ch4ChapterMcqIds(): Set<Int> = ids("")
+    private fun tarj11Ch4ChapterMcqIds(): Set<Int> = ids("8215")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun tarj11Ch4ChapterLongIds(): Set<Int> = ids("")
@@ -22711,10 +22731,10 @@ object TopicQuestions {
     private fun urdu11Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch1ChapterLongIds(): Set<Int> = ids("7630")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch1ChapterShortIds(): Set<Int> = ids("15213,15214")
 
     /** urdu Class 11 Chapter 2 topics, in book order. */
     private fun urdu11Ch2Topics(): List<TopicDef> = listOf(
@@ -22733,13 +22753,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch2ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch2ChapterMcqIds(): Set<Int> = ids("8216")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch2ChapterLongIds(): Set<Int> = ids("7631")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch2ChapterShortIds(): Set<Int> = ids("15215")
 
     /** urdu Class 11 Chapter 3 topics, in book order. */
     private fun urdu11Ch3Topics(): List<TopicDef> = listOf(
@@ -22760,10 +22780,10 @@ object TopicQuestions {
     private fun urdu11Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch3ChapterLongIds(): Set<Int> = ids("7632,7633,7634")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch3ChapterShortIds(): Set<Int> = ids("15216,15217,15218,15219,15220,15221,15222,15223")
 
     /** urdu Class 11 Chapter 4 topics, in book order. */
     private fun urdu11Ch4Topics(): List<TopicDef> = listOf(
@@ -22781,13 +22801,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch4ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch4ChapterMcqIds(): Set<Int> = ids("8217")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun urdu11Ch4ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch4ChapterShortIds(): Set<Int> = ids("15224,15225,15226,15227,15228")
 
     /** urdu Class 11 Chapter 5 topics, in book order. */
     private fun urdu11Ch5Topics(): List<TopicDef> = listOf(
@@ -22807,10 +22827,10 @@ object TopicQuestions {
     private fun urdu11Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch5ChapterLongIds(): Set<Int> = ids("7635")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch5ChapterShortIds(): Set<Int> = ids("15229,15230,15231,15232,15233,15234")
 
     /** urdu Class 11 Chapter 6 topics, in book order. */
     private fun urdu11Ch6Topics(): List<TopicDef> = listOf(
@@ -22834,7 +22854,7 @@ object TopicQuestions {
     private fun urdu11Ch6ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch6ChapterShortIds(): Set<Int> = ids("15235")
 
     /** urdu Class 11 Chapter 7 topics, in book order. */
     private fun urdu11Ch7Topics(): List<TopicDef> = listOf(
@@ -22879,10 +22899,10 @@ object TopicQuestions {
     private fun urdu11Ch8ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch8ChapterLongIds(): Set<Int> = ids("7636,7637")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch8ChapterShortIds(): Set<Int> = ids("15236,15237,15238")
 
     /** urdu Class 11 Chapter 9 topics, in book order. */
     private fun urdu11Ch9Topics(): List<TopicDef> = listOf(
@@ -22902,13 +22922,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch9ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch9ChapterMcqIds(): Set<Int> = ids("8218,8219")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch9ChapterLongIds(): Set<Int> = ids("7638")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch9ChapterShortIds(): Set<Int> = ids("15239,15240,15241,15242,15243")
 
     /** urdu Class 11 Chapter 10 topics, in book order. */
     private fun urdu11Ch10Topics(): List<TopicDef> = listOf(
@@ -22928,13 +22948,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch10ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch10ChapterMcqIds(): Set<Int> = ids("8220")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun urdu11Ch10ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch10ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch10ChapterShortIds(): Set<Int> = ids("15244,15245,15246,15247")
 
     /** urdu Class 11 Chapter 11 topics, in book order. */
     private fun urdu11Ch11Topics(): List<TopicDef> = listOf(
@@ -22952,13 +22972,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch11ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch11ChapterMcqIds(): Set<Int> = ids("8221")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun urdu11Ch11ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch11ChapterShortIds(): Set<Int> = ids("15248,15249,15250,15251")
 
     /** urdu Class 11 Chapter 12 topics, in book order. */
     private fun urdu11Ch12Topics(): List<TopicDef> = listOf(
@@ -22982,7 +23002,7 @@ object TopicQuestions {
     private fun urdu11Ch12ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch12ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch12ChapterShortIds(): Set<Int> = ids("15252,15253,15254,15255,15256,15257,15258,15259,15260")
 
     /** urdu Class 11 Chapter 13 topics, in book order. */
     private fun urdu11Ch13Topics(): List<TopicDef> = listOf(
@@ -23000,13 +23020,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch13ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch13ChapterMcqIds(): Set<Int> = ids("8222,8223,8224")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch13ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch13ChapterLongIds(): Set<Int> = ids("7639")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch13ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch13ChapterShortIds(): Set<Int> = ids("15261,15262,15263,15264,15265")
 
     /** urdu Class 11 Chapter 14 topics, in book order. */
     private fun urdu11Ch14Topics(): List<TopicDef> = listOf(
@@ -23026,13 +23046,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch14ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch14ChapterMcqIds(): Set<Int> = ids("8225,8226")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch14ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch14ChapterLongIds(): Set<Int> = ids("7640,7641,7642,7643")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch14ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch14ChapterShortIds(): Set<Int> = ids("15266,15267,15268,15269,15270,15271,15272")
 
     /** urdu Class 11 Chapter 15 topics, in book order. */
     private fun urdu11Ch15Topics(): List<TopicDef> = listOf(
@@ -23054,10 +23074,10 @@ object TopicQuestions {
     private fun urdu11Ch15ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch15ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch15ChapterLongIds(): Set<Int> = ids("7644")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch15ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch15ChapterShortIds(): Set<Int> = ids("15273,15274")
 
     /** urdu Class 11 Chapter 16 topics, in book order. */
     private fun urdu11Ch16Topics(): List<TopicDef> = listOf(
@@ -23077,13 +23097,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch16ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch16ChapterMcqIds(): Set<Int> = ids("8227,8228")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch16ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch16ChapterLongIds(): Set<Int> = ids("7645")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch16ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch16ChapterShortIds(): Set<Int> = ids("15275")
 
     /** urdu Class 11 Chapter 17 topics, in book order. */
     private fun urdu11Ch17Topics(): List<TopicDef> = listOf(
@@ -23103,13 +23123,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch17ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch17ChapterMcqIds(): Set<Int> = ids("8229,8230,8231")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun urdu11Ch17ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch17ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch17ChapterShortIds(): Set<Int> = ids("15276,15277,15278,15279,15280,15281,15282,15283")
 
     /** urdu Class 11 Chapter 18 topics, in book order. */
     private fun urdu11Ch18Topics(): List<TopicDef> = listOf(
@@ -23129,13 +23149,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch18ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch18ChapterMcqIds(): Set<Int> = ids("8232")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun urdu11Ch18ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch18ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch18ChapterShortIds(): Set<Int> = ids("15284,15285,15286,15287,15288,15289,15290")
 
     /** urdu Class 11 Chapter 19 topics, in book order. */
     private fun urdu11Ch19Topics(): List<TopicDef> = listOf(
@@ -23154,13 +23174,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch19ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch19ChapterMcqIds(): Set<Int> = ids("8233")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun urdu11Ch19ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch19ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch19ChapterShortIds(): Set<Int> = ids("15291,15292,15293,15294,15295,15296,15297")
 
     /** urdu Class 11 Chapter 20 topics, in book order. */
     private fun urdu11Ch20Topics(): List<TopicDef> = listOf(
@@ -23180,13 +23200,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch20ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch20ChapterMcqIds(): Set<Int> = ids("8234")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun urdu11Ch20ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch20ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch20ChapterShortIds(): Set<Int> = ids("15298,15299,15300,15301,15302,15303,15304,15305,15306,15307,15308,15309")
 
     /** urdu Class 11 Chapter 21 topics, in book order. */
     private fun urdu11Ch21Topics(): List<TopicDef> = listOf(
@@ -23210,7 +23230,7 @@ object TopicQuestions {
     private fun urdu11Ch21ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch21ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch21ChapterShortIds(): Set<Int> = ids("15310,15311,15312,15313,15314,15315,15316,15317,15318,15319,15320,15321,15322,15323,15324,15325,15326")
 
     /** urdu Class 11 Chapter 22 topics, in book order. */
     private fun urdu11Ch22Topics(): List<TopicDef> = listOf(
@@ -23229,13 +23249,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch22ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu11Ch22ChapterMcqIds(): Set<Int> = ids("8235,8236,8237,8238")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch22ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu11Ch22ChapterLongIds(): Set<Int> = ids("7646")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu11Ch22ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu11Ch22ChapterShortIds(): Set<Int> = ids("15327,15328,15329,15330,15331,15332,15333,15334,15335,15336,15337,15338,15339")
 
     /** urdu Class 11 Chapter 23 topics, in book order. */
     private fun urdu11Ch23Topics(): List<TopicDef> = listOf(
@@ -23397,13 +23417,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch14ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch14ChapterMcqIds(): Set<Int> = ids("7839,7840,7841,7842,7843,7844,7845,7846,7847,7848")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch14ChapterLongIds(): Set<Int> = ids("")
+    private fun bio12Ch14ChapterLongIds(): Set<Int> = ids("7647,7648,7649,7650,7651,7652,7653")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio12Ch14ChapterShortIds(): Set<Int> = ids("")
+    private fun bio12Ch14ChapterShortIds(): Set<Int> = ids("15340,15341")
 
     /** biology Class 12 Chapter 15 topics, in book order. */
     private fun bio12Ch15Topics(): List<TopicDef> = listOf(
@@ -23514,13 +23534,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch15ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch15ChapterMcqIds(): Set<Int> = ids("7849,7850,7851,7852,7853,7854,7855,7856,7857,7858,7859,7860,7861,7862,7863")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch15ChapterLongIds(): Set<Int> = ids("3912,3917")
+    private fun bio12Ch15ChapterLongIds(): Set<Int> = ids("3912,3917,7654,7655,7656,7657,7658,7659,7660,7661,7662,7663,7664,7665,7666,7667,7668,7669,7670,7671")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio12Ch15ChapterShortIds(): Set<Int> = ids("8990,8991,8992")
+    private fun bio12Ch15ChapterShortIds(): Set<Int> = ids("8990,8991,8992,15342")
 
     /** biology Class 12 Chapter 16 topics, in book order. */
     private fun bio12Ch16Topics(): List<TopicDef> = listOf(
@@ -23560,10 +23580,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch16ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch16ChapterMcqIds(): Set<Int> = ids("7864,7865,7866,7867,7868,7869,7870,7871,7872,7873")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch16ChapterLongIds(): Set<Int> = ids("4013")
+    private fun bio12Ch16ChapterLongIds(): Set<Int> = ids("4013,7672,7673,7674,7675,7676,7677")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio12Ch16ChapterShortIds(): Set<Int> = ids("")
@@ -23681,13 +23701,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch18ChapterMcqIds(): Set<Int> = ids("397")
+    private fun bio12Ch18ChapterMcqIds(): Set<Int> = ids("397,7874,7875,7876,7877,7878,7879,7880,7881,7882,7883,7884,7885,7886,7887")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch18ChapterLongIds(): Set<Int> = ids("4121")
+    private fun bio12Ch18ChapterLongIds(): Set<Int> = ids("4121,7678,7679,7680,7681,7682,7683,7684,7685,7686,7687,7688,7689,7690,7691,7692,7693")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio12Ch18ChapterShortIds(): Set<Int> = ids("9083,9089,9098,9099")
+    private fun bio12Ch18ChapterShortIds(): Set<Int> = ids("9083,9089,9098,9099,15343,15344,15345")
 
     /** biology Class 12 Chapter 19 topics, in book order. */
     private fun bio12Ch19Topics(): List<TopicDef> = listOf(
@@ -23774,10 +23794,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch19ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch19ChapterMcqIds(): Set<Int> = ids("7888,7889,7890,7891,7892,7893,7894,7895,7896,7897,7898,7899,7900,7901,7902,7903,7904,7905,7906")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch19ChapterLongIds(): Set<Int> = ids("")
+    private fun bio12Ch19ChapterLongIds(): Set<Int> = ids("7694,7695,7696,7697,7698,7699,7700,7701,7702,7703,7704,7705,7706,7707,7708,7709,7710,7711")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio12Ch19ChapterShortIds(): Set<Int> = ids("")
@@ -23834,13 +23854,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch20ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch20ChapterMcqIds(): Set<Int> = ids("7907,7908,7909,7910,7911,7912,7913,7914,7915,7916")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch20ChapterLongIds(): Set<Int> = ids("")
+    private fun bio12Ch20ChapterLongIds(): Set<Int> = ids("7712,7713,7714,7715,7716,7717")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio12Ch20ChapterShortIds(): Set<Int> = ids("")
+    private fun bio12Ch20ChapterShortIds(): Set<Int> = ids("15346")
 
     /** biology Class 12 Chapter 21 topics, in book order. */
     private fun bio12Ch21Topics(): List<TopicDef> = listOf(
@@ -23883,13 +23903,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch21ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch21ChapterMcqIds(): Set<Int> = ids("7917,7918,7919,7920,7921,7922,7923,7924,7925,7926")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch21ChapterLongIds(): Set<Int> = ids("")
+    private fun bio12Ch21ChapterLongIds(): Set<Int> = ids("7718,7719,7720,7721,7722,7723,7724,7725")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio12Ch21ChapterShortIds(): Set<Int> = ids("")
+    private fun bio12Ch21ChapterShortIds(): Set<Int> = ids("15347")
 
     /** biology Class 12 Chapter 22 topics, in book order. */
     private fun bio12Ch22Topics(): List<TopicDef> = listOf(
@@ -23940,13 +23960,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch22ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch22ChapterMcqIds(): Set<Int> = ids("7927,7928,7929,7930,7931,7932,7933,7934")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch22ChapterLongIds(): Set<Int> = ids("")
+    private fun bio12Ch22ChapterLongIds(): Set<Int> = ids("7726,7727,7728")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio12Ch22ChapterShortIds(): Set<Int> = ids("")
+    private fun bio12Ch22ChapterShortIds(): Set<Int> = ids("15348")
 
     /** biology Class 12 Chapter 23 topics, in book order. */
     private fun bio12Ch23Topics(): List<TopicDef> = listOf(
@@ -23994,13 +24014,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch23ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch23ChapterMcqIds(): Set<Int> = ids("7935,7936,7937,7938,7939")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch23ChapterLongIds(): Set<Int> = ids("")
+    private fun bio12Ch23ChapterLongIds(): Set<Int> = ids("7729,7730,7731,7732")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio12Ch23ChapterShortIds(): Set<Int> = ids("")
+    private fun bio12Ch23ChapterShortIds(): Set<Int> = ids("15349")
 
     /** biology Class 12 Chapter 24 topics, in book order. */
     private fun bio12Ch24Topics(): List<TopicDef> = listOf(
@@ -24054,13 +24074,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch24ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch24ChapterMcqIds(): Set<Int> = ids("7940,7941,7942,7943,7944,7945,7946,7947,7948")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch24ChapterLongIds(): Set<Int> = ids("")
+    private fun bio12Ch24ChapterLongIds(): Set<Int> = ids("7733,7734,7735,7736,7737,7738,7739,7740,7741")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun bio12Ch24ChapterShortIds(): Set<Int> = ids("9278")
+    private fun bio12Ch24ChapterShortIds(): Set<Int> = ids("9278,15350")
 
     /** biology Class 12 Chapter 25 topics, in book order. */
     private fun bio12Ch25Topics(): List<TopicDef> = listOf(
@@ -24125,10 +24145,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch25ChapterMcqIds(): Set<Int> = ids("")
+    private fun bio12Ch25ChapterMcqIds(): Set<Int> = ids("7949,7950,7951,7952,7953,7954,7955,7956,7957,7958")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun bio12Ch25ChapterLongIds(): Set<Int> = ids("")
+    private fun bio12Ch25ChapterLongIds(): Set<Int> = ids("7742,7743,7744,7745,7746,7747,7748,7749")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun bio12Ch25ChapterShortIds(): Set<Int> = ids("9310")
@@ -24340,13 +24360,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch18ChapterMcqIds(): Set<Int> = ids("")
+    private fun chem12Ch18ChapterMcqIds(): Set<Int> = ids("7959")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun chem12Ch18ChapterLongIds(): Set<Int> = ids("5732")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch18ChapterShortIds(): Set<Int> = ids("")
+    private fun chem12Ch18ChapterShortIds(): Set<Int> = ids("15351")
 
     /** chemistry Class 12 Chapter 19 topics, in book order. */
     private fun chem12Ch19Topics(): List<TopicDef> = listOf(
@@ -24513,7 +24533,7 @@ object TopicQuestions {
     private fun chem12Ch20ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch20ChapterLongIds(): Set<Int> = ids("5740")
+    private fun chem12Ch20ChapterLongIds(): Set<Int> = ids("5740,7750,7751")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem12Ch20ChapterShortIds(): Set<Int> = ids("")
@@ -24579,7 +24599,7 @@ object TopicQuestions {
     private fun chem12Ch21ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch21ChapterShortIds(): Set<Int> = ids("12637,12657,12662,12663,12667")
+    private fun chem12Ch21ChapterShortIds(): Set<Int> = ids("12637,12657,12662,12663,12667,15352")
 
     /** chemistry Class 12 Chapter 22 topics, in book order. */
     private fun chem12Ch22Topics(): List<TopicDef> = listOf(
@@ -24631,10 +24651,10 @@ object TopicQuestions {
     private fun chem12Ch22ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch22ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch22ChapterLongIds(): Set<Int> = ids("7752,7753,7754,7755,7756,7757")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch22ChapterShortIds(): Set<Int> = ids("")
+    private fun chem12Ch22ChapterShortIds(): Set<Int> = ids("15353,15354,15355,15356")
 
     /** chemistry Class 12 Chapter 23 topics, in book order. */
     private fun chem12Ch23Topics(): List<TopicDef> = listOf(
@@ -24707,10 +24727,10 @@ object TopicQuestions {
     private fun chem12Ch23ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch23ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch23ChapterLongIds(): Set<Int> = ids("7758")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch23ChapterShortIds(): Set<Int> = ids("")
+    private fun chem12Ch23ChapterShortIds(): Set<Int> = ids("15357")
 
     /** chemistry Class 12 Chapter 24 topics, in book order. */
     private fun chem12Ch24Topics(): List<TopicDef> = listOf(
@@ -24762,10 +24782,10 @@ object TopicQuestions {
     private fun chem12Ch24ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch24ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch24ChapterLongIds(): Set<Int> = ids("7759")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch24ChapterShortIds(): Set<Int> = ids("")
+    private fun chem12Ch24ChapterShortIds(): Set<Int> = ids("15358,15359")
 
     /** chemistry Class 12 Chapter 25 topics, in book order. */
     private fun chem12Ch25Topics(): List<TopicDef> = listOf(
@@ -24800,10 +24820,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch25ChapterMcqIds(): Set<Int> = ids("")
+    private fun chem12Ch25ChapterMcqIds(): Set<Int> = ids("7960,7961")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch25ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch25ChapterLongIds(): Set<Int> = ids("7760,7761")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem12Ch25ChapterShortIds(): Set<Int> = ids("")
@@ -24861,7 +24881,7 @@ object TopicQuestions {
     private fun chem12Ch26ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch26ChapterShortIds(): Set<Int> = ids("")
+    private fun chem12Ch26ChapterShortIds(): Set<Int> = ids("15360")
 
     /** chemistry Class 12 Chapter 27 topics, in book order. */
     private fun chem12Ch27Topics(): List<TopicDef> = listOf(
@@ -24913,7 +24933,7 @@ object TopicQuestions {
     private fun chem12Ch27ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch27ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch27ChapterLongIds(): Set<Int> = ids("7762")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem12Ch27ChapterShortIds(): Set<Int> = ids("")
@@ -24958,10 +24978,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch28ChapterMcqIds(): Set<Int> = ids("")
+    private fun chem12Ch28ChapterMcqIds(): Set<Int> = ids("7962")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch28ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch28ChapterLongIds(): Set<Int> = ids("7763,7764,7765")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun chem12Ch28ChapterShortIds(): Set<Int> = ids("")
@@ -25078,10 +25098,10 @@ object TopicQuestions {
     private fun chem12Ch30ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch30ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch30ChapterLongIds(): Set<Int> = ids("7766,7767")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch30ChapterShortIds(): Set<Int> = ids("")
+    private fun chem12Ch30ChapterShortIds(): Set<Int> = ids("15361")
 
     /** chemistry Class 12 Chapter 31 topics, in book order. */
     private fun chem12Ch31Topics(): List<TopicDef> = listOf(
@@ -25265,10 +25285,10 @@ object TopicQuestions {
     private fun chem12Ch32ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch32ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch32ChapterLongIds(): Set<Int> = ids("7768,7769")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch32ChapterShortIds(): Set<Int> = ids("")
+    private fun chem12Ch32ChapterShortIds(): Set<Int> = ids("15362")
 
     /** chemistry Class 12 Chapter 33 topics, in book order. */
     private fun chem12Ch33Topics(): List<TopicDef> = listOf(
@@ -25331,13 +25351,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch33ChapterMcqIds(): Set<Int> = ids("")
+    private fun chem12Ch33ChapterMcqIds(): Set<Int> = ids("7963")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun chem12Ch33ChapterLongIds(): Set<Int> = ids("")
+    private fun chem12Ch33ChapterLongIds(): Set<Int> = ids("7770,7771")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun chem12Ch33ChapterShortIds(): Set<Int> = ids("")
+    private fun chem12Ch33ChapterShortIds(): Set<Int> = ids("15363,15364,15365,15366")
 
     /** computer science Class 12 Chapter 1 topics, in book order. */
     private fun cs12Ch1Topics(): List<TopicDef> = listOf(
@@ -25992,13 +26012,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch1ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch1ChapterMcqIds(): Set<Int> = ids("7964,7965,7966,7967,7968,7969,7970,7971")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun eng12Ch1ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch1ChapterShortIds(): Set<Int> = ids("15367,15368,15369,15370,15371,15372,15373,15374,15375,15376,15377,15378")
 
     /** english Class 12 Chapter 2 topics, in book order. */
     private fun eng12Ch2Topics(): List<TopicDef> = listOf(
@@ -26061,13 +26081,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch2ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch2ChapterMcqIds(): Set<Int> = ids("7972,7973,7974,7975,7976,7977,7978,7979,7980,7981")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch2ChapterLongIds(): Set<Int> = ids("7772,7773")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch2ChapterShortIds(): Set<Int> = ids("15379,15380,15381,15382,15383,15384,15385,15386,15387,15388,15389,15390,15391")
 
     /** english Class 12 Chapter 3 topics, in book order. */
     private fun eng12Ch3Topics(): List<TopicDef> = listOf(
@@ -26130,13 +26150,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch3ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch3ChapterMcqIds(): Set<Int> = ids("7982,7983,7984,7985,7986,7987,7988,7989")
 
     /** Longs that belong to no topic (shown at chapter level). */
     private fun eng12Ch3ChapterLongIds(): Set<Int> = ids("")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch3ChapterShortIds(): Set<Int> = ids("15392,15393,15394,15395,15396,15397,15398,15399,15400,15401,15402,15403,15404,15405,15406")
 
     /** english Class 12 Chapter 4 topics, in book order. */
     private fun eng12Ch4Topics(): List<TopicDef> = listOf(
@@ -26192,13 +26212,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch4ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch4ChapterMcqIds(): Set<Int> = ids("7990,7991,7992,7993,7994,7995,7996,7997")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch4ChapterLongIds(): Set<Int> = ids("7774")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch4ChapterShortIds(): Set<Int> = ids("15407,15408,15409,15410,15411,15412,15413,15414,15415,15416,15417,15418,15419,15420")
 
     /** english Class 12 Chapter 5 topics, in book order. */
     private fun eng12Ch5Topics(): List<TopicDef> = listOf(
@@ -26247,13 +26267,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch5ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch5ChapterMcqIds(): Set<Int> = ids("7998,7999,8000,8001,8002")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch5ChapterLongIds(): Set<Int> = ids("7775")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch5ChapterShortIds(): Set<Int> = ids("15421,15422,15423,15424,15425,15426,15427,15428,15429,15430,15431")
 
     /** english Class 12 Chapter 6 topics, in book order. */
     private fun eng12Ch6Topics(): List<TopicDef> = listOf(
@@ -26288,13 +26308,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch6ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch6ChapterMcqIds(): Set<Int> = ids("8003,8004,8005,8006,8007")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch6ChapterLongIds(): Set<Int> = ids("7776")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch6ChapterShortIds(): Set<Int> = ids("15432,15433,15434,15435,15436,15437,15438,15439")
 
     /** english Class 12 Chapter 7 topics, in book order. */
     private fun eng12Ch7Topics(): List<TopicDef> = listOf(
@@ -26357,13 +26377,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch7ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch7ChapterMcqIds(): Set<Int> = ids("8008,8009,8010,8011,8012")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch7ChapterLongIds(): Set<Int> = ids("7777")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch7ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch7ChapterShortIds(): Set<Int> = ids("15440,15441,15442,15443,15444,15445,15446,15447,15448,15449")
 
     /** english Class 12 Chapter 8 topics, in book order. */
     private fun eng12Ch8Topics(): List<TopicDef> = listOf(
@@ -26398,13 +26418,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch8ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch8ChapterMcqIds(): Set<Int> = ids("8013,8014,8015,8016,8017")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch8ChapterLongIds(): Set<Int> = ids("7778")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch8ChapterShortIds(): Set<Int> = ids("15450,15451,15452,15453,15454,15455,15456,15457,15458")
 
     /** english Class 12 Chapter 9 topics, in book order. */
     private fun eng12Ch9Topics(): List<TopicDef> = listOf(
@@ -26439,13 +26459,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch9ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch9ChapterMcqIds(): Set<Int> = ids("8018,8019,8020,8021,8022")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch9ChapterLongIds(): Set<Int> = ids("7779,7780")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch9ChapterShortIds(): Set<Int> = ids("15459,15460,15461,15462,15463,15464,15465,15466,15467,15468")
 
     /** english Class 12 Chapter 10 topics, in book order. */
     private fun eng12Ch10Topics(): List<TopicDef> = listOf(
@@ -26480,13 +26500,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch10ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch10ChapterMcqIds(): Set<Int> = ids("8023,8024,8025,8026")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch10ChapterLongIds(): Set<Int> = ids("7781")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch10ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch10ChapterShortIds(): Set<Int> = ids("15469,15470,15471,15472,15473,15474,15475,15476,15477,15478")
 
     /** english Class 12 Chapter 11 topics, in book order. */
     private fun eng12Ch11Topics(): List<TopicDef> = listOf(
@@ -26521,13 +26541,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch11ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch11ChapterMcqIds(): Set<Int> = ids("8027,8028,8029,8030,8031,8032,8033,8034,8035,8036,8037,8038,8039,8040,8041,8042,8043")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch11ChapterLongIds(): Set<Int> = ids("7782,7783,7784")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch11ChapterShortIds(): Set<Int> = ids("15479,15480,15481,15482,15483,15484,15485,15486,15487,15488")
 
     /** english Class 12 Chapter 12 topics, in book order. */
     private fun eng12Ch12Topics(): List<TopicDef> = listOf(
@@ -26597,13 +26617,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch12ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch12ChapterMcqIds(): Set<Int> = ids("8044,8045,8046,8047,8048,8049,8050,8051,8052,8053,8054,8055,8056")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch12ChapterLongIds(): Set<Int> = ids("7785,7786")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch12ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch12ChapterShortIds(): Set<Int> = ids("15489,15490,15491,15492,15493,15494,15495,15496,15497,15498")
 
     /** english Class 12 Chapter 13 topics, in book order. */
     private fun eng12Ch13Topics(): List<TopicDef> = listOf(
@@ -26768,13 +26788,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch13ChapterMcqIds(): Set<Int> = ids("")
+    private fun eng12Ch13ChapterMcqIds(): Set<Int> = ids("8057,8058,8059,8060,8061,8062,8063,8064,8065,8066,8067,8068,8069,8070,8071,8072,8073,8074,8075,8076,8077,8078,8079,8080,8081")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun eng12Ch13ChapterLongIds(): Set<Int> = ids("")
+    private fun eng12Ch13ChapterLongIds(): Set<Int> = ids("7787,7788")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun eng12Ch13ChapterShortIds(): Set<Int> = ids("")
+    private fun eng12Ch13ChapterShortIds(): Set<Int> = ids("15499,15500,15501,15502,15503,15504,15505,15506,15507,15508,15509,15510,15511,15512,15513,15514,15515,15516,15517,15518,15519,15520,15521,15522,15523,15524,15525,15526,15527,15528,15529,15530,15531,15532,15533,15534")
 
     /** english Class 12 Chapter 14 topics, in book order. */
     private fun eng12OldUnit14Ch14Topics(): List<TopicDef> = listOf(
@@ -26965,10 +26985,10 @@ object TopicQuestions {
     private fun math12Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch1ChapterLongIds(): Set<Int> = ids("7789,7790")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math12Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun math12Ch1ChapterShortIds(): Set<Int> = ids("15535,15536")
 
     /** math Class 12 Chapter 2 topics, in book order. */
     private fun math12Ch2Topics(): List<TopicDef> = listOf(
@@ -27078,7 +27098,7 @@ object TopicQuestions {
     private fun math12Ch2ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch2ChapterLongIds(): Set<Int> = ids("7791,7792,7793,7794,7795,7796,7797,7798,7799,7800")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math12Ch2ChapterShortIds(): Set<Int> = ids("")
@@ -27147,10 +27167,10 @@ object TopicQuestions {
     private fun math12Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch3ChapterLongIds(): Set<Int> = ids("7801,7802,7803,7804,7805,7806,7807,7808,7809,7810,7811,7812,7813,7814,7815,7816,7817,7818,7819,7820,7821,7822,7823,7824,7825,7826,7827,7828,7829,7830,7831,7832,7833,7834,7835,7836,7837,7838,7839,7840")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math12Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun math12Ch3ChapterShortIds(): Set<Int> = ids("15537,15538,15539,15540,15541,15542,15543,15544,15545,15546,15547,15548,15549,15550,15551,15552,15553,15554,15555,15556,15557,15558,15559,15560,15561,15562,15563,15564,15565,15566,15567,15568,15569,15570,15571,15572,15573,15574,15575,15576,15577,15578,15579,15580,15581,15582,15583,15584,15585,15586,15587,15588,15589,15590,15591,15592,15593,15594,15595,15596,15597,15598,15599,15600,15601,15602,15603,15604,15605,15606,15607,15608,15609,15610,15611,15612,15613,15614,15615,15616,15617,15618,15619,15620,15621,15622,15623,15624,15625")
 
     /** math Class 12 Chapter 4 topics, in book order. */
     private fun math12Ch4Topics(): List<TopicDef> = listOf(
@@ -27188,10 +27208,10 @@ object TopicQuestions {
     private fun math12Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch4ChapterLongIds(): Set<Int> = ids("7841,7842,7843,7844,7845,7846,7847,7848,7849")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math12Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun math12Ch4ChapterShortIds(): Set<Int> = ids("15626,15627,15628,15629,15630,15631,15632,15633,15634,15635,15636,15637,15638,15639,15640,15641,15642,15643,15644,15645,15646,15647,15648,15649,15650,15651,15652,15653,15654")
 
     /** math Class 12 Chapter 5 topics, in book order. */
     private fun math12Ch5Topics(): List<TopicDef> = listOf(
@@ -27222,7 +27242,7 @@ object TopicQuestions {
     private fun math12Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch5ChapterLongIds(): Set<Int> = ids("7850,7851,7852,7853,7854,7855,7856,7857,7858,7859,7860,7861,7862,7863,7864,7865,7866,7867,7868,7869,7870,7871,7872,7873,7874,7875,7876,7877,7878,7879")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math12Ch5ChapterShortIds(): Set<Int> = ids("")
@@ -27277,10 +27297,10 @@ object TopicQuestions {
     private fun math12Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch6ChapterLongIds(): Set<Int> = ids("7880,7881,7882,7883,7884,7885,7886,7887,7888,7889,7890,7891,7892,7893,7894,7895,7896,7897,7898,7899,7900,7901,7902,7903,7904,7905,7906,7907,7908,7909")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math12Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun math12Ch6ChapterShortIds(): Set<Int> = ids("15655,15656,15657,15658,15659,15660,15661,15662,15663,15664,15665,15666,15667,15668,15669,15670,15671,15672,15673,15674,15675,15676,15677,15678,15679,15680,15681,15682,15683,15684,15685,15686,15687,15688,15689,15690,15691,15692,15693,15694,15695,15696,15697,15698")
 
     /** math Class 12 Chapter 7 topics, in book order. */
     private fun math12Ch7Topics(): List<TopicDef> = listOf(
@@ -27297,7 +27317,7 @@ object TopicQuestions {
     private fun math12Ch7ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch7ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch7ChapterLongIds(): Set<Int> = ids("7910,7911,7912,7913,7914")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math12Ch7ChapterShortIds(): Set<Int> = ids("")
@@ -27338,7 +27358,7 @@ object TopicQuestions {
     private fun math12Ch8ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch8ChapterLongIds(): Set<Int> = ids("7915,7916,7917,7918,7919,7920,7921,7922,7923,7924,7925,7926,7927,7928,7929,7930,7931,7932,7933,7934,7935,7936,7937,7938,7939")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun math12Ch8ChapterShortIds(): Set<Int> = ids("")
@@ -27365,10 +27385,10 @@ object TopicQuestions {
     private fun math12Ch9ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch9ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch9ChapterLongIds(): Set<Int> = ids("7940,7941,7942,7943,7944,7945,7946")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math12Ch9ChapterShortIds(): Set<Int> = ids("")
+    private fun math12Ch9ChapterShortIds(): Set<Int> = ids("15699,15700,15701,15702,15703,15704,15705,15706,15707,15708,15709,15710,15711,15712,15713,15714,15715,15716,15717,15718,15719,15720,15721,15722,15723,15724,15725,15726,15727,15728,15729,15730,15731,15732,15733")
 
     /** math Class 12 Chapter 10 topics, in book order. */
     private fun math12Ch10Topics(): List<TopicDef> = listOf(
@@ -27392,10 +27412,10 @@ object TopicQuestions {
     private fun math12Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch10ChapterLongIds(): Set<Int> = ids("7947,7948,7949,7950,7951,7952,7953,7954,7955,7956,7957,7958,7959,7960,7961")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math12Ch10ChapterShortIds(): Set<Int> = ids("")
+    private fun math12Ch10ChapterShortIds(): Set<Int> = ids("15734,15735,15736,15737,15738,15739,15740,15741,15742,15743,15744,15745")
 
     /** math Class 12 Chapter 11 topics, in book order. */
     private fun math12Ch11Topics(): List<TopicDef> = listOf(
@@ -27433,10 +27453,10 @@ object TopicQuestions {
     private fun math12Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun math12Ch11ChapterLongIds(): Set<Int> = ids("")
+    private fun math12Ch11ChapterLongIds(): Set<Int> = ids("7962,7963,7964,7965,7966,7967,7968,7969,7970")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun math12Ch11ChapterShortIds(): Set<Int> = ids("")
+    private fun math12Ch11ChapterShortIds(): Set<Int> = ids("15746,15747,15748,15749,15750,15751,15752,15753,15754,15755,15756,15757,15758")
 
     /** pak studies Class 12 Chapter 1 topics, in book order. */
     private fun pak12Ch1Topics(): List<TopicDef> = listOf(
@@ -27560,7 +27580,7 @@ object TopicQuestions {
     private fun pak12Ch1ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun pak12Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun pak12Ch1ChapterLongIds(): Set<Int> = ids("8050,8051,8052,8053,8054")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun pak12Ch1ChapterShortIds(): Set<Int> = ids("")
@@ -27729,10 +27749,10 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun pak12Ch2ChapterMcqIds(): Set<Int> = ids("")
+    private fun pak12Ch2ChapterMcqIds(): Set<Int> = ids("8161")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun pak12Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun pak12Ch2ChapterLongIds(): Set<Int> = ids("8055,8056")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun pak12Ch2ChapterShortIds(): Set<Int> = ids("")
@@ -27822,10 +27842,10 @@ object TopicQuestions {
     private fun pak12Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun pak12Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun pak12Ch3ChapterLongIds(): Set<Int> = ids("8057,8058,8059,8060")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun pak12Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun pak12Ch3ChapterShortIds(): Set<Int> = ids("16090,16091,16092,16093")
 
     /** pak studies Class 12 Chapter 4 topics, in book order. */
     private fun pak12Ch4Topics(): List<TopicDef> = listOf(
@@ -27888,13 +27908,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun pak12Ch4ChapterMcqIds(): Set<Int> = ids("")
+    private fun pak12Ch4ChapterMcqIds(): Set<Int> = ids("8162,8163,8164")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun pak12Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun pak12Ch4ChapterLongIds(): Set<Int> = ids("8061,8062,8063")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun pak12Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun pak12Ch4ChapterShortIds(): Set<Int> = ids("16094,16095,16096,16097,16098,16099,16100")
 
     /** pak studies Class 12 Chapter 5 topics, in book order. */
     private fun pak12Ch5Topics(): List<TopicDef> = listOf(
@@ -27988,10 +28008,10 @@ object TopicQuestions {
     private fun pak12Ch5ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun pak12Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun pak12Ch5ChapterLongIds(): Set<Int> = ids("8064,8065,8066,8067")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun pak12Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun pak12Ch5ChapterShortIds(): Set<Int> = ids("16101,16102,16103,16104,16105")
 
     /** pak studies Class 12 Chapter 6 topics, in book order. */
     private fun pak12Ch6Topics(): List<TopicDef> = listOf(
@@ -28057,10 +28077,10 @@ object TopicQuestions {
     private fun pak12Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun pak12Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun pak12Ch6ChapterLongIds(): Set<Int> = ids("8068,8069,8070,8071")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun pak12Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun pak12Ch6ChapterShortIds(): Set<Int> = ids("16106,16107,16108,16109,16110,16111")
 
     /** physics Class 12 Chapter 13 topics, in book order. */
     private fun phy12Ch13Topics(): List<TopicDef> = listOf(
@@ -28838,7 +28858,7 @@ object TopicQuestions {
     private fun stat12Ch10ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun stat12Ch10ChapterLongIds(): Set<Int> = ids("")
+    private fun stat12Ch10ChapterLongIds(): Set<Int> = ids("8072,8073,8074,8075,8076,8077,8078,8079,8080,8081,8082,8083,8084,8085,8086")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun stat12Ch10ChapterShortIds(): Set<Int> = ids("")
@@ -29006,7 +29026,7 @@ object TopicQuestions {
     private fun stat12Ch11ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun stat12Ch11ChapterLongIds(): Set<Int> = ids("5900,5901,5902,5903")
+    private fun stat12Ch11ChapterLongIds(): Set<Int> = ids("5900,5901,5902,5903,8087,8088,8089,8090,8091,8092,8093,8094,8095,8096,8097,8098,8099,8100,8101,8102,8103,8104,8105,8106,8107,8108,8109,8110,8111,8112,8113,8114,8115,8116,8117,8118,8119,8120,8121,8122,8123,8124")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun stat12Ch11ChapterShortIds(): Set<Int> = ids("12870,13144,13148")
@@ -29293,7 +29313,7 @@ object TopicQuestions {
     private fun stat12Ch14ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun stat12Ch14ChapterLongIds(): Set<Int> = ids("6072,6090,6094,6095,6101,6102")
+    private fun stat12Ch14ChapterLongIds(): Set<Int> = ids("6072,6090,6094,6095,6101,6102,8125,8126,8127,8128,8129,8130,8131,8132,8133,8134,8135,8136,8137,8138,8139,8140,8141,8142,8143,8144")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun stat12Ch14ChapterShortIds(): Set<Int> = ids("")
@@ -29376,7 +29396,7 @@ object TopicQuestions {
     private fun stat12Ch15ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun stat12Ch15ChapterLongIds(): Set<Int> = ids("6117")
+    private fun stat12Ch15ChapterLongIds(): Set<Int> = ids("6117,8145,8146,8147,8148,8149,8150,8151,8152,8153,8154,8155,8156,8157,8158,8159,8160,8161,8162,8163,8164,8165")
 
     /** Shorts that belong to no topic (shown at chapter level). */
     private fun stat12Ch15ChapterShortIds(): Set<Int> = ids("")
@@ -30584,13 +30604,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch1ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch1ChapterMcqIds(): Set<Int> = ids("8082,8083,8084,8085,8086")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch1ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch1ChapterLongIds(): Set<Int> = ids("7971,7972")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch1ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch1ChapterShortIds(): Set<Int> = ids("15759,15760,15761,15762,15763,15764,15765,15766,15767,15768,15769,15770,15771,15772,15773,15774,15775,15776,15777,15778,15779")
 
     /** urdu Class 12 Chapter 2 topics, in book order. */
     private fun urdu12Ch2Topics(): List<TopicDef> = listOf(
@@ -30604,13 +30624,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch2ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch2ChapterMcqIds(): Set<Int> = ids("8087,8088,8089,8090,8091")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch2ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch2ChapterLongIds(): Set<Int> = ids("7973,7974,7975")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch2ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch2ChapterShortIds(): Set<Int> = ids("15780,15781,15782,15783,15784,15785,15786,15787,15788,15789,15790,15791,15792,15793,15794,15795,15796,15797")
 
     /** urdu Class 12 Chapter 3 topics, in book order. */
     private fun urdu12Ch3Topics(): List<TopicDef> = listOf(
@@ -30627,10 +30647,10 @@ object TopicQuestions {
     private fun urdu12Ch3ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch3ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch3ChapterLongIds(): Set<Int> = ids("7976,7977,7978")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch3ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch3ChapterShortIds(): Set<Int> = ids("15798,15799,15800,15801,15802,15803,15804,15805,15806,15807,15808,15809,15810,15811,15812,15813")
 
     /** urdu Class 12 Chapter 4 topics, in book order. */
     private fun urdu12Ch4Topics(): List<TopicDef> = listOf(
@@ -30647,10 +30667,10 @@ object TopicQuestions {
     private fun urdu12Ch4ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch4ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch4ChapterLongIds(): Set<Int> = ids("7979,7980,7981")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch4ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch4ChapterShortIds(): Set<Int> = ids("15814,15815,15816,15817,15818,15819,15820,15821,15822,15823,15824,15825,15826,15827,15828,15829")
 
     /** urdu Class 12 Chapter 5 topics, in book order. */
     private fun urdu12Ch5Topics(): List<TopicDef> = listOf(
@@ -30664,13 +30684,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch5ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch5ChapterMcqIds(): Set<Int> = ids("8092")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch5ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch5ChapterLongIds(): Set<Int> = ids("7982,7983,7984,7985,7986")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch5ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch5ChapterShortIds(): Set<Int> = ids("15830,15831,15832,15833,15834,15835,15836,15837,15838,15839,15840,15841")
 
     /** urdu Class 12 Chapter 6 topics, in book order. */
     private fun urdu12Ch6Topics(): List<TopicDef> = listOf(
@@ -30687,10 +30707,30 @@ object TopicQuestions {
     private fun urdu12Ch6ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch6ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch6ChapterLongIds(): Set<Int> = ids("7987,7988,7989,7990")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch6ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch6ChapterShortIds(): Set<Int> = ids("15842,15843,15844,15845,15846,15847,15848,15849,15850")
+
+    /** urdu Class 12 Chapter 7 topics, in book order. */
+    private fun urdu12Ch7Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "7.1",
+            title = "محشر",
+            mcqIds = ids("8093,8094,8095,8096,8097"),
+            shortIds = ids("15851,15852,15853,15854,15855,15856,15857,15858,15859,15860,15861,15862,15863,15864,15865"),
+            longIds = ids("7991,7992,7993"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch7ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch7ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch7ChapterShortIds(): Set<Int> = ids("")
 
     /** urdu Class 12 Chapter 8 topics, in book order. */
     private fun urdu12Ch8Topics(): List<TopicDef> = listOf(
@@ -30704,13 +30744,73 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch8ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch8ChapterMcqIds(): Set<Int> = ids("8098")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch8ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch8ChapterLongIds(): Set<Int> = ids("7994,7995")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch8ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch8ChapterShortIds(): Set<Int> = ids("15866,15867,15868,15869,15870,15871,15872,15873,15874,15875")
+
+    /** urdu Class 12 Chapter 9 topics, in book order. */
+    private fun urdu12Ch9Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "9.1",
+            title = "سیر دوسرے درویش کی",
+            mcqIds = ids("8099,8100,8101,8102,8103"),
+            shortIds = ids("15876,15877,15878,15879,15880,15881,15882,15883,15884,15885,15886,15887,15888,15889,15890,15891,15892,15893,15894,15895,15896,15897,15898,15899,15900,15901"),
+            longIds = ids("7996,7997"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch9ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch9ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch9ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 10 topics, in book order. */
+    private fun urdu12Ch10Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "10.1",
+            title = "بہادر خان کی سرگزشت",
+            mcqIds = ids("8104,8105,8106,8107,8108"),
+            shortIds = ids("15902,15903,15904,15905,15906,15907,15908,15909,15910,15911,15912"),
+            longIds = ids("7998,7999"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch10ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch10ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch10ChapterShortIds(): Set<Int> = ids("")
+
+    /** urdu Class 12 Chapter 11 topics, in book order. */
+    private fun urdu12Ch11Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "11.1",
+            title = "حکیم احسن اللہ خان",
+            mcqIds = ids("8109,8110,8111,8112,8113,8114"),
+            shortIds = ids("15913,15914,15915,15916,15917,15918,15919,15920,15921,15922,15923,15924,15925,15926,15927,15928"),
+            longIds = ids("8000,8001,8002,8003,8004,8005"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch11ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch11ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch11ChapterShortIds(): Set<Int> = ids("")
 
     /** urdu Class 12 Chapter 12 topics, in book order. */
     private fun urdu12Ch12Topics(): List<TopicDef> = listOf(
@@ -30727,10 +30827,10 @@ object TopicQuestions {
     private fun urdu12Ch12ChapterMcqIds(): Set<Int> = ids("")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch12ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch12ChapterLongIds(): Set<Int> = ids("8006,8007,8008,8009")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch12ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch12ChapterShortIds(): Set<Int> = ids("15929,15930,15931,15932,15933,15934,15935,15936,15937,15938,15939,15940,15941,15942,15943")
 
     /** urdu Class 12 Chapter 13 topics, in book order. */
     private fun urdu12Ch13Topics(): List<TopicDef> = listOf(
@@ -30744,13 +30844,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch13ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch13ChapterMcqIds(): Set<Int> = ids("8115,8116,8117,8118,8119")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch13ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch13ChapterLongIds(): Set<Int> = ids("8010,8011,8012,8013")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch13ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch13ChapterShortIds(): Set<Int> = ids("15944,15945,15946,15947,15948,15949,15950,15951,15952,15953,15954,15955,15956")
 
     /** urdu Class 12 Chapter 14 topics, in book order. */
     private fun urdu12Ch14Topics(): List<TopicDef> = listOf(
@@ -30764,13 +30864,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch14ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch14ChapterMcqIds(): Set<Int> = ids("8120,8121,8122,8123,8124")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch14ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch14ChapterLongIds(): Set<Int> = ids("8014,8015,8016")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch14ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch14ChapterShortIds(): Set<Int> = ids("15957,15958,15959,15960,15961,15962,15963,15964,15965,15966,15967,15968,15969,15970,15971,15972,15973,15974,15975,15976,15977,15978")
 
     /** urdu Class 12 Chapter 15 topics, in book order. */
     private fun urdu12Ch15Topics(): List<TopicDef> = listOf(
@@ -30784,13 +30884,33 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch15ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch15ChapterMcqIds(): Set<Int> = ids("8125,8126,8127,8128,8129")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch15ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch15ChapterLongIds(): Set<Int> = ids("8017,8018,8019,8020")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch15ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch15ChapterShortIds(): Set<Int> = ids("15979,15980,15981,15982,15983,15984,15985,15986,15987,15988,15989,15990,15991,15992,15993,15994")
+
+    /** urdu Class 12 Chapter 16 topics, in book order. */
+    private fun urdu12Ch16Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "16.1",
+            title = "نئی نسل کا نوحہ",
+            mcqIds = ids(""),
+            shortIds = ids("15995,15996,15997,15998,15999"),
+            longIds = ids("8021,8022,8023,8024,8025,8026"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch16ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch16ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch16ChapterShortIds(): Set<Int> = ids("")
 
     /** urdu Class 12 Chapter 17 topics, in book order. */
     private fun urdu12Ch17Topics(): List<TopicDef> = listOf(
@@ -30804,13 +30924,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch17ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch17ChapterMcqIds(): Set<Int> = ids("8130,8131,8132,8133,8134,8135")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch17ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch17ChapterLongIds(): Set<Int> = ids("8027,8028,8029,8030")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch17ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch17ChapterShortIds(): Set<Int> = ids("16000,16001,16002,16003,16004,16005,16006,16007,16008,16009,16010,16011,16012,16013,16014,16015,16016")
 
     /** urdu Class 12 Chapter 18 topics, in book order. */
     private fun urdu12Ch18Topics(): List<TopicDef> = listOf(
@@ -30824,13 +30944,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch18ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch18ChapterMcqIds(): Set<Int> = ids("8136,8137,8138,8139,8140")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch18ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch18ChapterLongIds(): Set<Int> = ids("8031")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch18ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch18ChapterShortIds(): Set<Int> = ids("16017,16018,16019,16020,16021,16022,16023,16024,16025,16026,16027,16028,16029,16030,16031,16032,16033,16034,16035")
 
     /** urdu Class 12 Chapter 19 topics, in book order. */
     private fun urdu12Ch19Topics(): List<TopicDef> = listOf(
@@ -30844,13 +30964,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch19ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch19ChapterMcqIds(): Set<Int> = ids("8141,8142,8143,8144,8145")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch19ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch19ChapterLongIds(): Set<Int> = ids("8032,8033,8034,8035")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch19ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch19ChapterShortIds(): Set<Int> = ids("16036,16037,16038,16039,16040,16041,16042,16043,16044,16045,16046")
 
     /** urdu Class 12 Chapter 20 topics, in book order. */
     private fun urdu12Ch20Topics(): List<TopicDef> = listOf(
@@ -30864,13 +30984,13 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch20ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch20ChapterMcqIds(): Set<Int> = ids("8146,8147,8148,8149,8150")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch20ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch20ChapterLongIds(): Set<Int> = ids("8036,8037,8038,8039,8040,8041")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch20ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch20ChapterShortIds(): Set<Int> = ids("16047,16048,16049,16050,16051,16052,16053,16054,16055,16056,16057,16058,16059,16060,16061,16062,16063,16064,16065,16066,16067,16068")
 
     /** urdu Class 12 Chapter 21 topics, in book order. */
     private fun urdu12Ch21Topics(): List<TopicDef> = listOf(
@@ -30884,13 +31004,33 @@ object TopicQuestions {
     )
 
     /** MCQs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch21ChapterMcqIds(): Set<Int> = ids("")
+    private fun urdu12Ch21ChapterMcqIds(): Set<Int> = ids("8151,8152,8153,8154,8155")
 
     /** Longs that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch21ChapterLongIds(): Set<Int> = ids("")
+    private fun urdu12Ch21ChapterLongIds(): Set<Int> = ids("8042,8043,8044,8045")
 
     /** Shorts that belong to no topic (shown at chapter level). */
-    private fun urdu12Ch21ChapterShortIds(): Set<Int> = ids("")
+    private fun urdu12Ch21ChapterShortIds(): Set<Int> = ids("16069,16070,16071,16072,16073,16074,16075")
+
+    /** urdu Class 12 Chapter 22 topics, in book order. */
+    private fun urdu12Ch22Topics(): List<TopicDef> = listOf(
+        TopicDef(
+            number = "22.1",
+            title = "محسن احسان",
+            mcqIds = ids("8156,8157,8158,8159,8160"),
+            shortIds = ids("16076,16077,16078,16079,16080,16081,16082,16083,16084,16085,16086,16087,16088,16089"),
+            longIds = ids("8046,8047,8048,8049"),
+        ),
+    )
+
+    /** MCQs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch22ChapterMcqIds(): Set<Int> = ids("")
+
+    /** Longs that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch22ChapterLongIds(): Set<Int> = ids("")
+
+    /** Shorts that belong to no topic (shown at chapter level). */
+    private fun urdu12Ch22ChapterShortIds(): Set<Int> = ids("")
 
     /** urdu Class 12 Chapter 23 topics, in book order. */
     private fun urdu12Ch23Topics(): List<TopicDef> = listOf(
@@ -31193,6 +31333,7 @@ object TopicQuestions {
                     7 -> gensci10Ch7Topics()
                     8 -> gensci10Ch8Topics()
                     9 -> gensci10Ch9Topics()
+                    10 -> gensci10Ch10Topics()
                     11 -> gensci10Ch11Topics()
                     else -> null
                 }
@@ -31597,16 +31738,22 @@ object TopicQuestions {
                     4 -> urdu12Ch4Topics()
                     5 -> urdu12Ch5Topics()
                     6 -> urdu12Ch6Topics()
+                    7 -> urdu12Ch7Topics()
                     8 -> urdu12Ch8Topics()
+                    9 -> urdu12Ch9Topics()
+                    10 -> urdu12Ch10Topics()
+                    11 -> urdu12Ch11Topics()
                     12 -> urdu12Ch12Topics()
                     13 -> urdu12Ch13Topics()
                     14 -> urdu12Ch14Topics()
                     15 -> urdu12Ch15Topics()
+                    16 -> urdu12Ch16Topics()
                     17 -> urdu12Ch17Topics()
                     18 -> urdu12Ch18Topics()
                     19 -> urdu12Ch19Topics()
                     20 -> urdu12Ch20Topics()
                     21 -> urdu12Ch21Topics()
+                    22 -> urdu12Ch22Topics()
                     23 -> urdu12Ch23Topics()
                     else -> null
                 }
@@ -31828,6 +31975,7 @@ object TopicQuestions {
                     7 -> gensci10Ch7ChapterMcqIds()
                     8 -> gensci10Ch8ChapterMcqIds()
                     9 -> gensci10Ch9ChapterMcqIds()
+                    10 -> gensci10Ch10ChapterMcqIds()
                     11 -> gensci10Ch11ChapterMcqIds()
                     else -> emptySet()
                 }
@@ -32232,16 +32380,22 @@ object TopicQuestions {
                     4 -> urdu12Ch4ChapterMcqIds()
                     5 -> urdu12Ch5ChapterMcqIds()
                     6 -> urdu12Ch6ChapterMcqIds()
+                    7 -> urdu12Ch7ChapterMcqIds()
                     8 -> urdu12Ch8ChapterMcqIds()
+                    9 -> urdu12Ch9ChapterMcqIds()
+                    10 -> urdu12Ch10ChapterMcqIds()
+                    11 -> urdu12Ch11ChapterMcqIds()
                     12 -> urdu12Ch12ChapterMcqIds()
                     13 -> urdu12Ch13ChapterMcqIds()
                     14 -> urdu12Ch14ChapterMcqIds()
                     15 -> urdu12Ch15ChapterMcqIds()
+                    16 -> urdu12Ch16ChapterMcqIds()
                     17 -> urdu12Ch17ChapterMcqIds()
                     18 -> urdu12Ch18ChapterMcqIds()
                     19 -> urdu12Ch19ChapterMcqIds()
                     20 -> urdu12Ch20ChapterMcqIds()
                     21 -> urdu12Ch21ChapterMcqIds()
+                    22 -> urdu12Ch22ChapterMcqIds()
                     23 -> urdu12Ch23ChapterMcqIds()
                     else -> emptySet()
                 }
@@ -32463,6 +32617,7 @@ object TopicQuestions {
                     7 -> gensci10Ch7ChapterLongIds()
                     8 -> gensci10Ch8ChapterLongIds()
                     9 -> gensci10Ch9ChapterLongIds()
+                    10 -> gensci10Ch10ChapterLongIds()
                     11 -> gensci10Ch11ChapterLongIds()
                     else -> emptySet()
                 }
@@ -32867,16 +33022,22 @@ object TopicQuestions {
                     4 -> urdu12Ch4ChapterLongIds()
                     5 -> urdu12Ch5ChapterLongIds()
                     6 -> urdu12Ch6ChapterLongIds()
+                    7 -> urdu12Ch7ChapterLongIds()
                     8 -> urdu12Ch8ChapterLongIds()
+                    9 -> urdu12Ch9ChapterLongIds()
+                    10 -> urdu12Ch10ChapterLongIds()
+                    11 -> urdu12Ch11ChapterLongIds()
                     12 -> urdu12Ch12ChapterLongIds()
                     13 -> urdu12Ch13ChapterLongIds()
                     14 -> urdu12Ch14ChapterLongIds()
                     15 -> urdu12Ch15ChapterLongIds()
+                    16 -> urdu12Ch16ChapterLongIds()
                     17 -> urdu12Ch17ChapterLongIds()
                     18 -> urdu12Ch18ChapterLongIds()
                     19 -> urdu12Ch19ChapterLongIds()
                     20 -> urdu12Ch20ChapterLongIds()
                     21 -> urdu12Ch21ChapterLongIds()
+                    22 -> urdu12Ch22ChapterLongIds()
                     23 -> urdu12Ch23ChapterLongIds()
                     else -> emptySet()
                 }
@@ -33098,6 +33259,7 @@ object TopicQuestions {
                     7 -> gensci10Ch7ChapterShortIds()
                     8 -> gensci10Ch8ChapterShortIds()
                     9 -> gensci10Ch9ChapterShortIds()
+                    10 -> gensci10Ch10ChapterShortIds()
                     11 -> gensci10Ch11ChapterShortIds()
                     else -> emptySet()
                 }
@@ -33502,16 +33664,22 @@ object TopicQuestions {
                     4 -> urdu12Ch4ChapterShortIds()
                     5 -> urdu12Ch5ChapterShortIds()
                     6 -> urdu12Ch6ChapterShortIds()
+                    7 -> urdu12Ch7ChapterShortIds()
                     8 -> urdu12Ch8ChapterShortIds()
+                    9 -> urdu12Ch9ChapterShortIds()
+                    10 -> urdu12Ch10ChapterShortIds()
+                    11 -> urdu12Ch11ChapterShortIds()
                     12 -> urdu12Ch12ChapterShortIds()
                     13 -> urdu12Ch13ChapterShortIds()
                     14 -> urdu12Ch14ChapterShortIds()
                     15 -> urdu12Ch15ChapterShortIds()
+                    16 -> urdu12Ch16ChapterShortIds()
                     17 -> urdu12Ch17ChapterShortIds()
                     18 -> urdu12Ch18ChapterShortIds()
                     19 -> urdu12Ch19ChapterShortIds()
                     20 -> urdu12Ch20ChapterShortIds()
                     21 -> urdu12Ch21ChapterShortIds()
+                    22 -> urdu12Ch22ChapterShortIds()
                     23 -> urdu12Ch23ChapterShortIds()
                     else -> emptySet()
                 }

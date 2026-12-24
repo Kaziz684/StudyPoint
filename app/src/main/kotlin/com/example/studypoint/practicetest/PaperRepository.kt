@@ -115,7 +115,11 @@ class PaperRepository {
                 chapterName = cell(row, iChName),
                 question = question,
                 answer = cell(row, iAnswer),
-                marks = cell(row, iMarks)
+                marks = cell(row, iMarks),
+                // Capture the exercise label now, on the raw sheet text:
+                // the Paper Generator strips it for display, and Exercise
+                // mode filtering on the stripped text matched nothing.
+                isExercise = AlpQuestions.hasExerciseLabel(question)
             )
         }
         return result

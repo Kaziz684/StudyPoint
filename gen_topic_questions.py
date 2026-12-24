@@ -189,10 +189,10 @@ for path in sorted(os.listdir(MAPS_DIR)):
     with open(os.path.join(MAPS_DIR, path), encoding="utf-8") as f:
         chapters.setdefault((cls, subj, ch), []).append((stem, json.load(f)))
 
-assert scanned == 509  # +isl10 7 maps (22 Dec 2026), scanned  # +urdu12 poetry 9 maps (22 Dec 2026)  # +eng12 ch1-6,8-12 (21 Dec 2026)
+assert scanned == 516  # +urdu12 ALP-deleted lesson maps 7,9,10,11,16,22 (24 Dec 2026)  # +gensci10 ch10 (24 Dec 2026)  # +isl10 7 maps (22 Dec 2026), scanned  # +urdu12 poetry 9 maps (22 Dec 2026)  # +eng12 ch1-6,8-12 (21 Dec 2026)
 assert sorted(excluded) == ["eng12_bank_essays", "eng12_mrchips",
                             "urdu12_letters"], excluded
-assert len(chapters) == 506 - 7  # +isl10 7 chapters (22 Dec 2026), len(chapters)  # eng12 new+old merges ch1-5,12,13
+assert len(chapters) == 513 - 7  # +isl10 7 chapters (22 Dec 2026), len(chapters)  # eng12 new+old merges ch1-5,12,13
 merges = {k: v for k, v in chapters.items() if len(v) > 1}
 assert sorted(merges.keys()) == [("12", "english", c) for c in (1, 2, 3, 4, 5, 12, 13)], merges
 for _c in (1, 2, 3, 4, 5, 12, 13):
@@ -362,13 +362,13 @@ for (cls, subj, ch) in sorted(chapters.keys(),
 # coordinators verified live, parent re-counted from the JSONs):
 # 457 files, 2,627 topics, 41,343 questions
 # (MCQ 21,371 / Short 13,644 / Long 6,328), ambiguous (282, 220, 161).
-assert tot_files == 506  # +isl10 7 maps (22 Dec 2026), tot_files  # +urdu12 poetry 9 maps (22 Dec 2026)  # +eng12 ch1-6,8-12 (21 Dec 2026)
-assert tot_topics == 2868  # +isl10 26 topics (22 Dec 2026), tot_topics  # +9 urdu12 poetry topics +23.6
+assert tot_files == 513  # +isl10 7 maps (22 Dec 2026), tot_files  # +urdu12 poetry 9 maps (22 Dec 2026)  # +eng12 ch1-6,8-12 (21 Dec 2026)
+assert tot_topics == 2875  # +isl10 26 topics (22 Dec 2026), tot_topics  # +9 urdu12 poetry topics +23.6
 assert (tot_mcq + tot_amb_mcq,
         tot_short + tot_amb_short,
-        tot_long + tot_amb_long) == (28514, 14188, 6496), (  # +tarjuma10 MCQ top-up 45 (22 Dec 2026)  # +chem11 top-up 589 MCQ (22 Dec 2026)  # +isl10 +302 MCQ/143 Short/12 Long (22 Dec 2026)  # +urdu12 poetry/imlai 110 MCQ (22 Dec 2026)  # +urdu11 top-up 118 MCQ/5 Short/9 Long (22 Dec 2026)
+        tot_long + tot_amb_long) == (28953, 15874, 7886), (  # +exercise Class 11 net-new 836 + Class 12 net-new 1617 (24 Dec 2026)  # +exercise Class 10 net-new 453 (24 Dec 2026)  # +exercise programme Class 9 net-new 609 (24 Dec 2026)  # +tarjuma10 MCQ top-up 45 (22 Dec 2026)  # +chem11 top-up 589 MCQ (22 Dec 2026)  # +isl10 +302 MCQ/143 Short/12 Long (22 Dec 2026)  # +urdu12 poetry/imlai 110 MCQ (22 Dec 2026)  # +urdu11 top-up 118 MCQ/5 Short/9 Long (22 Dec 2026)
     tot_mcq + tot_amb_mcq, tot_short + tot_amb_short, tot_long + tot_amb_long)
-assert (tot_amb_mcq, tot_amb_short, tot_amb_long) == (283, 220, 175), (  # +1 math11 inverse-function ambiguous
+assert (tot_amb_mcq, tot_amb_short, tot_amb_long) == (692, 1820, 1542), (  # +exercise Class 11/12 chapter-level (24 Dec 2026)  # +609 exercise chapter-level +1 tarj9 move (24 Dec 2026)
     tot_amb_mcq, tot_amb_short, tot_amb_long)
 
 

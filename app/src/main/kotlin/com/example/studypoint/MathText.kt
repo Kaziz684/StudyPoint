@@ -84,6 +84,36 @@ object MathText {
     private val SIGNED_NUMBER_RE = Regex("[+-]?\\d+(\\.\\d+)?")
     private val TRIPLE_FRACTION_RE = Regex("\\d+/\\d+/\\d+")
 
+    // ---- Notation guard (24 Dec 2026, maths + chemistry audits) ----
+    // Sheet text sometimes carries plain "cm2/cm3", "500pi", "pi/4" or unit
+    // fractions "g/mol", "mol/dm3" that no rule recognised, so they printed
+    // literally. Normalise ONLY the unambiguous forms to the unicode
+    // convention the rest of the sheet already uses. Deliberately NO bare
+    // "m2" rule (could be a variable) and NO bare "pi" -> pi-symbol rule
+    // (English words); digit-adjacent / slash-adjacent only.
+    private val UNIT_EXP_RE = Regex("\\b(cm|mm|km)([23])\\b")
+    private val PI_SLASH_RE = Regex("\\bpi/")
+    private val DIGIT_PI_RE = Regex("(\\d)pi\\b")
+    private val UNIT_PER_MOL_RE = Regex("\\b(g|kg|mg|kJ|J|cal|kcal)/mol\\b")
+    private val MOL_PER_VOL_RE = Regex("\\bmol/(dm3|dm\u00b3|cm3|cm\u00b3|L)\\b")
+
+    private fun guardPass(t: String): String {
+        var out = MOL_PER_VOL_RE.replace(t) { m ->
+            when (m.groupValues[1]) {
+                "dm3", "dm\u00b3" -> "mol dm\u207b\u00b3"
+                "cm3", "cm\u00b3" -> "mol cm\u207b\u00b3"
+                else -> "mol L\u207b\u00b9"
+            }
+        }
+        out = UNIT_PER_MOL_RE.replace(out) { m -> m.groupValues[1] + " mol\u207b\u00b9" }
+        out = UNIT_EXP_RE.replace(out) { m ->
+            m.groupValues[1] + if (m.groupValues[2] == "2") "\u00b2" else "\u00b3"
+        }
+        out = PI_SLASH_RE.replace(out, "\u03c0/")
+        out = DIGIT_PI_RE.replace(out) { m -> m.groupValues[1] + "\u03c0" }
+        return out
+    }
+
     /** Public entry point: sheet plain text -> renderable Spanned. */
     fun render(raw: String): Spanned = buildSpanned(toMarkup(raw))
 
@@ -287,7 +317,16 @@ object MathText {
                 }
                 val (num, ns) = grabBack(out, idx)
                 val (den, de) = grabFwd(out, idx + 1)
-                if (num.isNotEmpty() && den.isNotEmpty()) {
+                // Chemistry guard: "[NH\u2083]\u00b2 / ([N\u2082][H\u2082]\u00b3)" and
+                // "[NH3]^2 / ..." must not fraction-split on the exponent
+                // (the superscript/caret power is not a numerator), and a
+                // unit denominator (mol, dm\u00b3, cm\u00b3) is not a stacked
+                // fraction either. Leave the slash plain in those cases.
+                val numIsPower = num.isNotEmpty() && num.all { it in SUP || it in SUB }
+                val caretPower = ns > 0 && out[ns - 1] == '^'
+                val unitDen = den == "mol" || den == "dm\u00b3" || den == "cm\u00b3" ||
+                    den == "dm3" || den == "cm3"
+                if (num.isNotEmpty() && den.isNotEmpty() && !numIsPower && !caretPower && !unitDen) {
                     out = out.substring(0, ns) + MARK + "{" + num + "|" + den + "}" +
                         MARK + out.substring(de)
                     changed = true
@@ -321,7 +360,7 @@ object MathText {
 
     /** Core converter: returns (markup, tokenCount). Port of proto.py convert(). */
     private fun convert(t0: String): Pair<String, Int> {
-        val t = fracPass(t0)
+        val t = fracPass(guardPass(t0))
         val out = StringBuilder()
         var i = 0
         var n = 0
@@ -437,6 +476,12 @@ object MathText {
                         out.append("<r>").append(t[i + 1]).append("</r>"); n++; i += 2; continue
                     }
                     out.append(ch); i++; continue
+                }
+                ch == '_' && i > 0 && t[i - 1].isLetter() &&
+                    i + 1 < t.length && t[i + 1].isLetter() &&
+                    (i + 2 >= t.length || !t[i + 2].isLetterOrDigit()) -> {
+                    out.append("<b>").append(t[i + 1]).append("</b>")
+                    n++; i += 2; continue
                 }
                 ch == '(' -> {
                     val e = matchParen(t, i)

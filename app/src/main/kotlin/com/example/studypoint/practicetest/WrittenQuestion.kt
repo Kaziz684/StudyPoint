@@ -13,7 +13,16 @@ data class WrittenQuestion(
     val chapterName: String,
     val question: String,
     val answer: String,
-    val marks: String
+    val marks: String,
+    /**
+     * True when the raw sheet text carried a textbook exercise label
+     * ("Exercise 1.1 Q1(i):"). Captured at parse time in PaperRepository,
+     * BEFORE PaperGeneratorActivity.cleanPaperText strips that label for
+     * display — the Exercise mode filter must not depend on text that
+     * display cleaning has already removed (bug 24 Dec 2026: Exercise
+     * mode showed nothing for every subject).
+     */
+    val isExercise: Boolean = false
 ) {
     /** Display label used for chapter selection/filtering, e.g. "Chapter 12: Waves". */
     val chapterLabel: String
