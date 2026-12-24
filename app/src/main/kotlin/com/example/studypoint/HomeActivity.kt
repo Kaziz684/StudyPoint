@@ -744,7 +744,6 @@ fun HomeScreen(
                     // Connect with Us & Social Hub (Main Dashboard Only)
                     SectionTitle("Connect with Us & Social Hub")
                     SocialMediaHubSection(
-                        onFacebookClick = { SocialMediaManager.openFacebook(context) },
                         onWhatsAppClick = { SocialMediaManager.openWhatsApp(context) },
                         onYouTubeClick = { SocialMediaManager.openYouTubeChannel(context) }
                     )
@@ -2442,7 +2441,6 @@ fun YouTubeVideoCard(
 
 @Composable
 fun SocialMediaHubSection(
-    onFacebookClick: () -> Unit,
     onWhatsAppClick: () -> Unit,
     onYouTubeClick: () -> Unit
 ) {
@@ -2476,8 +2474,8 @@ fun SocialMediaHubSection(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // One row: WhatsApp, YouTube AND Facebook together (v2.0-125).
-            // Each chip takes a third of the width so the title and the
+            // One row: WhatsApp and YouTube together.
+            // Each chip takes half of the width so the title and the
             // subtitle each fit on a single line.
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -2503,15 +2501,6 @@ fun SocialMediaHubSection(
                     onClick = onYouTubeClick
                 )
 
-                SocialActionChip(
-                    modifier = Modifier.weight(1f),
-                    title = "Facebook",
-                    subtitle = "Official Page",
-                    iconRes = R.drawable.ic_facebook,
-                    bgColor = Color(0xFFEFF6FF),
-                    textColor = Color(0xFF1E3A8A),
-                    onClick = onFacebookClick
-                )
             }
         }
     }

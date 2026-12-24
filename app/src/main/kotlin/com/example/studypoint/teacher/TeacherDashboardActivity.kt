@@ -114,9 +114,6 @@ class TeacherDashboardActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnYouTube).setOnClickListener {
             com.example.studypoint.SocialMediaManager.openYouTubeChannel(this)
         }
-        findViewById<Button>(R.id.btnFacebook).setOnClickListener {
-            com.example.studypoint.SocialMediaManager.openFacebook(this)
-        }
         findViewById<LinearLayout>(R.id.cardQuote).setOnClickListener {
             handler.removeCallbacks(quoteTick)
             quoteIndex = (quoteIndex + 1) % quotes.size

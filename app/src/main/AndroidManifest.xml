@@ -9,7 +9,6 @@
     <!-- Package queries for social apps and YouTube deep linking -->
     <queries>
         <package android:name="com.google.android.youtube" />
-        <package android:name="com.facebook.katana" />
         <package android:name="com.whatsapp" />
         <package android:name="org.telegram.messenger" />
         <intent>

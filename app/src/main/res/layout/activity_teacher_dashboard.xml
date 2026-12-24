@@ -712,16 +712,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btnFacebook"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="#EFF6FF"
-                android:text="Facebook — Official Page"
-                android:textColor="@color/edu_text_primary"
-                android:textSize="12.5sp"
-                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView
