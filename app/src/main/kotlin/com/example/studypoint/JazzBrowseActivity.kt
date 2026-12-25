@@ -66,7 +66,7 @@ class JazzBrowseActivity : ComponentActivity() {
 
 // Jazz dark navy-blue palette
 private val JazzCard = Color(0xFF241547)
-private val JazzTile = Color(0xFF3A2A6E)
+private val JazzTile = Color(0xFF3B2F63)
 private val JazzYellow = Color(0xFFFFC400)
 private val JazzInk = Color(0xFF241547)
 private val JazzMuted = Color(0xFF8E8AA8)
@@ -676,7 +676,7 @@ private fun JazzCardView(
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1.3f)) {
                 Text(
-                    card.title, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                    card.title, fontSize = 15.sp, fontWeight = FontWeight.Bold,
                     color = JazzYellow, maxLines = 2, overflow = TextOverflow.Ellipsis
                 )
                 Text(card.subtitle, fontSize = 11.sp, color = Color(0xFFCFCBE8), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -684,7 +684,7 @@ private fun JazzCardView(
             Column(horizontalAlignment = Alignment.End, modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        card.rightTop, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                        card.rightTop, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                         color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
                     Spacer(Modifier.width(5.dp))
@@ -705,8 +705,8 @@ private fun JazzCardView(
                     modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp))
                         .background(JazzTile).padding(horizontal = 8.dp, vertical = 5.dp)
                 ) {
-                    Text(value, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(label, fontSize = 8.sp, color = Color(0xFFB9B4D8), maxLines = 1, softWrap = false)
+                    Text(value, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(label, fontSize = 9.sp, color = Color(0xFFB9B4D8), maxLines = 1, softWrap = false)
                 }
             }
         }
@@ -738,7 +738,7 @@ private fun JazzPillButton(label: String, background: Color, onClick: () -> Unit
         contentAlignment = Alignment.Center
     ) {
         Text(
-            label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = JazzInk,
+            label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = JazzInk,
             maxLines = 1, softWrap = false
         )
     }

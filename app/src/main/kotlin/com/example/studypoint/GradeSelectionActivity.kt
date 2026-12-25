@@ -61,7 +61,7 @@ class GradeSelectionActivity : ComponentActivity() {
 }
 
 private val GradeCard = Color(0xFF241547)
-private val GradeTile = Color(0xFF3A2A6E)
+private val GradeTile = Color(0xFF3B2F63)
 private val GradeYellow = Color(0xFFFFC400)
 private val GradeInk = Color(0xFF241547)
 private val GradeMuted = Color(0xFFCFCBE8)
@@ -131,7 +131,7 @@ private fun GradeSelectionScreen(onBack: () -> Unit, onSelect: (String) -> Unit)
                         }
                         Spacer(Modifier.height(10.dp))
                         Text(
-                            option.title, fontSize = 14.sp,
+                            option.title, fontSize = 15.sp,
                             fontWeight = FontWeight.Bold, color = GradeYellow,
                             maxLines = 1, softWrap = false
                         )
@@ -149,7 +149,7 @@ private fun GradeSelectionScreen(onBack: () -> Unit, onSelect: (String) -> Unit)
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                "Open", fontSize = 12.sp,
+                                "Open", fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold, color = GradeInk,
                                 maxLines = 1, softWrap = false
                             )
