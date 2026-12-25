@@ -72,6 +72,9 @@
             android:name=".SubjectsActivity"
             android:exported="false" />
         <activity
+            android:name=".JazzBrowseActivity"
+            android:exported="false" />
+        <activity
             android:name=".MaterialSelectionActivity"
             android:exported="false" />
         <activity

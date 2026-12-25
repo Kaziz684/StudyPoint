@@ -148,7 +148,7 @@ class HomeActivity : ComponentActivity() {
                             onWhatsApp = { openWhatsApp() },
                             onShare = { shareApp() },
                             onClassClick = { grade ->
-                                val intent = Intent(this, SubjectsActivity::class.java)
+                                val intent = Intent(this, JazzBrowseActivity::class.java)
                                 intent.putExtra("grade", grade)
                                 startActivity(intent)
                             }
@@ -171,7 +171,7 @@ class HomeActivity : ComponentActivity() {
                         onRetry = { recreate() },
                         onOpenSubjects = { grade ->
                             startActivity(
-                                Intent(this, SubjectsActivity::class.java)
+                                Intent(this, JazzBrowseActivity::class.java)
                                     .putExtra("grade", grade)
                             )
                         },

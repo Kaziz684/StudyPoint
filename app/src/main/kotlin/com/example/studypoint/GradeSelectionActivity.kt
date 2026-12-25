@@ -35,7 +35,7 @@ class GradeSelectionActivity : AppCompatActivity() {
         // the old hardcoded dark override is removed so it can show.
         recyclerView.layoutManager = GridLayoutManager(this, 2)
         recyclerView.adapter = GenericGridAdapter(grades, useWhiteCard = true) { item ->
-            val intent = Intent(this, SubjectsActivity::class.java)
+            val intent = Intent(this, JazzBrowseActivity::class.java)
             intent.putExtra("grade", item.id)
             startActivity(intent)
         }

@@ -40,7 +40,7 @@ class ClassAdapter(
         }
 
         holder.cardView.setOnClickListener {
-            val intent = Intent(context, SubjectsActivity::class.java)
+            val intent = Intent(context, JazzBrowseActivity::class.java)
             intent.putExtra("grade", className)
             intent.putExtra("class", className)
             context.startActivity(intent)
