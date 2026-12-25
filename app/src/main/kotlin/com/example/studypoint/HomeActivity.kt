@@ -1024,13 +1024,13 @@ fun DateTimeHeader() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Schedule, null, tint = Color(0xFF059669), modifier = Modifier.size(14.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(timeFmt.format(java.util.Date(nowMs)), fontSize = 11.5.sp, maxLines = 1, softWrap = false,, fontWeight = FontWeight.Bold, color = Color(0xFF065F46))
+                Text(timeFmt.format(java.util.Date(nowMs)), fontSize = 11.5.sp, maxLines = 1, softWrap = false, fontWeight = FontWeight.Bold, color = Color(0xFF065F46))
             }
             Box(modifier = Modifier.width(1.dp).height(16.dp).background(Color(0xFFA7F3D0)))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.CalendarMonth, null, tint = Color(0xFF059669), modifier = Modifier.size(14.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(dateFmt.format(java.util.Date(nowMs)), fontSize = 11.5.sp, maxLines = 1, softWrap = false,, fontWeight = FontWeight.Medium, color = Color(0xFF065F46))
+                Text(dateFmt.format(java.util.Date(nowMs)), fontSize = 11.5.sp, maxLines = 1, softWrap = false, fontWeight = FontWeight.Medium, color = Color(0xFF065F46))
             }
             if (hijriStr.isNotBlank()) {
                 Box(modifier = Modifier.width(1.dp).height(16.dp).background(Color(0xFFA7F3D0)))
