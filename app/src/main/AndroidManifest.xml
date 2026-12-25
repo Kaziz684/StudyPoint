@@ -103,6 +103,20 @@
             android:exported="false" />
 
         <activity
+            android:name=".teacher.TeacherToolsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".teacher.ClassMarksActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".teacher.ResultCardActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".teacher.MyPapersActivity"
             android:exported="false" />
 

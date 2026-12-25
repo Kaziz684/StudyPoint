@@ -93,6 +93,9 @@ class TeacherDashboardActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.cardPaper).setOnClickListener {
             startActivity(Intent(this, PaperGeneratorActivity::class.java))
         }
+        findViewById<LinearLayout>(R.id.cardTeacherTools).setOnClickListener {
+            startActivity(Intent(this, TeacherToolsActivity::class.java))
+        }
         findViewById<LinearLayout>(R.id.cardStudents).setOnClickListener {
             startActivity(Intent(this, StudentDataActivity::class.java))
         }
