@@ -159,7 +159,7 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
             "MCQs" -> "MCQs - Subjects"
             else -> "$material - Subjects"
         }
-        Level.CHAPTERS -> "$subject Notes"
+        Level.CHAPTERS -> "$subject ${materialLabel(material)}"
         Level.CHAPTER -> chapter?.title?.substringBefore(":")?.ifBlank { subject } ?: subject
     }
 
@@ -323,7 +323,12 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                     modifier = Modifier.height(48.dp).clip(RoundedCornerShape(50))
                         .background(if (favActive) JazzYellow else Color.White)
                         .border(1.5.dp, JazzInk, RoundedCornerShape(50))
-                        .clickable { favouritesOnly = !favouritesOnly }
+                        .clickable {
+                            if (favActive) {
+                                favouritesOnly = false
+                                filters = filters.copy(favouritesOnly = false)
+                            } else favouritesOnly = true
+                        }
                         .padding(horizontal = 14.dp)
                 ) {
                     Icon(Icons.Default.Favorite, null, tint = JazzInk, modifier = Modifier.size(15.dp))
@@ -341,8 +346,9 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
             val cards = buildCards(grade, level, category, material, subject, chapter)
             val favOnly = favouritesOnly || filters.favouritesOnly
             val visible = cards.filter { card ->
-                val key = favKey(grade, level, material, subject, card.id)
-                (query.isBlank() || card.title.contains(query, true) || card.subtitle.contains(query, true)) &&
+                val key = favKey(grade, level, material, subject, chapter?.id ?: "", card.id)
+                (query.isBlank() || card.title.contains(query, true) || card.subtitle.contains(query, true) ||
+                        card.rightTop.contains(query, true)) &&
                     (!favOnly || key in favourites) &&
                     (filters.chapter.isBlank() || level != Level.CHAPTERS ||
                         card.title.contains(filters.chapter, true))
@@ -366,7 +372,7 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(visible, key = { it.id }) { card ->
-                        val key = favKey(grade, level, material, subject, card.id)
+                        val key = favKey(grade, level, material, subject, chapter?.id ?: "", card.id)
                         JazzCardView(
                             card = card,
                             isFavourite = key in favourites,
@@ -427,8 +433,10 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
     }
 }
 
-private fun favKey(grade: String, level: Level, material: String, subject: String, id: String) =
-    "$grade|${level.name}|$material|$subject|$id"
+private fun favKey(
+    grade: String, level: Level, material: String, subject: String,
+    chapterId: String, id: String
+) = "$grade|${level.name}|$material|$subject|$chapterId|$id"
 
 private fun loadFavourites(context: Context): Set<String> =
     context.getSharedPreferences("jazz_favourites", Context.MODE_PRIVATE)
@@ -625,7 +633,10 @@ private fun openCard(
                     }
                     startNotes(context, grade, subject, "Notes", item)
                 }
-                card.id == "act_notes" -> startNotes(context, grade, subject, "Notes", chapter)
+                card.id == "act_notes" -> startNotes(
+                        context, grade, subject,
+                        if (material == "MCQs") "Notes" else material, chapter
+                    )
                 card.id == "act_mcqs" -> {
                     val num = chapter?.title?.filter { it.isDigit() }?.take(2) ?: ""
                     startQuiz(context, grade, subject, if (num.isBlank()) "" else "Chapter $num")

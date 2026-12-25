@@ -6,7 +6,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_role_card"
+    android:background="@drawable/pg_jazz_card"
     android:orientation="horizontal"
     android:padding="12dp">
 
@@ -21,8 +21,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Chapter name"
-            android:textColor="#0F172A"
-            android:textSize="15sp"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -35,13 +35,13 @@
                 android:id="@+id/chipMcqSmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_chip_blue"
+                android:background="@drawable/pg_jazz_tile"
                 android:paddingStart="7dp"
                 android:paddingEnd="7dp"
                 android:paddingTop="2dp"
                 android:paddingBottom="2dp"
                 android:text="MCQs 0"
-                android:textColor="#1D4ED8"
+                android:textColor="#E8E2F5"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -50,13 +50,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:background="@drawable/bg_chip_green"
+                android:background="@drawable/pg_jazz_tile"
                 android:paddingStart="7dp"
                 android:paddingEnd="7dp"
                 android:paddingTop="2dp"
                 android:paddingBottom="2dp"
                 android:text="Short 0"
-                android:textColor="#15803D"
+                android:textColor="#E8E2F5"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -65,13 +65,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:background="@drawable/bg_chip_amber"
+                android:background="@drawable/pg_jazz_tile"
                 android:paddingStart="7dp"
                 android:paddingEnd="7dp"
                 android:paddingTop="2dp"
                 android:paddingBottom="2dp"
                 android:text="Long 0"
-                android:textColor="#B45309"
+                android:textColor="#E8E2F5"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>

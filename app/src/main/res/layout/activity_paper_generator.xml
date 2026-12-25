@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="#F7F5FA"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
@@ -10,10 +10,13 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/edu_navy"
+        android:background="#F7F5FA"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="12dp">
+        android:paddingStart="10dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="2dp">
 
         <TextView
             android:id="@+id/btnBackPaper"
@@ -21,8 +24,8 @@
             android:layout_height="wrap_content"
             android:padding="8dp"
             android:text="←"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
+            android:textColor="#1E1433"
+            android:textSize="20sp"
             android:textStyle="bold" />
 
         <LinearLayout
@@ -35,17 +38,17 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="StudyPoint"
-                android:textColor="#FFFFFF"
-                android:textSize="19sp"
+                android:text="Paper Generator"
+                android:textColor="#1E1433"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Paper Generator"
-                android:textColor="#A7F3D0"
-                android:textSize="13sp" />
+                android:text="StudyPoint \u2022 Al Samad Academy Bwp"
+                android:textColor="#7A7390"
+                android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -60,16 +63,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="14dp">
 
             <!-- Step header -->
             <TextView
                 android:id="@+id/tvStepTitlePaper"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Step 1 of 4 — Select Class, Subject &amp; Chapters"
-                android:textColor="@color/edu_navy"
-                android:textSize="17sp"
+                android:text="Step 1 of 7 — Select Class"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -78,8 +84,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="Choose the class and subject for your test paper."
-                android:textColor="#64748B"
-                android:textSize="13sp" />
+                android:textColor="#7A7390"
+                android:textSize="12sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -92,43 +98,43 @@
                     android:layout_width="0dp"
                     android:layout_height="4dp" android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:background="#E2E8F0" />
+                    android:background="@drawable/pg_jazz_segment_off" />
                 <View
                     android:id="@+id/stepSeg2Paper"
                     android:layout_width="0dp"
                     android:layout_height="4dp" android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:background="#E2E8F0" />
+                    android:background="@drawable/pg_jazz_segment_off" />
                 <View
                     android:id="@+id/stepSeg3Paper"
                     android:layout_width="0dp"
                     android:layout_height="4dp" android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:background="#E2E8F0" />
+                    android:background="@drawable/pg_jazz_segment_off" />
                 <View
                     android:id="@+id/stepSeg4Paper"
                     android:layout_width="0dp"
                     android:layout_height="4dp" android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:background="#E2E8F0" />
+                    android:background="@drawable/pg_jazz_segment_off" />
                 <View
                     android:id="@+id/stepSeg5Paper"
                     android:layout_width="0dp"
                     android:layout_height="4dp" android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:background="#E2E8F0" />
+                    android:background="@drawable/pg_jazz_segment_off" />
                 <View
                     android:id="@+id/stepSeg6Paper"
                     android:layout_width="0dp"
                     android:layout_height="4dp" android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:background="#E2E8F0" />
+                    android:background="@drawable/pg_jazz_segment_off" />
                 <View
                     android:id="@+id/stepSeg7Paper"
                     android:layout_width="0dp"
                     android:layout_height="4dp"
                     android:layout_weight="1"
-                    android:background="#E2E8F0" />
+                    android:background="@drawable/pg_jazz_segment_off" />
             </LinearLayout>
 
             <!-- Wizard step strip: Paper Type -> Class -> Subject -> Chapter -->
@@ -145,9 +151,9 @@
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/pickStep1Circle"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:background="@drawable/bg_circle_blue"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/pg_jazz_circle_dark"
                         android:gravity="center"
                         android:text="1"
                         android:textColor="#FFFFFF"
@@ -159,7 +165,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="3dp"
                         android:text="Class"
-                        android:textColor="#2563EB"
+                        android:textColor="#1E1433"
                         android:textSize="10sp" android:textStyle="bold" />
                 </LinearLayout>
                 <TextView
@@ -169,7 +175,7 @@
                     android:layout_marginEnd="2dp"
                     android:text="›"
                     android:textColor="#94A3B8"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -177,9 +183,9 @@
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/pickStep2Circle"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:background="@drawable/bg_circle_grey"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/pg_jazz_circle_light"
                         android:gravity="center"
                         android:text="2"
                         android:textColor="#475569"
@@ -190,7 +196,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="3dp"
-                        android:text="Type"
+                        android:text="Paper Type"
                         android:textColor="#94A3B8"
                         android:textSize="10sp" />
                 </LinearLayout>
@@ -201,7 +207,7 @@
                     android:layout_marginEnd="2dp"
                     android:text="›"
                     android:textColor="#94A3B8"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -209,9 +215,9 @@
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/pickStep3Circle"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:background="@drawable/bg_circle_grey"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/pg_jazz_circle_light"
                         android:gravity="center"
                         android:text="3"
                         android:textColor="#475569"
@@ -233,7 +239,7 @@
                     android:layout_marginEnd="2dp"
                     android:text="›"
                     android:textColor="#94A3B8"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -241,9 +247,9 @@
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/pickStep4Circle"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:background="@drawable/bg_circle_grey"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/pg_jazz_circle_light"
                         android:gravity="center"
                         android:text="4"
                         android:textColor="#475569"
@@ -254,7 +260,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="3dp"
-                        android:text="Chapter"
+                        android:text="Chapters"
                         android:textColor="#94A3B8"
                         android:textSize="10sp" />
                 </LinearLayout>
@@ -267,7 +273,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_selected_summary"
+                android:background="@drawable/pg_jazz_summary"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="14dp"
@@ -288,8 +294,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Class 10th  •  Change"
-                        android:textColor="@color/edu_navy"
-                        android:textSize="13sp"
+                        android:textColor="#1E1433"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -312,8 +318,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Mathematics  •  Change"
-                        android:textColor="@color/edu_navy"
-                        android:textSize="13sp"
+                        android:textColor="#1E1433"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -330,8 +336,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Paper Type" />
 
@@ -342,65 +348,70 @@
                 android:layout_marginTop="4dp">
 
                 <RadioButton
-                    android:textColor="#1F2937"
+                    android:textColor="#FFFFFF"
                     android:id="@+id/radioTypeMcqs"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/type_card_selector"
+                    android:background="@drawable/pg_jazz_type_selector"
                     android:button="@null"
                     android:checked="true"
-                    android:padding="14dp"
+                    android:padding="12dp"
                     android:text="MCQs Test — Multiple choice questions"
-                    android:textSize="15sp" />
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
-                    android:textColor="#1F2937"
+                    android:textColor="#FFFFFF"
                     android:id="@+id/radioTypeShort"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/type_card_selector"
+                    android:background="@drawable/pg_jazz_type_selector"
                     android:button="@null"
                     android:padding="14dp"
                     android:text="Short Questions — Short answer format"
-                    android:textSize="15sp" />
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
-                    android:textColor="#1F2937"
+                    android:textColor="#FFFFFF"
                     android:id="@+id/radioTypeLong"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/type_card_selector"
+                    android:background="@drawable/pg_jazz_type_selector"
                     android:button="@null"
                     android:padding="14dp"
                     android:text="Long Questions — Detailed answers"
-                    android:textSize="15sp" />
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
-                    android:textColor="#1F2937"
+                    android:textColor="#FFFFFF"
                     android:id="@+id/radioTypeCombined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/type_card_selector"
+                    android:background="@drawable/pg_jazz_type_selector"
                     android:button="@null"
                     android:padding="14dp"
                     android:text="Mixed Paper — MCQs + Short + Long"
-                    android:textSize="15sp" />
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
-                    android:textColor="#1F2937"
+                    android:textColor="#FFFFFF"
                     android:id="@+id/radioTypeBoard"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/type_card_selector"
+                    android:background="@drawable/pg_jazz_type_selector"
                     android:button="@null"
                     android:padding="14dp"
                     android:text="Board Pattern Paper (Eng 10/11, Chem 10, Tarjuma 10, Phy 12, CS 9)"
-                    android:textSize="15sp" />
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
             </RadioGroup>
 
             <TextView
@@ -408,7 +419,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/input_field_bg"
+                android:background="@drawable/pg_jazz_input"
                 android:padding="10dp"
                 android:text="Board Pattern"
                 android:textColor="#334155"
@@ -455,8 +466,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"
                     android:text="Select Class"
-                    android:textColor="@color/edu_navy"
-                    android:textSize="15sp"
+                    android:textColor="#1E1433"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <EditText
@@ -464,11 +475,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/input_field_bg"
+                    android:background="@drawable/pg_jazz_search"
                     android:hint="Search class..."
                     android:inputType="text"
                     android:padding="10dp"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
 
                 <LinearLayout
                     android:id="@+id/layoutClassRowsPaper"
@@ -496,8 +507,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="Select Subject"
-                    android:textColor="@color/edu_navy"
-                    android:textSize="15sp"
+                    android:textColor="#1E1433"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <EditText
@@ -505,11 +516,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/input_field_bg"
+                    android:background="@drawable/pg_jazz_search"
                     android:hint="Search subject..."
                     android:inputType="text"
                     android:padding="10dp"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
 
                 <LinearLayout
                     android:id="@+id/layoutSubjectRowsPaper"
@@ -536,8 +547,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Chapter Selection" />
 
@@ -558,14 +569,14 @@
                 android:textSize="13sp" />
 
             <CheckBox
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
+                    android:textColor="#1E1433"
+                    android:buttonTint="@color/pg_jazz_control_tint"
                 android:id="@+id/checkAllChaptersPaper"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="All Chapters / Full Book"
-                android:textSize="15sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -596,8 +607,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Selection Mode" />
 
@@ -605,24 +616,39 @@
                 android:id="@+id/radioModeGroupPaper"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp">
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
 
                 <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
                     android:id="@+id/radioModeManualPaper"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
                     android:checked="true"
-                    android:text="Manual — read and select questions yourself" />
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="● Manual"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
                     android:id="@+id/radioModeAutoPaper"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Automatic — by number of questions" />
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="○ Automatic"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
             </RadioGroup>
 
             <!-- Automatic mode options -->
@@ -637,8 +663,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:textColor="@color/edu_navy"
-                    android:textSize="15sp"
+                    android:textColor="#1E1433"
+                    android:textSize="13sp"
                     android:textStyle="bold"
                     android:text="Number of Questions" />
 
@@ -649,21 +675,31 @@
                     android:layout_marginTop="4dp">
 
                     <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
-                        android:id="@+id/radioAllPaper"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="Generate all available questions" />
+                    android:id="@+id/radioAllPaper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/pg_jazz_type_selector"
+                    android:button="@null"
+                    android:checked="true"
+                    android:padding="12dp"
+                    android:text="Generate all available questions"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                     <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
-                        android:id="@+id/radioCustomPaper"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Select the number of questions" />
+                    android:id="@+id/radioCustomPaper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/pg_jazz_type_selector"
+                    android:button="@null"
+                    android:padding="12dp"
+                    android:text="Select the number of questions"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
                 </RadioGroup>
 
                 <TextView
@@ -681,12 +717,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@drawable/input_field_bg"
+                    android:background="@drawable/pg_jazz_input"
                     android:enabled="false"
                     android:hint="Number of MCQs, e.g. 25"
                     android:inputType="number"
                     android:padding="12dp"
-                    android:textSize="15sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -703,12 +739,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@drawable/input_field_bg"
+                    android:background="@drawable/pg_jazz_input"
                     android:enabled="false"
                     android:hint="Number of Short Questions, e.g. 10"
                     android:inputType="number"
                     android:padding="12dp"
-                    android:textSize="15sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -725,19 +761,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:background="@drawable/input_field_bg"
+                    android:background="@drawable/pg_jazz_input"
                     android:enabled="false"
                     android:hint="Number of Long Questions, e.g. 5"
                     android:inputType="number"
                     android:padding="12dp"
-                    android:textSize="15sp" />
+                    android:textSize="13sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:textColor="@color/edu_navy"
-                    android:textSize="15sp"
+                    android:textColor="#1E1433"
+                    android:textSize="13sp"
                     android:textStyle="bold"
                     android:text="Automatic Selection" />
 
@@ -745,24 +781,39 @@
                     android:id="@+id/radioSelectGroupPaper"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp">
+                    android:layout_marginTop="4dp"
+                android:orientation="horizontal">
 
                     <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
-                        android:id="@+id/radioSelectFirstPaper"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="First questions in original order" />
+                    android:id="@+id/radioSelectFirstPaper"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
+                    android:checked="true"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="First in order"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
 
                     <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
-                        android:id="@+id/radioSelectRandomPaper"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Random selection (no repeats)" />
+                    android:id="@+id/radioSelectRandomPaper"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="Random (no repeats)"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
                 </RadioGroup>
             </LinearLayout>
 
@@ -777,8 +828,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:textColor="@color/edu_navy"
-                    android:textSize="15sp"
+                    android:textColor="#1E1433"
+                    android:textSize="13sp"
                     android:textStyle="bold"
                     android:text="Select Questions" />
 
@@ -804,19 +855,22 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@drawable/input_field_bg"
+                        android:background="@drawable/pg_jazz_search"
                         android:hint="Search questions..."
                         android:inputType="text"
                         android:padding="10dp"
-                        android:textSize="14sp" />
+                        android:textSize="13sp" />
 
                     <Button
                         android:id="@+id/btnClearSearchPaper"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:backgroundTint="#64748B"
+                        android:background="@drawable/pg_jazz_pill_dark"
+                        android:minHeight="40dp"
+                        android:maxLines="1"
                         android:text="Clear"
+                        android:textSize="12sp"
                         android:textColor="#FFFFFF" />
                 </LinearLayout>
 
@@ -845,8 +899,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Paper Mode" />
 
@@ -854,24 +908,39 @@
                 android:id="@+id/radioAnswerGroupPaper"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp">
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
 
                 <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
                     android:id="@+id/radioUnsolvedPaper"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
                     android:checked="true"
-                    android:text="Unsolved (no answers)" />
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="Unsolved"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
                     android:id="@+id/radioSolvedPaper"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Solved (with answers)" />
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="Solved"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
             </RadioGroup>
 
             <!-- Order -->
@@ -885,8 +954,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Question Order" />
 
@@ -894,22 +963,39 @@
                 android:id="@+id/radioOrderGroupPaper"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp">
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
 
                 <RadioButton
-                    android:textColor="#1F2937"
                     android:id="@+id/radioOriginalPaper"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
                     android:checked="true"
-                    android:text="Original order" />
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="Original order"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
-                    android:textColor="#1F2937"
                     android:id="@+id/radioRandomPaper"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Random order (shuffle selected)" />
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="Random order"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
             </RadioGroup>
 
             </LinearLayout>
@@ -919,8 +1005,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Test Title" />
 
@@ -931,19 +1017,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/input_field_bg"
+                android:background="@drawable/pg_jazz_input"
                 android:hint="Question Paper"
                 android:padding="12dp"
                 android:text="Question Paper"
-                android:textSize="15sp" />
+                android:textSize="13sp" />
 
             <!-- Time allowed -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Time Allowed" />
 
@@ -954,19 +1040,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/input_field_bg"
+                android:background="@drawable/pg_jazz_input"
                 android:hint="e.g. 1 Hour"
                 android:padding="12dp"
                 android:text="30 Minutes"
-                android:textSize="15sp" />
+                android:textSize="13sp" />
 
             <!-- Paper header (school) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Paper Header (School)" />
 
@@ -981,7 +1067,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/edu_navy"
+                android:textColor="#1E1433"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="School Name" />
@@ -992,15 +1078,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/input_field_bg"
+                android:background="@drawable/pg_jazz_input"
                 android:hint="School name"
                 android:padding="12dp"
-                android:textSize="15sp" />
+                android:textSize="13sp" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/edu_navy"
+                android:textColor="#1E1433"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Address" />
@@ -1011,15 +1097,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/input_field_bg"
+                android:background="@drawable/pg_jazz_input"
                 android:hint="School address"
                 android:padding="12dp"
-                android:textSize="15sp" />
+                android:textSize="13sp" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/edu_navy"
+                android:textColor="#1E1433"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Phone" />
@@ -1030,11 +1116,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/input_field_bg"
+                android:background="@drawable/pg_jazz_input"
                 android:inputType="phone"
                 android:hint="Phone number"
                 android:padding="12dp"
-                android:textSize="15sp" />
+                android:textSize="13sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -1051,7 +1137,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/edu_navy"
+                android:textColor="#1E1433"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Paper Code" />
@@ -1062,10 +1148,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/input_field_bg"
+                android:background="@drawable/pg_jazz_input"
                 android:hint="Optional"
                 android:padding="12dp"
-                android:textSize="15sp" />
+                android:textSize="13sp" />
 
                 </LinearLayout>
             </LinearLayout>
@@ -1073,7 +1159,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/edu_navy"
+                android:textColor="#1E1433"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="School Logo" />
@@ -1089,7 +1175,7 @@
                     android:id="@+id/ivSchoolLogo"
                     android:layout_width="52dp"
                     android:layout_height="52dp"
-                    android:background="@drawable/input_field_bg"
+                    android:background="@drawable/pg_jazz_input"
                     android:padding="4dp"
                     android:scaleType="centerCrop" />
 
@@ -1098,14 +1184,22 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:text="Choose Logo" />
+                    android:background="@drawable/pg_jazz_pill_yellow"
+                    android:maxLines="1"
+                    android:text="Choose Logo"
+                    android:textColor="#1E1433"
+                    android:textSize="12sp" />
 
                 <Button
                     android:id="@+id/btnRemoveLogo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="Remove" />
+                    android:background="@drawable/pg_jazz_pill_white"
+                    android:maxLines="1"
+                    android:text="Remove"
+                    android:textColor="#1E1433"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             </LinearLayout>
@@ -1122,8 +1216,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Review your selections" />
 
@@ -1132,18 +1226,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/input_field_bg"
+                android:background="@drawable/pg_jazz_input"
                 android:lineSpacingMultiplier="1.25"
                 android:padding="14dp"
-                android:textColor="#334155"
-                android:textSize="14sp" />
+                android:textColor="#1E1433"
+                android:textSize="13sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:textColor="@color/edu_navy"
-                android:textSize="15sp"
+                android:textColor="#1E1433"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:text="Format" />
 
@@ -1151,24 +1245,39 @@
                 android:id="@+id/radioFormatGroupPaper"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp">
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
 
                 <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
                     android:id="@+id/radioFormatPdfPaper"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
                     android:checked="true"
-                    android:text="PDF" />
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="PDF"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
-                    android:textColor="@color/radio_text_selector"
-                    android:buttonTint="@color/radio_text_selector"
                     android:id="@+id/radioFormatDocxPaper"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="MS Word (.docx)" />
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pg_jazz_pill_selector"
+                    android:button="@null"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="MS Word (.docx)"
+                    android:textColor="#1E1433"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
             </RadioGroup>
 
             <TextView
@@ -1192,7 +1301,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
+        android:background="#F7F5FA"
         android:elevation="8dp"
         android:orientation="vertical"
         android:padding="12dp">
@@ -1263,11 +1372,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/edu_navy"
-                android:padding="12dp"
+                android:background="@drawable/pg_jazz_pill_dark"
+                android:maxLines="1"
+                android:minHeight="48dp"
                 android:text="← Back"
                 android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:textSize="13sp"
                 android:visibility="gone" />
 
             <Button
@@ -1276,11 +1386,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/primary_green"
-                android:padding="12dp"
+                android:background="@drawable/pg_jazz_pill_green"
+                android:maxLines="1"
+                android:minHeight="48dp"
                 android:text="Next →"
                 android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -1288,11 +1399,12 @@
             android:id="@+id/btnGeneratePaper"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/primary_green"
-            android:padding="12dp"
-            android:text="Generate Paper PDF"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
+            android:background="@drawable/pg_jazz_pill_yellow"
+            android:maxLines="1"
+            android:minHeight="50dp"
+            android:text="Generate Paper"
+            android:textColor="#1E1433"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:visibility="gone" />
 
@@ -1325,9 +1437,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/edu_navy"
+                    android:background="@drawable/pg_jazz_pill_white"
                     android:text="Preview Paper"
-                    android:textColor="#FFFFFF" />
+                    android:maxLines="1"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:textColor="#1E1433" />
 
                 <Button
                     android:id="@+id/btnSharePaper"
@@ -1335,9 +1450,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/edu_navy"
+                    android:background="@drawable/pg_jazz_pill_white"
                     android:text="Share PDF"
-                    android:textColor="#FFFFFF" />
+                    android:maxLines="1"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:textColor="#1E1433" />
             </LinearLayout>
 
             <LinearLayout
@@ -1352,9 +1470,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/edu_navy"
+                    android:background="@drawable/pg_jazz_pill_white"
                     android:text="Download / Save PDF"
-                    android:textColor="#FFFFFF" />
+                    android:maxLines="1"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:textColor="#1E1433" />
 
                 <Button
                     android:id="@+id/btnRegeneratePaper"
@@ -1362,9 +1483,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/edu_navy"
+                    android:background="@drawable/pg_jazz_pill_white"
                     android:text="Regenerate Test"
-                    android:textColor="#FFFFFF" />
+                    android:maxLines="1"
+                    android:minHeight="44dp"
+                    android:textSize="12sp"
+                    android:textColor="#1E1433" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

@@ -603,7 +603,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             v.visibility = if (i == currentStep - 1) View.VISIBLE else View.GONE
         }
         stepSegments.forEachIndexed { i, v ->
-            v.setBackgroundColor(Color.parseColor(if (i < currentStep) "#2563EB" else "#E2E8F0"))
+            v.setBackgroundResource(if (i < currentStep) R.drawable.pg_jazz_segment_on else R.drawable.pg_jazz_segment_off)
         }
         val titles = listOf(
             "Step 1 of 7 — Select Class",
@@ -646,23 +646,23 @@ class PaperGeneratorActivity : AppCompatActivity() {
             when {
                 i < currentStep - 1 -> {
                     circle.text = "✓"
-                    circle.setBackgroundResource(R.drawable.bg_circle_blue)
-                    circle.setTextColor(Color.WHITE)
-                    label.setTextColor(Color.parseColor("#2563EB"))
+                    circle.setBackgroundResource(R.drawable.pg_jazz_circle_yellow)
+                    circle.setTextColor(Color.parseColor("#1E1433"))
+                    label.setTextColor(Color.parseColor("#7A7390"))
                     label.setTypeface(null, Typeface.NORMAL)
                 }
                 i == currentStep - 1 -> {
                     circle.text = "${i + 1}"
-                    circle.setBackgroundResource(R.drawable.bg_circle_blue)
-                    circle.setTextColor(Color.WHITE)
-                    label.setTextColor(Color.parseColor("#2563EB"))
+                    circle.setBackgroundResource(R.drawable.pg_jazz_circle_dark)
+                    circle.setTextColor(Color.parseColor("#FFC400"))
+                    label.setTextColor(Color.parseColor("#1E1433"))
                     label.setTypeface(null, Typeface.BOLD)
                 }
                 else -> {
                     circle.text = "${i + 1}"
-                    circle.setBackgroundResource(R.drawable.bg_circle_grey)
-                    circle.setTextColor(Color.parseColor("#475569"))
-                    label.setTextColor(Color.parseColor("#94A3B8"))
+                    circle.setBackgroundResource(R.drawable.pg_jazz_circle_light)
+                    circle.setTextColor(Color.parseColor("#7A7390"))
+                    label.setTextColor(Color.parseColor("#7A7390"))
                     label.setTypeface(null, Typeface.NORMAL)
                 }
             }
@@ -811,7 +811,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             view.findViewById<TextView>(R.id.tvRowTitle).text = row.label
             view.findViewById<TextView>(R.id.tvRowCount).text = row.countText
             view.setBackgroundResource(
-                if (row.selected) R.drawable.bg_row_selected else R.drawable.bg_role_card
+                if (row.selected) R.drawable.pg_jazz_card_selected else R.drawable.pg_jazz_card
             )
             view.setOnClickListener { onClassRowSelected(row.digits) }
             (view.layoutParams as LinearLayout.LayoutParams).bottomMargin = 24
@@ -840,7 +840,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             view.findViewById<TextView>(R.id.tvRowTitle).text = row.name
             view.findViewById<TextView>(R.id.tvRowCount).text = row.countText
             view.setBackgroundResource(
-                if (row.selected) R.drawable.bg_row_selected else R.drawable.bg_role_card
+                if (row.selected) R.drawable.pg_jazz_card_selected else R.drawable.pg_jazz_card
             )
             view.setOnClickListener { onSubjectRowSelected(row.name) }
             (view.layoutParams as LinearLayout.LayoutParams).bottomMargin = 24
@@ -1258,8 +1258,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
             ): TextView {
                 val arrow = TextView(this@PaperGeneratorActivity).apply {
                     text = "\u25BC"
-                    textSize = 16f
-                    setTextColor(Color.parseColor("#1F2937"))
+                    textSize = 14f
+                    setTextColor(Color.parseColor("#1E1433"))
                     setPadding(8, 8, 8, 8)
                     setOnClickListener {
                         val expanded = container.visibility == View.VISIBLE
@@ -1290,7 +1290,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
                         }
                         val header = CheckBox(this@PaperGeneratorActivity).apply {
                             text = "$sec  ($secTotal questions)"
-                            textSize = 15.5f
+                            textSize = 14f
                             setTypeface(null, Typeface.BOLD)
                             setTextColor(Color.parseColor("#1F2937"))
                             buttonTintList = selectColors()
@@ -1332,9 +1332,9 @@ class PaperGeneratorActivity : AppCompatActivity() {
                             }
                             val gHeader = CheckBox(this@PaperGeneratorActivity).apply {
                                 text = "$grp  ($grpTotal questions)"
-                                textSize = 15f
+                                textSize = 13.5f
                                 setTypeface(null, Typeface.BOLD)
-                                setTextColor(Color.parseColor("#1F2937"))
+                                setTextColor(Color.parseColor("#1E1433"))
                                 buttonTintList = selectColors()
                                 isEnabled = !checkAllChapters.isChecked
                                 setOnCheckedChangeListener { btn, checked ->
@@ -1354,8 +1354,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
                                 setPadding(56, 0, 0, 0)
                                 val gArrow = TextView(this@PaperGeneratorActivity).apply {
                                     text = "\u25BC"
-                                    textSize = 15f
-                                    setTextColor(Color.parseColor("#1F2937"))
+                                    textSize = 13f
+                                    setTextColor(Color.parseColor("#1E1433"))
                                     setPadding(8, 8, 8, 8)
                                     setOnClickListener {
                                         val expanded = gContainer.visibility == View.VISIBLE
@@ -1486,7 +1486,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
                     "Q.4: Shorts Ch 9-12 (any 6 of 9)  -  Part-II: Q.5 (Ch 1+2), Q.6 (Ch 3+4), Q.7 (Ch 5+7) - any 2\n" +
                     "Part-III: Q.8 (Ch 6 + 8/11), Q.9 (Ch 10 + 9/12) - any 1"
             (sheet == "Class_9th" || sheet == "Class_10th") && subject.equals("Urdu", ignoreCase = true) ->
-                "Board Pattern - Urdu (75 Marks, 2 Hours 10 Minutes) \u2014 bilkul board paper ki tarteeb\n" +
+                "Board Pattern - Urdu (75 Marks, 2 Hours 10 Minutes) \u2014 in exact board paper order\n" +
                     "Q.1: 15 MCQs  -  Q.2: Ashaar tashreeh, Nazm 3 + Ghazal 2 (10)\n" +
                     "Q.3: Ibarat tashreeh (10)  -  Q.4: Short answers (any 5 of 8)\n" +
                     "Q.5: Khulasa (any 1 of 2)  -  Q.6: Markazi Khayal (5)\n" +
@@ -1668,19 +1668,19 @@ class PaperGeneratorActivity : AppCompatActivity() {
 
     private fun divider(): View = View(this).apply {
         layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1)
-        setBackgroundColor(Color.parseColor("#E2E8F0"))
+        setBackgroundColor(Color.parseColor("#E4DEEF"))
     }
 
     private fun noteView(text: String): TextView = TextView(this).apply {
         this.text = text
-        textSize = 12.5f
-        setTextColor(Color.parseColor("#64748B"))
+        textSize = 12f
+        setTextColor(Color.parseColor("#7A7390"))
         setPadding(2, 8, 2, 8)
     }
 
     private fun counterView(): TextView = TextView(this).apply {
         textSize = 12f
-        setTextColor(Color.parseColor("#475569"))
+        setTextColor(Color.parseColor("#7A7390"))
         setPadding(2, 2, 2, 2)
     }
 
@@ -1692,16 +1692,19 @@ class PaperGeneratorActivity : AppCompatActivity() {
         }
         val tv = TextView(this).apply {
             text = title
-            textSize = 15f
+            textSize = 14f
             setTypeface(null, Typeface.BOLD)
-            setTextColor(Color.parseColor("#1F2937"))
+            setTextColor(Color.parseColor("#1E1433"))
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
         val btnAll = Button(this).apply {
             text = "Select All"
             textSize = 11f
-            minHeight = 0
-            setPadding(10, 4, 10, 4)
+            maxLines = 1
+            minHeight = dp(36)
+            setBackgroundResource(R.drawable.pg_jazz_pill_white)
+            setTextColor(Color.parseColor("#1E1433"))
+            setPadding(dp(12), 4, dp(12), 4)
             setOnClickListener {
                 selection.addAll(visibleIds)
                 renderQuestions()
@@ -1710,8 +1713,11 @@ class PaperGeneratorActivity : AppCompatActivity() {
         val btnNone = Button(this).apply {
             text = "Deselect All"
             textSize = 11f
-            minHeight = 0
-            setPadding(10, 4, 10, 4)
+            maxLines = 1
+            minHeight = dp(36)
+            setBackgroundResource(R.drawable.pg_jazz_pill_dark)
+            setTextColor(Color.WHITE)
+            setPadding(dp(12), 4, dp(12), 4)
             setOnClickListener {
                 selection.removeAll(visibleIds.toSet())
                 renderQuestions()
@@ -1749,13 +1755,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             // ALP questions are green, the rest red — but only where ALP
             // data exists for this class + subject (else the plain card).
-            setBackgroundResource(
-                when {
-                    !AlpQuestions.hasAlp(q) -> R.drawable.bg_role_card
-                    AlpQuestions.isAlp(q) -> R.drawable.bg_alp_card
-                    else -> R.drawable.bg_non_alp_card
-                }
-            )
+            setBackgroundResource(R.drawable.pg_jazz_card)
             setPadding(dp(12), dp(12), dp(12), dp(12))
         }
         val header = LinearLayout(this).apply {
@@ -1764,9 +1764,17 @@ class PaperGeneratorActivity : AppCompatActivity() {
         }
         val tvChapter = TextView(this).apply {
             text = q.chapter
-            textSize = 11f
+            textSize = 10.5f
             setTypeface(null, Typeface.BOLD)
-            setTextColor(Color.parseColor("#2563EB"))
+            setTextColor(
+                Color.parseColor(
+                    when {
+                        !AlpQuestions.hasAlp(q) -> "#FFC400"
+                        AlpQuestions.isAlp(q) -> "#4ADE80"
+                        else -> "#FCA5A5"
+                    }
+                )
+            )
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
         val cb = CheckBox(this).apply {
@@ -1782,15 +1790,15 @@ class PaperGeneratorActivity : AppCompatActivity() {
         card.addView(header)
         card.addView(TextView(this).apply {
             text = MathText.render(q.questionText)
-            textSize = 14f
-            setTextColor(Color.parseColor("#0F172A"))
+            textSize = 13.5f
+            setTextColor(Color.WHITE)
             setPadding(0, dp(6), 0, 0)
         })
         diagramThumb(Diagrams.keyForMcq(q))?.let { card.addView(it) }
         card.addView(TextView(this).apply {
             text = MathText.render(q.options.mapIndexed { i, o -> "${'A' + i}) $o" }.joinToString("\n"))
-            textSize = 12.5f
-            setTextColor(Color.parseColor("#475569"))
+            textSize = 12f
+            setTextColor(Color.parseColor("#D8D2E8"))
             setPadding(0, dp(6), 0, 0)
         })
         if (radioSolved.isChecked) {
@@ -1801,7 +1809,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 if (q.explanation.isNotBlank()) line += "\n" + q.explanation
                 text = MathText.render(line)
                 textSize = 12f
-                setTextColor(Color.parseColor("#047857"))
+                setTextColor(Color.parseColor("#4ADE80"))
                 setPadding(0, dp(6), 0, 0)
             })
         }
@@ -1821,16 +1829,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
     private fun writtenRow(q: WrittenQuestion, selection: MutableSet<Int>, isLong: Boolean = false): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundResource(
-                when {
-                    isLong && !AlpQuestions.hasAlpLong(q) -> R.drawable.bg_role_card
-                    isLong && AlpQuestions.isAlpLong(q) -> R.drawable.bg_alp_card
-                    isLong -> R.drawable.bg_non_alp_card
-                    !AlpQuestions.hasAlpShort(q) -> R.drawable.bg_role_card
-                    AlpQuestions.isAlpShort(q) -> R.drawable.bg_alp_card
-                    else -> R.drawable.bg_non_alp_card
-                }
-            )
+            setBackgroundResource(R.drawable.pg_jazz_card)
             setPadding(dp(12), dp(12), dp(12), dp(12))
         }
         val header = LinearLayout(this).apply {
@@ -1839,9 +1838,20 @@ class PaperGeneratorActivity : AppCompatActivity() {
         }
         val tvChapter = TextView(this).apply {
             text = q.chapterLabel + if (q.marks.isNotBlank()) " \u2022 ${q.marks} marks" else ""
-            textSize = 11f
+            textSize = 10.5f
             setTypeface(null, Typeface.BOLD)
-            setTextColor(Color.parseColor("#2563EB"))
+            setTextColor(
+                Color.parseColor(
+                    when {
+                        isLong && !AlpQuestions.hasAlpLong(q) -> "#FFC400"
+                        isLong && AlpQuestions.isAlpLong(q) -> "#4ADE80"
+                        isLong -> "#FCA5A5"
+                        !AlpQuestions.hasAlpShort(q) -> "#FFC400"
+                        AlpQuestions.isAlpShort(q) -> "#4ADE80"
+                        else -> "#FCA5A5"
+                    }
+                )
+            )
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
         val cb = CheckBox(this).apply {
@@ -1857,8 +1867,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
         card.addView(header)
         card.addView(TextView(this).apply {
             text = MathText.render(q.question)
-            textSize = 14f
-            setTextColor(Color.parseColor("#0F172A"))
+            textSize = 13.5f
+            setTextColor(Color.WHITE)
             setPadding(0, dp(6), 0, 0)
         })
         diagramThumb(
@@ -1868,15 +1878,15 @@ class PaperGeneratorActivity : AppCompatActivity() {
             val answerView = TextView(this).apply {
                 text = if (q.answer.isNotBlank()) MathText.render("Answer: ${q.answer}")
                     else "(Answer not available in the source data)"
-                textSize = 12.5f
-                setTextColor(Color.parseColor("#065F46"))
+                textSize = 12f
+                setTextColor(Color.parseColor("#A7F3D0"))
                 setPadding(0, dp(6), 0, 0)
                 visibility = View.GONE
             }
             val toggle = TextView(this).apply {
                 text = "Show Answer \u25be"
                 textSize = 12f
-                setTextColor(Color.parseColor("#2563EB"))
+                setTextColor(Color.parseColor("#FFC400"))
                 setPadding(0, dp(6), 0, 0)
                 setOnClickListener {
                     val show = answerView.visibility == View.GONE
@@ -1980,11 +1990,11 @@ class PaperGeneratorActivity : AppCompatActivity() {
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
                 ).apply { marginEnd = dp(6) }
                 if (mode == questionMode) {
-                    setBackgroundResource(R.drawable.bg_tab_selected)
-                    setTextColor(Color.WHITE)
+                    setBackgroundResource(R.drawable.pg_jazz_tab_yellow)
+                    setTextColor(Color.parseColor("#1E1433"))
                 } else {
-                    setBackgroundResource(R.drawable.bg_tab_unselected)
-                    setTextColor(Color.parseColor("#475569"))
+                    setBackgroundResource(R.drawable.pg_jazz_tab_light)
+                    setTextColor(Color.parseColor("#1E1433"))
                 }
                 setOnClickListener {
                     questionMode = mode
@@ -1995,8 +2005,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
         }
         val hint = TextView(this).apply {
             text = "Green = ALP, red = other"
-            textSize = 12f
-            setTextColor(Color.parseColor("#64748B"))
+            textSize = 11.5f
+            setTextColor(Color.parseColor("#7A7390"))
             setPadding(dp(2), dp(6), 0, 0)
         }
         col.addView(row)
@@ -2032,11 +2042,11 @@ class PaperGeneratorActivity : AppCompatActivity() {
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
                 ).apply { marginEnd = dp(6) }
                 if (idx == manualTab) {
-                    setBackgroundResource(R.drawable.bg_tab_selected)
-                    setTextColor(Color.WHITE)
+                    setBackgroundResource(R.drawable.pg_jazz_tab_dark)
+                    setTextColor(Color.parseColor("#FFC400"))
                 } else {
-                    setBackgroundResource(R.drawable.bg_tab_unselected)
-                    setTextColor(Color.parseColor("#475569"))
+                    setBackgroundResource(R.drawable.pg_jazz_tab_light)
+                    setTextColor(Color.parseColor("#1E1433"))
                 }
                 setOnClickListener {
                     manualTab = idx
@@ -2156,26 +2166,26 @@ class PaperGeneratorActivity : AppCompatActivity() {
             val head = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = android.view.Gravity.CENTER_VERTICAL
-                setBackgroundResource(R.drawable.bg_role_card)
+                setBackgroundResource(R.drawable.pg_jazz_card)
                 setPadding(dp(12), dp(12), dp(12), dp(12))
             }
             val tvTitle = TextView(this).apply {
                 text = "${topic.number}  ${topic.title}"
-                textSize = 15f
+                textSize = 13.5f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#1F2937"))
+                setTextColor(Color.WHITE)
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             val tvCounts = TextView(this).apply {
                 text = counts
-                textSize = 12f
-                setTextColor(Color.parseColor("#475569"))
+                textSize = 11.5f
+                setTextColor(Color.parseColor("#CFC8E0"))
                 setPadding(dp(8), 0, dp(8), 0)
             }
             val tvChevron = TextView(this).apply {
                 text = if (open) "▲" else "▼"
-                textSize = 13f
-                setTextColor(Color.parseColor("#475569"))
+                textSize = 12f
+                setTextColor(Color.parseColor("#FFC400"))
             }
             head.addView(tvTitle)
             head.addView(tvCounts)
@@ -2281,9 +2291,9 @@ class PaperGeneratorActivity : AppCompatActivity() {
     /** Small indented sub-header for one sub-topic inside an open topic. */
     private fun subtopicHeader(name: String): TextView = TextView(this).apply {
         text = "▸ $name"
-        textSize = 13f
+        textSize = 12.5f
         setTypeface(null, Typeface.BOLD)
-        setTextColor(Color.parseColor("#334155"))
+        setTextColor(Color.parseColor("#1E1433"))
         setPadding(dp(12), dp(10), dp(4), dp(2))
     }
 
