@@ -35,7 +35,13 @@ import android.text.Spanned
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.style.ReplacementSpan
+import android.graphics.Color
+import android.graphics.Typeface
+import android.text.style.BackgroundColorSpan
+import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
+import android.text.style.StyleSpan
+import android.text.style.UnderlineSpan
 import android.text.style.SubscriptSpan
 import android.text.style.SuperscriptSpan
 import kotlin.math.ceil
@@ -115,7 +121,32 @@ object MathText {
     }
 
     /** Public entry point: sheet plain text -> renderable Spanned. */
-    fun render(raw: String): Spanned = buildSpanned(toMarkup(raw))
+    fun render(raw: String): Spanned = urduPassageSpans(buildSpanned(toMarkup(raw)))
+
+    // Urdu passage format (25 Dec 2026): a line "[عبارت نمبر 1]" prints as a
+    // dark heading bar over the paragraph block, and words named in a
+    // "(خط کشیدہ الفاظ: ...)" list are underlined where they occur in the
+    // paragraph, matching the printed book.
+    private fun urduPassageSpans(sp: Spanned): Spanned {
+        val text = sp.toString()
+        if (!text.contains("عبارت نمبر") && !text.contains("خط کشیدہ الفاظ")) return sp
+        val sb = SpannableStringBuilder(sp)
+        Regex("""\[\s*(عبارت نمبر[^\]]*)\]""").findAll(text).forEach { m ->
+            sb.setSpan(BackgroundColorSpan(Color.rgb(30, 20, 51)), m.range.first, m.range.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(ForegroundColorSpan(Color.WHITE), m.range.first, m.range.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(StyleSpan(Typeface.BOLD), m.range.first, m.range.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        Regex("""\(خط کشیدہ الفاظ:\s*([^)]*)\)""").findAll(text).forEach { m ->
+            m.groupValues[1].split('،', ',').map { it.trim() }.filter { it.length > 1 }.forEach { w ->
+                var idx = text.indexOf(w)
+                while (idx >= 0 && idx < m.range.first) {
+                    sb.setSpan(UnderlineSpan(), idx, idx + w.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    idx = text.indexOf(w, idx + w.length)
+                }
+            }
+        }
+        return sb
+    }
 
     /** Stage 1: sheet plain text -> structured markup
      *  (<s> superscript, <b> subscript, <f>a|b</f> fraction, <r> root).

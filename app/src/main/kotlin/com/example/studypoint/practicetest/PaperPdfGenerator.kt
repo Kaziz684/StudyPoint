@@ -903,7 +903,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
 
         // ---------- OBJECTIVE PART ----------
@@ -1092,7 +1092,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
 
         // ---------- OBJECTIVE PART ----------
@@ -1269,7 +1269,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
 
         // ---------- OBJECTIVE PART ----------
@@ -1493,7 +1493,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
         fun items(list: List<WrittenQuestion>) {
             list.forEachIndexed { i, wq -> body("${roman(i)}  ${wq.question}") }
@@ -1693,7 +1693,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
         fun orLine() {
             val h = layoutOf("OR", paint(11.5f, bold = true, color = NAVY))
@@ -1950,7 +1950,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
         fun orLine() {
             val h = layoutOf("OR", paint(11.5f, bold = true, color = NAVY))
@@ -2211,7 +2211,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
         fun subHead(text: String) {
             val h = layoutOf(text, paint(11.5f, bold = true, color = NAVY))
@@ -2467,7 +2467,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
 
         // ---------- OBJECTIVE PART ----------
@@ -2670,7 +2670,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
 
         // ---------- OBJECTIVE PART ----------
@@ -2872,7 +2872,7 @@ object PaperPdfGenerator {
             blocks += Block(h.height + 8, draw = stackDraw(listOf(h)))
         }
         fun body(text: String, p: TextPaint = paint(11.5f)) {
-            blocks += blocksFor(listOf(layoutOf(text, p)), gapAfter = 8)
+            blocks += blocksFor(listOf(layoutOf(MathText.render(text), p)), gapAfter = 8)
         }
         fun partQuestion(num: Int, pair: Pair<WrittenQuestion, WrittenQuestion>) {
             qHeading("Q.$num")
