@@ -17,6 +17,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -62,10 +65,10 @@ class JazzBrowseActivity : ComponentActivity() {
 }
 
 // Jazz dark navy-blue palette
-private val JazzCard = Color(0xFF150A38)
-private val JazzTile = Color(0xFF2A1B5E)
+private val JazzCard = Color(0xFF241547)
+private val JazzTile = Color(0xFF3A2A6E)
 private val JazzYellow = Color(0xFFFFC400)
-private val JazzInk = Color(0xFF150A38)
+private val JazzInk = Color(0xFF241547)
 private val JazzMuted = Color(0xFF8E8AA8)
 private val JazzChipBg = Color(0xFFF1EFF8)
 
@@ -161,7 +164,10 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
     }
 
     Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier.fillMaxSize()
+                .statusBarsPadding().navigationBarsPadding()
+        ) {
             // Header: back + title + Filters
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
@@ -184,14 +190,22 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
+                Spacer(Modifier.width(8.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clip(RoundedCornerShape(50))
-                        .clickable { showFilters = true }.padding(6.dp)
+                    modifier = Modifier.height(36.dp).clip(RoundedCornerShape(50))
+                        .clickable { showFilters = true }
+                        .padding(start = 10.dp, end = 4.dp)
                 ) {
-                    Text("Filters", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = JazzInk)
-                    Spacer(Modifier.width(4.dp))
-                    Icon(Icons.Default.Tune, contentDescription = "Filters", tint = JazzInk, modifier = Modifier.size(17.dp))
+                    Text(
+                        "Filters", fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                        color = JazzInk, maxLines = 1, softWrap = false
+                    )
+                    Spacer(Modifier.width(5.dp))
+                    Icon(
+                        Icons.Default.Tune, contentDescription = "Filters", tint = JazzInk,
+                        modifier = Modifier.size(17.dp)
+                    )
                 }
             }
 
@@ -226,7 +240,7 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                     val selected = label == selectedChip
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.width(64.dp).clickable {
+                        modifier = Modifier.width(68.dp).clickable {
                             when (level) {
                                 Level.DASHBOARD -> category = label
                                 Level.SUBJECTS -> {
@@ -256,7 +270,7 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                         }
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            label, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            label, fontSize = 11.sp, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                             color = if (selected) JazzInk else JazzMuted
                         )
@@ -272,23 +286,41 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                OutlinedTextField(
-                    value = query, onValueChange = { query = it },
-                    placeholder = { Text("Search", fontSize = 13.sp, color = JazzMuted) },
-                    trailingIcon = { Icon(Icons.Default.Search, null, tint = JazzInk, modifier = Modifier.size(18.dp)) },
-                    singleLine = true,
-                    shape = RoundedCornerShape(50),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = JazzInk, unfocusedBorderColor = JazzInk,
-                        focusedContainerColor = Color.White, unfocusedContainerColor = Color.White
-                    ),
-                    textStyle = LocalTextStyle.current.copy(fontSize = 13.sp, color = JazzInk),
-                    modifier = Modifier.weight(1.4f).height(46.dp)
-                )
+                // Custom pill search field: OutlinedTextField's default minimum
+                // height clipped the placeholder at 46.dp, so the field is
+                // built directly with a fixed 48.dp height and centred text.
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1.4f).height(48.dp)
+                        .clip(RoundedCornerShape(50)).background(Color.White)
+                        .border(1.5.dp, JazzInk, RoundedCornerShape(50))
+                        .padding(start = 16.dp, end = 12.dp)
+                ) {
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                        if (query.isEmpty()) {
+                            Text(
+                                "Search", fontSize = 13.sp, color = JazzMuted,
+                                maxLines = 1, softWrap = false
+                            )
+                        }
+                        BasicTextField(
+                            value = query, onValueChange = { query = it },
+                            singleLine = true,
+                            textStyle = TextStyle(fontSize = 13.sp, color = JazzInk),
+                            cursorBrush = SolidColor(JazzInk),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    Spacer(Modifier.width(6.dp))
+                    Icon(
+                        Icons.Default.Search, contentDescription = "Search",
+                        tint = JazzInk, modifier = Modifier.size(18.dp)
+                    )
+                }
                 val favActive = favouritesOnly || filters.favouritesOnly
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.height(46.dp).clip(RoundedCornerShape(50))
+                    modifier = Modifier.height(48.dp).clip(RoundedCornerShape(50))
                         .background(if (favActive) JazzYellow else Color.White)
                         .border(1.5.dp, JazzInk, RoundedCornerShape(50))
                         .clickable { favouritesOnly = !favouritesOnly }
@@ -296,7 +328,10 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                 ) {
                     Icon(Icons.Default.Favorite, null, tint = JazzInk, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(5.dp))
-                    Text("Favourites", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = JazzInk)
+                    Text(
+                        "Favourites", fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                        color = JazzInk, maxLines = 1, softWrap = false
+                    )
                 }
             }
 
@@ -328,7 +363,7 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 2.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(visible, key = { it.id }) { card ->
                         val key = favKey(grade, level, material, subject, card.id)
@@ -636,12 +671,12 @@ private fun JazzCardView(
     Column(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
             .background(JazzCard).clickable { onOpen() }
-            .padding(horizontal = 14.dp, vertical = 12.dp)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1.3f)) {
                 Text(
-                    card.title, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                    card.title, fontSize = 14.sp, fontWeight = FontWeight.Bold,
                     color = JazzYellow, maxLines = 2, overflow = TextOverflow.Ellipsis
                 )
                 Text(card.subtitle, fontSize = 11.sp, color = Color(0xFFCFCBE8), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -663,37 +698,49 @@ private fun JazzCardView(
                 Text(card.rightSub, fontSize = 10.sp, color = Color(0xFFCFCBE8), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        Spacer(Modifier.height(9.dp))
+        Spacer(Modifier.height(7.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             card.tiles.forEach { (value, label) ->
                 Column(
                     modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp))
-                        .background(JazzTile).padding(horizontal = 9.dp, vertical = 7.dp)
+                        .background(JazzTile).padding(horizontal = 8.dp, vertical = 5.dp)
                 ) {
-                    Text(value, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(label, fontSize = 8.sp, color = Color(0xFFB9B4D8), maxLines = 1)
+                    Text(value, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(label, fontSize = 8.sp, color = Color(0xFFB9B4D8), maxLines = 1, softWrap = false)
                 }
             }
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier.clip(RoundedCornerShape(50)).background(Color.White)
-                    .clickable { onOpen() }.padding(horizontal = 22.dp, vertical = 7.dp)
-            ) {
-                Text(card.secondaryLabel, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = JazzInk)
-            }
+            JazzPillButton(card.secondaryLabel, Color.White, onOpen)
             Spacer(Modifier.width(8.dp))
-            Box(
-                modifier = Modifier.clip(RoundedCornerShape(50)).background(JazzYellow)
-                    .clickable { onOpen() }.padding(horizontal = 22.dp, vertical = 7.dp)
-            ) {
-                Text(card.primaryLabel, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = JazzInk)
-            }
+            JazzPillButton(card.primaryLabel, JazzYellow, onOpen)
         }
+    }
+}
+
+/**
+ * Card action pill (View/Open pattern). Fixed height + minimum width and
+ * single-line, non-wrapping text keep it a proper pill on every screen and
+ * font scale — without these the white button collapsed into a circle with
+ * the label wrapping ("Vie / w").
+ */
+@Composable
+private fun JazzPillButton(label: String, background: Color, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier.height(34.dp).widthIn(min = 88.dp)
+            .clip(RoundedCornerShape(50)).background(background)
+            .clickable { onClick() }.padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = JazzInk,
+            maxLines = 1, softWrap = false
+        )
     }
 }
 
@@ -727,7 +774,7 @@ private fun FiltersDialog(
                     placeholder = { Text("e.g. Chapter 9", fontSize = 12.sp, color = JazzMuted) },
                     singleLine = true, shape = RoundedCornerShape(50),
                     textStyle = LocalTextStyle.current.copy(fontSize = 12.sp, color = JazzInk),
-                    modifier = Modifier.fillMaxWidth().height(44.dp)
+                    modifier = Modifier.fillMaxWidth().height(52.dp)
                 )
                 Spacer(Modifier.height(10.dp))
                 FilterGroup("Medium", listOf("English", "Urdu"), medium) { medium = it }
@@ -792,7 +839,7 @@ private fun FilterGroup(
                     .padding(horizontal = 12.dp, vertical = 6.dp)
             ) {
                 Text(
-                    option, fontSize = 11.sp,
+                    option, fontSize = 11.sp, maxLines = 1, softWrap = false,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                     color = if (isSelected) JazzYellow else JazzInk
                 )
