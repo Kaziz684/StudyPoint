@@ -1024,18 +1024,15 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 setOnClickListener { card.radio.isChecked = true }
             }
             btnRow.addView(pill("View", R.drawable.pg_jazz_pill_white, "#1E1433", false))
-            btnRow.addView(pill(
+            val selectPill = pill(
                 if (selected) "Selected" else "Select",
                 R.drawable.pg_type_pill_yellow, "#1E1433", true
-            ).apply {
-                (layoutParams as? LinearLayout.LayoutParams)?.marginStart = px(8)
-                    ?: run {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.WRAP_CONTENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { marginStart = px(8) }
-                    }
-            })
+            )
+            selectPill.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { marginStart = px(8) }
+            btnRow.addView(selectPill)
             box.addView(btnRow)
             layoutTypeCards.addView(box)
         }
