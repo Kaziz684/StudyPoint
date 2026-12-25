@@ -70,6 +70,7 @@ import com.example.studypoint.practicetest.QuizSelectionActivity
 import com.example.studypoint.practicetest.BookmarksActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Source
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -256,6 +257,7 @@ fun HomeScreen(
     var selectedTab by remember { mutableIntStateOf(0) }
     var showAiChatSheet by remember { mutableStateOf(false) }
     var appUpdateInfo by remember { mutableStateOf<AppUpdateInfo?>(null) }
+    var dismissedUpdateCode by remember { mutableIntStateOf(0) }
     var showNotificationDialog by remember { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
     var isSearchExpanded by remember { mutableStateOf(false) }
@@ -269,6 +271,14 @@ fun HomeScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 profileImagePath = ProfileManager.getProfile(context).imagePath
+                // Re-check for an app update every time Home resumes.
+                // The launch-only check missed updates published while
+                // the app was already open on another screen.
+                checkForAppUpdate(context) { info ->
+                    if (info != null && info.latestVersionCode != dismissedUpdateCode) {
+                        appUpdateInfo = info
+                    }
+                }
             }
         }
         hostActivity?.lifecycle?.addObserver(observer)
@@ -762,7 +772,10 @@ fun HomeScreen(
     // Update available dialog
     val update = appUpdateInfo
     if (update != null) {
-        AppUpdateDialog(info = update, onDismiss = { appUpdateInfo = null })
+        AppUpdateDialog(info = update, onDismiss = {
+            dismissedUpdateCode = update.latestVersionCode
+            appUpdateInfo = null
+        })
     }
 
     // AI Assistant Interactive BottomSheet
@@ -2568,26 +2581,34 @@ fun checkForAppUpdate(context: Context, onResult: (AppUpdateInfo?) -> Unit) {
     try {
         @Suppress("DEPRECATION")
         val currentCode = context.packageManager.getPackageInfo(context.packageName, 0).versionCode
-        FirebaseFirestore.getInstance()
+        val docRef = FirebaseFirestore.getInstance()
             .collection("app_config")
             .document("android_update")
-            .get()
-            .addOnSuccessListener { doc ->
-                val latest = doc.getLong("latest_version_code")?.toInt() ?: 0
-                if (latest > currentCode) {
-                    onResult(
-                        AppUpdateInfo(
-                            latestVersionCode = latest,
-                            apkUrl = doc.getString("apk_url").orEmpty(),
-                            forceUpdate = doc.getBoolean("force_update") ?: false,
-                            changelog = doc.getString("changelog").orEmpty()
-                        )
+        fun handle(doc: com.google.firebase.firestore.DocumentSnapshot) {
+            val latest = doc.getLong("latest_version_code")?.toInt() ?: 0
+            if (latest > currentCode) {
+                onResult(
+                    AppUpdateInfo(
+                        latestVersionCode = latest,
+                        apkUrl = doc.getString("apk_url").orEmpty(),
+                        forceUpdate = doc.getBoolean("force_update") ?: false,
+                        changelog = doc.getString("changelog").orEmpty()
                     )
-                } else {
-                    onResult(null)
-                }
+                )
+            } else {
+                onResult(null)
             }
-            .addOnFailureListener { onResult(null) }
+        }
+        // Always ask the server first: the default get() can answer
+        // from the local cache with the previous version code, which
+        // hid newly published updates. Cache is only a fallback.
+        docRef.get(Source.SERVER)
+            .addOnSuccessListener { doc -> handle(doc) }
+            .addOnFailureListener {
+                docRef.get()
+                    .addOnSuccessListener { doc -> handle(doc) }
+                    .addOnFailureListener { onResult(null) }
+            }
     } catch (e: Exception) {
         onResult(null)
     }
