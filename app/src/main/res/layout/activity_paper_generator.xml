@@ -346,9 +346,17 @@
                 android:textColor="#1E1433"
                 android:textSize="13sp"
                 android:textStyle="bold"
-                android:text="Paper Type" />
+                android:text="Choose Paper Type" />
 
+            <LinearLayout
+                android:id="@+id/layoutTypeCardsPaper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Hidden: paper-type state source of truth, driven by the cards above -->
             <RadioGroup
+                android:visibility="gone"
                 android:id="@+id/radioTypeGroupPaper"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -462,6 +470,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical" android:visibility="gone">
+            <!-- Flexible top spacer: height set in code so the class
+                 block sits centred, not stuck at the top (user
+                 2026-12-25). Collapses to 0 on small screens. -->
+            <View
+                android:id="@+id/spacerClassTopPaper"
+                android:layout_width="match_parent"
+                android:layout_height="0dp" />
             <LinearLayout
                 android:id="@+id/layoutClassStagePaper"
                 android:layout_width="match_parent"
@@ -471,7 +486,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
+                    android:layout_marginTop="16dp"
                     android:text="Select Class"
                     android:textColor="#1E1433"
                     android:textSize="13sp"

@@ -8,6 +8,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.content.Intent
 import android.os.Bundle
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.AdapterView
@@ -142,6 +143,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
     private lateinit var etSearchSubject: EditText
     private lateinit var layoutClassRows: LinearLayout
     private lateinit var layoutSubjectRows: LinearLayout
+    private lateinit var layoutTypeCards: LinearLayout
     private lateinit var pickStepCircles: List<TextView>
     private lateinit var pickStepLabels: List<TextView>
     // Topic (section) -> chapter tags, built in loadData; used by the
@@ -179,6 +181,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
     // Topics are ONE step: the chapter list's portion headers
     // (Ghazal / Nazm / Asbaq / Grammar) select whole topics at once. ---
     private lateinit var scrollPaper: ScrollView
+    private var spacerClassTop: View? = null
     private lateinit var stepContainers: List<LinearLayout>
     private lateinit var stepSegments: List<View>
     private lateinit var tvStepTitle: TextView
@@ -289,6 +292,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
         etSearchSubject = findViewById(R.id.etSearchSubjectPaper)
         layoutClassRows = findViewById(R.id.layoutClassRowsPaper)
         layoutSubjectRows = findViewById(R.id.layoutSubjectRowsPaper)
+        layoutTypeCards = findViewById(R.id.layoutTypeCardsPaper)
         pickStepCircles = listOf(
             findViewById(R.id.pickStep1Circle),
             findViewById(R.id.pickStep2Circle),
@@ -320,11 +324,23 @@ class PaperGeneratorActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
         layoutSelectedClass.setOnClickListener { showClassStage() }
-        layoutSelectedSubject.setOnClickListener { showSubjectStage() }
+        layoutSelectedSubject.setOnClickListener { if (currentStep != 2) showSubjectStage() }
         renderClassRows()
         renderSubjectRows()
+        renderPaperTypeCards()
 
         scrollPaper = findViewById(R.id.scrollPaper)
+        spacerClassTop = findViewById(R.id.spacerClassTopPaper)
+        // Re-centre the class block when the viewport changes
+        // (rotation, keyboard, split screen).
+        scrollPaper.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            centreClassStage()
+        }
+        // Class rows change with search filtering; content height
+        // changes then, so re-centre on that too.
+        scrollPaper.getChildAt(0)?.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            centreClassStage()
+        }
         // Step order: Class first, then Paper Type (user, 2026-11-27).
         // step2Paper holds the Class picker, step1Paper the Paper Type
         // picker — the list is indexed by wizard step, not by layout id.
@@ -389,6 +405,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 shortAll = emptyList(); longAll = emptyList()
                 rebuildSubjects("")
+                renderPaperTypeCards()
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) {}
@@ -407,6 +424,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
         }
         findViewById<RadioGroup>(R.id.radioTypeGroupPaper).setOnCheckedChangeListener { _, _ ->
             applyBoardVisibility()
+            renderPaperTypeCards()
+            updatePickStrip()
             loadData()
         }
 
@@ -447,6 +466,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             bankSnapshot = it
             renderClassRows()
             renderSubjectRows()
+            renderPaperTypeCards()
         }
         scope.launch {
             val snap = try {
@@ -458,6 +478,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 bankSnapshot = snap
                 renderClassRows()
                 renderSubjectRows()
+                renderPaperTypeCards()
             }
         }
         // Initial wizard step: a deep-linked subject jumps straight to
@@ -609,7 +630,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             v.visibility = if (i == currentStep - 1) View.VISIBLE else View.GONE
         }
         stepSegments.forEachIndexed { i, v ->
-            v.setBackgroundResource(if (i < currentStep) R.drawable.pg_jazz_segment_on else R.drawable.pg_jazz_segment_off)
+            v.setBackgroundResource(when { i >= currentStep -> R.drawable.pg_jazz_segment_off; currentStep == 2 -> R.drawable.pg_type_segment_on; else -> R.drawable.pg_jazz_segment_on })
         }
         val titles = listOf(
             "Step 1 of 7 — Select Class",
@@ -638,6 +659,43 @@ class PaperGeneratorActivity : AppCompatActivity() {
         updateCountBar()
         updatePickStrip()
         scrollPaper.scrollTo(0, 0)
+        centreClassStage()
+    }
+
+    /** Step 1: class cards centred in the free space, not stuck at
+     *  the top (user 2026-12-25: "classes centr mn ho ziada upr na
+     *  ho"). Half the leftover viewport height goes into the top
+     *  spacer, half stays below Next. On small screens there is no
+     *  leftover, the spacer collapses to 0 and scrolling is normal. */
+    private fun centreClassStage() {
+        val spacer = spacerClassTop ?: return
+        if (!::scrollPaper.isInitialized) return
+        if (currentStep != 1) {
+            if (spacer.height != 0) {
+                spacer.layoutParams = spacer.layoutParams.apply { height = 0 }
+            }
+            return
+        }
+        scrollPaper.post {
+            if (currentStep != 1) return@post
+            val content = scrollPaper.getChildAt(0) as? LinearLayout ?: return@post
+            if (scrollPaper.height == 0 || content.height == 0) return@post
+            // fillViewport stretches the content to at least the
+            // viewport height, so sum the visible children (plus
+            // margins/padding) for the true natural height.
+            var natural = content.paddingTop + content.paddingBottom - spacer.height
+            for (i in 0 until content.childCount) {
+                val child = content.getChildAt(i)
+                if (child.visibility == View.GONE) continue
+                val lp = child.layoutParams as? LinearLayout.LayoutParams
+                natural += child.height + (lp?.topMargin ?: 0) + (lp?.bottomMargin ?: 0)
+            }
+            val extra = scrollPaper.height - natural
+            val target = (extra / 2).coerceAtLeast(0)
+            if (kotlin.math.abs(target - spacer.height) > 2) {
+                spacer.layoutParams = spacer.layoutParams.apply { height = target }
+            }
+        }
     }
 
     /** 4-item pick strip (Class → Paper Type → Subject → Chapter)
@@ -652,8 +710,13 @@ class PaperGeneratorActivity : AppCompatActivity() {
             when {
                 i < currentStep - 1 -> {
                     circle.text = "✓"
-                    circle.setBackgroundResource(R.drawable.pg_jazz_circle_yellow)
-                    circle.setTextColor(Color.WHITE)
+                    if (currentStep == 2) {
+                        circle.setBackgroundResource(R.drawable.pg_type_circle_done)
+                        circle.setTextColor(Color.parseColor("#1E1433"))
+                    } else {
+                        circle.setBackgroundResource(R.drawable.pg_jazz_circle_yellow)
+                        circle.setTextColor(Color.WHITE)
+                    }
                     label.setTextColor(Color.parseColor("#7A7390"))
                     label.setTypeface(null, Typeface.NORMAL)
                 }
@@ -679,9 +742,17 @@ class PaperGeneratorActivity : AppCompatActivity() {
             layoutSelectedClass.visibility =
                 if (currentStep >= 2) View.VISIBLE else View.GONE
             layoutSelectedSubject.visibility =
-                if (currentStep >= 4) View.VISIBLE else View.GONE
+                if (currentStep == 2 || currentStep >= 4) View.VISIBLE else View.GONE
             tvSelectedClass.text = "${classLabels[spinnerClass.selectedItemPosition.coerceIn(0, classLabels.lastIndex)]}  •  Change"
-            tvSelectedSubject.text = "${currentSubject()}  •  Change"
+            tvSelectedSubject.text = if (currentStep == 2) {
+                "Paper Type  •  " + when (currentType()) {
+                    PaperType.MCQS -> "MCQs Test"
+                    PaperType.SHORT -> "Short"
+                    PaperType.LONG -> "Long"
+                    PaperType.COMBINED -> "Mixed"
+                    PaperType.BOARD -> "Board Pattern"
+                }
+            } else "${currentSubject()}  •  Change"
         }
     }
 
@@ -817,7 +888,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             view.findViewById<TextView>(R.id.tvRowTitle).text = row.label
             view.findViewById<TextView>(R.id.tvRowCount).text = row.countText
             view.setBackgroundResource(
-                if (row.selected) R.drawable.pg_jazz_card_selected else R.drawable.pg_jazz_card
+                if (row.selected) R.drawable.pg_type_card_selected else R.drawable.pg_soft_card
             )
             view.setOnClickListener { onClassRowSelected(row.digits) }
             (view.layoutParams as LinearLayout.LayoutParams).bottomMargin = 24
@@ -846,11 +917,127 @@ class PaperGeneratorActivity : AppCompatActivity() {
             view.findViewById<TextView>(R.id.tvRowTitle).text = row.name
             view.findViewById<TextView>(R.id.tvRowCount).text = row.countText
             view.setBackgroundResource(
-                if (row.selected) R.drawable.pg_jazz_card_selected else R.drawable.pg_jazz_card
+                if (row.selected) R.drawable.pg_type_card_selected else R.drawable.pg_soft_card
             )
             view.setOnClickListener { onSubjectRowSelected(row.name) }
             (view.layoutParams as LinearLayout.LayoutParams).bottomMargin = 24
             layoutSubjectRows.addView(view)
+        }
+    }
+
+
+    /** Step 2 paper-type cards (mockup 2026-12-25): dark cards, light
+     *  yellow titles/Select/selected border. Tile counts are the real
+     *  per-class totals from the live bank snapshot, never hardcoded.
+     *  The hidden radio group stays the state source of truth. */
+    private fun renderPaperTypeCards() {
+        if (!::layoutTypeCards.isInitialized) return
+        val counts = bankSnapshot?.perClass?.get(selectedClassDigits())
+        fun n(v: Int?) = if (v == null) "\u2026" else QuestionBankStats.formatCount(v)
+        data class TypeCard(
+            val radio: RadioButton, val title: String, val right: String,
+            val sub: String, val rightSub: String,
+            val tiles: List<Pair<String, String>>
+        )
+        val cards = listOf(
+            TypeCard(radioTypeCombined, "Mixed Paper", "MCQs + Short + Long",
+                "Complete test paper", "All chapters",
+                listOf(n(counts?.mcqs) to "MCQS", n(counts?.shorts) to "SHORT", n(counts?.longs) to "LONG")),
+            TypeCard(radioTypeMcqs, "MCQs Test", "Objective only",
+                "Multiple choice questions", "With answer key",
+                listOf(n(counts?.mcqs) to "MCQS", "1" to "MARK EACH", "Key" to "INCLUDED")),
+            TypeCard(radioTypeShort, "Short Questions", "Short answers",
+                "Short answer format", "2 marks each",
+                listOf(n(counts?.shorts) to "SHORT", "2" to "MARKS EACH", "Key" to "OPTIONAL")),
+            TypeCard(radioTypeLong, "Long Questions", "Detailed answers",
+                "Detailed answer format", "5 marks each",
+                listOf(n(counts?.longs) to "LONG", "5" to "MARKS EACH", "Key" to "OPTIONAL")),
+            TypeCard(radioTypeBoard, "Board Pattern", "Full book",
+                "Board paper structure", "Fixed pattern",
+                listOf("Full" to "BOOK", "Fixed" to "PATTERN", "PDF" to "FORMAT"))
+        )
+        val dp = resources.displayMetrics.density
+        fun px(v: Int) = (v * dp).toInt()
+        fun text(t: String, size: Float, color: String, bold: Boolean = false) =
+            TextView(this).apply {
+                text = t; textSize = size
+                setTextColor(Color.parseColor(color))
+                if (bold) setTypeface(null, Typeface.BOLD)
+            }
+        layoutTypeCards.removeAllViews()
+        for (card in cards) {
+            val selected = card.radio.isChecked
+            val box = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundResource(
+                    if (selected) R.drawable.pg_type_card_selected else R.drawable.pg_soft_card
+                )
+                setPadding(px(14), px(12), px(14), px(12))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = px(12) }
+                setOnClickListener { card.radio.isChecked = true }
+            }
+            val row1 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            row1.addView(text(card.title, 16f, "#F2D06B", true),
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            row1.addView(text(card.right, 13f, "#FFFFFF", true))
+            box.addView(row1)
+            val row2 = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            row2.addView(text(card.sub, 11.5f, "#D8D2EA"),
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            row2.addView(text(card.rightSub, 11f, "#C9C2DC"))
+            box.addView(row2)
+            val tileRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = px(10) }
+            }
+            card.tiles.forEachIndexed { i, (value, label) ->
+                val tile = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setBackgroundResource(R.drawable.pg_soft_tile)
+                    setPadding(px(10), px(8), px(10), px(8))
+                    layoutParams = LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                    ).apply { if (i > 0) marginStart = px(8) }
+                }
+                tile.addView(text(value, 15f, "#FFFFFF", true))
+                tile.addView(text(label, 9f, "#C9C2DC"))
+                tileRow.addView(tile)
+            }
+            box.addView(tileRow)
+            val btnRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.END
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = px(10) }
+            }
+            fun pill(t: String, bg: Int, color: String, bold: Boolean) = text(t, 12.5f, color, bold).apply {
+                setBackgroundResource(bg)
+                setPadding(px(22), px(7), px(22), px(7))
+                setOnClickListener { card.radio.isChecked = true }
+            }
+            btnRow.addView(pill("View", R.drawable.pg_jazz_pill_white, "#1E1433", false))
+            btnRow.addView(pill(
+                if (selected) "Selected" else "Select",
+                R.drawable.pg_type_pill_yellow, "#1E1433", true
+            ).apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.marginStart = px(8)
+                    ?: run {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { marginStart = px(8) }
+                    }
+            })
+            box.addView(btnRow)
+            layoutTypeCards.addView(box)
         }
     }
 

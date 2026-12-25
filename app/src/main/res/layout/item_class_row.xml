@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/pg_jazz_card"
+    android:background="@drawable/pg_soft_card"
     android:elevation="1dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
@@ -12,10 +12,10 @@
         android:id="@+id/tvRowCircle"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:background="@drawable/pg_jazz_circle_tile"
+        android:background="@drawable/pg_type_circle_done"
         android:gravity="center"
         android:text="09"
-        android:textColor="#E9E3F4"
+        android:textColor="#1E1433"
         android:textSize="13sp"
         android:textStyle="bold" />
 
@@ -31,7 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="CLASS 9"
-            android:textColor="#CFE3D6"
+            android:textColor="#F2D06B"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -41,7 +41,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="No. of Questions: ..."
-            android:textColor="#CFC8E0"
+            android:textColor="#D8D2EA"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -49,6 +49,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="›"
-        android:textColor="#CFE3D6"
+        android:textColor="#F2D06B"
         android:textSize="22sp" />
 </LinearLayout>
