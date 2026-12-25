@@ -452,6 +452,14 @@ class PaperGeneratorActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnClearSearchPaper).setOnClickListener { etSearch.setText("") }
 
         btnGenerate.setOnClickListener { generate() }
+        // MaterialButton theme tint (navy) overrides the XML pill background;
+        // android:backgroundTint="@null" does NOT clear it (25 Dec repeat bug:
+        // Preview/Share/Download/Regenerate dark-on-dark). Clear in code too.
+        listOf(
+            R.id.btnBackStepPaper, R.id.btnNextStepPaper, R.id.btnGeneratePaper,
+            R.id.btnPreviewPaper, R.id.btnSharePaper, R.id.btnSavePaper,
+            R.id.btnRegeneratePaper, R.id.btnClearSearchPaper
+        ).forEach { findViewById<Button>(it).backgroundTintList = null }
         findViewById<Button>(R.id.btnPreviewPaper).setOnClickListener { previewPdf() }
         findViewById<Button>(R.id.btnSharePaper).setOnClickListener { sharePdf() }
         findViewById<Button>(R.id.btnSavePaper).setOnClickListener { savePdf() }
@@ -1259,6 +1267,15 @@ class PaperGeneratorActivity : AppCompatActivity() {
     private val bareExerciseRegex =
         Regex("""^\s*Exercise\s*:\s*""", RegexOption.IGNORE_CASE)
 
+    /** Set-theory symbols typed as letters in the sheet ("A n B", "G u H",
+     *  "empty set") must print as maths: A ∩ B, G ∪ H, ∅. Only single
+     *  capital set names are touched, so ordinary English is safe. */
+    private fun mathsSymbols(s: String): String = s
+        .replace(Regex("""\b([A-Z]'?)\s+n\s+([A-Z]'?)(?=[\s:;,.)}\](]|$)"""), "$1 ∩ $2")
+        .replace(Regex("""\b([A-Z]'?)\s+u\s+([A-Z]'?)(?=[\s:;,.)}\](]|$)"""), "$1 ∪ $2")
+        .replace(Regex("""\{empty set\}""", RegexOption.IGNORE_CASE), "{∅}")
+        .replace(Regex("""\bempty set\b""", RegexOption.IGNORE_CASE), "∅")
+
     private fun cleanPaperText(text: String): String {
         var s = text
         for (i in 0 until 3) {
@@ -1280,7 +1297,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             // — the paper prints its own (i)/(ii) numbering.
             Regex("""^\s*\d{1,3}\s*[:.)]\s+"""),
             ""
-        ).trim()
+        ).let { mathsSymbols(it) }.trim()
     }
 
     private fun writtenMatches(q: WrittenQuestion, sheet: String, subject: String): Boolean {
@@ -1360,8 +1377,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
             }
             // Strip textbook source labels from all pools so every paper (manual + board) shows clean questions.
             mcqAll = mcqAll.map { it.copy(questionText = cleanPaperText(it.questionText)) }
-            shortAll = shortAll.map { it.copy(question = cleanPaperText(it.question)) }
-            longAll = longAll.map { it.copy(question = cleanPaperText(it.question)) }
+            shortAll = shortAll.map { it.copy(question = cleanPaperText(it.question), answer = mathsSymbols(it.answer)) }
+            longAll = longAll.map { it.copy(question = cleanPaperText(it.question), answer = mathsSymbols(it.answer)) }
 
             // Stale-load guard: if a newer loadData() started while this
             // one was fetching, this job must NOT build the list — the

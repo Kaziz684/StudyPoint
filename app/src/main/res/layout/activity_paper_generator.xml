@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F7F5FA"
@@ -884,7 +885,7 @@
                         android:textSize="13sp" />
 
                     <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                         android:id="@+id/btnClearSearchPaper"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -1203,7 +1204,7 @@
                     android:scaleType="centerCrop" />
 
                 <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                     android:id="@+id/btnPickLogo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -1215,7 +1216,7 @@
                     android:textSize="12sp" />
 
                 <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                     android:id="@+id/btnRemoveLogo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -1392,7 +1393,7 @@
             android:orientation="horizontal">
 
             <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                 android:id="@+id/btnBackStepPaper"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -1407,7 +1408,7 @@
                 android:visibility="gone" />
 
             <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                 android:id="@+id/btnNextStepPaper"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -1421,7 +1422,7 @@
                 android:textSize="13sp"
                 android:textStyle="bold" />
         <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
             android:id="@+id/btnGeneratePaper"
             android:layout_width="0dp"
             android:layout_marginStart="6dp"
@@ -1462,7 +1463,7 @@
                 android:orientation="horizontal">
 
                 <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                     android:id="@+id/btnPreviewPaper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1476,7 +1477,7 @@
                     android:textColor="#1E1433" />
 
                 <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                     android:id="@+id/btnSharePaper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1497,7 +1498,7 @@
                 android:orientation="horizontal">
 
                 <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                     android:id="@+id/btnSavePaper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1511,7 +1512,7 @@
                     android:textColor="#1E1433" />
 
                 <Button
-                android:backgroundTint="@null"
+                app:backgroundTint="@null"
                     android:id="@+id/btnRegeneratePaper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
