@@ -1782,8 +1782,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
             setTextColor(
                 Color.parseColor(
                     when {
-                        !AlpQuestions.hasAlp(q) -> "#93C5FD"
-                        AlpQuestions.isAlp(q) -> "#4ADE80"
+                        !AlpQuestions.hasAlp(q) -> "#A8B6CC"
+                        AlpQuestions.isAlp(q) -> "#8FC7A3"
                         else -> "#FCA5A5"
                     }
                 )
@@ -1822,7 +1822,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 if (q.explanation.isNotBlank()) line += "\n" + q.explanation
                 text = MathText.render(line)
                 textSize = 12f
-                setTextColor(Color.parseColor("#4ADE80"))
+                setTextColor(Color.parseColor("#8FC7A3"))
                 setPadding(0, dp(6), 0, 0)
             })
         }
@@ -1856,11 +1856,11 @@ class PaperGeneratorActivity : AppCompatActivity() {
             setTextColor(
                 Color.parseColor(
                     when {
-                        isLong && !AlpQuestions.hasAlpLong(q) -> "#93C5FD"
-                        isLong && AlpQuestions.isAlpLong(q) -> "#4ADE80"
+                        isLong && !AlpQuestions.hasAlpLong(q) -> "#A8B6CC"
+                        isLong && AlpQuestions.isAlpLong(q) -> "#8FC7A3"
                         isLong -> "#FCA5A5"
-                        !AlpQuestions.hasAlpShort(q) -> "#93C5FD"
-                        AlpQuestions.isAlpShort(q) -> "#4ADE80"
+                        !AlpQuestions.hasAlpShort(q) -> "#A8B6CC"
+                        AlpQuestions.isAlpShort(q) -> "#8FC7A3"
                         else -> "#FCA5A5"
                     }
                 )
@@ -1892,14 +1892,14 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 text = if (q.answer.isNotBlank()) MathText.render("Answer: ${q.answer}")
                     else "(Answer not available in the source data)"
                 textSize = 12f
-                setTextColor(Color.parseColor("#A7F3D0"))
+                setTextColor(Color.parseColor("#CFE3D6"))
                 setPadding(0, dp(6), 0, 0)
                 visibility = View.GONE
             }
             val toggle = TextView(this).apply {
                 text = "Show Answer \u25be"
                 textSize = 12f
-                setTextColor(Color.parseColor("#6EE7B7"))
+                setTextColor(Color.parseColor("#9CC7AC"))
                 setPadding(0, dp(6), 0, 0)
                 setOnClickListener {
                     val show = answerView.visibility == View.GONE

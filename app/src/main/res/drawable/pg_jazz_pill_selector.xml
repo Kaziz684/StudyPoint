@@ -2,7 +2,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true">
         <shape android:shape="rectangle">
-            <solid android:color="#2563EB" />
+            <solid android:color="#514A6B" />
             <corners android:radius="24dp" />
         </shape>
     </item>

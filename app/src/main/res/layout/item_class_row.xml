@@ -12,10 +12,10 @@
         android:id="@+id/tvRowCircle"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:background="@drawable/pg_jazz_circle_yellow"
+        android:background="@drawable/pg_jazz_circle_tile"
         android:gravity="center"
         android:text="09"
-        android:textColor="#1E1433"
+        android:textColor="#E9E3F4"
         android:textSize="13sp"
         android:textStyle="bold" />
 
@@ -31,7 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="CLASS 9"
-            android:textColor="#6EE7B7"
+            android:textColor="#CFE3D6"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -49,6 +49,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="›"
-        android:textColor="#6EE7B7"
+        android:textColor="#CFE3D6"
         android:textSize="22sp" />
 </LinearLayout>
