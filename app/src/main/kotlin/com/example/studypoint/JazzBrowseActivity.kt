@@ -65,12 +65,12 @@ class JazzBrowseActivity : ComponentActivity() {
 }
 
 // Jazz dark navy-blue palette
-private val JazzCard = Color(0xFF241547)
-private val JazzTile = Color(0xFF3B2F63)
+private val JazzCard = Color(0xFF1E1433)
+private val JazzTile = Color(0xFF2E2347)
 private val JazzYellow = Color(0xFFFFC400)
-private val JazzInk = Color(0xFF241547)
+private val JazzInk = Color(0xFF1E1433)
 private val JazzMuted = Color(0xFF8E8AA8)
-private val JazzChipBg = Color(0xFFF1EFF8)
+private val JazzChipBg = Color(0xFFF3F1F7)
 
 private enum class Level { DASHBOARD, SUBJECTS, CHAPTERS, CHAPTER }
 
@@ -458,9 +458,9 @@ private fun subjectIcon(subject: String): ImageVector = when {
 
 private fun chipTint(label: String): Color = when (label) {
     "Recommended" -> JazzYellow
-    "Guess" -> Color(0xFFE53935)
-    "Books" -> Color(0xFFF59E0B)
-    "MCQs" -> Color(0xFF22C55E)
+    "Guess" -> Color(0xFFB85450)
+    "Books" -> Color(0xFFC98A2D)
+    "MCQs" -> Color(0xFF4E9A6B)
     else -> JazzInk
 }
 
@@ -679,7 +679,7 @@ private fun JazzCardView(
                     card.title, fontSize = 15.sp, fontWeight = FontWeight.Bold,
                     color = JazzYellow, maxLines = 2, overflow = TextOverflow.Ellipsis
                 )
-                Text(card.subtitle, fontSize = 11.sp, color = Color(0xFFCFCBE8), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(card.subtitle, fontSize = 11.sp, color = Color(0xFFC9C4D6), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Column(horizontalAlignment = Alignment.End, modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -695,7 +695,7 @@ private fun JazzCardView(
                         modifier = Modifier.size(16.dp).clickable { onFavourite() }
                     )
                 }
-                Text(card.rightSub, fontSize = 10.sp, color = Color(0xFFCFCBE8), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(card.rightSub, fontSize = 10.sp, color = Color(0xFFC9C4D6), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Spacer(Modifier.height(7.dp))
@@ -706,7 +706,7 @@ private fun JazzCardView(
                         .background(JazzTile).padding(horizontal = 8.dp, vertical = 5.dp)
                 ) {
                     Text(value, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(label, fontSize = 9.sp, color = Color(0xFFB9B4D8), maxLines = 1, softWrap = false)
+                    Text(label, fontSize = 9.sp, color = Color(0xFFA79FB8), maxLines = 1, softWrap = false)
                 }
             }
         }

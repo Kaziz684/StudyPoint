@@ -7,9 +7,8 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -60,11 +59,11 @@ class GradeSelectionActivity : ComponentActivity() {
     }
 }
 
-private val GradeCard = Color(0xFF241547)
-private val GradeTile = Color(0xFF3B2F63)
+private val GradeCard = Color(0xFF1E1433)
+private val GradeTile = Color(0xFF2E2347)
 private val GradeYellow = Color(0xFFFFC400)
-private val GradeInk = Color(0xFF241547)
-private val GradeMuted = Color(0xFFCFCBE8)
+private val GradeInk = Color(0xFF1E1433)
+private val GradeMuted = Color(0xFFC9C4D6)
 
 private data class GradeOption(
     val grade: String,
@@ -103,12 +102,11 @@ private fun GradeSelectionScreen(onBack: () -> Unit, onSelect: (String) -> Unit)
                     maxLines = 1, softWrap = false
                 )
             }
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+            // Scroll-down class cards, same style as the Subjects screen
+            LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(14.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 2.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(grades, key = { it.grade }) { option ->
                     Column(
@@ -116,47 +114,92 @@ private fun GradeSelectionScreen(onBack: () -> Unit, onSelect: (String) -> Unit)
                             .clip(RoundedCornerShape(18.dp))
                             .background(GradeCard)
                             .clickable { onSelect(option.grade) }
-                            .padding(horizontal = 12.dp, vertical = 12.dp)
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
                     ) {
-                        Box(
-                            modifier = Modifier.size(52.dp)
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(GradeTile),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                option.icon, contentDescription = option.title,
-                                tint = GradeYellow, modifier = Modifier.size(26.dp)
-                            )
-                        }
-                        Spacer(Modifier.height(10.dp))
-                        Text(
-                            option.title, fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold, color = GradeYellow,
-                            maxLines = 1, softWrap = false
-                        )
-                        Text(
-                            option.subtitle, fontSize = 11.sp, color = GradeMuted,
-                            maxLines = 1, softWrap = false
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        Box(
-                            modifier = Modifier.height(34.dp).widthIn(min = 88.dp)
-                                .clip(RoundedCornerShape(50))
-                                .background(GradeYellow)
-                                .clickable { onSelect(option.grade) }
-                                .padding(horizontal = 18.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
+                        Row(verticalAlignment = Alignment.Top) {
+                            Box(
+                                modifier = Modifier.size(44.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(GradeTile),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    option.icon, contentDescription = option.title,
+                                    tint = GradeYellow, modifier = Modifier.size(23.dp)
+                                )
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1.3f)) {
+                                Text(
+                                    option.title, fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold, color = GradeYellow,
+                                    maxLines = 1, softWrap = false
+                                )
+                                Text(
+                                    option.subtitle, fontSize = 11.sp, color = GradeMuted,
+                                    maxLines = 1, softWrap = false
+                                )
+                            }
                             Text(
-                                "Open", fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold, color = GradeInk,
+                                "All Subjects", fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold, color = Color.White,
                                 maxLines = 1, softWrap = false
                             )
                         }
+                        Spacer(Modifier.height(7.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(
+                                "Notes" to "CHAPTERS",
+                                "MCQs" to "PRACTICE",
+                                "Guess" to "PAPERS"
+                            ).forEach { (value, label) ->
+                                Column(
+                                    modifier = Modifier.weight(1f)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(GradeTile)
+                                        .padding(horizontal = 8.dp, vertical = 5.dp)
+                                ) {
+                                    Text(
+                                        value, fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold, color = Color.White,
+                                        maxLines = 1, softWrap = false
+                                    )
+                                    Text(
+                                        label, fontSize = 9.sp, color = Color(0xFFA79FB8),
+                                        maxLines = 1, softWrap = false
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            GradePillButton("View", Color.White) { onSelect(option.grade) }
+                            Spacer(Modifier.width(8.dp))
+                            GradePillButton("Open", GradeYellow) { onSelect(option.grade) }
+                        }
                     }
                 }
+                item { Spacer(Modifier.height(16.dp)) }
             }
         }
+    }
+}
+
+@Composable
+private fun GradePillButton(label: String, background: Color, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier.height(34.dp).widthIn(min = 88.dp)
+            .clip(RoundedCornerShape(50)).background(background)
+            .clickable { onClick() }.padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = GradeInk,
+            maxLines = 1, softWrap = false
+        )
     }
 }
