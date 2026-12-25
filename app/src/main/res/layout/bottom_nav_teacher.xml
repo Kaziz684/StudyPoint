@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shared teacher bottom navigation: Generate, Papers, Home, Student Data, Awards.
+<!-- Shared teacher bottom navigation: Generate, Papers, Home.
      Icons are real vector drawables (no emoji): the bar keeps its full height
      with a 24dp icon above each label, exactly like before the emoji removal. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -86,53 +86,4 @@
             android:textSize="12sp" />
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/navStudents"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
-
-        <ImageView
-            android:id="@+id/navStudentsIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:contentDescription="Student Data"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_person"
-            android:tint="#64748B" />
-
-        <TextView
-            android:id="@+id/navStudentsLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Student Data"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/navAwards"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
-
-        <ImageView
-            android:id="@+id/navAwardsIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:contentDescription="Awards"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_graduation"
-            android:tint="#64748B" />
-
-        <TextView
-            android:id="@+id/navAwardsLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Awards"
-            android:textSize="12sp" />
-    </LinearLayout>
 </LinearLayout>

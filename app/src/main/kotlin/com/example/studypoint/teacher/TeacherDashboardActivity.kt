@@ -26,8 +26,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Teacher Dashboard — exactly four primary cards:
- * Paper Generator, Student Data, Award List, Award List Create.
+ * Teacher Dashboard — Paper Generator + Teacher Tools
+ * (Result Card / Marks Sheet is the single student-marks source).
  */
 class TeacherDashboardActivity : AppCompatActivity() {
 
@@ -95,15 +95,6 @@ class TeacherDashboardActivity : AppCompatActivity() {
         }
         findViewById<LinearLayout>(R.id.cardTeacherTools).setOnClickListener {
             startActivity(Intent(this, TeacherToolsActivity::class.java))
-        }
-        findViewById<LinearLayout>(R.id.cardStudents).setOnClickListener {
-            startActivity(Intent(this, StudentDataActivity::class.java))
-        }
-        findViewById<LinearLayout>(R.id.cardAwardView).setOnClickListener {
-            startActivity(Intent(this, AwardListsActivity::class.java))
-        }
-        findViewById<LinearLayout>(R.id.cardAwardCreate).setOnClickListener {
-            startActivity(Intent(this, CreateAwardListActivity::class.java))
         }
         findViewById<Button>(R.id.btnProfile).setOnClickListener {
             startActivity(Intent(this, ProfileActivity::class.java))
