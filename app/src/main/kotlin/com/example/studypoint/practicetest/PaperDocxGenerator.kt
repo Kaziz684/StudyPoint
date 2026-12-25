@@ -308,7 +308,7 @@ object PaperDocxGenerator {
         if (header.address.isNotBlank()) {
             nameParas += para(run(header.address, size = 20, color = MUTED), align = "center", after = 20)
         }
-        if (header.phone.isNotBlank()) {
+        if (header.phone.isNotBlank() && header.phone.count { it.isDigit() } >= 7 && !header.phone.all { it == '0' || it == ' ' }) {
             nameParas += para(run(header.phone, bold = true, size = 20, color = MUTED), align = "center", after = 0)
         }
         val logoCell = if (hasLogo) {
@@ -473,7 +473,7 @@ object PaperDocxGenerator {
         docxRtlSubject = PaperSections.isRtlSubject(data.subject)
         val logo = logoPng(context, data.header)
         val totalMarks = data.mcqs.size +
-            data.shorts.sumOf { it.marksValue } + data.longs.sumOf { it.marksValue }
+            data.shorts.sumOf { it.marksOrDefault(false) } + data.longs.sumOf { it.marksOrDefault(true) }
         val sb = StringBuilder()
         sb.append(
             headerXml(
@@ -511,7 +511,7 @@ object PaperDocxGenerator {
             if (isShort) shortQ = qCounter else longQ = qCounter
             qHeading("Q." + qCounter + "  " + heading)
             questions.forEachIndexed { idx, wq ->
-                val marksSuffix = if (wq.marks.isNotBlank()) "   (Marks: " + wq.marks + ")" else ""
+                val marksSuffix = "   (Marks: " + wq.marksOrDefault(!isShort) + ")"
                 sb.append(
                     pBoldPrefix(
                         roman(idx) + "  ", wq.question + marksSuffix,
@@ -538,7 +538,7 @@ object PaperDocxGenerator {
         val writingQs = mutableListOf<Pair<Int, WrittenQuestion>>()
         writingLongs.forEach { wq ->
             qCounter++
-            val marksSuffix = if (wq.marks.isNotBlank()) "   (Marks: " + wq.marks + ")" else ""
+            val marksSuffix = "   (Marks: " + wq.marksOrDefault(true) + ")"
             sb.append(pBoldPrefix("Q." + qCounter + "  ", PaperSections.writingQuestionText(wq) + marksSuffix, after = 130))
             sb.append(diagramPara(Diagrams.keyForWritten("Longs", wq), Diagrams.PLACE_STEM))
             writingQs += qCounter to wq

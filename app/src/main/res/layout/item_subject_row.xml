@@ -31,7 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="English"
-            android:textColor="#FFC400"
+            android:textColor="#6EE7B7"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -49,6 +49,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="›"
-        android:textColor="#FFC400"
+        android:textColor="#6EE7B7"
         android:textSize="22sp" />
 </LinearLayout>

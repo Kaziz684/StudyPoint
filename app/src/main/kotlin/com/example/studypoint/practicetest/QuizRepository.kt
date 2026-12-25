@@ -213,7 +213,7 @@ class QuizRepository(private val context: Context? = null) {
             } else {
                 // Comma-separated options in single column
                 val rawOptions = row.getOrNull(5) ?: ""
-                options = rawOptions.split(",").map { it.trim() }.filter { it.isNotBlank() }
+                options = parseOptions(rawOptions)
                 ansIndex = row.getOrNull(6)?.toIntOrNull() ?: 0
                 explanation = row.getOrNull(7) ?: ""
             }
@@ -234,6 +234,37 @@ class QuizRepository(private val context: Context? = null) {
             )
         }
         return questions
+    }
+
+
+    /**
+     * Splits the single-column options field into A-D. Options may
+     * themselves contain commas inside brackets — coordinate pairs
+     * "(6, -4), (1, -4), ..." split into 8 pieces on a plain comma
+     * split and rendered as A-H on the paper (25 Dec 2026). Prefer a
+     * bracket-aware split when it yields exactly 4; fall back to
+     * pairing 8 plain pieces back into 4; otherwise plain split.
+     */
+    private fun parseOptions(raw: String): List<String> {
+        val plain = raw.split(",").map { it.trim() }.filter { it.isNotBlank() }
+        if (plain.size == 4) return plain
+        val depth = mutableListOf<String>()
+        var d = 0
+        val cur = StringBuilder()
+        for (c in raw) {
+            when (c) {
+                '(', '[', '{' -> d++
+                ')', ']', '}' -> if (d > 0) d--
+            }
+            if (c == ',' && d == 0) {
+                depth += cur.toString().trim(); cur.setLength(0)
+            } else cur.append(c)
+        }
+        if (cur.isNotBlank()) depth += cur.toString().trim()
+        val bracketed = depth.filter { it.isNotBlank() }
+        if (bracketed.size == 4) return bracketed
+        if (plain.size == 8) return plain.chunked(2).map { it.joinToString(", ") }
+        return plain
     }
 
     /**

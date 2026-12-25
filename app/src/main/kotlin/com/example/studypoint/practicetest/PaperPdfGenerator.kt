@@ -108,7 +108,7 @@ object PaperPdfGenerator {
     data class SchoolHeader(
         val schoolName: String = "AL SAMAD ACADEMY BWP",
         val address: String = "",
-        val phone: String = "0301 23456789",
+        val phone: String = "",
         val paperCode: String = "",
         val logoPath: String = ""
     )
@@ -175,7 +175,7 @@ object PaperPdfGenerator {
         val nameP = fitSerif(header.schoolName.uppercase(), 20f, textW)
         val nameL = centeredLayout(header.schoolName.uppercase(), nameP, textW)
         val addrL = if (header.address.isNotBlank()) centeredLayout(header.address, paint(10f, color = MUTED), textW) else null
-        val phoneL = if (header.phone.isNotBlank()) centeredLayout(header.phone, paint(10f, bold = true, color = MUTED), textW) else null
+        val phoneL = if (header.phone.isNotBlank() && header.phone.count { it.isDigit() } >= 7 && !header.phone.all { it == '0' || it == ' ' }) centeredLayout(header.phone, paint(10f, bold = true, color = MUTED), textW) else null
         var bannerH = nameL.height + 4
         if (addrL != null) bannerH += addrL.height + 1
         if (phoneL != null) bannerH += phoneL.height + 1
@@ -615,7 +615,7 @@ object PaperPdfGenerator {
         val blocks = mutableListOf<Block>()
         val totalQuestions = data.mcqs.size + data.shorts.size + data.longs.size
         val totalMarks = data.mcqs.size +
-            data.shorts.sumOf { it.marksValue } + data.longs.sumOf { it.marksValue }
+            data.shorts.sumOf { it.marksOrDefault(false) } + data.longs.sumOf { it.marksOrDefault(true) }
 
         // ---------- Header (school banner + info grid) ----------
         blocks += schoolHeaderBlocks(
@@ -663,7 +663,7 @@ object PaperPdfGenerator {
             if (isShort) shortQ = qCounter else longQ = qCounter
             qHeading("Q.$qCounter  $heading")
             questions.forEachIndexed { idx, wq ->
-                val marksSuffix = if (wq.marks.isNotBlank()) "   (Marks: ${wq.marks})" else ""
+                val marksSuffix = "   (Marks: ${wq.marksOrDefault(!isShort)})"
                 val qLayout = layoutOf(boldPrefix("${roman(idx)}  ", MathText.render(wq.question + marksSuffix)), qPaintW)
                 blocks += blocksFor(listOf(qLayout))
                 addDiagram(
@@ -684,7 +684,7 @@ object PaperPdfGenerator {
         // Q.1/Q.2/Q.3, with board-pattern wording and its own marks.
         val writingQs: List<Pair<Int, WrittenQuestion>> = writingLongs.map { wq ->
             qCounter++
-            val marksSuffix = if (wq.marks.isNotBlank()) "   (Marks: ${wq.marks})" else ""
+            val marksSuffix = "   (Marks: ${wq.marksOrDefault(true)})"
             val qLayout = layoutOf(
                 boldPrefix("Q.$qCounter  ", MathText.render(PaperSections.writingQuestionText(wq) + marksSuffix)),
                 qPaintW

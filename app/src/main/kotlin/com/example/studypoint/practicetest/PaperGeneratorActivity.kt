@@ -514,7 +514,9 @@ class PaperGeneratorActivity : AppCompatActivity() {
             if (savedAddress == null || savedAddress == "Hussaini Chowk, Satellite Town, Bahawalpur") "" else savedAddress
         )
         etSchoolPhone.setText(
-            if (savedPhone == null || savedPhone == "0300 5675271") "0301 23456789" else savedPhone
+            if (savedPhone == null || savedPhone == "0300 5675271" ||
+                savedPhone == "0301 23456789" || savedPhone.all { it == '0' || it == ' ' }
+            ) "" else savedPhone
         )
         etPaperCode.setText(prefs.getString("paper_code", ""))
         refreshLogoPreview()
@@ -544,7 +546,11 @@ class PaperGeneratorActivity : AppCompatActivity() {
     private fun currentHeader(): PaperPdfGenerator.SchoolHeader {
         val name = etSchoolName.text.toString().trim()
         val address = etSchoolAddress.text.toString().trim()
-        val phone = etSchoolPhone.text.toString().trim()
+        val phoneRaw = etSchoolPhone.text.toString().trim()
+        // Hide placeholder numbers ("000", the old dummy default) from the paper.
+        val phone = if (phoneRaw.all { it == '0' || it == ' ' } ||
+            phoneRaw == "0301 23456789" || phoneRaw.count { it.isDigit() } < 7
+        ) "" else phoneRaw
         val code = etPaperCode.text.toString().trim()
         headerPrefs().edit()
             .putString("school_name", name)
@@ -647,14 +653,14 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 i < currentStep - 1 -> {
                     circle.text = "✓"
                     circle.setBackgroundResource(R.drawable.pg_jazz_circle_yellow)
-                    circle.setTextColor(Color.parseColor("#1E1433"))
+                    circle.setTextColor(Color.WHITE)
                     label.setTextColor(Color.parseColor("#7A7390"))
                     label.setTypeface(null, Typeface.NORMAL)
                 }
                 i == currentStep - 1 -> {
                     circle.text = "${i + 1}"
                     circle.setBackgroundResource(R.drawable.pg_jazz_circle_dark)
-                    circle.setTextColor(Color.parseColor("#FFC400"))
+                    circle.setTextColor(Color.WHITE)
                     label.setTextColor(Color.parseColor("#1E1433"))
                     label.setTypeface(null, Typeface.BOLD)
                 }
@@ -1065,7 +1071,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
      * that is not this exact label shape (e.g. "Exercise..... man happy…") is left untouched.
      */
     private val bookLabelRegex =
-        Regex("""^\s*(?:Review\s+)?Exercise(?:\s+Review)?(?:\s+Exercise)?(?:\s+Bab\s+[\d.]+\s*[A-Za-z]?\d*|\s*[\d.]*(?:\s+Section\s+[IVXivx]+)?)\s*(?:\([^)]*\)\s*)?Q\s*R?\s*\d*\s*(?:\((?:[ivxlcdm]+|[a-z])\)\s*)*[:.\-]?\s*""", RegexOption.IGNORE_CASE)
+        Regex("""^\s*(?:Review\s+)?Exercise(?:\s+Review)?(?:\s+Exercise)?(?:\s+Bab\s+[\d.]+\s*[A-Za-z]?\d*|\s*[\d.]*(?:\s+Section\s+[IVXivx]+)?)\s*(?:\([^)]*\)\s*)?Q\s*\.?\s*R?\s*\d*\s*(?:\((?:[ivxlcdm]+|[a-z])\)\s*)*[:.\-]?\s*""", RegexOption.IGNORE_CASE)
     private val bareExerciseRegex =
         Regex("""^\s*Exercise\s*:\s*""", RegexOption.IGNORE_CASE)
 
@@ -1084,6 +1090,11 @@ class PaperGeneratorActivity : AppCompatActivity() {
             ""
         ).replace(
             Regex("""^\s*Question\s+\d+\s*[:.\-]?\s*""", RegexOption.IGNORE_CASE),
+            ""
+        ).replace(
+            // Bare book numbering left in the stem ("6: Find...", "1. A train...")
+            // — the paper prints its own (i)/(ii) numbering.
+            Regex("""^\s*\d{1,3}\s*[:.)]\s+"""),
             ""
         ).trim()
     }
@@ -1703,6 +1714,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             maxLines = 1
             minHeight = dp(36)
             setBackgroundResource(R.drawable.pg_jazz_pill_white)
+            backgroundTintList = null
             setTextColor(Color.parseColor("#1E1433"))
             setPadding(dp(12), 4, dp(12), 4)
             setOnClickListener {
@@ -1716,6 +1728,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             maxLines = 1
             minHeight = dp(36)
             setBackgroundResource(R.drawable.pg_jazz_pill_dark)
+            backgroundTintList = null
             setTextColor(Color.WHITE)
             setPadding(dp(12), 4, dp(12), 4)
             setOnClickListener {
@@ -1769,7 +1782,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             setTextColor(
                 Color.parseColor(
                     when {
-                        !AlpQuestions.hasAlp(q) -> "#FFC400"
+                        !AlpQuestions.hasAlp(q) -> "#93C5FD"
                         AlpQuestions.isAlp(q) -> "#4ADE80"
                         else -> "#FCA5A5"
                     }
@@ -1843,10 +1856,10 @@ class PaperGeneratorActivity : AppCompatActivity() {
             setTextColor(
                 Color.parseColor(
                     when {
-                        isLong && !AlpQuestions.hasAlpLong(q) -> "#FFC400"
+                        isLong && !AlpQuestions.hasAlpLong(q) -> "#93C5FD"
                         isLong && AlpQuestions.isAlpLong(q) -> "#4ADE80"
                         isLong -> "#FCA5A5"
-                        !AlpQuestions.hasAlpShort(q) -> "#FFC400"
+                        !AlpQuestions.hasAlpShort(q) -> "#93C5FD"
                         AlpQuestions.isAlpShort(q) -> "#4ADE80"
                         else -> "#FCA5A5"
                     }
@@ -1886,7 +1899,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             val toggle = TextView(this).apply {
                 text = "Show Answer \u25be"
                 textSize = 12f
-                setTextColor(Color.parseColor("#FFC400"))
+                setTextColor(Color.parseColor("#6EE7B7"))
                 setPadding(0, dp(6), 0, 0)
                 setOnClickListener {
                     val show = answerView.visibility == View.GONE
@@ -1991,7 +2004,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 ).apply { marginEnd = dp(6) }
                 if (mode == questionMode) {
                     setBackgroundResource(R.drawable.pg_jazz_tab_yellow)
-                    setTextColor(Color.parseColor("#1E1433"))
+                    setTextColor(Color.WHITE)
                 } else {
                     setBackgroundResource(R.drawable.pg_jazz_tab_light)
                     setTextColor(Color.parseColor("#1E1433"))
@@ -2043,7 +2056,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 ).apply { marginEnd = dp(6) }
                 if (idx == manualTab) {
                     setBackgroundResource(R.drawable.pg_jazz_tab_dark)
-                    setTextColor(Color.parseColor("#FFC400"))
+                    setTextColor(Color.WHITE)
                 } else {
                     setBackgroundResource(R.drawable.pg_jazz_tab_light)
                     setTextColor(Color.parseColor("#1E1433"))
@@ -2185,7 +2198,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             val tvChevron = TextView(this).apply {
                 text = if (open) "▲" else "▼"
                 textSize = 12f
-                setTextColor(Color.parseColor("#FFC400"))
+                setTextColor(Color.WHITE)
             }
             head.addView(tvTitle)
             head.addView(tvCounts)
@@ -2487,7 +2500,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
         // questions carry no marks at all (MCQs count 1 each, written
         // questions count their sheet marks). The header always prints
         // the computed total, never a blank.
-        val totalMarks = mcqs.size + shorts.sumOf { it.marksValue } + longs.sumOf { it.marksValue }
+        val totalMarks = mcqs.size + shorts.sumOf { it.marksOrDefault(false) } + longs.sumOf { it.marksOrDefault(true) }
         if (totalMarks <= 0) {
             Toast.makeText(
                 this,

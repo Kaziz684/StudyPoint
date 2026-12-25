@@ -36,4 +36,13 @@ data class WrittenQuestion(
     /** Numeric marks if the sheet provides them, else 0. */
     val marksValue: Int
         get() = marks.filter { it.isDigit() }.toIntOrNull() ?: 0
+
+    /**
+     * Marks for paper totals: sheet marks when present, else the board
+     * default (Short = 2, Long = 5). Most sheet rows carry no marks, and
+     * counting them as 0 printed a wrong Total Marks (25 Dec 2026:
+     * 4 MCQs + 1 Short + 3 Long showed "4").
+     */
+    fun marksOrDefault(isLong: Boolean): Int =
+        if (marksValue > 0) marksValue else if (isLong) 5 else 2
 }

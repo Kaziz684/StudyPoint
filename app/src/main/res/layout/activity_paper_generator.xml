@@ -151,22 +151,23 @@
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/pickStep1Circle"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:background="@drawable/pg_jazz_circle_dark"
                         android:gravity="center"
                         android:text="1"
                         android:textColor="#FFFFFF"
-                        android:textSize="10sp"
+                        android:textSize="9sp"
                         android:textStyle="bold" />
                     <TextView
                         android:id="@+id/pickStep1Label"
                         android:layout_width="wrap_content"
+                        android:singleLine="true"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
+                        android:layout_marginStart="2dp"
                         android:text="Class"
                         android:textColor="#1E1433"
-                        android:textSize="10sp" android:textStyle="bold" />
+                        android:textSize="9sp" android:textStyle="bold" />
                 </LinearLayout>
                 <TextView
                     android:layout_width="wrap_content"
@@ -183,22 +184,23 @@
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/pickStep2Circle"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:background="@drawable/pg_jazz_circle_light"
                         android:gravity="center"
                         android:text="2"
                         android:textColor="#475569"
-                        android:textSize="10sp"
+                        android:textSize="9sp"
                         android:textStyle="bold" />
                     <TextView
                         android:id="@+id/pickStep2Label"
                         android:layout_width="wrap_content"
+                        android:singleLine="true"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
+                        android:layout_marginStart="2dp"
                         android:text="Paper Type"
                         android:textColor="#94A3B8"
-                        android:textSize="10sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
                 <TextView
                     android:layout_width="wrap_content"
@@ -215,22 +217,23 @@
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/pickStep3Circle"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:background="@drawable/pg_jazz_circle_light"
                         android:gravity="center"
                         android:text="3"
                         android:textColor="#475569"
-                        android:textSize="10sp"
+                        android:textSize="9sp"
                         android:textStyle="bold" />
                     <TextView
                         android:id="@+id/pickStep3Label"
                         android:layout_width="wrap_content"
+                        android:singleLine="true"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
+                        android:layout_marginStart="2dp"
                         android:text="Subject"
                         android:textColor="#94A3B8"
-                        android:textSize="10sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
                 <TextView
                     android:layout_width="wrap_content"
@@ -247,38 +250,38 @@
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/pickStep4Circle"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:background="@drawable/pg_jazz_circle_light"
                         android:gravity="center"
                         android:text="4"
                         android:textColor="#475569"
-                        android:textSize="10sp"
+                        android:textSize="9sp"
                         android:textStyle="bold" />
                     <TextView
                         android:id="@+id/pickStep4Label"
                         android:layout_width="wrap_content"
+                        android:singleLine="true"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="3dp"
+                        android:layout_marginStart="2dp"
                         android:text="Chapters"
                         android:textColor="#94A3B8"
-                        android:textSize="10sp" />
+                        android:textSize="9sp" />
                 </LinearLayout>
             </LinearLayout>
 
             <!-- Class + Subject in one small centred pill (tap a half to change it) -->
             <LinearLayout
                 android:id="@+id/layoutSelectedSummaryPaper"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
                 android:layout_marginTop="14dp"
                 android:background="@drawable/pg_jazz_summary"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:orientation="horizontal"
-                android:paddingStart="14dp"
+                android:paddingStart="10dp"
                 android:paddingTop="9dp"
-                android:paddingEnd="14dp"
+                android:paddingEnd="10dp"
                 android:paddingBottom="9dp"
                 android:visibility="gone">
 
@@ -287,15 +290,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingEnd="10dp">
+                    android:paddingEnd="8dp">
 
                     <TextView
                         android:id="@+id/tvSelectedClassPaper"
+                        android:singleLine="true"
+                        android:ellipsize="end"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Class 10th  •  Change"
                         android:textColor="#1E1433"
-                        android:textSize="12sp"
+                        android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -315,11 +320,13 @@
 
                     <TextView
                         android:id="@+id/tvSelectedSubjectPaper"
+                        android:singleLine="true"
+                        android:ellipsize="end"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Mathematics  •  Change"
                         android:textColor="#1E1433"
-                        android:textSize="12sp"
+                        android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -631,7 +638,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="● Manual"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
 
@@ -646,7 +653,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="○ Automatic"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
             </RadioGroup>
@@ -796,7 +803,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="First in order"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
 
@@ -811,7 +818,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="Random (no repeats)"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
                 </RadioGroup>
@@ -862,6 +869,7 @@
                         android:textSize="13sp" />
 
                     <Button
+                android:backgroundTint="@null"
                         android:id="@+id/btnClearSearchPaper"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -923,7 +931,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="Unsolved"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
 
@@ -938,7 +946,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="Solved"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
             </RadioGroup>
@@ -978,7 +986,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="Original order"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
 
@@ -993,7 +1001,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="Random order"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
             </RadioGroup>
@@ -1180,6 +1188,7 @@
                     android:scaleType="centerCrop" />
 
                 <Button
+                android:backgroundTint="@null"
                     android:id="@+id/btnPickLogo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -1187,10 +1196,11 @@
                     android:background="@drawable/pg_jazz_pill_yellow"
                     android:maxLines="1"
                     android:text="Choose Logo"
-                    android:textColor="#1E1433"
+                    android:textColor="#FFFFFF"
                     android:textSize="12sp" />
 
                 <Button
+                android:backgroundTint="@null"
                     android:id="@+id/btnRemoveLogo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -1260,7 +1270,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="PDF"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
 
@@ -1275,7 +1285,7 @@
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="MS Word (.docx)"
-                    android:textColor="#1E1433"
+                    android:textColor="@color/pg_pill_text"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
             </RadioGroup>
@@ -1351,11 +1361,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_chip_amber"
+                android:background="@drawable/bg_chip_blue"
                 android:gravity="center"
                 android:padding="8dp"
                 android:text="Long: 0"
-                android:textColor="#92400E"
+                android:textColor="#1E40AF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -1367,6 +1377,7 @@
             android:orientation="horizontal">
 
             <Button
+                android:backgroundTint="@null"
                 android:id="@+id/btnBackStepPaper"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -1381,6 +1392,7 @@
                 android:visibility="gone" />
 
             <Button
+                android:backgroundTint="@null"
                 android:id="@+id/btnNextStepPaper"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -1393,20 +1405,23 @@
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
                 android:textStyle="bold" />
-        </LinearLayout>
-
         <Button
+                android:backgroundTint="@null"
             android:id="@+id/btnGeneratePaper"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:background="@drawable/pg_jazz_pill_yellow"
             android:maxLines="1"
-            android:minHeight="50dp"
+            android:minHeight="48dp"
             android:text="Generate Paper"
-            android:textColor="#1E1433"
+            android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold"
             android:visibility="gone" />
+        </LinearLayout>
+
 
         <TextView
             android:id="@+id/tvPaperStatus"
@@ -1432,6 +1447,7 @@
                 android:orientation="horizontal">
 
                 <Button
+                android:backgroundTint="@null"
                     android:id="@+id/btnPreviewPaper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1445,6 +1461,7 @@
                     android:textColor="#1E1433" />
 
                 <Button
+                android:backgroundTint="@null"
                     android:id="@+id/btnSharePaper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1465,6 +1482,7 @@
                 android:orientation="horizontal">
 
                 <Button
+                android:backgroundTint="@null"
                     android:id="@+id/btnSavePaper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -1478,6 +1496,7 @@
                     android:textColor="#1E1433" />
 
                 <Button
+                android:backgroundTint="@null"
                     android:id="@+id/btnRegeneratePaper"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
