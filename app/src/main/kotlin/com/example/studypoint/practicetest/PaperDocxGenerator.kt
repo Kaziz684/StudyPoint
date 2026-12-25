@@ -526,13 +526,13 @@ object PaperDocxGenerator {
                 )
             }
         }
-        writtenSection(data.shorts, "Write short answers to the following questions:", true)
+        writtenSection(PaperPdfGenerator.dedupePassages(data.shorts), "Write short answers to the following questions:", true)
         // Long questions: non-writing items stay grouped under one number
         // with (i)/(ii) parts; each writing item (story / letter /
         // application / dialogue) becomes its OWN numbered question in
         // board-pattern wording, never a part under "detailed answers".
         val (writingLongs, otherLongs) = data.longs.partition { PaperSections.isWritingItem(it) }
-        writtenSection(otherLongs, "Write detailed answers to the following questions:", false)
+        writtenSection(PaperPdfGenerator.dedupePassages(otherLongs), "Write detailed answers to the following questions:", false)
         // Each writing item: its own numbered question, numbered right after
         // Q.1/Q.2/Q.3, with board-pattern wording and its own marks.
         val writingQs = mutableListOf<Pair<Int, WrittenQuestion>>()

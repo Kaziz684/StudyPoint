@@ -610,6 +610,24 @@ object PaperPdfGenerator {
         }
     }
 
+
+    /** Urdu passage sets: sub-questions each carry the same [عبارت نمبر 1]
+     *  paragraph in the sheet so any single pick is standalone; when several
+     *  are selected together the paragraph prints ONCE, later parts keep
+     *  only their sub-question line. */
+    fun dedupePassages(questions: List<WrittenQuestion>): List<WrittenQuestion> {
+        val seen = mutableSetOf<String>()
+        return questions.map { wq ->
+            val q = wq.question
+            val bar = q.indexOf("[عبارت")
+            if (bar < 0) return@map wq
+            val lastNl = q.lastIndexOf('\n')
+            if (lastNl <= bar) return@map wq
+            val passage = q.substring(bar, lastNl)
+            if (seen.add(passage)) wq else wq.copy(question = q.substring(lastNl + 1).trim())
+        }
+    }
+
     fun generate(context: Context, data: PaperData, outFile: File): File {
         beginPaper(data.subject)
         val blocks = mutableListOf<Block>()
@@ -673,13 +691,13 @@ object PaperPdfGenerator {
                 )
             }
         }
-        writtenSection(data.shorts, "Write short answers to the following questions:", true)
+        writtenSection(dedupePassages(data.shorts), "Write short answers to the following questions:", true)
         // Long questions: non-writing items stay grouped under one number
         // with (i)/(ii) parts; each writing item (story / letter /
         // application / dialogue) becomes its OWN numbered question in
         // board-pattern wording, never a part under "detailed answers".
         val (writingLongs, otherLongs) = data.longs.partition { PaperSections.isWritingItem(it) }
-        writtenSection(otherLongs, "Write detailed answers to the following questions:", false)
+        writtenSection(dedupePassages(otherLongs), "Write detailed answers to the following questions:", false)
         // Each writing item: its own numbered question, numbered right after
         // Q.1/Q.2/Q.3, with board-pattern wording and its own marks.
         val writingQs: List<Pair<Int, WrittenQuestion>> = writingLongs.map { wq ->
