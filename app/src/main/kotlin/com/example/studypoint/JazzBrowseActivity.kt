@@ -170,7 +170,7 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
         ) {
             // Header: back + title + Filters
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 22.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
