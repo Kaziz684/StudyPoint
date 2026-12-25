@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingBottom="8dp">
+    android:paddingBottom="2dp">
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewPagerStudyCards"
@@ -16,12 +16,12 @@
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayoutDotsStudy"
         android:layout_width="match_parent"
-        android:layout_height="24dp"
-        android:layout_marginTop="6dp"
+        android:layout_height="14dp"
+        android:layout_marginTop="2dp"
         android:background="@android:color/transparent"
         app:tabBackground="@drawable/dot_selector"
         app:tabGravity="center"
         app:tabIndicatorHeight="0dp"
-        app:tabMinWidth="16dp" />
+        app:tabMinWidth="10dp" />
 
 </LinearLayout>

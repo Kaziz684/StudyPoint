@@ -476,7 +476,7 @@ fun HomeScreen(
             floatingActionButton = {
                 Box(
                     modifier = Modifier
-                        .size(60.dp)
+                        .size(48.dp)
                         .background(
                             Brush.linearGradient(
                                 colors = listOf(Color(0xFF7C3AED), Color(0xFF4F46E5))
@@ -490,7 +490,7 @@ fun HomeScreen(
                         Icons.Default.AutoAwesome,
                         contentDescription = "Ask AI Assistant",
                         tint = Color.White,
-                        modifier = Modifier.size(28.dp)
+                        modifier = Modifier.size(22.dp)
                     )
                 }
             },
@@ -507,14 +507,14 @@ fun HomeScreen(
                     NavigationBar(
                         containerColor = if (darkModeOn) Color(0xFF0F172A) else Color.White,
                         tonalElevation = 0.dp,
-                        modifier = Modifier.height(72.dp)
+                        modifier = Modifier.height(60.dp)
                     ) {
                         // 1. Home Tab
                         NavigationBarItem(
                             selected = selectedTab == 0,
                             onClick = { selectedTab = 0 },
                             icon = { Icon(Icons.Default.Home, contentDescription = "Home") },
-                            label = { Text("Home", fontSize = 11.sp, fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal) },
+                            label = { Text("Home", fontSize = 10.sp, fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = if (darkModeOn) Color(0xFF93C5FD) else Color(0xFF4F46E5),
                                 selectedTextColor = if (darkModeOn) Color(0xFF93C5FD) else Color(0xFF4F46E5),
@@ -532,7 +532,7 @@ fun HomeScreen(
                                 context.startActivity(Intent(context, GradeSelectionActivity::class.java))
                             },
                             icon = { Icon(Icons.Default.School, contentDescription = "Subjects") },
-                            label = { Text("Subjects", fontSize = 11.sp, fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal) },
+                            label = { Text("Subjects", fontSize = 10.sp, fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = if (darkModeOn) Color(0xFF93C5FD) else Color(0xFF4F46E5),
                                 selectedTextColor = if (darkModeOn) Color(0xFF93C5FD) else Color(0xFF4F46E5),
@@ -550,7 +550,7 @@ fun HomeScreen(
                                 showAiChatSheet = true
                             },
                             icon = { Icon(Icons.Default.AutoAwesome, contentDescription = "AI Chat") },
-                            label = { Text("AI Chat", fontSize = 11.sp, fontWeight = if (selectedTab == 2) FontWeight.Bold else FontWeight.Normal) },
+                            label = { Text("AI Chat", fontSize = 10.sp, fontWeight = if (selectedTab == 2) FontWeight.Bold else FontWeight.Normal) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = if (darkModeOn) Color(0xFFC4B5FD) else Color(0xFF7C3AED),
                                 selectedTextColor = if (darkModeOn) Color(0xFFC4B5FD) else Color(0xFF7C3AED),
@@ -568,7 +568,7 @@ fun HomeScreen(
                                 context.startActivity(Intent(context, QuizSelectionActivity::class.java))
                             },
                             icon = { Icon(Icons.Default.Quiz, contentDescription = "MCQs") },
-                            label = { Text("MCQs", fontSize = 11.sp, fontWeight = if (selectedTab == 3) FontWeight.Bold else FontWeight.Normal) },
+                            label = { Text("MCQs", fontSize = 10.sp, fontWeight = if (selectedTab == 3) FontWeight.Bold else FontWeight.Normal) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = if (darkModeOn) Color(0xFF6EE7B7) else Color(0xFF10B981),
                                 selectedTextColor = if (darkModeOn) Color(0xFF6EE7B7) else Color(0xFF10B981),
@@ -586,7 +586,7 @@ fun HomeScreen(
                                 showProfileDialog = true
                             },
                             icon = { Icon(Icons.Default.Person, contentDescription = "Profile") },
-                            label = { Text("Profile", fontSize = 11.sp, fontWeight = if (selectedTab == 4) FontWeight.Bold else FontWeight.Normal) },
+                            label = { Text("Profile", fontSize = 10.sp, fontWeight = if (selectedTab == 4) FontWeight.Bold else FontWeight.Normal) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = if (darkModeOn) Color(0xFF93C5FD) else Color(0xFF4F46E5),
                                 selectedTextColor = if (darkModeOn) Color(0xFF93C5FD) else Color(0xFF4F46E5),
@@ -759,7 +759,7 @@ fun HomeScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(88.dp))
             }
         }
     }
@@ -896,32 +896,34 @@ fun TopGreetingHeader(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 14.dp),
+                .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Left: Clickable Profile/Drawer Avatar (photo if uploaded, else initial letter)
             ProfileAvatar(
                 userName = userName,
                 imagePath = imagePath,
-                size = 46.dp,
+                size = 40.dp,
                 onClick = onMenuClick
             )
 
-            Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.width(10.dp))
 
             // Greeting & Subtitle
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "Hello, $userName!",
-                    fontSize = 18.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF0F172A),
+                    color = Color(0xFF1E1433),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = "Let's study smart today • PCTB 2026",
-                    fontSize = 11.sp,
+                    fontSize = 10.5.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     color = Color(0xFF64748B),
                     fontWeight = FontWeight.Medium
                 )
@@ -930,7 +932,7 @@ fun TopGreetingHeader(
             // Right Action Icons
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // Search Action Icon
-                IconButton(onClick = onSearchClick, modifier = Modifier.size(38.dp)) {
+                IconButton(onClick = onSearchClick, modifier = Modifier.size(34.dp)) {
                     Icon(
                         Icons.Default.Search,
                         contentDescription = "Search",
@@ -939,7 +941,7 @@ fun TopGreetingHeader(
                 }
 
                 // Refresh Action Icon
-                IconButton(onClick = onRefreshClick, modifier = Modifier.size(38.dp)) {
+                IconButton(onClick = onRefreshClick, modifier = Modifier.size(34.dp)) {
                     Icon(
                         Icons.Default.Refresh,
                         contentDescription = "Refresh",
@@ -948,7 +950,7 @@ fun TopGreetingHeader(
                 }
 
                 // Notification Bell with Badge Count (3)
-                IconButton(onClick = onNotificationClick, modifier = Modifier.size(38.dp)) {
+                IconButton(onClick = onNotificationClick, modifier = Modifier.size(34.dp)) {
                     BadgedBox(
                         badge = {
                             Badge(
@@ -1006,7 +1008,7 @@ fun DateTimeHeader() {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 6.dp),
+            .padding(horizontal = 14.dp, vertical = 4.dp),
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFFECFDF5)),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
@@ -1015,24 +1017,24 @@ fun DateTimeHeader() {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Schedule, null, tint = Color(0xFF059669), modifier = Modifier.size(14.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(timeFmt.format(java.util.Date(nowMs)), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF065F46))
+                Text(timeFmt.format(java.util.Date(nowMs)), fontSize = 11.5.sp, maxLines = 1, softWrap = false,, fontWeight = FontWeight.Bold, color = Color(0xFF065F46))
             }
             Box(modifier = Modifier.width(1.dp).height(16.dp).background(Color(0xFFA7F3D0)))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.CalendarMonth, null, tint = Color(0xFF059669), modifier = Modifier.size(14.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(dateFmt.format(java.util.Date(nowMs)), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Color(0xFF065F46))
+                Text(dateFmt.format(java.util.Date(nowMs)), fontSize = 11.5.sp, maxLines = 1, softWrap = false,, fontWeight = FontWeight.Medium, color = Color(0xFF065F46))
             }
             if (hijriStr.isNotBlank()) {
                 Box(modifier = Modifier.width(1.dp).height(16.dp).background(Color(0xFFA7F3D0)))
-                Text("$hijriStr", fontSize = 11.sp, fontWeight = FontWeight.Medium, color = Color(0xFF047857), maxLines = 1)
+                Text("$hijriStr", fontSize = 10.5.sp, fontWeight = FontWeight.Medium, color = Color(0xFF047857), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             }
         }
     }
@@ -1062,14 +1064,14 @@ fun QuickActionsGrid(
 
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 20.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(horizontal = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(actions) { action ->
             Card(
                 modifier = Modifier
-                    .width(115.dp)
-                    .heightIn(min = 124.dp)
+                    .width(92.dp)
+                    .heightIn(min = 96.dp)
                     .clickable { action.onClick() },
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -1079,13 +1081,13 @@ fun QuickActionsGrid(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(12.dp),
+                        .padding(8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(50.dp)
+                            .size(38.dp)
                             .background(
                                 Brush.linearGradient(
                                     colors = listOf(
@@ -1097,17 +1099,17 @@ fun QuickActionsGrid(
                             ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(action.icon, null, tint = Color.White, modifier = Modifier.size(26.dp))
+                        Icon(action.icon, null, tint = Color.White, modifier = Modifier.size(20.dp))
                     }
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
                     Text(
                         text = action.title,
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 12.sp,
+                        fontSize = 11.sp,
                         overflow = TextOverflow.Ellipsis,
-                        color = Color(0xFF0F172A),
+                        color = Color(0xFF1E1433),
                         textAlign = TextAlign.Center,
                         maxLines = 1
                     )
@@ -1137,7 +1139,7 @@ fun StatCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier.height(115.dp),
+        modifier = modifier.height(88.dp),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
@@ -1717,7 +1719,7 @@ fun QuotesCarousel() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 4.dp)
+            .padding(horizontal = 14.dp, vertical = 2.dp)
     ) {
         AndroidView(
             factory = { ctx ->
@@ -1813,7 +1815,7 @@ fun AnnouncementCarousel() {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 8.dp)
+                .padding(horizontal = 14.dp, vertical = 4.dp)
         ) {
             AndroidView(
                 factory = { ctx ->
@@ -1865,7 +1867,7 @@ fun ImportantQuestionsCard() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 8.dp)
+            .padding(horizontal = 14.dp, vertical = 4.dp)
     ) {
         AndroidView(
             factory = { ctx ->
@@ -2073,23 +2075,23 @@ fun SearchResultItem(text: String, icon: ImageVector, onClick: () -> Unit) {
 fun SectionTitle(title: String) {
     Text(
         text = title,
-        modifier = Modifier.padding(start = 20.dp, top = 18.dp, bottom = 10.dp),
-        fontSize = 16.sp,
+        modifier = Modifier.padding(start = 14.dp, top = 14.dp, bottom = 8.dp),
+        fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
-        color = Color(0xFF0F172A)
+        color = Color(0xFF1E1433)
     )
 }
 
 @Composable
 fun RecentReadList(items: List<RecentItem>, onItemClick: (RecentItem) -> Unit) {
     LazyRow(
-        contentPadding = PaddingValues(horizontal = 20.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(horizontal = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(items) { item ->
             Card(
                 modifier = Modifier
-                    .width(220.dp)
+                    .width(190.dp)
                     .wrapContentHeight()
                     .clickable { onItemClick(item) },
                 shape = RoundedCornerShape(14.dp),
@@ -2131,13 +2133,13 @@ fun RecentReadList(items: List<RecentItem>, onItemClick: (RecentItem) -> Unit) {
 fun ClassCategoriesGrid(onClassClick: (String) -> Unit) {
     val classes = listOf("9th Class", "10th Class", "11th Class", "12th Class")
 
-    Column(modifier = Modifier.padding(horizontal = 20.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier = Modifier.padding(horizontal = 14.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ClassItem(classes[0], "ترجمۃ القرآن + اسلامیات", Modifier.weight(1f)) { onClassClick("9") }
             ClassItem(classes[1], "ترجمۃ القرآن + مطالعہ پاکستان", Modifier.weight(1f)) { onClassClick("10") }
         }
-        Spacer(modifier = Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ClassItem(classes[2], "ترجمۃ القرآن + اسلامیات", Modifier.weight(1f)) { onClassClick("11") }
             ClassItem(classes[3], "ترجمۃ القرآن + مطالعہ پاکستان", Modifier.weight(1f)) { onClassClick("12") }
         }
@@ -2148,7 +2150,7 @@ fun ClassCategoriesGrid(onClassClick: (String) -> Unit) {
 fun ClassItem(title: String, urduTag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Card(
         modifier = modifier
-            .height(115.dp)
+            .height(84.dp)
             .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -2164,9 +2166,9 @@ fun ClassItem(title: String, urduTag: String, modifier: Modifier = Modifier, onC
         ) {
             Text(
                 text = title,
-                fontSize = 17.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF0F172A)
+                color = Color(0xFF1E1433)
             )
             Spacer(modifier = Modifier.height(4.dp))
             Surface(
@@ -2190,7 +2192,7 @@ fun BoardResultsCard(onClick: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
+            .padding(horizontal = 14.dp)
             .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -2198,12 +2200,12 @@ fun BoardResultsCard(onClick: () -> Unit) {
         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2E8F0))
     ) {
         Row(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(46.dp)
+                    .size(38.dp)
                     .background(Color(0xFF4F46E5).copy(alpha = 0.1f), CircleShape),
                 contentAlignment = Alignment.Center
             ) {

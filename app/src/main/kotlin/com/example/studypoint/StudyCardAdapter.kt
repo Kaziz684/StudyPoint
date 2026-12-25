@@ -31,8 +31,14 @@ class StudyCardAdapter(private val imageUrls: List<String>) :
 
     override fun onBindViewHolder(holder: StudyCardViewHolder, position: Int) {
         val url = imageUrls[position]
-        holder.ivCard.load(url) {
+        // Drive "uc?export=download" links often return an HTML page
+        // instead of the image, leaving the card blank. The thumbnail
+        // endpoint serves the actual image; placeholder/error keep the
+        // card visibly filled while loading or if a load fails.
+        holder.ivCard.load(thumbnailUrl(url)) {
             crossfade(true)
+            placeholder(R.drawable.pg_jazz_card)
+            error(R.drawable.pg_jazz_card)
         }
         holder.ivCard.setOnClickListener {
             showFullscreen(it.context, url)
@@ -41,6 +47,12 @@ class StudyCardAdapter(private val imageUrls: List<String>) :
 
     override fun getItemCount(): Int = imageUrls.size
 
+    private fun thumbnailUrl(url: String, width: Int = 1000): String {
+        val id = Regex("[?&]id=([^&]+)").find(url)?.groupValues?.get(1)
+            ?: return url
+        return "https://drive.google.com/thumbnail?id=$id&sz=w$width"
+    }
+
     private fun showFullscreen(context: Context, url: String) {
         val dialog = Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
         val imageView = ImageView(context).apply {
@@ -48,8 +60,10 @@ class StudyCardAdapter(private val imageUrls: List<String>) :
             adjustViewBounds = true
             setOnClickListener { dialog.dismiss() }
         }
-        imageView.load(url) {
+        imageView.load(thumbnailUrl(url, 1600)) {
             crossfade(true)
+            placeholder(R.drawable.pg_jazz_card)
+            error(R.drawable.pg_jazz_card)
         }
         dialog.setContentView(imageView)
         dialog.window?.setLayout(

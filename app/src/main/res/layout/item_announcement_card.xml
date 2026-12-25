@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:padding="12dp">
 
         <!-- Top Row: Category Chip & Date -->
         <LinearLayout
@@ -31,7 +31,7 @@
                 android:text="Board News"
                 android:textColor="@color/edu_blue"
                 app:chipBackgroundColor="#EFF6FF"
-                app:chipMinHeight="28dp"
+                app:chipMinHeight="24dp"
                 app:chipStrokeWidth="0dp" />
 
             <View
@@ -55,12 +55,12 @@
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:maxLines="2"
             android:text="Announcement Title"
             android:textColor="@color/edu_text_primary"
-            android:textSize="16sp"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
 
         <!-- Description -->
@@ -70,16 +70,16 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:ellipsize="end"
-            android:maxLines="3"
+            android:maxLines="2"
             android:text="Announcement description text goes here..."
             android:textColor="@color/edu_text_secondary"
-            android:textSize="14sp" />
+            android:textSize="12sp" />
 
         <!-- Bottom Row: Read More Button -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:gravity="end"
             android:orientation="horizontal">
 
@@ -87,7 +87,7 @@
                 android:id="@+id/btnReadMore"
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="wrap_content"
-                android:layout_height="36dp"
+                android:layout_height="32dp"
                 android:text="Read More / View Notice"
                 android:textAllCaps="false"
                 android:textColor="@color/edu_blue"

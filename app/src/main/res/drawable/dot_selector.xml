@@ -2,14 +2,14 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <shape android:shape="oval">
-            <solid android:color="@color/edu_blue" />
-            <size android:width="8dp" android:height="8dp" />
+            <solid android:color="#1E1433" />
+            <size android:width="7dp" android:height="7dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="oval">
-            <solid android:color="#CBD5E1" />
-            <size android:width="6dp" android:height="6dp" />
+            <solid android:color="#CFC8E0" />
+            <size android:width="5dp" android:height="5dp" />
         </shape>
     </item>
 </selector>
