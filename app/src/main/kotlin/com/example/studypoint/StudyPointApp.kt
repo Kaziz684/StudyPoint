@@ -3,6 +3,7 @@ package com.example.studypoint
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
 import com.google.firebase.FirebaseApp
+import com.google.firebase.analytics.FirebaseAnalytics
 
 class StudyPointApp : Application() {
     override fun onCreate() {
@@ -37,6 +38,13 @@ class StudyPointApp : Application() {
         }
         try {
             FirebaseApp.initializeApp(this) // Firebase Init
+            // Firebase Analytics (dependency already in build.gradle):
+            // explicit init + collection on so first_open / app_open /
+            // screen_view are recorded for install & active-user counts.
+            FirebaseAnalytics.getInstance(this).apply {
+                setAnalyticsCollectionEnabled(true)
+                logEvent(FirebaseAnalytics.Event.APP_OPEN, null)
+            }
         } catch (_: Throwable) {
             // Firebase init must never kill the app at startup.
         }
