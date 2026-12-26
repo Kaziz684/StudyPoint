@@ -230,6 +230,46 @@ class NotesActivity : AppCompatActivity() {
             return
         }
 
+        // Grammar topic PDFs (overnight 2026-12-25): syllabus-only topics, verified Drive PDFs
+        val overnightGrammarPdf: String? = when {
+            gradeKey == "9" && normalizedSubject == "English" && chapterTitle == "Dialogues" -> "https://drive.google.com/uc?export=download&id=1wC98pfKLCstCp4H46F_oOAQAR7buu9cC"
+            gradeKey == "9" && normalizedSubject == "English" && chapterTitle == "Comprehension" -> "https://drive.google.com/uc?export=download&id=1AH5OXvxgEBvsGJlDRhph2Cy47L2bxwA0"
+            gradeKey == "9" && normalizedSubject == "English" && chapterTitle == "Idioms & Phrases" -> "https://drive.google.com/uc?export=download&id=1Bg7s7K-5lWUkUSzLxzgQ2wBT1oB4zr4k"
+            gradeKey == "10" && normalizedSubject == "English" && chapterTitle == "Paragraphs" -> "https://drive.google.com/uc?export=download&id=1l36yWmug4xvXtr0CpLckMRYdHy9gzCxF"
+            gradeKey == "11" && normalizedSubject == "English" && chapterTitle == "Pair of Words" -> "https://drive.google.com/uc?export=download&id=12V9W2Eal4Pstszmory0A23kTNKP2Se37"
+            gradeKey == "11" && normalizedSubject == "English" && chapterTitle == "Letter or Application" -> "https://drive.google.com/uc?export=download&id=1qdxh8UlcBOI1Zs0s-LeI406dwTpMKCSa"
+            gradeKey == "11" && normalizedSubject == "English" && chapterTitle == "Stories" -> "https://drive.google.com/uc?export=download&id=1zI_bf-4iPSVEV0L6KBwZGLbk8Z_BVbKL"
+            gradeKey == "11" && normalizedSubject == "English" && chapterTitle == "Punctuation" -> "https://drive.google.com/uc?export=download&id=1aqXzcCebnZxHobMReSgxAQYErT0bWIac"
+            gradeKey == "12" && normalizedSubject == "English" && chapterTitle == "Idioms & Phrasal Verbs" -> "https://drive.google.com/uc?export=download&id=1irZaqo6WP29RU2kKdvwRTzycFbCvGZ4k"
+            gradeKey == "12" && normalizedSubject == "English" && chapterTitle == "Translation (Urdu to English)" -> "https://drive.google.com/uc?export=download&id=1Pm7NfrIwHHJyezrhpB7o7ojnLNVDnMir"
+            gradeKey == "12" && normalizedSubject == "English" && chapterTitle == "Essays" -> "https://drive.google.com/uc?export=download&id=1Q6NXt6-xNABE2jsLGOWhQoRIAqdjHuyx"
+            gradeKey == "12" && normalizedSubject == "English" && chapterTitle == "Prepositions" -> "https://drive.google.com/uc?export=download&id=1nOGuacaIVWHQNkRSM4OVLnPmSy44XQZm"
+            gradeKey == "12" && normalizedSubject == "English" && chapterTitle == "Correct Sentences" -> "https://drive.google.com/uc?export=download&id=1MmaJ7jiAzxgwgS2H_jIjcWD1M8RgxdkF"
+            gradeKey == "11" && normalizedSubject == "Urdu" && chapterTitle == "مکالمہ" -> "https://drive.google.com/uc?export=download&id=1o6NA2WLjUWCUV6N0I50smFbWBcimlRGm"
+            normalizedSubject == "Urdu" && chapterTitle == "خط و درخواست" -> "https://drive.google.com/uc?export=download&id=1jPP0e7ydih6VDxrUXTa_GvHQ9ndnR-he"
+            normalizedSubject == "Urdu" && chapterTitle == "مکالمہ" -> "https://drive.google.com/uc?export=download&id=1qqIttCTt4SjS8aNV1ema-FPWa__X6QWH"
+            normalizedSubject == "Urdu" && chapterTitle == "کہانی" -> "https://drive.google.com/uc?export=download&id=10zWFHaTUa8qcLRTMW2LNZ0lPgMWoE70b"
+            normalizedSubject == "Urdu" && chapterTitle == "محاورے و ضرب الامثال" -> "https://drive.google.com/uc?export=download&id=1WnvBkcVrHoTadrbAKHmqrDAFauugoOSy"
+            normalizedSubject == "Urdu" && chapterTitle == "واحد جمع، مترادف و متضاد" -> "https://drive.google.com/uc?export=download&id=1pOnhNIj_J38chTZjbb-ZiPNn-MeM4fGC"
+            normalizedSubject == "Urdu" && chapterTitle == "تلخیص عبارت" -> "https://drive.google.com/uc?export=download&id=191OpX88TopUezj99pStpqFZpK2Q66xsN"
+            normalizedSubject == "Urdu" && chapterTitle == "تذکیر و تانیث" -> "https://drive.google.com/uc?export=download&id=1kECN1OLhheFGDwgUsB6xtbBskrSbUgLF"
+            normalizedSubject == "Urdu" && chapterTitle == "محاورات" -> "https://drive.google.com/uc?export=download&id=1FcqtKDLkdalftVBwKdx3_FPnbjmfkeFC"
+            normalizedSubject == "Urdu" && chapterTitle == "علم بیان و علم بدیع" -> "https://drive.google.com/uc?export=download&id=1YFaeEay5SNdC-vx-YP7wV5TWLKJ5mTv0"
+            normalizedSubject == "Urdu" && chapterTitle == "شعری اصطلاحات" -> "https://drive.google.com/uc?export=download&id=17LNos1FJkPMOAUpvXnw-WurTZLd_qmNU"
+            normalizedSubject == "Urdu" && chapterTitle == "درخواستیں" -> "https://drive.google.com/uc?export=download&id=1BRyAjMth07yWw0PO9L7OKSljOSd-U4eZ"
+            normalizedSubject == "Urdu" && chapterTitle == "رسیدیں" -> "https://drive.google.com/uc?export=download&id=1qoaprC82lm8itS-Fm4YcE95KLTIxTkQ5"
+            normalizedSubject == "Urdu" && chapterTitle == "روداد" -> "https://drive.google.com/uc?export=download&id=1DXHM2GsETewkCj183BLKQXKR3PuC5_lM"
+            normalizedSubject == "Urdu" && chapterTitle == "روزنامچہ" -> "https://drive.google.com/uc?export=download&id=1To6cOBOeg8kNuUAAYiScwsmhTUr-p-PI"
+            normalizedSubject == "Urdu" && chapterTitle == "مطابقت و حروف کا درست استعمال" -> "https://drive.google.com/uc?export=download&id=1pLxO1ZdDmWDC-V_IzsxPoVvYpRRMZZhN"
+            normalizedSubject == "Urdu" && chapterTitle == "رموزِ اوقاف" -> "https://drive.google.com/uc?export=download&id=1VFwQNUnXaI7Dbjvd2NIDfIyxUrzgYy_B"
+            normalizedSubject == "Urdu" && chapterTitle == "امدادی افعال" -> "https://drive.google.com/uc?export=download&id=1Az9UNw5gmmd9POigB3geMPHPOq_km-P8"
+            normalizedSubject == "Urdu" && chapterTitle == "خطوط" -> "https://drive.google.com/uc?export=download&id=1muZE4iJ6Iwcf2YK8mvLi5qaNFE5XPtNi"
+            normalizedSubject == "Urdu" && chapterTitle == "آپ بیتی" -> "https://drive.google.com/uc?export=download&id=1MulTq_c6rbk_Ogb2mSuaWPw890uKrAFs"
+            normalizedSubject == "Urdu" && chapterTitle == "مضامین" -> "https://drive.google.com/uc?export=download&id=1oRZwuC9X7Fi1wa3MprFptB5euvpNllCF"
+            else -> null
+        }
+        if (overnightGrammarPdf != null) { open(overnightGrammarPdf, chapterTitle, rawGrade, normalizedSubject); finish(); return }
+
         // Chapter picked from the chapter list (SectionsActivity): open THAT chapter's
         // content directly below (once the pdf links are built) - never show the full
         // chapter list again inside a chapter.
@@ -245,8 +285,8 @@ class NotesActivity : AppCompatActivity() {
         val basePdfLinks = mapOf(
             "9" to mapOf(
                 "English" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=9_ENGLISH_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=9_ENGLISH_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1mWBO-wzXqv0Oq9oazcjM-Y16EqmPqBtj",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1mWBO-wzXqv0Oq9oazcjM-Y16EqmPqBtj",
                     "Notes" to mapOf(
                         "Chapter 1: The Saviour of Mankind" to "https://drive.google.com/uc?export=download&id=14rhPtsCewz_ajUSn6Rm6lT1TiB3upVGX",
                         "Chapter 2: Patriotism" to "https://drive.google.com/uc?export=download&id=1Vob7jkJyFEpmxAhOPnn9vGxa2QzYqNmx",
@@ -264,12 +304,12 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=9_ENG_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=9_ENG_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=9_ENG_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=9_ENG_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=10cnwvhNefkLA1Y3oiY0mVoBnRl5hojcl"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1RiM3b2a08exibsOee_Njpw8OTB9ONlgF",
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_ENG_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1I53HaoMujCvPnbQnGEx8TE5wYn9MAksQ",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_ENG_GP_2026"
                     )
                 ),
@@ -294,12 +334,12 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=9_BIO_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=9_BIO_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=9_BIO_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=9_BIO_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=14YMWJAhNnbcf1bcZFO3Ncz9oGrQpTuQy"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1yf_-wCOwhbr4rE247U9cS-oCg0Xn5Pr7",
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_BIO_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1SNZNDWe7aFvLPw31p4m-o1GoCVgy8U8Y",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_BIO_GP_2026"
                     )
                 ),
@@ -328,12 +368,12 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=9_MATH_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=9_MATH_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=9_MATH_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=9_MATH_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=11BrnSZyq1rTazx5jIVML6KdjVIBpvAdR"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1mk8aCFLjZpLcRN2TiBgJutaZuTlhxi5W",
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_MATH_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1BkoyOgRemoSepjbekueTQmnr36ixRq0C",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_MATH_GP_2026"
                     )
                 ),
@@ -361,12 +401,12 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=9_PHY_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=9_PHY_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=9_PHY_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=9_PHY_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1bnn7SMktD_NeM0KUnDs0tHAVG9SSPlO5"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1o9r17G6q_S4zlDE7X-IC0gyOD3ZnHyal",
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_PHY_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1oM-T-0i9iNhg0_nZa1j_TH7kPP_9-QjT",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_PHY_GP_2026"
                     )
                 ),
@@ -392,12 +432,12 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=9_CHEM_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=9_CHEM_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=9_CHEM_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=9_CHEM_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1m0S2llTkQpvmzoF01ad_wc-mT6Di6zuk"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1nxjWacrAUENyRvUV4x7OSQ-8Ne428oHA",
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_CHEM_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1Np-7YcelHj3paYFmhiSlhIQE8F3bqnK9",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_CHEM_GP_2026"
                     )
                 ),
@@ -429,7 +469,7 @@ class NotesActivity : AppCompatActivity() {
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_CS_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1L7_gM4fRSVSsNP7A-yYjCK2DUQLATC9M",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_CS_GP_2026"
                     )
                 ),
@@ -462,12 +502,12 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=9_URDU_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=9_URDU_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=9_URDU_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=9_URDU_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1vyEHe3WE8daFAZ79UOFpvufuaQuF0WtU"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1sc2JKlbdQ-A0k45tBi59771lpzBKpL70",
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_URDU_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1s7xSD7rRodSKcsfue5g1udKCjXxjFTNV",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_URDU_GP_2026"
                     )
                 ),
@@ -488,12 +528,12 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=9_ISL_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=9_ISL_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=9_ISL_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=9_ISL_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1VHWKC0rJZO_YU9eAvUe6Wwee0JV-Ki6q"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1zt1buP_aukfkxYDXhJ53i--4TkybaaKu",
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_ISL_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1nIBN5Te1L-mq423xxHOkAN49bPFXMXs_",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_ISL_GP_2026"
                     )
                 ),
@@ -525,11 +565,11 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=9_TQ_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=9_TQ_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=9_TQ_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=9_TQ_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1_1PzyUPrK0j9DKnyP7ce5qD0jaMlvxcu"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
-                        "2027" to "https://drive.google.com/uc?export=download&id=9_TQ_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=16CiNgf1XPkTcQs8CebfFh7NiLVSve-jf",
                         "2026" to "https://drive.google.com/uc?export=download&id=9_TQ_GP_2026"
                     )
                 )
@@ -546,12 +586,12 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_ENG_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_ENG_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_ENG_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_ENG_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=10_ENG_PP_2026"
+                        "2025" to "https://drive.google.com/uc?export=download&id=1SWHb56OOsacTucwaaFlcr_0aCvZzOFJd",
+                        "2026" to "https://drive.google.com/uc?export=download&id=19NznpHI7aOP2JcipQR-ohZAgeV7Gzxk9"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_ENG_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1o1IXwaCooFXBXTG51reeF4aA6a4d-ydN",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_ENG_GP_2026"
                     )
                 ),
@@ -575,12 +615,12 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_CS_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_CS_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_CS_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_CS_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=10_CS_PP_2026"
+                        "2025" to "https://drive.google.com/uc?export=download&id=1cL7JN2q922jshWnvI2s48wrdaeSOPkDt",
+                        "2026" to "https://drive.google.com/uc?export=download&id=1jPw-vW2L6WXK8ZBg1Z9aQ2dEYh4o2k2x"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_CS_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1uIhmLIF6dLdJNXcg8Bk9cJRQiTIwx8E2",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_CS_GP_2026"
                     )
                 ),
@@ -604,12 +644,12 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_BIO_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_BIO_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_BIO_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_BIO_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=10_BIO_PP_2026"
+                        "2025" to "https://drive.google.com/uc?export=download&id=1R2BEasa9dk3EO8HoFQ5QzdsvUzCl_eb4",
+                        "2026" to "https://drive.google.com/uc?export=download&id=1ZWlRnx1-pe6z4vlGoMgGST5IRGpcZZD3"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_BIO_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1SeBendgLPk8-DkzR0l9-4cg39eZUcBhu",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_BIO_GP_2026",
                         "Test Series" to "https://drive.google.com/uc?export=download&id=1YecHCLRh64a42BhTjAYKoWUKzene6_Lw",
                         "Practicals" to "https://drive.google.com/uc?export=download&id=1OMFbi74qKSu12niZteuOZ66Xcc-OJRx5",
@@ -628,12 +668,12 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_PHY_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_PHY_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_PHY_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_PHY_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=10_PHY_PP_2026"
+                        "2025" to "https://drive.google.com/uc?export=download&id=1S5UlWOrBh5B51Fm2_DlqelEIebNhPNJK",
+                        "2026" to "https://drive.google.com/uc?export=download&id=1TnaP8WJ1CgUUn-Cwcvi5qRrvV-njke4l"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_PHY_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=17MrYJupGR49Ph0xudNO0daH7KCBFUsDx",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_PHY_GP_2026",
                         "Practicals" to "https://drive.google.com/uc?export=download&id=1HLLxJ6j9dP09eq4Vbkxg7ymlWuc0R6w7"
                     )
@@ -661,12 +701,12 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_CHEM_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_CHEM_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_CHEM_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_CHEM_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=10_CHEM_PP_2026"
+                        "2025" to "https://drive.google.com/uc?export=download&id=1s13_n-Jkjs9FjLrJhs4Yy2soqha87AuY",
+                        "2026" to "https://drive.google.com/uc?export=download&id=1v_-GVS__x3BDQKCzTxxXlNmw2o-ykhBU"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_CHEM_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=14PcRYxQe6qenQPX0LdpEcp8GeUTmzmOc",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_CHEM_GP_2026",
                         "Practicals" to "https://drive.google.com/uc?export=download&id=16_yRe4GEDDMzEFq_CqA8A09QUjYSqcAM"
                     )
@@ -700,13 +740,13 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_URDU_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_URDU_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_URDU_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_URDU_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=10_URDU_PP_2026"
+                        "2025" to "https://drive.google.com/uc?export=download&id=1KoPqfQhkPLsyAzPN1rRDHhThOBj60Z4e",
+                        "2026" to "https://drive.google.com/uc?export=download&id=16Ke9SkBNZ3haprUVEYLV7EAHGUfcqaMV"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Test Series" to "https://drive.google.com/uc?export=download&id=1Gh_ugamkgol29t4BdLE5cM9sER9kmJ5Z",
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_URDU_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1XRPoAVmnAeR_ZOVebN6oFHzNAyoFM3sX",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_URDU_GP_2026"
                     )
                 ),
@@ -738,19 +778,19 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_MATH_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_MATH_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_MATH_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_MATH_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=10_MATH_PP_2026"
+                        "2025" to "https://drive.google.com/uc?export=download&id=1Drk26UzTAM3nW3QRYa5pO8gmejZCX8IE",
+                        "2026" to "https://drive.google.com/uc?export=download&id=1MZeFIiZYYHEejDuxcPxPUr4U4hDEVqTD"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_MATH_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1GVCXRvzqmr8BE5lCEl3OovYkU3KJy3F8",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_MATH_GP_2026"
                     )
                 ),
                 // Pak Studies replaces Islamiyat in Class 10 (Islamiyat completely removed)
                 "Pak Studies" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=10_PS_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=10_PS_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1-4tyA97RPFni6fju0-vTA_w1thjBjtVs",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1-4tyA97RPFni6fju0-vTA_w1thjBjtVs",
                     "Notes" to mapOf(
                         "Chapter 1: پاکستان کی نظریاتی اساس (حصہ اول)" to "https://drive.google.com/uc?export=download&id=1fEPcK5DLoTY9EIHjZbqrWdt4m7EUG4hp",
                         "Chapter 2: تحریک پاکستان (حصہ اول)" to "https://drive.google.com/uc?export=download&id=1DE8Z8I-lCtfN3X8nqr7DReaatxqphn2l",
@@ -765,15 +805,15 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_PS_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_PS_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_PS_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_PS_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=10_PS_PP_2026"
+                        "2025" to "https://drive.google.com/uc?export=download&id=1Rs8LrQmQ1FyQT8LChTRjSPK77edVDbdo",
+                        "2026" to "https://drive.google.com/uc?export=download&id=1oqZlA6o0ZvOj7JcbJTGombMCsh893zHw"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Test Series" to "https://drive.google.com/uc?export=download&id=104UtF9EkJMK6IlpRvvAOQ4u5gddxZq5f",
                         "Short Test Series" to "https://drive.google.com/uc?export=download&id=1AwYsxS_Ix2hJ76jxOE55s5rA8wLAdO4d",
                         "Chapter-wise Papers" to "https://drive.google.com/uc?export=download&id=1udu5BWU5hzFJzF9LGEkcQQm_oEw4Z92K",
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_PS_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1f9PgwNu61XIGyhGeFWTtxqcJOjjuJyxT",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_PS_GP_2026"
                     )
                 ),
@@ -801,13 +841,13 @@ class NotesActivity : AppCompatActivity() {
                         "2022" to "https://drive.google.com/uc?export=download&id=10_TQ_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=10_TQ_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=10_TQ_PP_2024",
-                        "2025" to "https://drive.google.com/uc?export=download&id=10_TQ_PP_2025",
+                        "2025" to "https://drive.google.com/uc?export=download&id=1i40oORh4wQhkWCmadbIoRCM3PaeFvSXI",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_TQ_PP_2026"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Test Series" to "https://drive.google.com/uc?export=download&id=1Ud3f6EjQe4Z5aXq1v2iqOxOggh96CXSs",
-                        "2027" to "https://drive.google.com/uc?export=download&id=10_TQ_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1526drjU9IkRSWfdBe2AgVNyZOYOcDRZh",
                         "2026" to "https://drive.google.com/uc?export=download&id=10_TQ_GP_2026"
                     )
                 )
@@ -842,12 +882,12 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=11_ENG_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=11_ENG_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=11_ENG_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=11_ENG_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1uGjeEn48S-LRQfoT5jYewBzdvzaIYXo6"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1OJmzMI_LvoFMG-uXE8tOW-nV6TN4R04i",
-                        "2027" to "https://drive.google.com/uc?export=download&id=11_ENG_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1G-J50BphPc2S20_h2d1m3WfoEgTXieoJ",
                         "2026" to "https://drive.google.com/uc?export=download&id=1ctSSlJGw7YF3ro0k__ugwagxtXGy8I2f"
                     )
                 ),
@@ -860,7 +900,7 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=11_URDU_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=11_URDU_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=11_URDU_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=11_URDU_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1UvM4SuGmscPGUFEpGry50R9J55fdniLe"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
@@ -891,7 +931,7 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=11_PHY_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=11_PHY_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=11_PHY_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=11_PHY_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1AzAd6_kDN6ATlHtu4YujiAZzUF6ibJi9"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
@@ -909,7 +949,7 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=11_CHEM_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=11_CHEM_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=11_CHEM_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=11_CHEM_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1YZ-l3bjJyhsXr_DwxHEfwyhCsEzgZpow"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
@@ -939,7 +979,7 @@ class NotesActivity : AppCompatActivity() {
                         "2023" to "https://drive.google.com/uc?export=download&id=11_BIO_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=11_BIO_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=11_BIO_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=11_BIO_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1ymzCnE-zpw9ObNk9-U5uvLiRJ6uA3rJ_"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
@@ -949,20 +989,20 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Math" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=11_MATH_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=11_MATH_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=12KTRPM54MV7_Nc9ifN_kjPMek6wT1oRX",
+                    "Book" to "https://drive.google.com/uc?export=download&id=12KTRPM54MV7_Nc9ifN_kjPMek6wT1oRX",
                     "Notes" to listOf("COMING_SOON"),
                     "Past Papers" to mapOf(
                         "2022" to "https://drive.google.com/uc?export=download&id=11_MATH_PP_2022",
                         "2023" to "https://drive.google.com/uc?export=download&id=11_MATH_PP_2023",
                         "2024" to "https://drive.google.com/uc?export=download&id=11_MATH_PP_2024",
                         "2025" to "https://drive.google.com/uc?export=download&id=11_MATH_PP_2025",
-                        "2026" to "https://drive.google.com/uc?export=download&id=11_MATH_PP_2026"
+                        "2026" to "https://drive.google.com/uc?export=download&id=1aUQcwr9BnayGBdpoQqevBZDx5CeDbq4S"
                     ),
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1OJmzMI_LvoFMG-uXE8tOW-nV6TN4R04i",
-                        "2027" to "https://drive.google.com/uc?export=download&id=11_MATH_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=12PPfdlqcTjeg6YB2yjtrkbOujuO9RJla",
                         "2026" to "https://drive.google.com/uc?export=download&id=1sLJ5ynsvaXyUUhYRirCf489dxEpOVhNm"
                     )
                 ),
@@ -1001,13 +1041,13 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                             "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1OJmzMI_LvoFMG-uXE8tOW-nV6TN4R04i",
-                        "2027" to "https://drive.google.com/uc?export=download&id=11_ISL_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1zja99bOQSaiIdQPLWyXLe7CxEV8W9J4T",
                         "2026" to "https://drive.google.com/uc?export=download&id=19zxrcuWEZOGcJPRvt7JljuRl76qbyEJE"
                     )
                 ),
                 "Tarjuma-tul-Quran" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=11_TQ_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=11_TQ_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=13-5E7OTI7SXT_n8n3JVr2w1FoA-3YC5k",
+                    "Book" to "https://drive.google.com/uc?export=download&id=13-5E7OTI7SXT_n8n3JVr2w1FoA-3YC5k",
                     "Notes" to listOf("COMING_SOON"),
                     "Past Papers" to mapOf(
                         "2022" to "https://drive.google.com/uc?export=download&id=11_TQ_PP_2022",
@@ -1026,8 +1066,8 @@ class NotesActivity : AppCompatActivity() {
             ),
             "12" to mapOf(
                 "English" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_ENGLISH_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_ENGLISH_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1SUNMFPtc7RoW35MdX4vFT2f4D7Xo3B8C",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1SUNMFPtc7RoW35MdX4vFT2f4D7Xo3B8C",
                     "Notes" to mapOf(
                         "Chapter 13: The Pearl" to "https://drive.google.com/uc?export=download&id=1dsr69d668saW_EmBkNGxkvQn5DULrF3I",
                         "Essays" to "https://drive.google.com/uc?export=download&id=1B17KDIQiPjzx82iFrworJH3km8pN6I-S"
@@ -1042,13 +1082,13 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_ENG_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1kIYv-UAOCSnr0aHcWfYz6aWNpug3Wpf_",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_ENG_GP_2026"
                     )
                 ),
                 "Urdu" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_URDU_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_URDU_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=16VYW69kAD2812Nk1tuA1pRhvB7WTyRG1",
+                    "Book" to "https://drive.google.com/uc?export=download&id=16VYW69kAD2812Nk1tuA1pRhvB7WTyRG1",
                     "Notes" to mapOf(
                         "مضمون: تعلیم نسواں" to "https://drive.google.com/uc?export=download&id=1QFrxjaRnFASJZGLdSA0OU-HZk8ON_IQP",
                         "مضمون: زراعت اور صنعت" to "https://drive.google.com/uc?export=download&id=1MMuRIDfr9S41Ldcos_RGcM70UpM_5a_n",
@@ -1069,13 +1109,13 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_URDU_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=171NlxEiogRQgXM55crQBY4iwiceTLP31",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_URDU_GP_2026"
                     )
                 ),
                 "Physics" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_PHY_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_PHY_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1j0fVpaaMbChf0LYUdiizmSq5ZKy7myyP",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1j0fVpaaMbChf0LYUdiizmSq5ZKy7myyP",
                     "Notes" to mapOf(
                         "Chapter 13: Thermal Physics" to "https://drive.google.com/uc?export=download&id=1Oy9DnC_ItnZYnUt47AnhJkU63Dy4WNxR",
                         "Chapter 14: Simple Harmonic Motion" to "https://drive.google.com/uc?export=download&id=1EP-W9vMQS-MNkwl_RXqGjlICSwC7YjF2",
@@ -1094,13 +1134,13 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_PHY_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1ZrbstKtvXa1VS3l_ZGJbQ7NdRfSIJlvI",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_PHY_GP_2026"
                     )
                 ),
                 "Chemistry" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_CHEM_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_CHEM_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1_3_fJt9AWxRP7AQEmvhVb8n6rOOlqv3q",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1_3_fJt9AWxRP7AQEmvhVb8n6rOOlqv3q",
                     "Notes" to mapOf(
                         "Chapter 17: Group 2 Elements" to "https://drive.google.com/uc?export=download&id=1rr5-XCMxXu6xAnc8Pz5EcFtaBQw57ob3",
                         "Chapter 18: Transition Metals" to "https://drive.google.com/uc?export=download&id=1AH-lAkKSqLDByn0eJstRacglOQuSkImT",
@@ -1118,13 +1158,13 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_CHEM_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1zgT562hztNurzxlkFy-Zgilz7nA_OrpX",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_CHEM_GP_2026"
                     )
                 ),
                 "Biology" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_BIO_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_BIO_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1e5B3_0-RLIhOvw6PPhJ4o6sjuiqgCtb8",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1e5B3_0-RLIhOvw6PPhJ4o6sjuiqgCtb8",
                     "Notes" to mapOf(
                         "Chapter 13: Thermoregulation & Osmoregulation" to "https://drive.google.com/uc?export=download&id=17FaTM-x760IEHWHcS-PZvham37iGE9XG"
                     ),
@@ -1138,13 +1178,13 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_BIO_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=15KjQLzk_0yv3LkuhsG4znlBYRhdlL70l",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_BIO_GP_2026"
                     )
                 ),
                 "Math" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_MATH_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_MATH_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1Dm1yRrWyxA7xxXvTDQGpu8C5AONdAsPb",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1Dm1yRrWyxA7xxXvTDQGpu8C5AONdAsPb",
                     "Notes" to mapOf(
                         "Unit 1: Graphical Representation of Functions" to "https://drive.google.com/uc?export=download&id=14jxnbLEoTWUiuk3FaOrsiEaPRNHmPDAq",
                         "Unit 2: Further Differentiation" to "https://drive.google.com/uc?export=download&id=1O5vfBRnbhtwL3zJJlM2urO1cjNEcygBT"
@@ -1160,13 +1200,13 @@ class NotesActivity : AppCompatActivity() {
                     "Guess Papers" to mapOf(
                         "Pairing Scheme 2027" to "https://drive.google.com/uc?export=download&id=1dUFDvYJBueaZrajJrixNDk_x0wGLBGgP",
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_MATH_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=10eHUFP9LuFRBSrD4onotbeJAWLEbChJ4",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_MATH_GP_2026"
                     )
                 ),
                 "Computer" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_CS_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_CS_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1EYvLvQlb20T9ZGxL7wcxZhgVJtSf1Rlr",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1EYvLvQlb20T9ZGxL7wcxZhgVJtSf1Rlr",
                     "Notes" to mapOf(
                         "Unit 1: Computer Networks" to "https://drive.google.com/uc?export=download&id=1aF4ic_2bH_16oy3QLO9fbEfKRG5RFYL4",
                         "Unit 2: Computational Thinking and Algorithms" to "https://drive.google.com/uc?export=download&id=1GrSxQxJLd8vByB9c_4eMVdvwhbqXn4Rb",
@@ -1182,7 +1222,7 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_CS_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=11uE01ZuAr0c1QclSfSVnXOCBdow23tea",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_CS_GP_2026"
                     )
                 ),
@@ -1205,13 +1245,13 @@ class NotesActivity : AppCompatActivity() {
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
                         "Practicals" to "https://drive.google.com/uc?export=download&id=1iyHln9s60IQKZpVTYM82djmNHhYtu_R5",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_STAT_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1gARN9tHeJ72tAORci2fYasutBfuN8IZt",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_STAT_GP_2026"
                     )
                 ),
                 "Pak Studies" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_PS_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_PS_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1TQuTcoSw-EUKU76VBHNtleIE3yyuU_C0",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1TQuTcoSw-EUKU76VBHNtleIE3yyuU_C0",
                     "Notes" to mapOf(
                         "Chapter 1: Islam and Pakistan" to "https://drive.google.com/uc?export=download&id=12cO0o906SyDeZ0_q9bWxJW4JXRFPZNv_",
                         "Chapter 2: Constitutional and Political Developments in Pakistan" to "https://drive.google.com/uc?export=download&id=1Y1zKLyekFc82pgh-RIjg_dxXUW7hvdb8"
@@ -1226,13 +1266,13 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_PS_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1RPr9kC02eMuOgnaylvrcqDC4pHFRODOH",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_PS_GP_2026"
                     )
                 ),
                 "Tarjuma-tul-Quran" to mapOf(
-                    "Textbook" to "https://drive.google.com/uc?export=download&id=12_TQ_BOOK",
-                    "Book" to "https://drive.google.com/uc?export=download&id=12_TQ_BOOK",
+                    "Textbook" to "https://drive.google.com/uc?export=download&id=1BYO3WE1_zdfx3xdTEtz6h83eTsLfBPdY",
+                    "Book" to "https://drive.google.com/uc?export=download&id=1BYO3WE1_zdfx3xdTEtz6h83eTsLfBPdY",
                     "Notes" to mapOf(
                         "Complete Notes (All Surahs)" to "https://drive.google.com/uc?export=download&id=1Jru68a4A8pzfvZ9Bs2nVxVAL4TEz38tY"
                     ),
@@ -1246,7 +1286,7 @@ class NotesActivity : AppCompatActivity() {
                     "MCQs" to "COMING_SOON",
                     "Guess Papers" to mapOf(
                         "Smart Syllabus 2027" to "https://drive.google.com/uc?export=download&id=1PFkhysBq7uMhAj_KXa1zT_hmMM5XGbCT",
-                        "2027" to "https://drive.google.com/uc?export=download&id=12_TQ_GP_2027",
+                        "2027" to "https://drive.google.com/uc?export=download&id=1ES8HFlzoNYvN_u8uUd3FSyUDwU8KeKEG",
                         "2026" to "https://drive.google.com/uc?export=download&id=12_TQ_GP_2026"
                     )
                 )

@@ -21,25 +21,53 @@ object SubjectStructure {
         StudySection("urdu_ghazal", "حصہ غزل", ""),
         StudySection("urdu_nazm", "حصہ نظم", ""),
         StudySection("urdu_asbaq", "اسباق", ""),
+        StudySection("urdu_grammar", "قواعد و انشا", ""),
         StudySection("urdu_farhang", "فرہنگ", "")
     )
 
     fun getUrduContent(grade: String, sectionId: String): List<StudySection> {
         return when (sectionId) {
             "urdu_grammar" -> when (grade) {
-                "10" -> listOf(
-                    StudySection("ug1", "مضامین", "Essays (Mazameen)", "chapter"),
-                    StudySection("ug2", "تفہیم عبارات", "Comprehension (Tafheem-e-Ebaraat)", "chapter")
-                )
                 "9" -> listOf(
-                    StudySection("ug1", "اسم و کلمہ", "قواعد", "chapter"),
-                    StudySection("ug2", "فعل", "قواعد", "chapter"),
-                    StudySection("ug3", "حرف", "قواعد", "chapter"),
-                    StudySection("ug4", "مرکب ناقص", "قواعد", "chapter"),
-                    StudySection("ug5", "مرکب مفید و جملہ و کلام", "قواعد", "chapter"),
-                    StudySection("ug6", "جملے کی اقسام", "قواعد", "chapter"),
-                    StudySection("ug7", "علم بیان", "قواعد", "chapter"),
-                    StudySection("ug8", "علم بدیع", "قواعد", "chapter")
+                    StudySection("ug1", "اسم و کلمہ", "قواعد و انشا", "chapter"),
+                    StudySection("ug2", "فعل", "قواعد و انشا", "chapter"),
+                    StudySection("ug3", "حرف", "قواعد و انشا", "chapter"),
+                    StudySection("ug4", "مرکب ناقص", "قواعد و انشا", "chapter"),
+                    StudySection("ug5", "مرکب مفید و جملہ و کلام", "قواعد و انشا", "chapter"),
+                    StudySection("ug6", "جملے کی اقسام", "قواعد و انشا", "chapter"),
+                    StudySection("ug7", "علم بیان", "قواعد و انشا", "chapter"),
+                    StudySection("ug8", "خط و درخواست", "قواعد و انشا", "chapter"),
+                    StudySection("ug9", "مکالمہ", "قواعد و انشا", "chapter"),
+                    StudySection("ug10", "کہانی", "قواعد و انشا", "chapter"),
+                    StudySection("ug11", "محاورے و ضرب الامثال", "قواعد و انشا", "chapter")
+                )
+                "10" -> listOf(
+                    StudySection("ug1", "مضامین", "قواعد و انشا", "chapter"),
+                    StudySection("ug2", "تفہیم عبارات", "قواعد و انشا", "chapter"),
+                    StudySection("ug3", "خط و درخواست", "قواعد و انشا", "chapter"),
+                    StudySection("ug4", "مکالمہ", "قواعد و انشا", "chapter"),
+                    StudySection("ug5", "محاورے و ضرب الامثال", "قواعد و انشا", "chapter"),
+                    StudySection("ug6", "واحد جمع، مترادف و متضاد", "قواعد و انشا", "chapter")
+                )
+                "11" -> listOf(
+                    StudySection("ug1", "تذکیر و تانیث", "قواعد و انشا", "chapter"),
+                    StudySection("ug2", "محاورات", "قواعد و انشا", "chapter"),
+                    StudySection("ug3", "علم بیان و علم بدیع", "قواعد و انشا", "chapter"),
+                    StudySection("ug4", "شعری اصطلاحات", "قواعد و انشا", "chapter"),
+                    StudySection("ug5", "مکالمہ", "قواعد و انشا", "chapter"),
+                    StudySection("ug6", "روداد", "قواعد و انشا", "chapter"),
+                    StudySection("ug7", "روزنامچہ", "قواعد و انشا", "chapter"),
+                    StudySection("ug8", "درخواستیں", "قواعد و انشا", "chapter"),
+                    StudySection("ug9", "رسیدیں", "قواعد و انشا", "chapter"),
+                    StudySection("ug10", "تلخیص عبارت", "قواعد و انشا", "chapter")
+                )
+                "12" -> listOf(
+                    StudySection("ug1", "مطابقت و حروف کا درست استعمال", "قواعد و انشا", "chapter"),
+                    StudySection("ug2", "رموزِ اوقاف", "قواعد و انشا", "chapter"),
+                    StudySection("ug3", "امدادی افعال", "قواعد و انشا", "chapter"),
+                    StudySection("ug4", "مضامین", "قواعد و انشا", "chapter"),
+                    StudySection("ug5", "خطوط", "قواعد و انشا", "chapter"),
+                    StudySection("ug6", "آپ بیتی", "قواعد و انشا", "chapter")
                 )
                 else -> emptyList()
             }
@@ -171,31 +199,39 @@ object SubjectStructure {
                 else -> (1..14).map { StudySection("c$it", "Chapter $it", "", "chapter") }
             }
             "eng_grammar" -> when (grade) {
-                "10" -> listOf(
-                    StudySection("gr3", "Direct & Indirect Speech", "", "chapter"),
-                    StudySection("gr4", "Pair of Words", "", "chapter"),
-                    StudySection("gr10", "Correct Use of Verb", "", "chapter"),
-                    StudySection("gr11", "Essays", "", "chapter"),
-                    StudySection("gr7", "Paragraphs", "", "chapter"),
-                    StudySection("gr9", "Translation (Urdu to English)", "", "chapter")
-                )
                 "9" -> listOf(
-                    StudySection("gr1", "Tenses", "", "chapter"),
+                    StudySection("gr1", "Correct Form of Verb", "", "chapter"),
                     StudySection("gr2", "Active & Passive Voice", "", "chapter"),
-                    StudySection("gr5", "Letters & Applications", "", "chapter"),
-                    StudySection("gr6", "Stories", "", "chapter"),
-                    StudySection("gr10", "Applications", "", "chapter")
+                    StudySection("gr3", "Letters & Applications", "", "chapter"),
+                    StudySection("gr4", "Stories", "", "chapter"),
+                    StudySection("gr5", "Idioms & Phrases", "", "chapter"),
+                    StudySection("gr6", "Dialogues", "", "chapter"),
+                    StudySection("gr7", "Comprehension", "", "chapter")
                 )
-                else -> listOf(
-                    StudySection("gr1", "Tenses", "", "chapter"),
-                    StudySection("gr2", "Active & Passive Voice", "", "chapter"),
-                    StudySection("gr3", "Direct & Indirect Speech", "", "chapter"),
-                    StudySection("gr4", "Pair of Words", "", "chapter"),
-                    StudySection("gr5", "Essays", "", "chapter"),
-                    StudySection("gr6", "Letters & Applications", "", "chapter"),
-                    StudySection("gr7", "Comprehension", "", "chapter"),
-                    StudySection("gr8", "Translation", "", "chapter")
+                "10" -> listOf(
+                    StudySection("gr1", "Direct & Indirect Speech", "", "chapter"),
+                    StudySection("gr2", "Pair of Words", "", "chapter"),
+                    StudySection("gr3", "Correct Use of Verb", "", "chapter"),
+                    StudySection("gr4", "Essays", "", "chapter"),
+                    StudySection("gr5", "Paragraphs", "", "chapter"),
+                    StudySection("gr6", "Translation (Urdu to English)", "", "chapter")
                 )
+                "11" -> listOf(
+                    StudySection("gr1", "Correct Form of Verb", "", "chapter"),
+                    StudySection("gr2", "Letter or Application", "", "chapter"),
+                    StudySection("gr3", "Stories", "", "chapter"),
+                    StudySection("gr4", "Punctuation", "", "chapter"),
+                    StudySection("gr5", "Pair of Words", "", "chapter"),
+                    StudySection("gr6", "Translation (English to Urdu)", "", "chapter")
+                )
+                "12" -> listOf(
+                    StudySection("gr1", "Prepositions", "", "chapter"),
+                    StudySection("gr2", "Correct Sentences", "", "chapter"),
+                    StudySection("gr3", "Essays", "", "chapter"),
+                    StudySection("gr4", "Idioms & Phrasal Verbs", "", "chapter"),
+                    StudySection("gr5", "Translation (Urdu to English)", "", "chapter")
+                )
+                else -> emptyList()
             }
             "eng_vocab" -> listOf(
                 StudySection("v1", "Synonyms", "", "chapter"),
