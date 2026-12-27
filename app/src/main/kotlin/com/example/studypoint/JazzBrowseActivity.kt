@@ -124,8 +124,8 @@ private fun isSectionSubject(subject: String): Boolean =
 @Composable
 private fun JazzBrowseScreen(grade: String, directSubject: String? = null, onExit: () -> Unit) {
     val context = LocalContext.current
-    var level by remember { mutableStateOf(if (directSubject != null) Level.CHAPTERS else Level.DASHBOARD) }
-    var category by remember { mutableStateOf(if (directSubject != null) "Notes" else "Recommended") }
+    var level by remember { mutableStateOf(Level.DASHBOARD) }
+    var category by remember { mutableStateOf("Recommended") }
     var material by remember { mutableStateOf("Notes") }
     var subject by remember { mutableStateOf(directSubject ?: subjectsForGrade(grade).first()) }
     var chapter by remember { mutableStateOf<StudySection?>(null) }
@@ -150,14 +150,14 @@ private fun JazzBrowseScreen(grade: String, directSubject: String? = null, onExi
     BackHandler {
         when (level) {
             Level.CHAPTER -> level = Level.CHAPTERS
-            Level.CHAPTERS -> if (directSubject != null) onExit() else level = Level.SUBJECTS
+            Level.CHAPTERS -> if (directSubject != null) level = Level.DASHBOARD else level = Level.SUBJECTS
             Level.SUBJECTS -> level = Level.DASHBOARD
             Level.DASHBOARD -> onExit()
         }
     }
 
     val title = when (level) {
-        Level.DASHBOARD -> "Class ${grade}th Dashboard"
+        Level.DASHBOARD -> if (directSubject != null) "$directSubject - Class ${grade}th" else "Class ${grade}th Dashboard"
         Level.SUBJECTS -> when (material) {
             "Notes" -> "Notes - Subjects"
             "Guess Papers" -> "Guess - Subjects"
@@ -184,7 +184,7 @@ private fun JazzBrowseScreen(grade: String, directSubject: String? = null, onExi
                     modifier = Modifier.size(20.dp).clickable {
                         when (level) {
                             Level.CHAPTER -> level = Level.CHAPTERS
-                            Level.CHAPTERS -> if (directSubject != null) onExit() else level = Level.SUBJECTS
+                            Level.CHAPTERS -> if (directSubject != null) level = Level.DASHBOARD else level = Level.SUBJECTS
                             Level.SUBJECTS -> level = Level.DASHBOARD
                             Level.DASHBOARD -> onExit()
                         }
@@ -349,7 +349,7 @@ private fun JazzBrowseScreen(grade: String, directSubject: String? = null, onExi
             Spacer(Modifier.height(12.dp))
 
             // Cards
-            val cards = buildCards(grade, level, category, material, subject, chapter)
+            val cards = buildCards(grade, level, category, material, subject, chapter, directSubject)
             val favOnly = favouritesOnly || filters.favouritesOnly
             val visible = cards.filter { card ->
                 val key = favKey(grade, level, material, subject, chapter?.id ?: "", card.id)
@@ -387,7 +387,14 @@ private fun JazzBrowseScreen(grade: String, directSubject: String? = null, onExi
                                 openCard(
                                     context, grade, level, card,
                                     onCategory = { cat ->
-                                        material = materialForCategory(cat); level = Level.SUBJECTS
+                                        material = materialForCategory(cat)
+                                        if (directSubject != null) {
+                                            subject = directSubject
+                                            if (material == "Notes" && chaptersFor(grade, directSubject).isNotEmpty())
+                                                level = Level.CHAPTERS
+                                            else if (material == "MCQs") startQuiz(context, grade, directSubject, "")
+                                            else startNotes(context, grade, directSubject, material, null)
+                                        } else level = Level.SUBJECTS
                                     },
                                     onSubject = { sub ->
                                         subject = sub
@@ -486,10 +493,36 @@ private fun chapterChipLabel(section: StudySection): String {
 
 private fun buildCards(
     grade: String, level: Level, category: String, material: String,
-    subject: String, chapter: StudySection?
+    subject: String, chapter: StudySection?, directSubject: String? = null
 ): List<BrowseCard> = when (level) {
     Level.DASHBOARD -> {
-        val all = listOf(
+        val all = if (directSubject != null) listOf(
+            BrowseCard(
+                "cat_Notes", "Chapter Notes", directSubject,
+                "${chaptersFor(grade, directSubject).size} Chapters", "Chapter-wise PDF",
+                listOf("${chaptersFor(grade, directSubject).size}" to "CHAPTERS", directSubject.take(12) to "SUBJECT", "PDF" to "FORMAT")
+            ),
+            BrowseCard(
+                "cat_Guess", "Guess Papers", directSubject, "Board Exam 2027",
+                "Important Questions",
+                listOf(directSubject.take(12) to "SUBJECT", "2027" to "BOARD", "PDF" to "FORMAT")
+            ),
+            BrowseCard(
+                "cat_Books", "Text Books", directSubject, "Punjab Board",
+                "New Syllabus",
+                listOf(directSubject.take(12) to "SUBJECT", "PCTB" to "BOARD", "PDF" to "FORMAT")
+            ),
+            BrowseCard(
+                "cat_MCQs", "MCQs Practice", directSubject, "Chapter-wise tests",
+                "With Answer Key",
+                listOf(directSubject.take(12) to "SUBJECT", "10" to "PER TEST", "Key" to "INCLUDED")
+            ),
+            BrowseCard(
+                "cat_Past", "Past Papers", directSubject, "Board papers 2022-2026",
+                "Solved Papers",
+                listOf("2022-26" to "YEARS", directSubject.take(12) to "SUBJECT", "PDF" to "FORMAT")
+            )
+        ) else listOf(
             BrowseCard(
                 "cat_Notes", "Chapter Notes", "All subjects", "${subjectsForGrade(grade).size} Subjects",
                 "Chapter-wise PDF",
