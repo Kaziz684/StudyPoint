@@ -274,7 +274,7 @@ fun HomeScreen(
                 // Re-check for an app update every time Home resumes.
                 // The launch-only check missed updates published while
                 // the app was already open on another screen.
-                checkForAppUpdate(context) { info ->
+                checkForAppUpdate(context, userEmail) { info ->
                     if (info != null && info.latestVersionCode != dismissedUpdateCode) {
                         appUpdateInfo = info
                     }
@@ -771,7 +771,7 @@ fun HomeScreen(
 
     // In-app update check (Firestore: app_config/android_update)
     LaunchedEffect(Unit) {
-        checkForAppUpdate(context) { info -> appUpdateInfo = info }
+        checkForAppUpdate(context, userEmail) { info -> appUpdateInfo = info }
     }
 
     // Update available dialog
@@ -2609,41 +2609,40 @@ data class AppUpdateInfo(
     val changelog: String
 )
 
-fun checkForAppUpdate(context: Context, onResult: (AppUpdateInfo?) -> Unit) {
+fun checkForAppUpdate(context: Context, userEmail: String = "", onResult: (AppUpdateInfo?) -> Unit) {
     try {
         @Suppress("DEPRECATION")
         val currentCode = context.packageManager.getPackageInfo(context.packageName, 0).versionCode
+        val isOwner = userEmail.equals(DeveloperAccess.OWNER_EMAIL, ignoreCase = true)
         val docRef = FirebaseFirestore.getInstance()
             .collection("app_config")
             .document("android_update")
         fun handle(doc: com.google.firebase.firestore.DocumentSnapshot) {
+            // Developer channel: test builds prompt ONLY the owner
+            // account; everyone else sees the public prompt below.
+            val devLatest = doc.getLong("developer_version_code")?.toInt() ?: 0
+            if (isOwner && devLatest > currentCode) {
+                onResult(AppUpdateInfo(devLatest,
+                    doc.getString("developer_apk_url").orEmpty(), false,
+                    doc.getString("developer_changelog").orEmpty()
+                        .ifBlank { "Developer test build" }))
+                return
+            }
             val latest = doc.getLong("latest_version_code")?.toInt() ?: 0
             if (latest > currentCode) {
-                onResult(
-                    AppUpdateInfo(
-                        latestVersionCode = latest,
-                        apkUrl = doc.getString("apk_url").orEmpty(),
-                        forceUpdate = doc.getBoolean("force_update") ?: false,
-                        changelog = doc.getString("changelog").orEmpty()
-                    )
-                )
-            } else {
-                onResult(null)
-            }
+                onResult(AppUpdateInfo(latest,
+                    doc.getString("apk_url").orEmpty(),
+                    doc.getBoolean("force_update") ?: false,
+                    doc.getString("changelog").orEmpty()))
+            } else onResult(null)
         }
-        // Always ask the server first: the default get() can answer
-        // from the local cache with the previous version code, which
-        // hid newly published updates. Cache is only a fallback.
         docRef.get(Source.SERVER)
             .addOnSuccessListener { doc -> handle(doc) }
             .addOnFailureListener {
-                docRef.get()
-                    .addOnSuccessListener { doc -> handle(doc) }
+                docRef.get().addOnSuccessListener { doc -> handle(doc) }
                     .addOnFailureListener { onResult(null) }
             }
-    } catch (e: Exception) {
-        onResult(null)
-    }
+    } catch (e: Exception) { onResult(null) }
 }
 
 /**
