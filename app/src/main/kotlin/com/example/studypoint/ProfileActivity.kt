@@ -532,6 +532,27 @@ fun ProfileScreen(
                 }
             }
 
+            // Developer Mode (owner build only, owner email only)
+            if (DeveloperMode.isOwner()) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        context.startActivity(android.content.Intent(context, DeveloperActivity::class.java))
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color(0xFF403763)
+                ) {
+                    Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Build, null, tint = Color(0xFFF2D06B))
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Developer Mode", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFFF2D06B))
+                            Text("Users, stats and app detail", fontSize = 12.sp, color = Color.White)
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(20.dp))
+            }
+
             // Account Role (Student / Teacher)
             val currentRole = RoleManager.cachedRole(context)
             Surface(
