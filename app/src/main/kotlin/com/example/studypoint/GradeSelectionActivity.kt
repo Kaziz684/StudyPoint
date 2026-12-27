@@ -237,7 +237,7 @@ private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit, 
             Text("Popular Subjects — Class $selectedGrade", fontSize = 19.sp, fontWeight = FontWeight.Bold,
                 color = Color(0xFF14141F), modifier = Modifier.padding(horizontal = 16.dp))
             Spacer(Modifier.height(12.dp))
-            Text("Subject par tap karein, usi class ka page khulega (Notes, Books, Guess).",
+            Text("Tap a subject to open its Notes page for this class.",
                 fontSize = 12.sp, color = PanelMuted, modifier = Modifier.padding(horizontal = 16.dp))
             Spacer(Modifier.height(10.dp))
             FlowRow(

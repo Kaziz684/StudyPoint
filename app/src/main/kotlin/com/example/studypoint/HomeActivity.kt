@@ -2793,7 +2793,7 @@ fun SafeDashboardScreen(
     ) {
         Text("StudyPoint Safe Mode", fontWeight = FontWeight.Bold, fontSize = 22.sp)
         Spacer(modifier = Modifier.height(12.dp))
-        Text("Dashboard load nahi ho saka, lekin aapka account mehfooz hai.")
+        Text("The dashboard could not load, but your account is safe.")
         Spacer(modifier = Modifier.height(8.dp))
         Text("Is screen ka screenshot bhej dein taake asal error fix ho sake.")
         Spacer(modifier = Modifier.height(12.dp))
