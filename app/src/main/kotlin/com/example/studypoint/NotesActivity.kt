@@ -9,6 +9,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.studypoint.practicetest.QuizActivity
@@ -1493,7 +1494,7 @@ class NotesActivity : AppCompatActivity() {
             // and no 11-row cap, so chapters beyond 11 are no longer cut off.
             findViewById<RecyclerView>(R.id.chapterCardList).apply {
                 visibility = View.VISIBLE
-                layoutManager = LinearLayoutManager(this@NotesActivity)
+                layoutManager = GridLayoutManager(this@NotesActivity, 2)
                 adapter = GenericGridAdapter(
                     visibleNotes.entries.map { entry ->
                         GridItem(entry.key, entry.key, 0, "")

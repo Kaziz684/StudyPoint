@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 /**
@@ -54,8 +54,8 @@ class SectionsActivity : AppCompatActivity() {
         }
 
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerView)
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = GenericGridAdapter(gridItems, useListRow = true) { item ->
+        recyclerView.layoutManager = GridLayoutManager(this, 2)
+        recyclerView.adapter = GenericGridAdapter(gridItems, useWhiteCard = true) { item ->
             // Go DIRECTLY to NotesActivity - show "Coming Soon" if no PDF linked yet
             // The chapter/section name is passed so NotesActivity can show relevant content
             val intent = Intent(this, NotesActivity::class.java).apply {

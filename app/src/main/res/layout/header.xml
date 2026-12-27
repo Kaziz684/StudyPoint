@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="64dp"
-    android:background="@color/edu_navy"
+    android:background="@color/white"
     android:paddingHorizontal="16dp">
 
     <ImageButton
@@ -14,7 +14,7 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Back"
         android:src="@drawable/ic_arrow_back"
-        app:tint="@color/white" />
+        app:tint="#1E1433" />
 
     <TextView
         android:id="@+id/headerText"
@@ -23,7 +23,7 @@
         android:layout_centerInParent="true"
         android:fontFamily="serif"
         android:text="رَبِّ زِدْنِي عِلْمًا"
-        android:textColor="@color/white"
+        android:textColor="#1E1433"
         android:textSize="20sp"
         android:textStyle="bold" />
 
@@ -36,7 +36,7 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Bookmark"
         android:src="@drawable/ic_bookmark"
-        app:tint="@color/white"
+        app:tint="#1E1433"
         android:visibility="gone" />
 
 </RelativeLayout>

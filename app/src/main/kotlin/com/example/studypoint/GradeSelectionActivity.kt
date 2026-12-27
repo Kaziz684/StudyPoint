@@ -57,13 +57,24 @@ class GradeSelectionActivity : ComponentActivity() {
                         )
                     },
                     onSubject = { grade, subject ->
-                        // Asal subject page: Notes, Books, Guess waghera
-                        startActivity(
-                            Intent(this, MaterialSelectionActivity::class.java)
-                                .putExtra("grade", grade)
-                                .putExtra("class", grade)
-                                .putExtra("subject", subject)
-                        )
+                        // Seedha us subject ke Notes page par, darmiyani page nahi
+                        if (SubjectStructure.hasChapterNotes(subject)) {
+                            startActivity(
+                                Intent(this, SectionsActivity::class.java)
+                                    .putExtra("grade", grade)
+                                    .putExtra("class", grade)
+                                    .putExtra("subject", subject)
+                                    .putExtra("mode", "chapters")
+                            )
+                        } else {
+                            startActivity(
+                                Intent(this, NotesActivity::class.java)
+                                    .putExtra("grade", grade)
+                                    .putExtra("class", grade)
+                                    .putExtra("subject", subject)
+                                    .putExtra("material", "Notes")
+                            )
+                        }
                     }
                 )
             }

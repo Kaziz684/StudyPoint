@@ -55,7 +55,7 @@ class MaterialSelectionActivity : AppCompatActivity() {
             }
         }
         recyclerView.layoutManager = gridLayoutManager
-        recyclerView.adapter = GenericGridAdapter(materials) { item ->
+        recyclerView.adapter = GenericGridAdapter(materials, useWhiteCard = true) { item ->
             when {
                 item.id == "MCQs" -> {
                     val sheetName = "Class_${gradeNum}th"
