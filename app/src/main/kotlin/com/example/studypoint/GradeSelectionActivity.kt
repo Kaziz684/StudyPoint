@@ -8,6 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,6 +55,15 @@ class GradeSelectionActivity : ComponentActivity() {
                             Intent(this, JazzBrowseActivity::class.java)
                                 .putExtra("grade", grade)
                         )
+                    },
+                    onSubject = { grade, subject ->
+                        // Asal subject page: Notes, Books, Guess waghera
+                        startActivity(
+                            Intent(this, MaterialSelectionActivity::class.java)
+                                .putExtra("grade", grade)
+                                .putExtra("class", grade)
+                                .putExtra("subject", subject)
+                        )
                     }
                 )
             }
@@ -69,10 +80,11 @@ private data class PanelClass(
     val grade: String, val title: String, val subtitle: String, val color: Color
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit) {
+private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit, onSubject: (String, String) -> Unit) {
     var query by remember { mutableStateOf("") }
-    var tab by remember { mutableStateOf("ALL") }
+    var selectedGrade by remember { mutableStateOf("9") }
     var sortAsc by remember { mutableStateOf(true) }
 
     val classes = listOf(
@@ -81,16 +93,18 @@ private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit) 
         PanelClass("11", "CLASS 11", "Notes + MCQs", Color(0xFFB8860B)),
         PanelClass("12", "CLASS 12", "Guess Papers", Color(0xFF5B3FA8))
     )
-    val subjects = listOf(
-        "Physics", "Chemistry", "Math", "Biology", "English", "Urdu",
-        "Computer Science", "Islamiyat", "Pak Studies", "Tarjuma-tul-Quran"
+    val subjects = if (selectedGrade == "10" || selectedGrade == "12") listOf(
+        "Physics", "Chemistry", "Mathematics", "Biology", "English", "Urdu",
+        "Computer Science", "Pak Studies", "Tarjuma-tul-Quran"
+    ) else listOf(
+        "Physics", "Chemistry", "Mathematics", "Biology", "English", "Urdu",
+        "Computer Science", "Islamiyat", "Tarjuma-tul-Quran"
     )
     val shownClasses = classes
-        .filter { tab == "ALL" || it.grade == tab }
         .filter { query.isBlank() || it.title.contains(query, true) || it.subtitle.contains(query, true) }
         .let { if (sortAsc) it else it.reversed() }
     val shownSubjects = subjects.filter { query.isBlank() || it.contains(query, true) }
-    val chipGrade = if (tab == "ALL") "9" else tab
+    val chipGrade = selectedGrade
 
     Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
         Column(
@@ -125,20 +139,6 @@ private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit) 
                     Icon(Icons.Default.Search, null, tint = PanelInk, modifier = Modifier.size(20.dp))
                 }
             }
-            // Class tabs
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                listOf("ALL", "9", "10", "11", "12").forEach { t ->
-                    Column(Modifier.clickable { tab = t }) {
-                        Text(if (t == "ALL") "ALL" else "CLASS $t", fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (tab == t) PanelInk else PanelMuted)
-                        Spacer(Modifier.height(5.dp))
-                        Box(Modifier.height(2.dp).width(if (tab == t) 28.dp else 0.dp).background(PanelInk))
-                    }
-                }
-            }
-            HorizontalDivider(color = Color(0xFFE5E5EC), modifier = Modifier.padding(top = 8.dp))
-
             // Banner
             Column(
                 Modifier.fillMaxWidth().padding(16.dp).clip(RoundedCornerShape(14.dp))
@@ -165,7 +165,7 @@ private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit) 
                 Text("Choose Your Class", fontSize = 19.sp, fontWeight = FontWeight.Bold,
                     color = Color(0xFF14141F), modifier = Modifier.weight(1f))
                 Box(Modifier.clip(RoundedCornerShape(8.dp)).border(1.dp, PanelLine, RoundedCornerShape(8.dp))
-                    .clickable { tab = "ALL"; query = "" }.padding(horizontal = 12.dp, vertical = 7.dp)) {
+                    .clickable { query = ""; selectedGrade = "9" }.padding(horizontal = 12.dp, vertical = 7.dp)) {
                     Text("Filter", fontSize = 12.sp, color = PanelInk)
                 }
                 Spacer(Modifier.width(8.dp))
@@ -181,7 +181,14 @@ private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit) 
                 shownClasses.chunked(2).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         row.forEach { c ->
-                            Column(Modifier.weight(1f).clickable { onSelect(c.grade) }) {
+                            Column(Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
+                                .border(if (selectedGrade == c.grade) 2.dp else 0.dp,
+                                    if (selectedGrade == c.grade) PanelGold else Color.Transparent,
+                                    RoundedCornerShape(12.dp))
+                                .clickable {
+                                    if (selectedGrade == c.grade) onSelect(c.grade)
+                                    else selectedGrade = c.grade
+                                }.padding(4.dp)) {
                                 Box(
                                     Modifier.fillMaxWidth().height(118.dp).clip(RoundedCornerShape(12.dp))
                                         .background(c.color),
@@ -216,21 +223,24 @@ private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit) 
 
             // Popular Subjects
             Spacer(Modifier.height(22.dp))
-            Text("Popular Subjects", fontSize = 19.sp, fontWeight = FontWeight.Bold,
+            Text("Popular Subjects — Class $selectedGrade", fontSize = 19.sp, fontWeight = FontWeight.Bold,
                 color = Color(0xFF14141F), modifier = Modifier.padding(horizontal = 16.dp))
             Spacer(Modifier.height(12.dp))
-            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                shownSubjects.chunked(3).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        row.forEach { subject ->
-                            Box(
-                                Modifier.clip(RoundedCornerShape(50)).border(1.dp, PanelLine, RoundedCornerShape(50))
-                                    .clickable { onSelect(chipGrade) }
-                                    .padding(horizontal = 16.dp, vertical = 9.dp)
-                            ) {
-                                Text(subject, fontSize = 13.sp, color = PanelInk, maxLines = 1)
-                            }
-                        }
+            Text("Subject par tap karein, usi class ka page khulega (Notes, Books, Guess).",
+                fontSize = 12.sp, color = PanelMuted, modifier = Modifier.padding(horizontal = 16.dp))
+            Spacer(Modifier.height(10.dp))
+            FlowRow(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                shownSubjects.forEach { subject ->
+                    Box(
+                        Modifier.clip(RoundedCornerShape(50)).border(1.dp, PanelLine, RoundedCornerShape(50))
+                            .clickable { onSubject(selectedGrade, subject) }
+                            .padding(horizontal = 16.dp, vertical = 9.dp)
+                    ) {
+                        Text(subject, fontSize = 13.sp, color = PanelInk, maxLines = 1)
                     }
                 }
             }

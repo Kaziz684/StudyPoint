@@ -743,19 +743,6 @@ fun HomeScreen(
                         context.startActivity(Intent(context, BoardsActivity::class.java))
                     }
 
-                    // YouTube Live Lectures Carousel (Main Dashboard Only)
-                    SectionTitle("Latest Educational Videos / Channel Lectures")
-                    YouTubeVideosSection(
-                        videos = youTubeVideos,
-                        isLoading = isYouTubeLoading,
-                        onVideoClick = { video ->
-                            YouTubePlayerActivity.playDirectOrApp(context, video.id, video.title)
-                        },
-                        onViewAllClick = {
-                            SocialMediaManager.openYouTubeChannel(context)
-                        }
-                    )
-
                     // Connect with Us & Social Hub (Main Dashboard Only)
                     SectionTitle("Connect with Us & Social Hub")
                     SocialMediaHubSection(
@@ -1051,7 +1038,6 @@ fun DateTimeHeader() {
 
 @Composable
 fun ZarrPanelHeader(onSearchClick: () -> Unit, onClassClick: (String) -> Unit) {
-    var selected by remember { mutableStateOf("ALL") }
     Column(Modifier.fillMaxWidth().background(Color.White).padding(top = 10.dp)) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -1068,20 +1054,6 @@ fun ZarrPanelHeader(onSearchClick: () -> Unit, onClassClick: (String) -> Unit) {
             ) {
                 Text("Search subjects, notes...", fontSize = 13.sp, color = Color(0xFF8A8A96), modifier = Modifier.weight(1f), maxLines = 1)
                 Icon(Icons.Default.Search, null, tint = Color(0xFF2A2140), modifier = Modifier.size(20.dp))
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            listOf("ALL" to null, "CLASS 9" to "9", "CLASS 10" to "10", "CLASS 11" to "11", "CLASS 12" to "12").forEach { (label, grade) ->
-                Column(Modifier.clickable {
-                    selected = label
-                    if (grade != null) onClassClick(grade)
-                }) {
-                    Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold,
-                        color = if (selected == label) Color(0xFF1E1433) else Color(0xFF7A7A88))
-                    Spacer(Modifier.height(5.dp))
-                    Box(Modifier.height(2.dp).width(if (selected == label) 28.dp else 0.dp).background(Color(0xFF1E1433)))
-                }
             }
         }
         HorizontalDivider(color = Color(0xFFE5E5EC), modifier = Modifier.padding(top = 8.dp))
@@ -2105,7 +2077,7 @@ fun SearchResultItem(text: String, icon: ImageVector, onClick: () -> Unit) {
 fun SectionTitle(title: String) {
     Text(
         text = title,
-        modifier = Modifier.padding(start = 16.dp, top = 18.dp, bottom = 10.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 10.dp),
         fontSize = 19.sp,
         fontWeight = FontWeight.Bold,
         color = Color(0xFF1E1433)
@@ -2180,7 +2152,7 @@ fun ClassCategoriesGrid(onClassClick: (String) -> Unit) {
 fun ClassItem(title: String, urduTag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Card(
         modifier = modifier
-            .height(84.dp)
+            .heightIn(min = 84.dp)
             .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -2207,8 +2179,10 @@ fun ClassItem(title: String, urduTag: String, modifier: Modifier = Modifier, onC
             ) {
                 Text(
                     text = urduTag,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                    fontSize = 10.sp,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
+                    fontSize = 9.sp,
+                    maxLines = 1,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     color = Color(0xFF4F46E5),
                     fontWeight = FontWeight.Medium
                 )
