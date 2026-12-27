@@ -5,47 +5,48 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.School
-import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Select Your Class — same Jazz dark navy-blue / yellow design as the
- * class dashboard (approved template 2026-12-25). Selecting a class
- * opens JazzBrowseActivity for that grade.
+ * Subjects tab — ZARR-style white panel (approved preview 2026-12-27):
+ * logo + search, class tabs, Board Exam banner, Filter/Sort,
+ * 2-column class cards, Popular Subjects chips. No free badges.
+ * Selecting a class opens JazzBrowseActivity for that grade.
  */
 class GradeSelectionActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Backstop: content is Punjab PCTB only — other boards show
-        // Coming Soon instead of Punjab content.
         if (!TextbookBoard.isPunjab(this)) {
             TextbookBoard.showComingSoon(this) { finish() }
             return
         }
         setContent {
             StudyPointThemeWithSettings {
-                GradeSelectionScreen(
+                SubjectsPanelScreen(
                     onBack = { finish() },
                     onSelect = { grade ->
                         startActivity(
@@ -59,147 +60,181 @@ class GradeSelectionActivity : ComponentActivity() {
     }
 }
 
-private val GradeCard = Color(0xFF1E1433)
-private val GradeTile = Color(0xFF2E2347)
-private val GradeYellow = Color(0xFFFFC400)
-private val GradeInk = Color(0xFF1E1433)
-private val GradeMuted = Color(0xFFC9C4D6)
+private val PanelInk = Color(0xFF1E1433)
+private val PanelMuted = Color(0xFF7A7A88)
+private val PanelLine = Color(0xFFD8D8E0)
+private val PanelGold = Color(0xFFC99700)
 
-private data class GradeOption(
-    val grade: String,
-    val title: String,
-    val subtitle: String,
-    val icon: ImageVector
+private data class PanelClass(
+    val grade: String, val title: String, val subtitle: String, val color: Color
 )
 
 @Composable
-private fun GradeSelectionScreen(onBack: () -> Unit, onSelect: (String) -> Unit) {
-    val grades = listOf(
-        GradeOption("9", "9th Class", "(Matric)", Icons.Default.MenuBook),
-        GradeOption("10", "10th Class", "(Board)", Icons.Default.Edit),
-        GradeOption("11", "11th Class", "(Inter)", Icons.Default.Science),
-        GradeOption("12", "12th Class", "(Pre-U)", Icons.Default.School)
+private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit) {
+    var query by remember { mutableStateOf("") }
+    var tab by remember { mutableStateOf("ALL") }
+    var sortAsc by remember { mutableStateOf(true) }
+
+    val classes = listOf(
+        PanelClass("9", "CLASS 9", "Notes + MCQs", Color(0xFF3B3263)),
+        PanelClass("10", "CLASS 10", "Board Pattern", Color(0xFF147A5E)),
+        PanelClass("11", "CLASS 11", "Notes + MCQs", Color(0xFFB8860B)),
+        PanelClass("12", "CLASS 12", "Guess Papers", Color(0xFF5B3FA8))
     )
+    val subjects = listOf(
+        "Physics", "Chemistry", "Math", "Biology", "English", "Urdu",
+        "Computer Science", "Islamiyat", "Pak Studies", "Tarjuma-tul-Quran"
+    )
+    val shownClasses = classes
+        .filter { tab == "ALL" || it.grade == tab }
+        .filter { query.isBlank() || it.title.contains(query, true) || it.subtitle.contains(query, true) }
+        .let { if (sortAsc) it else it.reversed() }
+    val shownSubjects = subjects.filter { query.isBlank() || it.contains(query, true) }
+    val chipGrade = if (tab == "ALL") "9" else tab
+
     Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
         Column(
-            modifier = Modifier.fillMaxSize()
-                .statusBarsPadding().navigationBarsPadding()
+            Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
         ) {
+            // Logo + search
             Row(
-                modifier = Modifier.fillMaxWidth()
-                    .padding(start = 14.dp, end = 14.dp, top = 22.dp, bottom = 10.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    Icons.Default.ArrowBack, contentDescription = "Back",
-                    tint = GradeInk,
-                    modifier = Modifier.size(20.dp).clickable { onBack() }
-                )
+                Icon(Icons.Default.ArrowBack, "Back", tint = PanelInk,
+                    modifier = Modifier.size(20.dp).clickable { onBack() })
                 Spacer(Modifier.width(8.dp))
-                Text(
-                    "Select Your Class", fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold, color = GradeInk,
-                    maxLines = 1, softWrap = false
-                )
+                Text("Study", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF2A2140))
+                Text("Point", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = PanelGold)
+                Spacer(Modifier.width(10.dp))
+                Row(
+                    Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(50))
+                        .border(1.dp, PanelLine, RoundedCornerShape(50))
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(Modifier.weight(1f)) {
+                        if (query.isEmpty()) Text("Search subjects...", fontSize = 13.sp, color = Color(0xFF8A8A96))
+                        BasicTextField(
+                            value = query, onValueChange = { query = it }, singleLine = true,
+                            textStyle = TextStyle(fontSize = 13.sp, color = PanelInk),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    Icon(Icons.Default.Search, null, tint = PanelInk, modifier = Modifier.size(20.dp))
+                }
             }
-            // Scroll-down class cards, same style as the Subjects screen
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 2.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+            // Class tabs
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                listOf("ALL", "9", "10", "11", "12").forEach { t ->
+                    Column(Modifier.clickable { tab = t }) {
+                        Text(if (t == "ALL") "ALL" else "CLASS $t", fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (tab == t) PanelInk else PanelMuted)
+                        Spacer(Modifier.height(5.dp))
+                        Box(Modifier.height(2.dp).width(if (tab == t) 28.dp else 0.dp).background(PanelInk))
+                    }
+                }
+            }
+            HorizontalDivider(color = Color(0xFFE5E5EC), modifier = Modifier.padding(top = 8.dp))
+
+            // Banner
+            Column(
+                Modifier.fillMaxWidth().padding(16.dp).clip(RoundedCornerShape(14.dp))
+                    .background(Color(0xFF2A2140)).padding(20.dp)
             ) {
-                items(grades, key = { it.grade }) { option ->
-                    Column(
-                        modifier = Modifier.fillMaxWidth()
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(GradeCard)
-                            .clickable { onSelect(option.grade) }
-                            .padding(horizontal = 12.dp, vertical = 10.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.Top) {
-                            Box(
-                                modifier = Modifier.size(44.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(GradeTile),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    option.icon, contentDescription = option.title,
-                                    tint = GradeYellow, modifier = Modifier.size(23.dp)
-                                )
-                            }
-                            Spacer(Modifier.width(10.dp))
-                            Column(Modifier.weight(1.3f)) {
-                                Text(
-                                    option.title, fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold, color = GradeYellow,
-                                    maxLines = 1, softWrap = false
-                                )
-                                Text(
-                                    option.subtitle, fontSize = 11.sp, color = GradeMuted,
-                                    maxLines = 1, softWrap = false
-                                )
-                            }
-                            Text(
-                                "All Subjects", fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold, color = Color.White,
-                                maxLines = 1, softWrap = false
-                            )
-                        }
-                        Spacer(Modifier.height(7.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(
-                                "Notes" to "CHAPTERS",
-                                "MCQs" to "PRACTICE",
-                                "Guess" to "PAPERS"
-                            ).forEach { (value, label) ->
-                                Column(
-                                    modifier = Modifier.weight(1f)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(GradeTile)
-                                        .padding(horizontal = 8.dp, vertical = 5.dp)
+                Text("Board Exam 2027", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                Spacer(Modifier.height(4.dp))
+                Text("Notes • MCQs • Guess Papers", fontSize = 14.sp, color = Color(0xFFF2D06B))
+                Text("Punjab Board — Class 9 to 12", fontSize = 13.sp, color = Color(0xFFD8D3E8))
+                Spacer(Modifier.height(12.dp))
+                Box(
+                    Modifier.clip(RoundedCornerShape(50)).background(Color(0xFFF2D06B))
+                        .clickable { onSelect(chipGrade) }.padding(horizontal = 18.dp, vertical = 9.dp)
+                ) {
+                    Text("Start Studying", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PanelInk)
+                }
+            }
+
+            // Filter / Sort
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Choose Your Class", fontSize = 19.sp, fontWeight = FontWeight.Bold,
+                    color = Color(0xFF14141F), modifier = Modifier.weight(1f))
+                Box(Modifier.clip(RoundedCornerShape(8.dp)).border(1.dp, PanelLine, RoundedCornerShape(8.dp))
+                    .clickable { tab = "ALL"; query = "" }.padding(horizontal = 12.dp, vertical = 7.dp)) {
+                    Text("Filter", fontSize = 12.sp, color = PanelInk)
+                }
+                Spacer(Modifier.width(8.dp))
+                Box(Modifier.clip(RoundedCornerShape(8.dp)).border(1.dp, PanelLine, RoundedCornerShape(8.dp))
+                    .clickable { sortAsc = !sortAsc }.padding(horizontal = 12.dp, vertical = 7.dp)) {
+                    Text(if (sortAsc) "Sort: New" else "Sort: Old", fontSize = 12.sp, color = PanelInk)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+
+            // 2-column class cards
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                shownClasses.chunked(2).forEach { row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        row.forEach { c ->
+                            Column(Modifier.weight(1f).clickable { onSelect(c.grade) }) {
+                                Box(
+                                    Modifier.fillMaxWidth().height(118.dp).clip(RoundedCornerShape(12.dp))
+                                        .background(c.color),
+                                    contentAlignment = Alignment.Center
                                 ) {
-                                    Text(
-                                        value, fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold, color = Color.White,
-                                        maxLines = 1, softWrap = false
-                                    )
-                                    Text(
-                                        label, fontSize = 9.sp, color = Color(0xFFA79FB8),
-                                        maxLines = 1, softWrap = false
-                                    )
+                                    Box(
+                                        Modifier.size(64.dp).border(3.dp, Color.White, CircleShape),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(c.grade, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                                    }
+                                    Box(
+                                        Modifier.align(Alignment.BottomEnd).padding(10.dp)
+                                            .clip(RoundedCornerShape(8.dp)).background(Color(0xFF555555))
+                                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                                    ) {
+                                        Icon(Icons.Default.PlayArrow, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                                    }
                                 }
+                                Spacer(Modifier.height(8.dp))
+                                Text(c.title, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF14141F))
+                                Text(c.subtitle, fontSize = 12.sp, color = PanelMuted)
                             }
                         }
-                        Spacer(Modifier.height(8.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            GradePillButton("View", Color.White) { onSelect(option.grade) }
-                            Spacer(Modifier.width(8.dp))
-                            GradePillButton("Open", GradeYellow) { onSelect(option.grade) }
+                        if (row.size == 1) Spacer(Modifier.weight(1f))
+                    }
+                }
+                if (shownClasses.isEmpty()) {
+                    Text("No class found. Clear search or filter.", fontSize = 13.sp, color = PanelMuted)
+                }
+            }
+
+            // Popular Subjects
+            Spacer(Modifier.height(22.dp))
+            Text("Popular Subjects", fontSize = 19.sp, fontWeight = FontWeight.Bold,
+                color = Color(0xFF14141F), modifier = Modifier.padding(horizontal = 16.dp))
+            Spacer(Modifier.height(12.dp))
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                shownSubjects.chunked(3).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        row.forEach { subject ->
+                            Box(
+                                Modifier.clip(RoundedCornerShape(50)).border(1.dp, PanelLine, RoundedCornerShape(50))
+                                    .clickable { onSelect(chipGrade) }
+                                    .padding(horizontal = 16.dp, vertical = 9.dp)
+                            ) {
+                                Text(subject, fontSize = 13.sp, color = PanelInk, maxLines = 1)
+                            }
                         }
                     }
                 }
-                item { Spacer(Modifier.height(16.dp)) }
             }
+            Spacer(Modifier.height(28.dp))
         }
-    }
-}
-
-@Composable
-private fun GradePillButton(label: String, background: Color, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier.height(34.dp).widthIn(min = 88.dp)
-            .clip(RoundedCornerShape(50)).background(background)
-            .clickable { onClick() }.padding(horizontal = 18.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = GradeInk,
-            maxLines = 1, softWrap = false
-        )
     }
 }
