@@ -633,13 +633,6 @@ private fun chapterActionCards(grade: String, subject: String, chapter: StudySec
                 (chNum.ifBlank { "-" }) to "CHAPTER", "10" to "QUESTIONS", "Key" to "INCLUDED"
             ),
             primaryLabel = "Start", secondaryLabel = "View"
-        ),
-        BrowseCard(
-            "act_paper", "Paper Generator", chTitle, "Make Your Paper", "ALP / Exercise / Mixed",
-            listOf(
-                "Class $grade" to "GRADE", subject.take(12) to "SUBJECT", "PDF" to "EXPORT"
-            ),
-            primaryLabel = "Create", secondaryLabel = "View"
         )
     )
 }

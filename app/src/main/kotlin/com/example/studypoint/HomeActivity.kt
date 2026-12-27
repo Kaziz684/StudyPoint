@@ -1091,7 +1091,6 @@ fun QuickActionsGrid(
         QuickActionItem("MCQs Practice", "Board Exam MCQs", Icons.Default.Quiz, Color(0xFFD1FAE5), Color(0xFF2A2140), onMcqsClick),
         QuickActionItem("AI Tutor", "Ask any question", Icons.Default.AutoAwesome, Color(0xFFF3E8FF), Color(0xFF2A2140), onAiTutorClick),
         QuickActionItem("Past Papers", "2022-2026 Papers", Icons.Default.Assignment, Color(0xFFFEF3C7), Color(0xFF2A2140), onPastPapersClick),
-        QuickActionItem("Paper Generator", "Make Board Papers", Icons.Default.Edit, Color(0xFFFFEDD5), Color(0xFF2A2140), onPaperGeneratorClick)
     )
     val actions = if (sortNew) base else base.sortedBy { it.title }
     Row(
@@ -1549,7 +1548,7 @@ fun FeedbackAndRatingPrompts(userName: String, userEmail: String) {
                         }
                     }
                     Text("3. What is most useful for you?", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    listOf("Notes", "MCQs", "Guess Papers", "Paper Generator", "AI Tutor").forEach { opt ->
+                    listOf("Notes", "MCQs", "Guess Papers", "AI Tutor").forEach { opt ->
                         Row(Modifier.fillMaxWidth().clickable { useful = opt }.padding(vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically) {
                             RadioButton(selected = useful == opt, onClick = { useful = opt })
