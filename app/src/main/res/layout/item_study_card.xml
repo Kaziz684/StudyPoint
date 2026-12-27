@@ -15,9 +15,10 @@
     <ImageView
         android:id="@+id/ivStudyCard"
         android:layout_width="match_parent"
-        android:layout_height="150dp"
+        android:layout_height="230dp"
         android:background="#2E2347"
-        android:scaleType="centerCrop"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
         android:contentDescription="Important question card" />
 
 </com.google.android.material.card.MaterialCardView>

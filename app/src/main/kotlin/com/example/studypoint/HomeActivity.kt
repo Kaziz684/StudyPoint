@@ -770,6 +770,8 @@ fun HomeScreen(
         })
     }
 
+    FeedbackAndRatingPrompts(userName = userName, userEmail = userEmail)
+
     // AI Assistant Interactive BottomSheet
     if (showAiChatSheet) {
         AiChatBottomSheet(
@@ -1469,6 +1471,141 @@ fun TypingIndicatorBubble() {
 // ==========================================
 // NOTIFICATIONS DIALOG
 // ==========================================
+
+/** Keep board news short: max [max] items. Admission / last-date / fee
+ *  news stays pinned; other news rotates (3-day window) and old items
+ *  drop off as new ones arrive. */
+fun limitBoardNews(items: List<BoardAnnouncement>, max: Int): List<BoardAnnouncement> {
+    val sorted = AnnouncementExpiry.sortNewestFirst(AnnouncementExpiry.filterUnexpired(items))
+    val pinnedWords = listOf("admission", "last date", "deadline", "fee", "registration")
+    val pinned = sorted.filter { item ->
+        pinnedWords.any { (item.title + " " + item.description + " " + item.category).contains(it, true) }
+    }
+    val rest = sorted.filter { it !in pinned }
+    val epochDay = System.currentTimeMillis() / 86_400_000L
+    val rotated = if (rest.isEmpty()) rest else {
+        val start = ((epochDay / 3) % rest.size).toInt()
+        rest.drop(start) + rest.take(start)
+    }
+    return (pinned + rotated).take(max)
+}
+
+
+@Composable
+fun FeedbackAndRatingPrompts(userName: String, userEmail: String) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("app_settings", Context.MODE_PRIVATE) }
+    val now = System.currentTimeMillis()
+    val firstSeen = remember {
+        val v = prefs.getLong("first_seen_ms", 0L)
+        if (v == 0L) { prefs.edit().putLong("first_seen_ms", now).apply(); now } else v
+    }
+    var showFeedback by remember { mutableStateOf(!prefs.getBoolean("feedback_done_$userEmail", false)) }
+    var showRating by remember {
+        mutableStateOf(
+            !showFeedback && now - firstSeen >= 4L * 86_400_000L &&
+                !prefs.getBoolean("rating_done", false) &&
+                now >= prefs.getLong("rating_snooze_until", 0L)
+        )
+    }
+    if (showFeedback) {
+        var source by remember { mutableStateOf("") }
+        var userClass by remember { mutableStateOf("") }
+        var useful by remember { mutableStateOf("") }
+        var suggestion by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { },
+            title = { Text("Welcome to StudyPoint!", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Please answer 4 quick questions.", fontSize = 13.sp, color = Color(0xFF64748B))
+                    Text("1. Where did you hear about this app?", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    listOf("YouTube", "WhatsApp", "Facebook", "Friend / Teacher", "Google Search", "Other").forEach { opt ->
+                        Row(Modifier.fillMaxWidth().clickable { source = opt }.padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(selected = source == opt, onClick = { source = opt })
+                            Text(opt, fontSize = 14.sp)
+                        }
+                    }
+                    Text("2. Which class are you in?", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("9", "10", "11", "12").forEach { c ->
+                            FilterChip(selected = userClass == c, onClick = { userClass = c },
+                                label = { Text("Class $c") })
+                        }
+                    }
+                    Text("3. What is most useful for you?", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    listOf("Notes", "MCQs", "Guess Papers", "Paper Generator", "AI Tutor").forEach { opt ->
+                        Row(Modifier.fillMaxWidth().clickable { useful = opt }.padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(selected = useful == opt, onClick = { useful = opt })
+                            Text(opt, fontSize = 14.sp)
+                        }
+                    }
+                    Text("4. Any suggestion for us? (optional)", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    OutlinedTextField(value = suggestion, onValueChange = { suggestion = it },
+                        placeholder = { Text("Write here...") }, modifier = Modifier.fillMaxWidth())
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = source.isNotBlank(), onClick = {
+                    FirebaseFirestore.getInstance().collection("feedback").add(
+                        mapOf("type" to "first_login", "name" to userName, "email" to userEmail,
+                            "heard_from" to source, "class" to userClass, "most_useful" to useful,
+                            "suggestion" to suggestion, "created_at" to System.currentTimeMillis())
+                    )
+                    prefs.edit().putBoolean("feedback_done_$userEmail", true).apply()
+                    showFeedback = false
+                    Toast.makeText(context, "Thank you for your feedback!", Toast.LENGTH_SHORT).show()
+                }) { Text("Submit", fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    prefs.edit().putBoolean("feedback_done_$userEmail", true).apply()
+                    showFeedback = false
+                }) { Text("Skip") }
+            }
+        )
+    } else if (showRating) {
+        var stars by remember { mutableIntStateOf(0) }
+        AlertDialog(
+            onDismissRequest = { showRating = false },
+            title = { Text("Enjoying StudyPoint?", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Please rate the app. Your rating helps us improve.", fontSize = 14.sp)
+                    Row {
+                        (1..5).forEach { i ->
+                            Icon(if (i <= stars) Icons.Default.Star else Icons.Default.StarBorder,
+                                contentDescription = "$i stars",
+                                tint = Color(0xFFF2B705),
+                                modifier = Modifier.size(36.dp).clickable { stars = i })
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = stars > 0, onClick = {
+                    FirebaseFirestore.getInstance().collection("feedback").add(
+                        mapOf("type" to "rating", "name" to userName, "email" to userEmail,
+                            "stars" to stars, "created_at" to System.currentTimeMillis())
+                    )
+                    prefs.edit().putBoolean("rating_done", true).apply()
+                    showRating = false
+                    Toast.makeText(context, "Thank you for rating!", Toast.LENGTH_SHORT).show()
+                }) { Text("Rate", fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    prefs.edit().putLong("rating_snooze_until", now + 3L * 86_400_000L).apply()
+                    showRating = false
+                }) { Text("Later") }
+            }
+        )
+    }
+}
+
 @Composable
 fun NotificationsDialog(onDismiss: () -> Unit) {
     AlertDialog(
@@ -1488,10 +1625,10 @@ fun NotificationsDialog(onDismiss: () -> Unit) {
                     .whereEqualTo("is_active", true)
                     .addSnapshotListener { snapshot, _ ->
                         if (snapshot != null && !snapshot.isEmpty) {
-                            announcements.value = AnnouncementExpiry.filterUnexpired(
+                            announcements.value = limitBoardNews(
                                 snapshot.documents.mapNotNull { doc ->
                                     doc.toObject(BoardAnnouncement::class.java)
-                                }
+                                }, max = 6
                             )
                         }
                     }
@@ -1790,9 +1927,7 @@ fun AnnouncementCarousel() {
                     // The latest 3 still-valid news items (max 3 cards);
                     // expired news drops off on its own, the rest lives
                     // in the bell.
-                    announcements.value = AnnouncementExpiry.sortNewestFirst(
-                        AnnouncementExpiry.filterUnexpired(list)
-                    ).take(3)
+                    announcements.value = limitBoardNews(list, max = 4)
                 } else {
                     db.collection("board_announcements")
                         .whereEqualTo("is_active", true)
@@ -1801,9 +1936,7 @@ fun AnnouncementCarousel() {
                                 val list2 = snap2.documents.mapNotNull { doc ->
                                     doc.toObject(BoardAnnouncement::class.java)
                                 }
-                                announcements.value = AnnouncementExpiry.sortNewestFirst(
-                                    AnnouncementExpiry.filterUnexpired(list2)
-                                ).take(3)
+                                announcements.value = limitBoardNews(list2, max = 4)
                             }
                         }
                 }
@@ -1879,8 +2012,7 @@ fun ImportantQuestionsCard() {
 
                 // 2027 Guess / Pairing cards, hosted on Drive like all other materials.
                 // Physics-11 Important Questions covers added 26 Nov 2026 (MCQs / Shorts / Longs).
-                viewPager.adapter = StudyCardAdapter(
-                    listOf(
+                val allCards = listOf(
                         "https://drive.google.com/uc?export=download&id=1bG32paQrHCQIJSCMmHLlCsNnOisgODwa",
                         "https://drive.google.com/uc?export=download&id=1AkZdOxaaGJ0KkA3UwfFmEsKuepPPXYuL",
                         "https://drive.google.com/uc?export=download&id=1zMcfOpnbkOpvNbdpDP4KWtdJgP-kMOsg",
@@ -1892,7 +2024,11 @@ fun ImportantQuestionsCard() {
                         "https://drive.google.com/uc?export=download&id=16GOqFofP7x5PZqXaIynBZoyLZDrPWsks",
                         "https://drive.google.com/uc?export=download&id=1W8EhtTIkVQakKbseasXFFTP-NpXXfNKP"
                     )
-                )
+                // Max 4 questions at a time; the set rotates every 3 days.
+                val epochDay = System.currentTimeMillis() / 86_400_000L
+                val start = ((epochDay / 3) * 4 % allCards.size).toInt()
+                val shownCards = List(minOf(4, allCards.size)) { allCards[(start + it) % allCards.size] }
+                viewPager.adapter = StudyCardAdapter(shownCards)
 
                 com.google.android.material.tabs.TabLayoutMediator(tabLayout, viewPager) { _, _ -> }.attach()
 
@@ -1920,6 +2056,12 @@ fun ImportantQuestionsCard() {
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight()
+        )
+        val daysLeft = 3 - (System.currentTimeMillis() / 86_400_000L % 3).toInt()
+        Text(
+            "New important questions in $daysLeft day" + if (daysLeft == 1) "" else "s",
+            fontSize = 12.sp, color = Color(0xFF7A7A88),
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
         )
     }
 }
