@@ -274,7 +274,7 @@ fun HomeScreen(
                 // Re-check for an app update every time Home resumes.
                 // The launch-only check missed updates published while
                 // the app was already open on another screen.
-                checkForAppUpdate(context, userEmail) { info ->
+                checkForAppUpdate(context) { info ->
                     if (info != null && info.latestVersionCode != dismissedUpdateCode) {
                         appUpdateInfo = info
                     }
@@ -603,34 +603,29 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .background(Color.White)
+                    .background(if (darkModeOn) Color(0xFF0F172A) else Color(0xFFF8FAFC))
                     .verticalScroll(scrollState)
             ) {
-                // ZARR-style white panel header (approved preview 2026-12-27)
-                ZarrPanelHeader(
-                    onSearchClick = { isSearchExpanded = true },
-                    onClassClick = onClassClick
-                )
-                // Bell + refresh only (Hello header and duplicate search removed;
-                // logo + search pill at top is the single search entry)
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(onClick = {
+                // 1. Top Greeting Header
+                TopGreetingHeader(
+                    userName = userName,
+                    imagePath = profileImagePath,
+                    onMenuClick = { scope.launch { drawerState.open() } },
+                    onSearchClick = { isSearchExpanded = !isSearchExpanded },
+                    onRefreshClick = {
                         scope.launch {
                             isYouTubeLoading = true
-                            try { youTubeVideos = YouTubeRepository.fetchLatestVideos() } catch (_: Exception) { }
+                            try {
+                                youTubeVideos = YouTubeRepository.fetchLatestVideos()
+                            } catch (_: Exception) {
+                                // keep the existing list on a feed failure
+                            }
                             isYouTubeLoading = false
                         }
-                    }, modifier = Modifier.size(34.dp)) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = Color(0xFF475569))
-                    }
-                    IconButton(onClick = { showNotificationDialog = true }, modifier = Modifier.size(34.dp)) {
-                        Icon(Icons.Default.Notifications, contentDescription = "Notifications", tint = Color(0xFF475569))
-                    }
-                }
+                        Toast.makeText(context, "Dashboard & live lectures refreshed!", Toast.LENGTH_SHORT).show()
+                    },
+                    onNotificationClick = { showNotificationDialog = true }
+                )
 
                 // Expandable Search Bar
                 AnimatedVisibility(visible = isSearchExpanded || searchQuery.isNotEmpty()) {
@@ -705,10 +700,6 @@ fun HomeScreen(
                     SectionTitle("Important Questions (Tap a card to view)")
                     ImportantQuestionsCard()
 
-                    // Classes Curriculum Hub (9th, 10th, 11th, 12th)
-                    SectionTitle("Classes (PCTB Curriculum 2026)")
-                    ClassCategoriesGrid(onClassClick)
-
                     // Continue Reading (if any)
                     if (recentItems.isNotEmpty()) {
                         SectionTitle("Continue Reading")
@@ -743,6 +734,19 @@ fun HomeScreen(
                         context.startActivity(Intent(context, BoardsActivity::class.java))
                     }
 
+                    // YouTube Live Lectures Carousel (Main Dashboard Only)
+                    SectionTitle("Latest Educational Videos / Channel Lectures")
+                    YouTubeVideosSection(
+                        videos = youTubeVideos,
+                        isLoading = isYouTubeLoading,
+                        onVideoClick = { video ->
+                            YouTubePlayerActivity.playDirectOrApp(context, video.id, video.title)
+                        },
+                        onViewAllClick = {
+                            SocialMediaManager.openYouTubeChannel(context)
+                        }
+                    )
+
                     // Connect with Us & Social Hub (Main Dashboard Only)
                     SectionTitle("Connect with Us & Social Hub")
                     SocialMediaHubSection(
@@ -758,7 +762,7 @@ fun HomeScreen(
 
     // In-app update check (Firestore: app_config/android_update)
     LaunchedEffect(Unit) {
-        checkForAppUpdate(context, userEmail) { info -> appUpdateInfo = info }
+        checkForAppUpdate(context) { info -> appUpdateInfo = info }
     }
 
     // Update available dialog
@@ -769,8 +773,6 @@ fun HomeScreen(
             appUpdateInfo = null
         })
     }
-
-    FeedbackAndRatingPrompts(userName = userName, userEmail = userEmail)
 
     // AI Assistant Interactive BottomSheet
     if (showAiChatSheet) {
@@ -984,26 +986,9 @@ fun DateTimeHeader() {
     val dateFmt = remember { SimpleDateFormat("d MMM yyyy", Locale.getDefault()) }
     val hijriStr = remember(nowMs) {
         try {
-            // Pakistan (Ruet-e-Hilal) runs one day behind the Umalqura
-            // calendar, and the Islamic date changes at Maghrib (sunset),
-            // not midnight: after sunset in Pakistan (Bahawalpur
-            // 29.4N, 71.68E) show the next Hijri date.
-            val zone = java.time.ZoneId.of("Asia/Karachi")
-            val nowPk = java.time.ZonedDateTime.ofInstant(
-                java.time.Instant.ofEpochMilli(nowMs), zone)
-            val dayOfYear = nowPk.dayOfYear.toDouble()
-            val decl = Math.toRadians(-23.44) *
-                kotlin.math.cos(2 * Math.PI * (dayOfYear + 10) / 365.0)
-            val lat = Math.toRadians(29.4)
-            val cosH = -kotlin.math.tan(lat) * kotlin.math.tan(decl)
-            val hourAngleDeg = Math.toDegrees(kotlin.math.acos(cosH.coerceIn(-1.0, 1.0)))
-            // Solar noon in PKT ~ 12:00 + (75 - longitude) * 4 minutes
-            val sunsetMinutes = 12 * 60 + (75.0 - 71.68) * 4 + hourAngleDeg * 4
-            val nowMinutes = nowPk.hour * 60 + nowPk.minute
-            val afterMaghrib = nowMinutes >= sunsetMinutes
-            var hd = java.time.chrono.HijrahDate.from(nowPk.toLocalDate())
+            // Pakistan (Ruet-e-Hilal) runs one day behind the Umalqura calendar
+            val hd = java.time.chrono.HijrahDate.now()
                 .minus(1, java.time.temporal.ChronoUnit.DAYS)
-            if (afterMaghrib) hd = hd.plus(1, java.time.temporal.ChronoUnit.DAYS)
             val months = listOf(
                 "", "Muharram", "Safar", "Rabi-ul-Awwal", "Rabi-us-Sani",
                 "Jumada-ul-Awwal", "Jumada-us-Sani", "Rajab", "Sha'ban",
@@ -1054,31 +1039,6 @@ fun DateTimeHeader() {
 // ==========================================
 // 3. QUICK ACTION FEATURE GRID COMPONENT
 // ==========================================
-
-@Composable
-fun ZarrPanelHeader(onSearchClick: () -> Unit, onClassClick: (String) -> Unit) {
-    Column(Modifier.fillMaxWidth().background(Color.White).padding(top = 10.dp)) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text("Study", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF2A2140))
-            Text("Point", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFC99700))
-            Spacer(Modifier.width(12.dp))
-            Row(
-                Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(50))
-                    .border(1.dp, Color(0xFFD8D8E0), RoundedCornerShape(50))
-                    .clickable { onSearchClick() }.padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Search subjects, notes...", fontSize = 13.sp, color = Color(0xFF8A8A96), modifier = Modifier.weight(1f), maxLines = 1)
-                Icon(Icons.Default.Search, null, tint = Color(0xFF2A2140), modifier = Modifier.size(20.dp))
-            }
-        }
-        HorizontalDivider(color = Color(0xFFE5E5EC), modifier = Modifier.padding(top = 8.dp))
-    }
-}
-
 @Composable
 fun QuickActionsGrid(
     onTextbooksClick: () -> Unit,
@@ -1088,56 +1048,82 @@ fun QuickActionsGrid(
     onPastPapersClick: () -> Unit,
     onPaperGeneratorClick: () -> Unit
 ) {
-    var sortNew by remember { mutableStateOf(true) }
-    val base = listOf(
-        QuickActionItem("Textbooks", "Class 9-12 Books", Icons.Default.MenuBook, Color(0xFFDBEAFE), Color(0xFF2A2140), onTextbooksClick),
-        QuickActionItem("Solved Notes", "Chapter-wise Notes", Icons.Default.Description, Color(0xFFEDE9FE), Color(0xFF2A2140), onNotesClick),
-        QuickActionItem("MCQs Practice", "Board Exam MCQs", Icons.Default.Quiz, Color(0xFFD1FAE5), Color(0xFF2A2140), onMcqsClick),
-        QuickActionItem("AI Tutor", "Ask any question", Icons.Default.AutoAwesome, Color(0xFFF3E8FF), Color(0xFF2A2140), onAiTutorClick),
-        QuickActionItem("Past Papers", "2022-2026 Papers", Icons.Default.Assignment, Color(0xFFFEF3C7), Color(0xFF2A2140), onPastPapersClick),
-        QuickActionItem("Paper Generator", "Make Board Papers", Icons.Default.Edit, Color(0xFFFFEDD5), Color(0xFF2A2140), onPaperGeneratorClick)
-    )
-    val actions = if (sortNew) base else base.sortedBy { it.title }
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(Modifier.clip(RoundedCornerShape(8.dp)).border(1.dp, Color(0xFFD8D8E0), RoundedCornerShape(8.dp))
-            .clickable { sortNew = true }.padding(horizontal = 14.dp, vertical = 7.dp)) {
-            Text("Filter", fontSize = 12.sp, color = Color(0xFF1E1433))
-        }
-        Spacer(Modifier.width(8.dp))
-        Box(Modifier.clip(RoundedCornerShape(8.dp)).border(1.dp, Color(0xFFD8D8E0), RoundedCornerShape(8.dp))
-            .clickable { sortNew = !sortNew }.padding(horizontal = 14.dp, vertical = 7.dp)) {
-            Text(if (sortNew) "Sort: New" else "Sort: A-Z", fontSize = 12.sp, color = Color(0xFF1E1433))
-        }
+    val actions = remember {
+        listOf(
+            QuickActionItem("Textbooks", "درسی کتب", Icons.Default.MenuBook, Color(0xFFEFF6FF), Color(0xFF2563EB), onTextbooksClick),
+            QuickActionItem("Solved Notes", "حل شدہ نوٹس", Icons.Default.Description, Color(0xFFEEF2FF), Color(0xFF4F46E5), onNotesClick),
+            QuickActionItem("MCQs Practice", "کثیر الانتخابی", Icons.Default.Quiz, Color(0xFFECFDF5), Color(0xFF10B981), onMcqsClick),
+            QuickActionItem("AI Tutor", "اے آئی ٹیوٹر", Icons.Default.AutoAwesome, Color(0xFFF5F3FF), Color(0xFF7C3AED), onAiTutorClick),
+            QuickActionItem("Past Papers", "2022–2026", Icons.Default.Assignment, Color(0xFFFFFBEB), Color(0xFFD97706), onPastPapersClick)
+        )
     }
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        actions.chunked(2).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { action ->
-                    Card(
-                        modifier = Modifier.weight(1f).heightIn(min = 118.dp).clickable { action.onClick() },
-                        shape = RoundedCornerShape(14.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFAFAFC)),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE3E3EA))
+
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(actions) { action ->
+            Card(
+                modifier = Modifier
+                    .width(92.dp)
+                    .heightIn(min = 96.dp)
+                    .clickable { action.onClick() },
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2E8F0))
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .background(
+                                Brush.linearGradient(
+                                    colors = listOf(
+                                        action.iconColor,
+                                        action.iconColor.copy(alpha = 0.55f)
+                                    )
+                                ),
+                                CircleShape
+                            ),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Column(Modifier.fillMaxWidth().padding(14.dp)) {
-                            Box(Modifier.size(44.dp).background(action.containerColor, CircleShape), contentAlignment = Alignment.Center) {
-                                Icon(action.icon, null, tint = action.iconColor, modifier = Modifier.size(22.dp))
-                            }
-                            Spacer(Modifier.height(10.dp))
-                            Text(action.title, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color(0xFF14141F), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text(action.subtitle, fontSize = 12.sp, color = Color(0xFF7A7A88), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
+                        Icon(action.icon, null, tint = Color.White, modifier = Modifier.size(20.dp))
                     }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Text(
+                        text = action.title,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 11.sp,
+                        overflow = TextOverflow.Ellipsis,
+                        color = Color(0xFF1E1433),
+                        textAlign = TextAlign.Center,
+                        maxLines = 1
+                    )
+
+                    Text(
+                        text = action.subtitle,
+                        fontSize = 10.sp,
+                        color = Color(0xFF64748B),
+                        textAlign = TextAlign.Center,
+                        maxLines = 1
+                    )
                 }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
     }
 }
+
+
 
 @Composable
 fun StatCard(
@@ -1488,141 +1474,6 @@ fun TypingIndicatorBubble() {
 // ==========================================
 // NOTIFICATIONS DIALOG
 // ==========================================
-
-/** Keep board news short: max [max] items. Admission / last-date / fee
- *  news stays pinned; other news rotates (3-day window) and old items
- *  drop off as new ones arrive. */
-fun limitBoardNews(items: List<BoardAnnouncement>, max: Int): List<BoardAnnouncement> {
-    val sorted = AnnouncementExpiry.sortNewestFirst(AnnouncementExpiry.filterUnexpired(items))
-    val pinnedWords = listOf("admission", "last date", "deadline", "fee", "registration")
-    val pinned = sorted.filter { item ->
-        pinnedWords.any { (item.title + " " + item.description + " " + item.category).contains(it, true) }
-    }
-    val rest = sorted.filter { it !in pinned }
-    val epochDay = System.currentTimeMillis() / 86_400_000L
-    val rotated = if (rest.isEmpty()) rest else {
-        val start = ((epochDay / 3) % rest.size).toInt()
-        rest.drop(start) + rest.take(start)
-    }
-    return (pinned + rotated).take(max)
-}
-
-
-@Composable
-fun FeedbackAndRatingPrompts(userName: String, userEmail: String) {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("app_settings", Context.MODE_PRIVATE) }
-    val now = System.currentTimeMillis()
-    val firstSeen = remember {
-        val v = prefs.getLong("first_seen_ms", 0L)
-        if (v == 0L) { prefs.edit().putLong("first_seen_ms", now).apply(); now } else v
-    }
-    var showFeedback by remember { mutableStateOf(!prefs.getBoolean("feedback_done_$userEmail", false)) }
-    var showRating by remember {
-        mutableStateOf(
-            !showFeedback && now - firstSeen >= 4L * 86_400_000L &&
-                !prefs.getBoolean("rating_done", false) &&
-                now >= prefs.getLong("rating_snooze_until", 0L)
-        )
-    }
-    if (showFeedback) {
-        var source by remember { mutableStateOf("") }
-        var userClass by remember { mutableStateOf("") }
-        var useful by remember { mutableStateOf("") }
-        var suggestion by remember { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = { },
-            title = { Text("Welcome to StudyPoint!", fontWeight = FontWeight.Bold) },
-            text = {
-                Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Please answer 4 quick questions.", fontSize = 13.sp, color = Color(0xFF64748B))
-                    Text("1. Where did you hear about this app?", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    listOf("YouTube", "WhatsApp", "Facebook", "Friend / Teacher", "Google Search", "Other").forEach { opt ->
-                        Row(Modifier.fillMaxWidth().clickable { source = opt }.padding(vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(selected = source == opt, onClick = { source = opt })
-                            Text(opt, fontSize = 14.sp)
-                        }
-                    }
-                    Text("2. Which class are you in?", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf("9", "10", "11", "12").forEach { c ->
-                            FilterChip(selected = userClass == c, onClick = { userClass = c },
-                                label = { Text("Class $c") })
-                        }
-                    }
-                    Text("3. What is most useful for you?", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    listOf("Notes", "MCQs", "Guess Papers", "Paper Generator", "AI Tutor").forEach { opt ->
-                        Row(Modifier.fillMaxWidth().clickable { useful = opt }.padding(vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(selected = useful == opt, onClick = { useful = opt })
-                            Text(opt, fontSize = 14.sp)
-                        }
-                    }
-                    Text("4. Any suggestion for us? (optional)", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    OutlinedTextField(value = suggestion, onValueChange = { suggestion = it },
-                        placeholder = { Text("Write here...") }, modifier = Modifier.fillMaxWidth())
-                }
-            },
-            confirmButton = {
-                TextButton(enabled = source.isNotBlank(), onClick = {
-                    FirebaseFirestore.getInstance().collection("feedback").add(
-                        mapOf("type" to "first_login", "name" to userName, "email" to userEmail,
-                            "heard_from" to source, "class" to userClass, "most_useful" to useful,
-                            "suggestion" to suggestion, "created_at" to System.currentTimeMillis())
-                    )
-                    prefs.edit().putBoolean("feedback_done_$userEmail", true).apply()
-                    showFeedback = false
-                    Toast.makeText(context, "Thank you for your feedback!", Toast.LENGTH_SHORT).show()
-                }) { Text("Submit", fontWeight = FontWeight.Bold) }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    prefs.edit().putBoolean("feedback_done_$userEmail", true).apply()
-                    showFeedback = false
-                }) { Text("Skip") }
-            }
-        )
-    } else if (showRating) {
-        var stars by remember { mutableIntStateOf(0) }
-        AlertDialog(
-            onDismissRequest = { showRating = false },
-            title = { Text("Enjoying StudyPoint?", fontWeight = FontWeight.Bold) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Please rate the app. Your rating helps us improve.", fontSize = 14.sp)
-                    Row {
-                        (1..5).forEach { i ->
-                            Icon(if (i <= stars) Icons.Default.Star else Icons.Default.StarBorder,
-                                contentDescription = "$i stars",
-                                tint = Color(0xFFF2B705),
-                                modifier = Modifier.size(36.dp).clickable { stars = i })
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(enabled = stars > 0, onClick = {
-                    FirebaseFirestore.getInstance().collection("feedback").add(
-                        mapOf("type" to "rating", "name" to userName, "email" to userEmail,
-                            "stars" to stars, "created_at" to System.currentTimeMillis())
-                    )
-                    prefs.edit().putBoolean("rating_done", true).apply()
-                    showRating = false
-                    Toast.makeText(context, "Thank you for rating!", Toast.LENGTH_SHORT).show()
-                }) { Text("Rate", fontWeight = FontWeight.Bold) }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    prefs.edit().putLong("rating_snooze_until", now + 3L * 86_400_000L).apply()
-                    showRating = false
-                }) { Text("Later") }
-            }
-        )
-    }
-}
-
 @Composable
 fun NotificationsDialog(onDismiss: () -> Unit) {
     AlertDialog(
@@ -1642,10 +1493,10 @@ fun NotificationsDialog(onDismiss: () -> Unit) {
                     .whereEqualTo("is_active", true)
                     .addSnapshotListener { snapshot, _ ->
                         if (snapshot != null && !snapshot.isEmpty) {
-                            announcements.value = limitBoardNews(
+                            announcements.value = AnnouncementExpiry.filterUnexpired(
                                 snapshot.documents.mapNotNull { doc ->
                                     doc.toObject(BoardAnnouncement::class.java)
-                                }, max = 6
+                                }
                             )
                         }
                     }
@@ -1760,17 +1611,6 @@ fun ProfileDialog(
                     leadingContent = { Icon(Icons.Default.Email, null, tint = Color(0xFF3B82F6)) },
                     modifier = Modifier.clickable { onDismiss(); onFeedback() }
                 )
-                if (userEmail.equals(DeveloperAccess.OWNER_EMAIL, ignoreCase = true)) {
-                    val devContext = androidx.compose.ui.platform.LocalContext.current
-                    ListItem(
-                        headlineContent = { Text("Developer Mode", fontWeight = FontWeight.Bold) },
-                        leadingContent = { Icon(Icons.Default.Settings, null, tint = Color(0xFFF2D06B)) },
-                        modifier = Modifier.clickable {
-                            onDismiss()
-                            devContext.startActivity(Intent(devContext, DeveloperActivity::class.java))
-                        }
-                    )
-                }
                 ListItem(
                     headlineContent = { Text("Logout", color = Color(0xFFEF4444), fontWeight = FontWeight.Bold) },
                     leadingContent = { Icon(Icons.AutoMirrored.Filled.Logout, null, tint = Color(0xFFEF4444)) },
@@ -1944,7 +1784,9 @@ fun AnnouncementCarousel() {
                     // The latest 3 still-valid news items (max 3 cards);
                     // expired news drops off on its own, the rest lives
                     // in the bell.
-                    announcements.value = limitBoardNews(list, max = 4)
+                    announcements.value = AnnouncementExpiry.sortNewestFirst(
+                        AnnouncementExpiry.filterUnexpired(list)
+                    ).take(3)
                 } else {
                     db.collection("board_announcements")
                         .whereEqualTo("is_active", true)
@@ -1953,7 +1795,9 @@ fun AnnouncementCarousel() {
                                 val list2 = snap2.documents.mapNotNull { doc ->
                                     doc.toObject(BoardAnnouncement::class.java)
                                 }
-                                announcements.value = limitBoardNews(list2, max = 4)
+                                announcements.value = AnnouncementExpiry.sortNewestFirst(
+                                    AnnouncementExpiry.filterUnexpired(list2)
+                                ).take(3)
                             }
                         }
                 }
@@ -2029,7 +1873,8 @@ fun ImportantQuestionsCard() {
 
                 // 2027 Guess / Pairing cards, hosted on Drive like all other materials.
                 // Physics-11 Important Questions covers added 26 Nov 2026 (MCQs / Shorts / Longs).
-                val allCards = listOf(
+                viewPager.adapter = StudyCardAdapter(
+                    listOf(
                         "https://drive.google.com/uc?export=download&id=1bG32paQrHCQIJSCMmHLlCsNnOisgODwa",
                         "https://drive.google.com/uc?export=download&id=1AkZdOxaaGJ0KkA3UwfFmEsKuepPPXYuL",
                         "https://drive.google.com/uc?export=download&id=1zMcfOpnbkOpvNbdpDP4KWtdJgP-kMOsg",
@@ -2041,11 +1886,7 @@ fun ImportantQuestionsCard() {
                         "https://drive.google.com/uc?export=download&id=16GOqFofP7x5PZqXaIynBZoyLZDrPWsks",
                         "https://drive.google.com/uc?export=download&id=1W8EhtTIkVQakKbseasXFFTP-NpXXfNKP"
                     )
-                // Max 4 questions at a time; the set rotates every 3 days.
-                val epochDay = System.currentTimeMillis() / 86_400_000L
-                val start = ((epochDay / 3) * 4 % allCards.size).toInt()
-                val shownCards = List(minOf(4, allCards.size)) { allCards[(start + it) % allCards.size] }
-                viewPager.adapter = StudyCardAdapter(shownCards)
+                )
 
                 com.google.android.material.tabs.TabLayoutMediator(tabLayout, viewPager) { _, _ -> }.attach()
 
@@ -2073,12 +1914,6 @@ fun ImportantQuestionsCard() {
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight()
-        )
-        val daysLeft = 3 - (System.currentTimeMillis() / 86_400_000L % 3).toInt()
-        Text(
-            "New important questions in $daysLeft day" + if (daysLeft == 1) "" else "s",
-            fontSize = 12.sp, color = Color(0xFF7A7A88),
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)
         )
     }
 }
@@ -2236,9 +2071,9 @@ fun SearchResultItem(text: String, icon: ImageVector, onClick: () -> Unit) {
 fun SectionTitle(title: String) {
     Text(
         text = title,
-        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 10.dp),
-        fontSize = 19.sp,
-        fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(start = 14.dp, top = 14.dp, bottom = 8.dp),
+        fontSize = 14.sp,
+        fontWeight = FontWeight.SemiBold,
         color = Color(0xFF1E1433)
     )
 }
@@ -2311,7 +2146,7 @@ fun ClassCategoriesGrid(onClassClick: (String) -> Unit) {
 fun ClassItem(title: String, urduTag: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Card(
         modifier = modifier
-            .heightIn(min = 84.dp)
+            .height(84.dp)
             .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -2338,10 +2173,8 @@ fun ClassItem(title: String, urduTag: String, modifier: Modifier = Modifier, onC
             ) {
                 Text(
                     text = urduTag,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
-                    fontSize = 9.sp,
-                    maxLines = 1,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                    fontSize = 10.sp,
                     color = Color(0xFF4F46E5),
                     fontWeight = FontWeight.Medium
                 )
@@ -2742,40 +2575,41 @@ data class AppUpdateInfo(
     val changelog: String
 )
 
-fun checkForAppUpdate(context: Context, userEmail: String = "", onResult: (AppUpdateInfo?) -> Unit) {
+fun checkForAppUpdate(context: Context, onResult: (AppUpdateInfo?) -> Unit) {
     try {
         @Suppress("DEPRECATION")
         val currentCode = context.packageManager.getPackageInfo(context.packageName, 0).versionCode
-        val isOwner = userEmail.equals(DeveloperAccess.OWNER_EMAIL, ignoreCase = true)
         val docRef = FirebaseFirestore.getInstance()
             .collection("app_config")
             .document("android_update")
         fun handle(doc: com.google.firebase.firestore.DocumentSnapshot) {
-            // Developer channel: test builds prompt ONLY the owner
-            // account; everyone else sees the public prompt below.
-            val devLatest = doc.getLong("developer_version_code")?.toInt() ?: 0
-            if (isOwner && devLatest > currentCode) {
-                onResult(AppUpdateInfo(devLatest,
-                    doc.getString("developer_apk_url").orEmpty(), false,
-                    doc.getString("developer_changelog").orEmpty()
-                        .ifBlank { "Developer test build" }))
-                return
-            }
             val latest = doc.getLong("latest_version_code")?.toInt() ?: 0
             if (latest > currentCode) {
-                onResult(AppUpdateInfo(latest,
-                    doc.getString("apk_url").orEmpty(),
-                    doc.getBoolean("force_update") ?: false,
-                    doc.getString("changelog").orEmpty()))
-            } else onResult(null)
+                onResult(
+                    AppUpdateInfo(
+                        latestVersionCode = latest,
+                        apkUrl = doc.getString("apk_url").orEmpty(),
+                        forceUpdate = doc.getBoolean("force_update") ?: false,
+                        changelog = doc.getString("changelog").orEmpty()
+                    )
+                )
+            } else {
+                onResult(null)
+            }
         }
+        // Always ask the server first: the default get() can answer
+        // from the local cache with the previous version code, which
+        // hid newly published updates. Cache is only a fallback.
         docRef.get(Source.SERVER)
             .addOnSuccessListener { doc -> handle(doc) }
             .addOnFailureListener {
-                docRef.get().addOnSuccessListener { doc -> handle(doc) }
+                docRef.get()
+                    .addOnSuccessListener { doc -> handle(doc) }
                     .addOnFailureListener { onResult(null) }
             }
-    } catch (e: Exception) { onResult(null) }
+    } catch (e: Exception) {
+        onResult(null)
+    }
 }
 
 /**
