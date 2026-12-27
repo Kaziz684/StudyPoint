@@ -611,26 +611,26 @@ fun HomeScreen(
                     onSearchClick = { isSearchExpanded = true },
                     onClassClick = onClassClick
                 )
-                // 1. Top Greeting Header
-                TopGreetingHeader(
-                    userName = userName,
-                    imagePath = profileImagePath,
-                    onMenuClick = { scope.launch { drawerState.open() } },
-                    onSearchClick = { isSearchExpanded = !isSearchExpanded },
-                    onRefreshClick = {
+                // Bell + refresh only (Hello header and duplicate search removed;
+                // logo + search pill at top is the single search entry)
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = {
                         scope.launch {
                             isYouTubeLoading = true
-                            try {
-                                youTubeVideos = YouTubeRepository.fetchLatestVideos()
-                            } catch (_: Exception) {
-                                // keep the existing list on a feed failure
-                            }
+                            try { youTubeVideos = YouTubeRepository.fetchLatestVideos() } catch (_: Exception) { }
                             isYouTubeLoading = false
                         }
-                        Toast.makeText(context, "Dashboard & live lectures refreshed!", Toast.LENGTH_SHORT).show()
-                    },
-                    onNotificationClick = { showNotificationDialog = true }
-                )
+                    }, modifier = Modifier.size(34.dp)) {
+                        Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = Color(0xFF475569))
+                    }
+                    IconButton(onClick = { showNotificationDialog = true }, modifier = Modifier.size(34.dp)) {
+                        Icon(Icons.Default.Notifications, contentDescription = "Notifications", tint = Color(0xFF475569))
+                    }
+                }
 
                 // Expandable Search Bar
                 AnimatedVisibility(visible = isSearchExpanded || searchQuery.isNotEmpty()) {
