@@ -57,24 +57,13 @@ class GradeSelectionActivity : ComponentActivity() {
                         )
                     },
                     onSubject = { grade, subject ->
-                        // Seedha us subject ke Notes page par, darmiyani page nahi
-                        if (SubjectStructure.hasChapterNotes(subject)) {
-                            startActivity(
-                                Intent(this, SectionsActivity::class.java)
-                                    .putExtra("grade", grade)
-                                    .putExtra("class", grade)
-                                    .putExtra("subject", subject)
-                                    .putExtra("mode", "chapters")
-                            )
-                        } else {
-                            startActivity(
-                                Intent(this, NotesActivity::class.java)
-                                    .putExtra("grade", grade)
-                                    .putExtra("class", grade)
-                                    .putExtra("subject", subject)
-                                    .putExtra("material", "Notes")
-                            )
-                        }
+                        // Seedha yellow/dark Notes chapters page (Jazz design)
+                        startActivity(
+                            Intent(this, JazzBrowseActivity::class.java)
+                                .putExtra("grade", grade)
+                                .putExtra("subject", subject)
+                                .putExtra("openChapters", true)
+                        )
                     }
                 )
             }

@@ -56,9 +56,15 @@ class JazzBrowseActivity : ComponentActivity() {
         }
         val grade = (intent.getStringExtra("grade") ?: intent.getStringExtra("class") ?: "9")
             .filter { it.isDigit() }.ifBlank { "9" }
+        val directSubject = intent.getStringExtra("subject")
+        val directChapters = intent.getBooleanExtra("openChapters", false)
         setContent {
             StudyPointThemeWithSettings {
-                JazzBrowseScreen(grade = grade, onExit = { finish() })
+                JazzBrowseScreen(
+                    grade = grade,
+                    directSubject = if (directChapters) directSubject else null,
+                    onExit = { finish() }
+                )
             }
         }
     }
@@ -116,12 +122,12 @@ private fun isSectionSubject(subject: String): Boolean =
         SubjectStructure.getScienceChapters("9", subject).isEmpty()
 
 @Composable
-private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
+private fun JazzBrowseScreen(grade: String, directSubject: String? = null, onExit: () -> Unit) {
     val context = LocalContext.current
-    var level by remember { mutableStateOf(Level.DASHBOARD) }
-    var category by remember { mutableStateOf("Recommended") }
+    var level by remember { mutableStateOf(if (directSubject != null) Level.CHAPTERS else Level.DASHBOARD) }
+    var category by remember { mutableStateOf(if (directSubject != null) "Notes" else "Recommended") }
     var material by remember { mutableStateOf("Notes") }
-    var subject by remember { mutableStateOf(subjectsForGrade(grade).first()) }
+    var subject by remember { mutableStateOf(directSubject ?: subjectsForGrade(grade).first()) }
     var chapter by remember { mutableStateOf<StudySection?>(null) }
     var query by remember { mutableStateOf("") }
     var favouritesOnly by remember { mutableStateOf(false) }
@@ -144,7 +150,7 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
     BackHandler {
         when (level) {
             Level.CHAPTER -> level = Level.CHAPTERS
-            Level.CHAPTERS -> level = Level.SUBJECTS
+            Level.CHAPTERS -> if (directSubject != null) onExit() else level = Level.SUBJECTS
             Level.SUBJECTS -> level = Level.DASHBOARD
             Level.DASHBOARD -> onExit()
         }
@@ -178,7 +184,7 @@ private fun JazzBrowseScreen(grade: String, onExit: () -> Unit) {
                     modifier = Modifier.size(20.dp).clickable {
                         when (level) {
                             Level.CHAPTER -> level = Level.CHAPTERS
-                            Level.CHAPTERS -> level = Level.SUBJECTS
+                            Level.CHAPTERS -> if (directSubject != null) onExit() else level = Level.SUBJECTS
                             Level.SUBJECTS -> level = Level.DASHBOARD
                             Level.DASHBOARD -> onExit()
                         }
