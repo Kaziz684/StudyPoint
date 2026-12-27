@@ -984,9 +984,26 @@ fun DateTimeHeader() {
     val dateFmt = remember { SimpleDateFormat("d MMM yyyy", Locale.getDefault()) }
     val hijriStr = remember(nowMs) {
         try {
-            // Pakistan (Ruet-e-Hilal) runs one day behind the Umalqura calendar
-            val hd = java.time.chrono.HijrahDate.now()
+            // Pakistan (Ruet-e-Hilal) runs one day behind the Umalqura
+            // calendar, and the Islamic date changes at Maghrib (sunset),
+            // not midnight: after sunset in Pakistan (Bahawalpur
+            // 29.4N, 71.68E) show the next Hijri date.
+            val zone = java.time.ZoneId.of("Asia/Karachi")
+            val nowPk = java.time.ZonedDateTime.ofInstant(
+                java.time.Instant.ofEpochMilli(nowMs), zone)
+            val dayOfYear = nowPk.dayOfYear.toDouble()
+            val decl = Math.toRadians(-23.44) *
+                kotlin.math.cos(2 * Math.PI * (dayOfYear + 10) / 365.0)
+            val lat = Math.toRadians(29.4)
+            val cosH = -kotlin.math.tan(lat) * kotlin.math.tan(decl)
+            val hourAngleDeg = Math.toDegrees(kotlin.math.acos(cosH.coerceIn(-1.0, 1.0)))
+            // Solar noon in PKT ~ 12:00 + (75 - longitude) * 4 minutes
+            val sunsetMinutes = 12 * 60 + (75.0 - 71.68) * 4 + hourAngleDeg * 4
+            val nowMinutes = nowPk.hour * 60 + nowPk.minute
+            val afterMaghrib = nowMinutes >= sunsetMinutes
+            var hd = java.time.chrono.HijrahDate.from(nowPk.toLocalDate())
                 .minus(1, java.time.temporal.ChronoUnit.DAYS)
+            if (afterMaghrib) hd = hd.plus(1, java.time.temporal.ChronoUnit.DAYS)
             val months = listOf(
                 "", "Muharram", "Safar", "Rabi-ul-Awwal", "Rabi-us-Sani",
                 "Jumada-ul-Awwal", "Jumada-us-Sani", "Rajab", "Sha'ban",
