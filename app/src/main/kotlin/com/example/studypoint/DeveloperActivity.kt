@@ -64,14 +64,14 @@ private fun DeveloperScreen() {
                 status = ""
             }
             .addOnFailureListener { status = "Could not load users: ${it.message}" }
-        db.collection("announcements").get()
+        db.collection("Announcements").get()
             .addOnSuccessListener { announcements = it.size() }
             .addOnFailureListener { announcements = -1 }
     }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val version = try {
-        val ctx = androidx.compose.ui.platform.LocalContext.current
-        ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName + "-" +
-            ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionCode
+        val info = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+        info.versionName + "-" + info.versionCode
     } catch (e: Exception) { "2.0" }
     Column(Modifier.fillMaxSize().background(Color(0xFF1E1433)).padding(16.dp)) {
         Text("Developer Mode", color = Color(0xFFF2D06B), fontSize = 22.sp, fontWeight = FontWeight.Bold)
