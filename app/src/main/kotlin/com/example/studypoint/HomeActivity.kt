@@ -1615,6 +1615,17 @@ fun ProfileDialog(
                     leadingContent = { Icon(Icons.Default.Email, null, tint = Color(0xFF3B82F6)) },
                     modifier = Modifier.clickable { onDismiss(); onFeedback() }
                 )
+                if (userEmail.equals(DeveloperAccess.OWNER_EMAIL, ignoreCase = true)) {
+                    val devContext = androidx.compose.ui.platform.LocalContext.current
+                    ListItem(
+                        headlineContent = { Text("Developer Mode", fontWeight = FontWeight.Bold) },
+                        leadingContent = { Icon(Icons.Default.Settings, null, tint = Color(0xFFF2D06B)) },
+                        modifier = Modifier.clickable {
+                            onDismiss()
+                            devContext.startActivity(Intent(devContext, DeveloperActivity::class.java))
+                        }
+                    )
+                }
                 ListItem(
                     headlineContent = { Text("Logout", color = Color(0xFFEF4444), fontWeight = FontWeight.Bold) },
                     leadingContent = { Icon(Icons.AutoMirrored.Filled.Logout, null, tint = Color(0xFFEF4444)) },

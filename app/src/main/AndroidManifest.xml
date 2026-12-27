@@ -50,6 +50,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".DeveloperActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".EmailVerificationActivity"
             android:exported="false" />
 
