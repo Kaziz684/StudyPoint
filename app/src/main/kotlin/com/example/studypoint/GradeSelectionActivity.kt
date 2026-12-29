@@ -142,12 +142,12 @@ private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit, 
             // Banner
             Column(
                 Modifier.fillMaxWidth().padding(16.dp).clip(RoundedCornerShape(14.dp))
-                    .background(Color(0xFF2A2140)).padding(20.dp)
+                    .background(Color.White).border(1.dp, Color(0xFFE3E0EC), RoundedCornerShape(14.dp)).padding(20.dp)
             ) {
-                Text("Board Exam 2027", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                Text("Board Exam 2027", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.Black)
                 Spacer(Modifier.height(4.dp))
-                Text("Notes • MCQs • Guess Papers", fontSize = 14.sp, color = Color(0xFFF2D06B))
-                Text("Punjab Board — Class 9 to 12", fontSize = 13.sp, color = Color(0xFFD8D3E8))
+                Text("Notes • MCQs • Guess Papers", fontSize = 14.sp, color = Color.Black)
+                Text("Punjab Board — Class 9 to 12", fontSize = 13.sp, color = Color(0xFF555555))
                 Spacer(Modifier.height(12.dp))
                 Box(
                     Modifier.clip(RoundedCornerShape(50)).background(Color(0xFFF2D06B))
@@ -191,21 +191,21 @@ private fun SubjectsPanelScreen(onBack: () -> Unit, onSelect: (String) -> Unit, 
                                 }.padding(4.dp)) {
                                 Box(
                                     Modifier.fillMaxWidth().height(118.dp).clip(RoundedCornerShape(12.dp))
-                                        .background(c.color),
+                                        .background(Color.White).border(1.dp, Color(0xFFE3E0EC), RoundedCornerShape(12.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Box(
-                                        Modifier.size(64.dp).border(3.dp, Color.White, CircleShape),
+                                        Modifier.size(64.dp).border(3.dp, Color.Black, CircleShape),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Text(c.grade, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                                        Text(c.grade, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.Black)
                                     }
                                     Box(
                                         Modifier.align(Alignment.BottomEnd).padding(10.dp)
-                                            .clip(RoundedCornerShape(8.dp)).background(Color(0xFF555555))
+                                            .clip(RoundedCornerShape(8.dp)).background(Color(0xFFF2D06B))
                                             .padding(horizontal = 10.dp, vertical = 4.dp)
                                     ) {
-                                        Icon(Icons.Default.PlayArrow, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                                        Icon(Icons.Default.PlayArrow, null, tint = Color.Black, modifier = Modifier.size(16.dp))
                                     }
                                 }
                                 Spacer(Modifier.height(8.dp))
