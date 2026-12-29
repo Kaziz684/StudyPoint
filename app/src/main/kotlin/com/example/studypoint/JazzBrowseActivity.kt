@@ -713,32 +713,32 @@ private fun JazzCardView(
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(JazzCard).clickable { onOpen() }
+            .background(Color.White).border(1.dp, Color(0xFFE3E0EC), RoundedCornerShape(18.dp)).clickable { onOpen() }
             .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1.3f)) {
                 Text(
                     card.title, fontSize = 15.sp, fontWeight = FontWeight.Bold,
-                    color = JazzYellow, maxLines = 2, overflow = TextOverflow.Ellipsis
+                    color = Color.Black, maxLines = 2, overflow = TextOverflow.Ellipsis
                 )
-                Text(card.subtitle, fontSize = 11.sp, color = Color(0xFFC9C4D6), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(card.subtitle, fontSize = 11.sp, color = Color(0xFF555555), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Column(horizontalAlignment = Alignment.End, modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         card.rightTop, fontSize = 13.sp, fontWeight = FontWeight.Bold,
-                        color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis
+                        color = Color.Black, maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
                     Spacer(Modifier.width(5.dp))
                     Icon(
                         if (isFavourite) Icons.Default.Favorite else Icons.Outlined.FavoriteBorder,
                         contentDescription = "Favourite",
-                        tint = if (isFavourite) JazzYellow else Color.White,
+                        tint = if (isFavourite) JazzYellow else Color.Black,
                         modifier = Modifier.size(16.dp).clickable { onFavourite() }
                     )
                 }
-                Text(card.rightSub, fontSize = 10.sp, color = Color(0xFFC9C4D6), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(card.rightSub, fontSize = 10.sp, color = Color(0xFF555555), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Spacer(Modifier.height(7.dp))
@@ -746,10 +746,10 @@ private fun JazzCardView(
             card.tiles.forEach { (value, label) ->
                 Column(
                     modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp))
-                        .background(JazzTile).padding(horizontal = 8.dp, vertical = 5.dp)
+                        .background(JazzChipBg).padding(horizontal = 8.dp, vertical = 5.dp)
                 ) {
-                    Text(value, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(label, fontSize = 9.sp, color = Color(0xFFA79FB8), maxLines = 1, softWrap = false)
+                    Text(value, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(label, fontSize = 9.sp, color = Color(0xFF777777), maxLines = 1, softWrap = false)
                 }
             }
         }
@@ -759,7 +759,7 @@ private fun JazzCardView(
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            JazzPillButton(card.secondaryLabel, Color.White, onOpen)
+            JazzPillButton(card.secondaryLabel, JazzChipBg, onOpen)
             Spacer(Modifier.width(8.dp))
             JazzPillButton(card.primaryLabel, JazzYellow, onOpen)
         }
