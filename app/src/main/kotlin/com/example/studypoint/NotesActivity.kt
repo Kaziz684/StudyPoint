@@ -9,7 +9,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.studypoint.practicetest.QuizActivity
@@ -855,6 +854,7 @@ class NotesActivity : AppCompatActivity() {
             ),
             "11" to mapOf(
                 "English" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=1NOnmAo1gHcaabG_j01Wu1WA_owiG2oMZ",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=1afCHfN2cVXldmsm-NqNI-LY4OqjADp-9",
                     "Book" to "https://drive.google.com/uc?export=download&id=1afCHfN2cVXldmsm-NqNI-LY4OqjADp-9",
                     "Notes" to mapOf(
@@ -893,6 +893,7 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Urdu" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=1Msw8bftp_-SEkyVpyzpdTMhiDjK5zFLd",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=1aTi2KkZlVr4M6GPYzkFANFTiaZE6OgjF",
                     "Book" to "https://drive.google.com/uc?export=download&id=1aTi2KkZlVr4M6GPYzkFANFTiaZE6OgjF",
                     "Notes" to listOf("COMING_SOON"),
@@ -911,6 +912,7 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Physics" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=14ApN_a0W0wEWa8C0z48kPfFdtFHANYri",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=1ab4VrP-GImvORivWM-sCPYBzkPeZ-6tk",
                     "Book" to "https://drive.google.com/uc?export=download&id=1ab4VrP-GImvORivWM-sCPYBzkPeZ-6tk",
                     "Notes" to mapOf(
@@ -942,6 +944,7 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Chemistry" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=1Ckj-o8wuAnr5-RBqiQuXh-OtTQf4OFfJ",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=12PA-4aas6C44ICsKaP6BtoWUtikIgtap",
                     "Book" to "https://drive.google.com/uc?export=download&id=12PA-4aas6C44ICsKaP6BtoWUtikIgtap",
                     "Notes" to listOf("COMING_SOON"),
@@ -960,6 +963,7 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Biology" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=1UdQveoKLA_tzI1sNKUixnq3mgh6qG-2O",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=1awJObZJNIrMj0-m2lM-8i5mRLZhJsFe0",
                     "Book" to "https://drive.google.com/uc?export=download&id=1awJObZJNIrMj0-m2lM-8i5mRLZhJsFe0",
                     "Notes" to mapOf(
@@ -990,6 +994,7 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Math" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=1xhTh699Pzzc5T18rbVPDXO7B8ZOvlHsj",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=12KTRPM54MV7_Nc9ifN_kjPMek6wT1oRX",
                     "Book" to "https://drive.google.com/uc?export=download&id=12KTRPM54MV7_Nc9ifN_kjPMek6wT1oRX",
                     "Notes" to listOf("COMING_SOON"),
@@ -1008,6 +1013,7 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Computer" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=1uWqrEX8wRXGOrVqKWYtJct09m-U-5vwH",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=1a_YzrEd7kiFt7xC52ZMLEc3uP7aliRb3",
                     "Book" to "https://drive.google.com/uc?export=download&id=1a_YzrEd7kiFt7xC52ZMLEc3uP7aliRb3",
                     "Notes" to mapOf(
@@ -1029,6 +1035,7 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Islamiyat" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=1gL4dhVtp_hJKAKJ2XN1Q6ay3KNSDCn7O",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=12_6Yg-5gbYju8u1yIvOnYf9XjpJiWY10",
                     "Book" to "https://drive.google.com/uc?export=download&id=12_6Yg-5gbYju8u1yIvOnYf9XjpJiWY10",
                     "Notes" to listOf("COMING_SOON"),
@@ -1047,6 +1054,7 @@ class NotesActivity : AppCompatActivity() {
                     )
                 ),
                 "Tarjuma-tul-Quran" to mapOf(
+                    "Pairing Scheme" to "https://drive.google.com/uc?export=download&id=1q3Pd97K0dpU3ZrMSosVUtCeCRSAa1CGq",
                     "Textbook" to "https://drive.google.com/uc?export=download&id=13-5E7OTI7SXT_n8n3JVr2w1FoA-3YC5k",
                     "Book" to "https://drive.google.com/uc?export=download&id=13-5E7OTI7SXT_n8n3JVr2w1FoA-3YC5k",
                     "Notes" to listOf("COMING_SOON"),
@@ -1453,6 +1461,7 @@ class NotesActivity : AppCompatActivity() {
             material.equals("Book", ignoreCase = true) || material.equals("Textbook", ignoreCase = true) -> "$displaySubject Textbook"
             material.equals("Past Papers", ignoreCase = true) -> "$displaySubject Past Papers (2022-2026)"
             material.equals("Guess Papers", ignoreCase = true) -> "$displaySubject Guess Papers 2027"
+            material.equals("Pairing Scheme", ignoreCase = true) -> "$displaySubject Pairing Scheme 2027"
             else -> displaySubject
         }
 
@@ -1494,7 +1503,7 @@ class NotesActivity : AppCompatActivity() {
             // and no 11-row cap, so chapters beyond 11 are no longer cut off.
             findViewById<RecyclerView>(R.id.chapterCardList).apply {
                 visibility = View.VISIBLE
-                layoutManager = GridLayoutManager(this@NotesActivity, 2)
+                layoutManager = LinearLayoutManager(this@NotesActivity)
                 adapter = GenericGridAdapter(
                     visibleNotes.entries.map { entry ->
                         GridItem(entry.key, entry.key, 0, "")

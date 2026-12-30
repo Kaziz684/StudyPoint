@@ -31,6 +31,11 @@ class MaterialSelectionActivity : AppCompatActivity() {
             GridItem("MCQs", "MCQs Practice", R.drawable.ic_mat_mcqs),
         )
 
+        // Class 11: separate Pairing Scheme option for every subject
+        if (gradeNum == "11") {
+            materials.add(GridItem("Pairing Scheme", "Pairing Scheme 2027", R.drawable.ic_mat_guess))
+        }
+
         // English: add Grammar as a material
         if (subjectLower.contains("english")) {
             materials.add(GridItem("Grammar", "Grammar", R.drawable.ic_mat_notes))
@@ -55,7 +60,7 @@ class MaterialSelectionActivity : AppCompatActivity() {
             }
         }
         recyclerView.layoutManager = gridLayoutManager
-        recyclerView.adapter = GenericGridAdapter(materials, useWhiteCard = true) { item ->
+        recyclerView.adapter = GenericGridAdapter(materials) { item ->
             when {
                 item.id == "MCQs" -> {
                     val sheetName = "Class_${gradeNum}th"
