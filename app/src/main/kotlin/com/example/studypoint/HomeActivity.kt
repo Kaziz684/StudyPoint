@@ -244,7 +244,6 @@ fun WhatsAppChannelPopup(onFollow: () -> Unit) {
             show = true
         }
     }
-    if (!show) return
     fun dismiss(days: Long) {
         context.getSharedPreferences("whatsapp_popup", Context.MODE_PRIVATE)
             .edit()
@@ -253,7 +252,7 @@ fun WhatsAppChannelPopup(onFollow: () -> Unit) {
             .apply()
         show = false
     }
-    AlertDialog(
+    if (show) AlertDialog(
         onDismissRequest = { dismiss(3L) },
         title = {
             Row(
