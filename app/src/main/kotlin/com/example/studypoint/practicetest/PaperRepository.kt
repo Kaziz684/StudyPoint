@@ -121,7 +121,9 @@ class PaperRepository {
                 // mode filtering on the stripped text matched nothing.
                 isExercise = AlpQuestions.hasExerciseLabel(question),
                 exerciseGroup = AlpQuestions.exerciseGroupTitle(question),
-                isNumerical = AlpQuestions.isNumericalLabel(question)
+                isNumerical = AlpQuestions.isNumericalLabel(question),
+                exerciseQ = AlpQuestions.exerciseQuestionNumber(question),
+                exercisePart = AlpQuestions.exerciseQuestionPart(question)
             )
         }
         return result

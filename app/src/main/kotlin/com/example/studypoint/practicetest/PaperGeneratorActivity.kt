@@ -2042,7 +2042,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
     /** Manual-mode written-question card: chapter label top-left, checkbox
      *  top-right, question text, and (when Solved) the Show/Hide Answer
      *  toggle with the answer below it. Tapping the card toggles it. */
-    private fun writtenRow(q: WrittenQuestion, selection: MutableSet<Int>, isLong: Boolean = false): View {
+    private fun writtenRow(q: WrittenQuestion, selection: MutableSet<Int>, isLong: Boolean = false, displayText: String? = null): View {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundResource(R.drawable.pg_jazz_card)
@@ -2082,7 +2082,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
         header.addView(cb)
         card.addView(header)
         card.addView(TextView(this).apply {
-            text = MathText.render(q.question)
+            text = MathText.render(displayText ?: q.question)
             textSize = 13.5f
             setTextColor(Color.WHITE)
             setPadding(0, dp(6), 0, 0)
@@ -2506,11 +2506,31 @@ class PaperGeneratorActivity : AppCompatActivity() {
 
     /** Small indented sub-header for one sub-topic inside an open topic. */
     private fun subtopicHeader(name: String): TextView = TextView(this).apply {
-        text = "▸ $name"
+        text = MathText.render("▸ $name")
         textSize = 12.5f
         setTypeface(null, Typeface.BOLD)
         setTextColor(Color.parseColor("#1E1433"))
         setPadding(dp(12), dp(10), dp(4), dp(2))
+    }
+
+    /** Common stem shared by every part of one book Q ("Find the
+     *  multiplicative inverse of"), shown once in the Q header so each
+     *  part row carries only its own value, like the printed book.
+     *  Word-boundary prefix only; "" when no safe stem is shared. */
+    private fun commonStem(texts: List<String>): String {
+        if (texts.size < 2) return ""
+        var stem = texts[0]
+        for (t in texts.drop(1)) {
+            var j = 0
+            while (j < stem.length && j < t.length && stem[j] == t[j]) j++
+            stem = stem.substring(0, j)
+            if (stem.isEmpty()) return ""
+        }
+        val cut = stem.lastIndexOf(' ')
+        if (cut < 12) return ""
+        stem = stem.substring(0, cut).trimEnd(' ', ':')
+        if (texts.any { it.removePrefix(stem).trimStart(' ', ':').isBlank() }) return ""
+        return stem
     }
 
     /** Exercise-wise browser (2 Jan 2027 order, approved preview): Exercise
@@ -2649,9 +2669,48 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 layoutQuestions.addView(sectionHeader("Exercise MCQs", vMcqs.map { it.id }, selectedMcqIds))
                 vMcqs.forEach { layoutQuestions.addView(mcqRow(it)) }
             }
-            if (vShorts.isNotEmpty()) {
-                layoutQuestions.addView(sectionHeader("Exercise Short Questions", vShorts.map { it.id }, selectedShortIds))
-                vShorts.forEach { layoutQuestions.addView(writtenRow(it, selectedShortIds)) }
+            // Book order inside the exercise (2 Jan 2027): Q1, Q2, ... Q9
+            // exactly like the textbook, each Q holding all its parts
+            // (i)(ii)(iii)(iv) together — Short and Long rows of the same
+            // Q merged, parts never scattered. Rows whose sheet label has
+            // no Q number keep the old Short/Long groups afterwards.
+            val writtenPairs = vShorts.map { it to false } + vLongs.map { it to true }
+            val byQ = writtenPairs.filter { it.first.exerciseQ > 0 }
+                .groupBy { it.first.exerciseQ }
+            val romanOrder = mapOf(
+                "i" to 1, "ii" to 2, "iii" to 3, "iv" to 4, "v" to 5,
+                "vi" to 6, "vii" to 7, "viii" to 8, "ix" to 9, "x" to 10
+            )
+            for (qNum in byQ.keys.sorted()) {
+                val rows = byQ.getValue(qNum).sortedWith(
+                    compareBy(
+                        { romanOrder[it.first.exercisePart] ?: if (it.first.exercisePart.isEmpty()) 0 else 100 },
+                        { it.first.id }
+                    )
+                )
+                val stem = if (rows.size > 1) commonStem(rows.map { it.first.question }) else ""
+                layoutQuestions.addView(subtopicHeader(
+                    if (stem.isBlank()) "Q$qNum" else "Q$qNum. $stem"
+                ))
+                for ((q, isLongRow) in rows) {
+                    var text = q.question
+                    if (stem.isNotBlank()) {
+                        text = text.removePrefix(stem).trimStart(' ', ':')
+                    }
+                    val prefix = if (q.exercisePart.isNotBlank()) "(${q.exercisePart}) " else ""
+                    layoutQuestions.addView(writtenRow(
+                        q,
+                        if (isLongRow) selectedLongIds else selectedShortIds,
+                        isLong = isLongRow,
+                        displayText = prefix + text
+                    ))
+                }
+            }
+            val unnumberedShorts = vShorts.filter { it.exerciseQ == 0 }
+            val unnumberedLongs = vLongs.filter { it.exerciseQ == 0 }
+            if (unnumberedShorts.isNotEmpty()) {
+                layoutQuestions.addView(sectionHeader("Exercise Short Questions", unnumberedShorts.map { it.id }, selectedShortIds))
+                unnumberedShorts.forEach { layoutQuestions.addView(writtenRow(it, selectedShortIds)) }
             }
             if (vNumShorts.isNotEmpty()) {
                 layoutQuestions.addView(sectionHeader("Numericals", vNumShorts.map { it.id }, selectedShortIds))
@@ -2661,9 +2720,9 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 layoutQuestions.addView(sectionHeader("Numericals", vNumLongs.map { it.id }, selectedLongIds))
                 vNumLongs.forEach { layoutQuestions.addView(writtenRow(it, selectedLongIds, isLong = true)) }
             }
-            if (vLongs.isNotEmpty()) {
-                layoutQuestions.addView(sectionHeader("Exercise Long Questions", vLongs.map { it.id }, selectedLongIds))
-                vLongs.forEach { layoutQuestions.addView(writtenRow(it, selectedLongIds, isLong = true)) }
+            if (unnumberedLongs.isNotEmpty()) {
+                layoutQuestions.addView(sectionHeader("Exercise Long Questions", unnumberedLongs.map { it.id }, selectedLongIds))
+                unnumberedLongs.forEach { layoutQuestions.addView(writtenRow(it, selectedLongIds, isLong = true)) }
             }
         }
         if (!anyVisible) {

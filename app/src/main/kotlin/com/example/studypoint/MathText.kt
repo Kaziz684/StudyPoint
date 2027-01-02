@@ -103,7 +103,78 @@ object MathText {
     private val UNIT_PER_MOL_RE = Regex("\\b(g|kg|mg|kJ|J|cal|kcal)/mol\\b")
     private val MOL_PER_VOL_RE = Regex("\\bmol/(dm3|dm\u00b3|cm3|cm\u00b3|L)\\b")
 
-    private fun guardPass(t: String): String {
+    // Book notation the sheet writes flat (2 Jan 2027, Class 11 Math
+    // Ex 1.1): z1/z2/x1/a1 are subscripted variables, conj(z1) carries an
+    // overline, alpha/theta are Greek, "z in C" is set membership.
+    // Q1..Q20 and iota i are excluded; a coefficient may precede (2z1).
+    private val SUBDIGIT = mapOf(
+        '0' to '\u2080', '1' to '\u2081', '2' to '\u2082', '3' to '\u2083',
+        '4' to '\u2084', '5' to '\u2085', '6' to '\u2086', '7' to '\u2087',
+        '8' to '\u2088', '9' to '\u2089'
+    )
+    private val SUBLETTER = mapOf(
+        'a' to '\u2090', 'e' to '\u2091', 'o' to '\u2092', 'x' to '\u2093',
+        'h' to '\u2095', 'k' to '\u2096', 'l' to '\u2097', 'm' to '\u2098',
+        'n' to '\u2099', 'p' to '\u209a', 's' to '\u209b', 't' to '\u209c'
+    )
+    private val CONJ_RE = Regex("\\bconj\\(([^()]*)\)")
+    private val VAR_SUB_RE = Regex("(^|[^A-Za-z0-9])([A-Za-z])([0-9])(?![0-9A-Za-z])")
+    private val COEF_VAR_SUB_RE = Regex("([0-9])([a-z])([0-9])(?![0-9A-Za-z])")
+    private val UNDERSCORE_SUB_RE = Regex("([A-Za-z])_([0-9]+|[a-z])(?![A-Za-z0-9])")
+    private val GREEK_WORD_RE = Regex("\\b(alpha|beta|theta|gamma)\\b")
+    private val IN_SET_RE = Regex("\\b([a-z]) in ([CNRZ])\\b")
+
+    private val CONJ_PRODUCT_FRAC_RE =
+        Regex("(conj\\([^()]*\\))(conj\\([^()]*\\))\\s*/\\s*([A-Za-z][0-9]?)")
+
+    private fun notationPass(t: String): String {
+        // conj(z1)conj(z3)/z2: the whole product is the numerator.
+        var out = CONJ_PRODUCT_FRAC_RE.replace(t) { m ->
+            "(" + m.groupValues[1] + m.groupValues[2] + ")/(" + m.groupValues[3] + ")"
+        }
+        out = CONJ_RE.replace(out) { m ->
+            val inner = VAR_SUB_RE.replace(m.groupValues[1]) { v ->
+                val l = v.groupValues[2]
+                if (l == "Q" || l == "q") v.value
+                else v.groupValues[1] + l + SUBDIGIT.getValue(v.groupValues[3][0])
+            }
+            inner.map { c ->
+                if (c in '\u2080'..'\u2089' || c.isWhitespace()) c.toString()
+                else c.toString() + OVER
+            }.joinToString("")
+        }
+        out = VAR_SUB_RE.replace(out) { m ->
+            val l = m.groupValues[2]
+            if (l == "Q" || l == "q" || l == "i") m.value
+            else m.groupValues[1] + l + SUBDIGIT.getValue(m.groupValues[3][0])
+        }
+        out = COEF_VAR_SUB_RE.replace(out) { m ->
+            val l = m.groupValues[2]
+            if (l == "i" || l == "q") m.value
+            else m.groupValues[1] + l + SUBDIGIT.getValue(m.groupValues[3][0])
+        }
+        out = UNDERSCORE_SUB_RE.replace(out) { m ->
+            m.groupValues[1] + m.groupValues[2].map { c ->
+                SUBDIGIT[c] ?: SUBLETTER[c] ?: c
+            }.joinToString("")
+        }
+        out = GREEK_WORD_RE.replace(out) { m ->
+            when (m.groupValues[1]) {
+                "alpha" -> "\u03b1"; "beta" -> "\u03b2"
+                "theta" -> "\u03b8"; else -> "\u03b3"
+            }
+        }
+        out = IN_SET_RE.replace(out) { m ->
+            val set = when (m.groupValues[2]) {
+                "C" -> "\u2102"; "N" -> "\u2115"; "R" -> "\u211d"; else -> "\u2124"
+            }
+            m.groupValues[1] + " \u2208 " + set
+        }
+        return out
+    }
+
+    private fun guardPass(t0: String): String {
+        val t = notationPass(t0)
         var out = MOL_PER_VOL_RE.replace(t) { m ->
             when (m.groupValues[1]) {
                 "dm3", "dm\u00b3" -> "mol dm\u207b\u00b3"

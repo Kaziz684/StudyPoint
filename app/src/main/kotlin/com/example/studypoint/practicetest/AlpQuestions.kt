@@ -488,6 +488,18 @@ object AlpQuestions {
         return ""
     }
 
+    private val exerciseQRegex =
+        Regex("""^\s*(?:Review\s+)?Exercise\b[^:]*?\bQ\s*\.?\s*R?\s*(\d+)\s*(?:\(([ivxlcdm]+|[a-z])\))?[^:]*:""", RegexOption.IGNORE_CASE)
+
+    /** Book Q number from the raw label ("Exercise 1.1 Q6(iii):" -> 6).
+     *  0 when the sheet label carries no Q number — never invented. */
+    fun exerciseQuestionNumber(text: String): Int =
+        exerciseQRegex.find(text)?.groupValues?.get(1)?.toIntOrNull() ?: 0
+
+    /** Book part from the raw label ("...Q6(iii):" -> "iii", "" = none). */
+    fun exerciseQuestionPart(text: String): String =
+        exerciseQRegex.find(text)?.groupValues?.get(2)?.lowercase() ?: ""
+
     /** True when the raw label marks a numerical, e.g.
      *  "Exercise 10 Q4 (Numerical):" (Physics exercise numericals). */
     fun isNumericalLabel(text: String): Boolean {

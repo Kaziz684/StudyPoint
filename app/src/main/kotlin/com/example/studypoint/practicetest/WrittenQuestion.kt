@@ -31,7 +31,14 @@ data class WrittenQuestion(
     /** True when the raw label marks a Physics numerical, e.g.
      *  "Exercise 10 Q4 (Numerical):" — shown in its own Numericals
      *  sub-group inside the exercise. */
-    val isNumerical: Boolean = false
+    val isNumerical: Boolean = false,
+    /** Book question number inside the exercise, parsed from the raw
+     *  label ("Exercise 1.1 Q6(iii):" -> 6; 2 Jan 2027: inside an
+     *  exercise questions read Q1, Q2, ... Q9 like the book, each Q
+     *  holding all its parts together). 0 when the label has no Q. */
+    val exerciseQ: Int = 0,
+    /** Book part inside that Q: "i" / "ii" / "iii" / "iv" ("" = none). */
+    val exercisePart: String = ""
 ) {
     /** Display label used for chapter selection/filtering, e.g. "Chapter 12: Waves". */
     val chapterLabel: String
