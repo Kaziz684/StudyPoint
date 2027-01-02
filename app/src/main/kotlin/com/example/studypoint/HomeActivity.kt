@@ -113,6 +113,8 @@ class HomeActivity : ComponentActivity() {
             return
         }
 
+        showWhatsAppChannelPopupIfDue()
+
         // Safe mode: if the dashboard itself throws while loading (the
         // "keeps stopping" crash), do NOT let the app die. Show a minimal
         // screen instead, WITH the real error printed on it, so a
@@ -141,7 +143,6 @@ class HomeActivity : ComponentActivity() {
                             }
                         )
                     } else {
-                        Box(modifier = Modifier.fillMaxSize()) {
                         HomeScreen(
                             userName = auth.currentUser?.displayName?.ifBlank { "Student" } ?: "Student",
                             userEmail = auth.currentUser?.email ?: "",
@@ -155,13 +156,48 @@ class HomeActivity : ComponentActivity() {
                                 startActivity(intent)
                             }
                         )
-                        WhatsAppChannelPopup(onFollow = { openWhatsApp() })
-                        }
                     }
                 }
             }
         } catch (t: Throwable) {
             showSafeMode(t)
+        }
+    }
+
+    // WhatsApp Channel popup (2 Jan 2027 order): on app open, at most
+    // once every 3 days; Follow Now snoozes 30 days. Close always.
+    private fun showWhatsAppChannelPopupIfDue() {
+        try {
+            val prefs = getSharedPreferences("whatsapp_popup", Context.MODE_PRIVATE)
+            val last = prefs.getLong("last_shown_ms", 0L)
+            val snoozeDays = prefs.getLong("snooze_days", 3L)
+            if (System.currentTimeMillis() - last < snoozeDays * 24L * 60L * 60L * 1000L) return
+            fun remember(days: Long) {
+                prefs.edit()
+                    .putLong("last_shown_ms", System.currentTimeMillis())
+                    .putLong("snooze_days", days)
+                    .apply()
+            }
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                if (isFinishing || isDestroyed) return@postDelayed
+                android.app.AlertDialog.Builder(this)
+                    .setTitle("Follow Our WhatsApp Channel")
+                    .setMessage(
+                        "StudyPoint \u2014 Al Samad Academy Bwp\n\n" +
+                        "Join our WhatsApp channel and get daily study updates:\n\n" +
+                        "\u2713  Notes\n\u2713  Model Papers\n" +
+                        "\u2713  Guess Papers\n\u2713  Exam Updates"
+                    )
+                    .setPositiveButton("Follow Now") { _, _ ->
+                        remember(30L)
+                        openWhatsApp()
+                    }
+                    .setNegativeButton("Later") { _, _ -> remember(3L) }
+                    .setOnCancelListener { remember(3L) }
+                    .show()
+            }, 1200L)
+        } catch (_: Throwable) {
+            // Popup must never block the dashboard.
         }
     }
 
@@ -226,79 +262,6 @@ class HomeActivity : ComponentActivity() {
         }
         startActivity(Intent.createChooser(intent, "Share StudyPoint"))
     }
-}
-
-
-// WhatsApp Channel popup (2 Jan 2027 order): shown on app open, at most
-// once every 3 days; Follow Now snoozes it for 30 days. Close X always.
-@Composable
-fun WhatsAppChannelPopup(onFollow: () -> Unit) {
-    val context = LocalContext.current
-    var show by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        val prefs = context.getSharedPreferences("whatsapp_popup", Context.MODE_PRIVATE)
-        val last = prefs.getLong("last_shown_ms", 0L)
-        val snoozeDays = prefs.getLong("snooze_days", 3L)
-        if (System.currentTimeMillis() - last >= snoozeDays * 24L * 60L * 60L * 1000L) {
-            delay(1200)
-            show = true
-        }
-    }
-    fun dismiss(days: Long) {
-        context.getSharedPreferences("whatsapp_popup", Context.MODE_PRIVATE)
-            .edit()
-            .putLong("last_shown_ms", System.currentTimeMillis())
-            .putLong("snooze_days", days)
-            .apply()
-        show = false
-    }
-    if (show) AlertDialog(
-        onDismissRequest = { dismiss(3L) },
-        title = {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    "Follow Our WhatsApp Channel",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 19.sp,
-                    modifier = Modifier.weight(1f)
-                )
-                IconButton(onClick = { dismiss(3L) }) {
-                    Icon(Icons.Filled.Close, contentDescription = "Close")
-                }
-            }
-        },
-        text = {
-            Column {
-                Text(
-                    "StudyPoint — Al Samad Academy Bwp",
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF128C7E)
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("Join our WhatsApp channel and get daily study updates:")
-                Spacer(modifier = Modifier.height(8.dp))
-                listOf("Notes", "Model Papers", "Guess Papers", "Exam Updates").forEach {
-                    Text("\u2713  $it", fontSize = 15.sp)
-                    Spacer(modifier = Modifier.height(4.dp))
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = { dismiss(30L); onFollow() },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF25D366))
-            ) {
-                Text("Follow Now", color = Color.White, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = { dismiss(3L) }) { Text("Later") }
-        }
-    )
 }
 
 // Data Models
