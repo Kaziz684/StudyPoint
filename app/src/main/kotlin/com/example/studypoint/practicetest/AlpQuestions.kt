@@ -464,6 +464,37 @@ object AlpQuestions {
         exerciseLabelRegex.containsMatchIn(text) ||
             bareExerciseRegex.containsMatchIn(text)
 
+    private val exerciseNumberRegex =
+        Regex("""^\s*(Review\s+)?Exercise(?:\s+Review)?\s+([0-9]+(?:\.[0-9]+)?)\b[^:]*:""", RegexOption.IGNORE_CASE)
+    private val exerciseBabRegex =
+        Regex("""^\s*Exercise\s+Bab\s+([0-9]+)\s*([A-Za-z][0-9]*)?\s+Q""", RegexOption.IGNORE_CASE)
+
+    /** Exercise group title from the raw sheet label: "Exercise 1.1",
+     *  "Review Exercise 9", "Exercise - Bab 1 (A)". "" when the label has
+     *  no number (bare "Exercise:") — the caller groups those under
+     *  "Exercise Questions". Nothing is invented: the number is the
+     *  sheet's own. */
+    fun exerciseGroupTitle(text: String): String {
+        val m = exerciseNumberRegex.find(text)
+        if (m != null) {
+            return if (m.groupValues[1].isNotBlank()) "Review Exercise " + m.groupValues[2]
+            else "Exercise " + m.groupValues[2]
+        }
+        val bab = exerciseBabRegex.find(text)
+        if (bab != null) {
+            val part = bab.groupValues[2]
+            return "Exercise \u2014 Bab " + bab.groupValues[1] + if (part.isNotBlank()) " (" + part + ")" else ""
+        }
+        return ""
+    }
+
+    /** True when the raw label marks a numerical, e.g.
+     *  "Exercise 10 Q4 (Numerical):" (Physics exercise numericals). */
+    fun isNumericalLabel(text: String): Boolean {
+        val head = text.substringBefore(':')
+        return Regex("""\(\s*Numerical\s*\)""", RegexOption.IGNORE_CASE).containsMatchIn(head)
+    }
+
     /** True when this written question is a textbook exercise question.
      *  The flag is captured at parse time, before display cleaning strips
      *  the label from [WrittenQuestion.question]; the regex fallback keeps

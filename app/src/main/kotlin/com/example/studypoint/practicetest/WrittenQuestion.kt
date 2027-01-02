@@ -22,7 +22,16 @@ data class WrittenQuestion(
      * display cleaning has already removed (bug 24 Dec 2026: Exercise
      * mode showed nothing for every subject).
      */
-    val isExercise: Boolean = false
+    val isExercise: Boolean = false,
+    /** Textbook exercise group parsed from the raw label at parse time,
+     *  e.g. "Exercise 1.1" / "Review Exercise 9" (2 Jan 2027: Exercise
+     *  mode is exercise-wise, never topic-wise). "" when the sheet label
+     *  carries no exercise number. */
+    val exerciseGroup: String = "",
+    /** True when the raw label marks a Physics numerical, e.g.
+     *  "Exercise 10 Q4 (Numerical):" — shown in its own Numericals
+     *  sub-group inside the exercise. */
+    val isNumerical: Boolean = false
 ) {
     /** Display label used for chapter selection/filtering, e.g. "Chapter 12: Waves". */
     val chapterLabel: String

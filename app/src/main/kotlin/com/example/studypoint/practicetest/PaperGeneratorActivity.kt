@@ -172,6 +172,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
     // Expanded topic number ("1.5") or null = Table of Contents only;
     // expanded sub-topic name within that topic, or null = whole topic.
     private var expandedTopic: String? = null
+    // Expanded exercise group ("Exercise 1.1") in Exercise mode, or null.
+    private var expandedExercise: String? = null
     private var tvMcqCounter: TextView? = null
     private var tvShortCounter: TextView? = null
     private var tvLongCounter: TextView? = null
@@ -2511,6 +2513,165 @@ class PaperGeneratorActivity : AppCompatActivity() {
         setPadding(dp(12), dp(10), dp(4), dp(2))
     }
 
+    /** Exercise-wise browser (2 Jan 2027 order, approved preview): Exercise
+     *  mode opens straight to the textbook exercises — "Exercise 1.1",
+     *  "Exercise 1.2", ... "Review Exercise 1" — never topic-wise. The
+     *  exercise number is parsed from the sheet's own leading label at
+     *  parse time (WrittenQuestion.exerciseGroup); a bare "Exercise:"
+     *  label falls under "Exercise Questions". Physics numericals get
+     *  their own Numericals sub-group inside each exercise. Exercise
+     *  MCQs carry no label in the sheet (tagged by id), so they sit in
+     *  one "Exercise MCQs" group. Mixed stays topic-wise/all data and
+     *  ALP stays ALP-only; this view is Exercise mode only. */
+    private fun renderExerciseQuestions() {
+        val type = currentType()
+        val query = etSearch.text.toString().trim().lowercase()
+        val showMcq = type == PaperType.MCQS || type == PaperType.COMBINED
+        val showShort = type == PaperType.SHORT || type == PaperType.COMBINED
+        val showLong = type == PaperType.LONG || type == PaperType.COMBINED
+        val mcqs = if (showMcq) eligibleMcqs().filter { AlpQuestions.isExerciseMcq(it) } else emptyList()
+        val shorts = if (showShort) eligibleShorts().filter { AlpQuestions.isExerciseShort(it) } else emptyList()
+        val longs = if (showLong) eligibleLongs().filter { AlpQuestions.isExerciseLong(it) } else emptyList()
+        val alpAvailable = AlpQuestions.hasAlp(selectedClassDigits(), currentSubject()) ||
+            AlpQuestions.hasAlpShort(selectedClassDigits(), currentSubject()) ||
+            AlpQuestions.hasAlpLong(selectedClassDigits(), currentSubject())
+        val exerciseAvailable = mcqs.isNotEmpty() || shorts.isNotEmpty() || longs.isNotEmpty() ||
+            AlpQuestions.hasExerciseMcq(selectedClassDigits(), currentSubject())
+        val showAllModes = selectedClassDigits() == "9" || selectedClassDigits() == "10"
+        if (showAllModes || alpAvailable || exerciseAvailable) {
+            layoutQuestions.addView(modeFilterRow(alpAvailable, exerciseAvailable, showAllModes))
+        }
+        if (showMcq) { tvMcqCounter = counterView(); layoutQuestions.addView(tvMcqCounter) }
+        if (showShort) { tvShortCounter = counterView(); layoutQuestions.addView(tvShortCounter) }
+        if (showLong) { tvLongCounter = counterView(); layoutQuestions.addView(tvLongCounter) }
+        if (mcqs.isEmpty() && shorts.isEmpty() && longs.isEmpty()) {
+            layoutQuestions.addView(
+                noteView("No Exercise questions in the selected chapters. Switch to Mixed to see all questions.")
+            )
+            updateCounters()
+            return
+        }
+        val multiChapter = selectedChapterLabels().size > 1
+        fun groupKey(chapterNumber: String, title: String): String =
+            if (multiChapter && chapterNumber.isNotBlank()) "Chapter $chapterNumber \u2022 $title" else title
+        fun writtenTitle(q: WrittenQuestion): String =
+            groupKey(q.chapterNumber, q.exerciseGroup.ifBlank { "Exercise Questions" })
+        // Sort: Exercise MCQs first, then Exercise X.Y in book order,
+        // Review Exercise after its chapter's exercises, unnumbered last.
+        fun sortKey(title: String): List<Int> {
+            val t = title.substringAfter("\u2022 ").trim()
+            if (t == "Exercise MCQs") return listOf(0, 0, 0)
+            if (t == "Exercise Questions") return listOf(999, 999, 9)
+            val nums = Regex("[0-9]+").findAll(t).map { it.value.toInt() }.toList()
+            val first = nums.getOrElse(0) { 999 }
+            return when {
+                t.startsWith("Review") -> listOf(first, 900, 1)
+                t.contains("Bab") -> listOf(first, 500, 2)
+                else -> listOf(first, nums.getOrElse(1) { 0 }, 0)
+            }
+        }
+        val shortGroups = shorts.groupBy { writtenTitle(it) }
+        val longGroups = longs.groupBy { writtenTitle(it) }
+        val titles = (shortGroups.keys + longGroups.keys +
+            if (mcqs.isNotEmpty()) listOf("Exercise MCQs") else emptyList())
+            .distinct()
+            .sortedWith(compareBy({ sortKey(it)[0] }, { sortKey(it)[1] }, { sortKey(it)[2] }, { it }))
+        val mcqVisible: (Question) -> Boolean = {
+            query.isBlank() || it.questionText.lowercase().contains(query) ||
+                it.options.any { o -> o.lowercase().contains(query) }
+        }
+        val writtenVisible: (WrittenQuestion) -> Boolean = {
+            query.isBlank() || it.question.lowercase().contains(query)
+        }
+        var anyVisible = false
+        for (title in titles) {
+            val gMcqs = if (title == "Exercise MCQs") mcqs else emptyList()
+            val gShortsAll = shortGroups[title] ?: emptyList()
+            val gLongsAll = longGroups[title] ?: emptyList()
+            val gShorts = gShortsAll.filter { !it.isNumerical }
+            val gLongs = gLongsAll.filter { !it.isNumerical }
+            val numShorts = gShortsAll.filter { it.isNumerical }
+            val numLongs = gLongsAll.filter { it.isNumerical }
+            val vMcqs = gMcqs.filter(mcqVisible)
+            val vShorts = gShorts.filter(writtenVisible)
+            val vLongs = gLongs.filter(writtenVisible)
+            val vNumShorts = numShorts.filter(writtenVisible)
+            val vNumLongs = numLongs.filter(writtenVisible)
+            if (vMcqs.isEmpty() && vShorts.isEmpty() && vLongs.isEmpty() &&
+                vNumShorts.isEmpty() && vNumLongs.isEmpty()) continue
+            anyVisible = true
+            val open = expandedExercise == title
+            val counts = listOf(
+                if (gMcqs.isNotEmpty()) "MCQ ${gMcqs.size}" else null,
+                if (gShorts.isNotEmpty()) "Short ${gShorts.size}" else null,
+                if (numShorts.isNotEmpty() || numLongs.isNotEmpty())
+                    "Numericals ${numShorts.size + numLongs.size}" else null,
+                if (gLongs.isNotEmpty()) "Long ${gLongs.size}" else null
+            ).filterNotNull().joinToString("  \u2022  ")
+            val head = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                setBackgroundResource(R.drawable.pg_jazz_card)
+                setPadding(dp(12), dp(12), dp(12), dp(12))
+            }
+            val tvTitle = TextView(this).apply {
+                text = title
+                textSize = 13.5f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            val tvCounts = TextView(this).apply {
+                text = counts
+                textSize = 11.5f
+                setTextColor(Color.parseColor("#CFC8E0"))
+                setPadding(dp(8), 0, dp(8), 0)
+            }
+            val tvChevron = TextView(this).apply {
+                text = if (open) "\u25B2" else "\u25BC"
+                textSize = 12f
+                setTextColor(Color.WHITE)
+            }
+            head.addView(tvTitle)
+            head.addView(tvCounts)
+            head.addView(tvChevron)
+            head.setOnClickListener {
+                expandedExercise = if (open) null else title
+                renderQuestions()
+            }
+            head.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, 0, 0, dp(8)) }
+            layoutQuestions.addView(head)
+            if (!open) continue
+            if (vMcqs.isNotEmpty()) {
+                layoutQuestions.addView(sectionHeader("Exercise MCQs", vMcqs.map { it.id }, selectedMcqIds))
+                vMcqs.forEach { layoutQuestions.addView(mcqRow(it)) }
+            }
+            if (vShorts.isNotEmpty()) {
+                layoutQuestions.addView(sectionHeader("Exercise Short Questions", vShorts.map { it.id }, selectedShortIds))
+                vShorts.forEach { layoutQuestions.addView(writtenRow(it, selectedShortIds)) }
+            }
+            if (vNumShorts.isNotEmpty()) {
+                layoutQuestions.addView(sectionHeader("Numericals", vNumShorts.map { it.id }, selectedShortIds))
+                vNumShorts.forEach { layoutQuestions.addView(writtenRow(it, selectedShortIds)) }
+            }
+            if (vNumLongs.isNotEmpty()) {
+                layoutQuestions.addView(sectionHeader("Numericals", vNumLongs.map { it.id }, selectedLongIds))
+                vNumLongs.forEach { layoutQuestions.addView(writtenRow(it, selectedLongIds, isLong = true)) }
+            }
+            if (vLongs.isNotEmpty()) {
+                layoutQuestions.addView(sectionHeader("Exercise Long Questions", vLongs.map { it.id }, selectedLongIds))
+                vLongs.forEach { layoutQuestions.addView(writtenRow(it, selectedLongIds, isLong = true)) }
+            }
+        }
+        if (!anyVisible) {
+            layoutQuestions.addView(noteView("No questions match your search."))
+        }
+        updateCounters()
+    }
+
     private fun renderQuestions() {
         if (!::layoutQuestions.isInitialized || !::radioModeManual.isInitialized) return
         if (!isManualMode()) return
@@ -2518,6 +2679,11 @@ class PaperGeneratorActivity : AppCompatActivity() {
         tvMcqCounter = null
         tvShortCounter = null
         tvLongCounter = null
+        // Exercise mode is exercise-wise (2 Jan 2027), never topic-wise.
+        if (questionMode == 2) {
+            renderExerciseQuestions()
+            return
+        }
         if (!isTopicView()) {
             expandedTopic = null
         } else {

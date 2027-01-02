@@ -119,7 +119,9 @@ class PaperRepository {
                 // Capture the exercise label now, on the raw sheet text:
                 // the Paper Generator strips it for display, and Exercise
                 // mode filtering on the stripped text matched nothing.
-                isExercise = AlpQuestions.hasExerciseLabel(question)
+                isExercise = AlpQuestions.hasExerciseLabel(question),
+                exerciseGroup = AlpQuestions.exerciseGroupTitle(question),
+                isNumerical = AlpQuestions.isNumericalLabel(question)
             )
         }
         return result
