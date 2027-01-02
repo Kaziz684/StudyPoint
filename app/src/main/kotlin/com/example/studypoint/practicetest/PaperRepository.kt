@@ -123,7 +123,8 @@ class PaperRepository {
                 exerciseGroup = AlpQuestions.exerciseGroupTitle(question),
                 isNumerical = AlpQuestions.isNumericalLabel(question),
                 exerciseQ = AlpQuestions.exerciseQuestionNumber(question),
-                exercisePart = AlpQuestions.exerciseQuestionPart(question)
+                exercisePart = AlpQuestions.exerciseQuestionPart(question),
+                isExample = AlpQuestions.isExampleLabel(question)
             )
         }
         return result

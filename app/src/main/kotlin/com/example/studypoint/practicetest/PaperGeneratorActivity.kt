@@ -2550,8 +2550,8 @@ class PaperGeneratorActivity : AppCompatActivity() {
         val showShort = type == PaperType.SHORT || type == PaperType.COMBINED
         val showLong = type == PaperType.LONG || type == PaperType.COMBINED
         val mcqs = if (showMcq) eligibleMcqs().filter { AlpQuestions.isExerciseMcq(it) } else emptyList()
-        val shorts = if (showShort) eligibleShorts().filter { AlpQuestions.isExerciseShort(it) } else emptyList()
-        val longs = if (showLong) eligibleLongs().filter { AlpQuestions.isExerciseLong(it) } else emptyList()
+        val shorts = if (showShort) eligibleShorts().filter { AlpQuestions.isExerciseShort(it) || it.isExample } else emptyList()
+        val longs = if (showLong) eligibleLongs().filter { AlpQuestions.isExerciseLong(it) || it.isExample } else emptyList()
         val alpAvailable = AlpQuestions.hasAlp(selectedClassDigits(), currentSubject()) ||
             AlpQuestions.hasAlpShort(selectedClassDigits(), currentSubject()) ||
             AlpQuestions.hasAlpLong(selectedClassDigits(), currentSubject())
@@ -2575,11 +2575,13 @@ class PaperGeneratorActivity : AppCompatActivity() {
         fun groupKey(chapterNumber: String, title: String): String =
             if (multiChapter && chapterNumber.isNotBlank()) "Chapter $chapterNumber \u2022 $title" else title
         fun writtenTitle(q: WrittenQuestion): String =
-            groupKey(q.chapterNumber, q.exerciseGroup.ifBlank { "Exercise Questions" })
+            if (q.isExample) groupKey(q.chapterNumber, "Examples / Numericals")
+            else groupKey(q.chapterNumber, q.exerciseGroup.ifBlank { "Exercise Questions" })
         // Sort: Exercise MCQs first, then Exercise X.Y in book order,
         // Review Exercise after its chapter's exercises, unnumbered last.
         fun sortKey(title: String): List<Int> {
             val t = title.substringAfter("\u2022 ").trim()
+            if (t == "Examples / Numericals") return listOf(0, -1, 0)
             if (t == "Exercise MCQs") return listOf(0, 0, 0)
             if (t == "Exercise Questions") return listOf(999, 999, 9)
             val nums = Regex("[0-9]+").findAll(t).map { it.value.toInt() }.toList()
@@ -2666,7 +2668,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             layoutQuestions.addView(head)
             if (!open) continue
             if (vMcqs.isNotEmpty()) {
-                layoutQuestions.addView(sectionHeader("Exercise MCQs", vMcqs.map { it.id }, selectedMcqIds))
+                layoutQuestions.addView(sectionHeader("MCQs", vMcqs.map { it.id }, selectedMcqIds))
                 vMcqs.forEach { layoutQuestions.addView(mcqRow(it)) }
             }
             // Book order inside the exercise (2 Jan 2027): Q1, Q2, ... Q9
@@ -2684,7 +2686,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             for (qNum in byQ.keys.sorted()) {
                 val rows = byQ.getValue(qNum).sortedWith(
                     compareBy(
-                        { romanOrder[it.first.exercisePart] ?: if (it.first.exercisePart.isEmpty()) 0 else 100 },
+                        { romanOrder[it.first.exercisePart] ?: (if (it.first.exercisePart.isEmpty()) 0 else 100) },
                         { it.first.id }
                     )
                 )
@@ -2709,7 +2711,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
             val unnumberedShorts = vShorts.filter { it.exerciseQ == 0 }
             val unnumberedLongs = vLongs.filter { it.exerciseQ == 0 }
             if (unnumberedShorts.isNotEmpty()) {
-                layoutQuestions.addView(sectionHeader("Exercise Short Questions", unnumberedShorts.map { it.id }, selectedShortIds))
+                layoutQuestions.addView(sectionHeader("Short Questions", unnumberedShorts.map { it.id }, selectedShortIds))
                 unnumberedShorts.forEach { layoutQuestions.addView(writtenRow(it, selectedShortIds)) }
             }
             if (vNumShorts.isNotEmpty()) {
@@ -2721,7 +2723,7 @@ class PaperGeneratorActivity : AppCompatActivity() {
                 vNumLongs.forEach { layoutQuestions.addView(writtenRow(it, selectedLongIds, isLong = true)) }
             }
             if (unnumberedLongs.isNotEmpty()) {
-                layoutQuestions.addView(sectionHeader("Exercise Long Questions", unnumberedLongs.map { it.id }, selectedLongIds))
+                layoutQuestions.addView(sectionHeader("Constructed Questions", unnumberedLongs.map { it.id }, selectedLongIds))
                 unnumberedLongs.forEach { layoutQuestions.addView(writtenRow(it, selectedLongIds, isLong = true)) }
             }
         }

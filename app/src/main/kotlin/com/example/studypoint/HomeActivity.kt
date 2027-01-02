@@ -141,6 +141,7 @@ class HomeActivity : ComponentActivity() {
                             }
                         )
                     } else {
+                        Box(modifier = Modifier.fillMaxSize()) {
                         HomeScreen(
                             userName = auth.currentUser?.displayName?.ifBlank { "Student" } ?: "Student",
                             userEmail = auth.currentUser?.email ?: "",
@@ -154,6 +155,8 @@ class HomeActivity : ComponentActivity() {
                                 startActivity(intent)
                             }
                         )
+                        WhatsAppChannelPopup(onFollow = { openWhatsApp() })
+                        }
                     }
                 }
             }
@@ -223,6 +226,80 @@ class HomeActivity : ComponentActivity() {
         }
         startActivity(Intent.createChooser(intent, "Share StudyPoint"))
     }
+}
+
+
+// WhatsApp Channel popup (2 Jan 2027 order): shown on app open, at most
+// once every 3 days; Follow Now snoozes it for 30 days. Close X always.
+@Composable
+fun WhatsAppChannelPopup(onFollow: () -> Unit) {
+    val context = LocalContext.current
+    var show by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        val prefs = context.getSharedPreferences("whatsapp_popup", Context.MODE_PRIVATE)
+        val last = prefs.getLong("last_shown_ms", 0L)
+        val snoozeDays = prefs.getLong("snooze_days", 3L)
+        if (System.currentTimeMillis() - last >= snoozeDays * 24L * 60L * 60L * 1000L) {
+            delay(1200)
+            show = true
+        }
+    }
+    if (!show) return
+    fun dismiss(days: Long) {
+        context.getSharedPreferences("whatsapp_popup", Context.MODE_PRIVATE)
+            .edit()
+            .putLong("last_shown_ms", System.currentTimeMillis())
+            .putLong("snooze_days", days)
+            .apply()
+        show = false
+    }
+    AlertDialog(
+        onDismissRequest = { dismiss(3L) },
+        title = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "Follow Our WhatsApp Channel",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 19.sp,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(onClick = { dismiss(3L) }) {
+                    Icon(Icons.Filled.Close, contentDescription = "Close")
+                }
+            }
+        },
+        text = {
+            Column {
+                Text(
+                    "StudyPoint — Al Samad Academy Bwp",
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF128C7E)
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text("Join our WhatsApp channel and get daily study updates:")
+                Spacer(modifier = Modifier.height(8.dp))
+                listOf("Notes", "Model Papers", "Guess Papers", "Exam Updates").forEach {
+                    Text("\u2713  $it", fontSize = 15.sp)
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = { dismiss(30L); onFollow() },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF25D366))
+            ) {
+                Text("Follow Now", color = Color.White, fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { dismiss(3L) }) { Text("Later") }
+        }
+    )
 }
 
 // Data Models

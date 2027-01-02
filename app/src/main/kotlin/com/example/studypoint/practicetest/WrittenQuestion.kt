@@ -38,7 +38,10 @@ data class WrittenQuestion(
      *  holding all its parts together). 0 when the label has no Q. */
     val exerciseQ: Int = 0,
     /** Book part inside that Q: "i" / "ii" / "iii" / "iv" ("" = none). */
-    val exercisePart: String = ""
+    val exercisePart: String = "",
+    /** True when the raw label is a chapter Example ("Example 1.1:",
+     *  "Sample Example 1:") — shown under Examples / Numericals. */
+    val isExample: Boolean = false
 ) {
     /** Display label used for chapter selection/filtering, e.g. "Chapter 12: Waves". */
     val chapterLabel: String

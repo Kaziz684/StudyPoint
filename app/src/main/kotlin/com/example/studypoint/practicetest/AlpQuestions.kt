@@ -497,6 +497,9 @@ object AlpQuestions {
         exerciseQRegex.find(text)?.groupValues?.get(1)?.toIntOrNull() ?: 0
 
     /** Book part from the raw label ("...Q6(iii):" -> "iii", "" = none). */
+    fun isExampleLabel(text: String): Boolean =
+        Regex("^\\s*(?:Sample\\s+)?Example\\s+\\d", RegexOption.IGNORE_CASE).containsMatchIn(text)
+
     fun exerciseQuestionPart(text: String): String =
         exerciseQRegex.find(text)?.groupValues?.get(2)?.lowercase() ?: ""
 
