@@ -117,7 +117,7 @@ object MathText {
         'h' to '\u2095', 'k' to '\u2096', 'l' to '\u2097', 'm' to '\u2098',
         'n' to '\u2099', 'p' to '\u209a', 's' to '\u209b', 't' to '\u209c'
     )
-    private val CONJ_RE = Regex("\\bconj\\(([^()]*)\)")
+    private val CONJ_RE = Regex("\\bconj\\(([^()]*)\\)")
     private val VAR_SUB_RE = Regex("(^|[^A-Za-z0-9])([A-Za-z])([0-9])(?![0-9A-Za-z])")
     private val COEF_VAR_SUB_RE = Regex("([0-9])([a-z])([0-9])(?![0-9A-Za-z])")
     private val UNDERSCORE_SUB_RE = Regex("([A-Za-z])_([0-9]+|[a-z])(?![A-Za-z0-9])")
